@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Road Not Taken · Beyond the Room</title>
-<meta name="description" content="For regret and the if-only that keeps coming back: honor what was lost, see your choice with kinder eyes, find what it points to, and take one step on the road you're on.">
+<meta name="description" content="For regret and the if-only that keeps coming back: honor what was lost, see your choice with kinder eyes, choose your stance, and take one step on the road you're on. Draws on Frankl's logotherapy and ACT.">
 <!-- Privacy: no analytics, tracking, or data requests. Nothing is saved. -->
 <link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -319,18 +319,23 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 </style>
 <style>
 /* The Road Not Taken */
-.road { display: flex; gap: 18px; align-items: center; margin: 0 0 26px; }
-.road svg { width: 170px; height: 110px; flex: none; overflow: visible; }
-.road .ground { fill: none; stroke: #DFE3E9; stroke-width: 14; stroke-linecap: round; }
-.road .taken { fill: none; stroke: #0F1B2D; stroke-width: 3; stroke-linecap: round; }
-.road .other { fill: none; stroke: #0E7C72; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 7; transition: opacity 1.6s ease, stroke 1.6s; }
-.road .mist { fill: #fff; opacity: 0; transition: opacity 1.6s ease; }
-.road.misted .other { opacity: .25; }
-.road.misted .mist { opacity: .9; }
-.road .walker { fill: #0E7C72; transition: transform 1.4s ease; transform: translate(0, 0); }
-.road.walking .walker { transform: translate(46px, -30px); }
-.road p { margin: 0; font-size: 14px; color: var(--muted); max-width: 42ch; }
-.road p b { color: var(--ink); font-weight: 600; }
+.scene { position: relative; margin: 0 0 22px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #F7F1EA; }
+.scene svg { display: block; width: 100%; height: 230px; }
+@media (max-width: 520px) { .scene svg { height: 180px; } }
+.scene .other-road { transition: opacity 2.6s ease; }
+.scene .fog { opacity: .32; transition: opacity 3s ease; }
+.scene.misted .other-road { opacity: .35; }
+.scene.misted .fog { opacity: .97; }
+.scene .walker { transition: transform 2.4s cubic-bezier(.45,0,.3,1); transform: translate(0, 0) scale(1); transform-box: fill-box; transform-origin: 50% 100%; }
+.scene.walking .walker { transform: translate(78px, -46px) scale(.62); }
+.scene .sunray { opacity: .55; transition: opacity 2s; }
+.scene.walking .sunray { opacity: .9; }
+.scene .lbl { position: absolute; top: 12px; font-size: 13px; line-height: 1.35; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,.92); box-shadow: 0 2px 8px rgba(15,27,45,.08); max-width: 40%; opacity: 0; transition: opacity .8s, filter 2.6s; pointer-events: none; }
+.scene .l-other { left: 12px; color: #0B6158; }
+.scene .l-taken { right: 12px; color: #0F1B2D; text-align: right; }
+.scene.labels .lbl { opacity: 1; }
+.scene.labels.misted .l-other { opacity: .35; filter: blur(1px); }
+.scene figcaption { text-align: center; font-family: var(--font-display); font-size: 15.5px; color: #0F1B2D; background: #fff; border-top: 1px solid var(--line); padding: 10px 14px; }
 @media (max-width: 520px) { .road svg { width: 130px; height: 84px; } }
 .weights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .weights button { appearance: none; font: inherit; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 10px; text-align: left; color: var(--ink); }
@@ -358,6 +363,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .then-now h3 { margin: 0 0 2px; font-family: var(--font-display); font-weight: 500; font-size: 19px; }
 .then-now .sub { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
 .then-now label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-soft, #3B4656); margin: 12px 0 5px; }
+.then-now .chipset { margin-top: 4px; }
 .then-now textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; resize: vertical; }
 @media (max-width: 620px) { .then-now { grid-template-columns: 1fr; } .then-now > div + div { border-left: 0; border-top: 1px solid var(--line); } }
 .hindsight { margin-top: 18px; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-left: 2px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
@@ -372,33 +378,29 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .compass text { font: 600 11px "DM Sans", sans-serif; fill: #657083; text-anchor: middle; }
 .compass-say { font-family: var(--font-display); font-size: clamp(20px, 4vw, 26px); line-height: 1.35; margin: 0; }
 .compass-say em { font-style: normal; color: var(--accent); }
-.goodbye { position: relative; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #F3F5F8, #fff); border: 1px solid var(--line); margin: 6px 0 16px; }
-.goodbye svg { display: block; width: 100%; height: 190px; }
-.goodbye .g-ground { fill: none; stroke: #E6EAF0; stroke-width: 26; stroke-linecap: round; }
-.goodbye .g-taken { fill: none; stroke: #0F1B2D; stroke-width: 3.5; stroke-linecap: round; }
-.goodbye .g-other { fill: none; stroke: #0E7C72; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 3 9; transition: opacity 2.4s ease; }
-.goodbye .g-mist circle { fill: #fff; opacity: 0; transition: opacity 2.6s ease; }
-.goodbye.gone .g-other { opacity: .15; }
-.goodbye.gone .g-mist circle { opacity: .92; }
-.goodbye .lbl { position: absolute; font-size: 13px; line-height: 1.35; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,.95); box-shadow: 0 2px 8px rgba(15,27,45,.08); max-width: 42%; transition: opacity 2.4s ease; }
-.goodbye .lbl.l-other { left: 12px; top: 14px; color: #0B6158; }
-.goodbye .lbl.l-taken { right: 12px; top: 14px; color: #0F1B2D; text-align: right; }
-.goodbye.gone .lbl.l-other { opacity: .25; }
-.goodbye .bye { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--font-display); font-size: 17px; color: #0F1B2D; opacity: 0; transition: opacity 1.4s 1.6s; }
-.goodbye.gone .bye { opacity: 1; }
 .sub-h { font-family: var(--font-display); font-weight: 500; font-size: 19px; margin: 26px 0 6px; }
 .optional { font-size: 13px; color: var(--muted); font-weight: 400; }
 .carry { margin: 16px 0 0; padding: 22px 24px; border-radius: 8px; background: #0F1B2D; color: #fff; }
 .carry p.k { margin: 0 0 8px; font-size: 13px; color: #7FD3C9; font-weight: 600; }
 .carry textarea { width: 100%; box-sizing: border-box; background: transparent; border: 1px dashed #3B4A60; border-radius: 6px; color: #fff; font-family: var(--font-display); font-size: 21px; line-height: 1.45; padding: 10px 12px; resize: vertical; }
 .carry small { display: block; color: #AFBACA; font-size: 13px; margin-top: 8px; }
+.frankl { margin: 0 0 18px; padding: 18px 20px; border-radius: 8px; background: #0F1B2D; color: #E6ECF3; }
+.frankl p { margin: 0; font-size: 15.5px; line-height: 1.6; }
+.picks { display: grid; gap: 8px; }
+.pick { appearance: none; font: inherit; font-size: 15.5px; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; color: var(--ink); display: flex; gap: 12px; align-items: baseline; }
+.pick:hover { border-color: var(--accent); }
+.pick[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+.pick .tag { flex: none; width: 78px; font-size: 12px; font-weight: 600; color: var(--accent); }
+.carry-line { margin: 0; font-family: var(--font-display); font-size: 23px; line-height: 1.45; }
+.line-pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.line-pick .chip { min-width: 40px; justify-content: center; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); margin-top: 6px; }
 .pair div { padding: 12px 14px 12px 0; }
 .pair div + div { padding-left: 14px; border-left: 1px solid var(--line); }
 .pair h4 { margin: 0 0 4px; font-size: 13px; color: var(--accent); font-weight: 600; }
 .pair p { margin: 0; white-space: pre-wrap; }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } .pair div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
-@media (prefers-reduced-motion: reduce) { .road *, .goodbye *, .compass .needle { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .scene *, .scene, .compass .needle { transition: none !important; } }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 </head>
@@ -412,22 +414,46 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     <header>
       <p class="eyebrow">Beyond the Room · Grief &amp; Regret</p>
       <h1>The Road Not Taken</h1>
-      <p class="lede">For the "if only" that keeps coming back: a choice you regret, a chance that passed, a door that closed. This isn't about arguing with the feeling. It's about honoring what was lost, seeing your choice with kinder eyes, and finding what still matters now. About 10 minutes.</p>
+      <p class="lede">For the "if only" that keeps coming back: a choice you regret, a chance that passed, a door that closed. This isn't about arguing with the feeling. It's about honoring what was lost, seeing your choice with kinder eyes, and choosing what it will mean from here. Mostly tapping, about 8 minutes.</p>
       <p class="privacy-line">Your answers stay on this device. Nothing is saved, tracked, or sent anywhere.</p>
     </header>
     <div class="session-banner" id="session-banner" role="note" hidden>
       <div><b>Shared by your therapist, <span class="th-name"></span></b><p>Work through this at your own pace, and skip anything you'd rather not answer. At the end, you can email your summary to <span class="th-name"></span> or save it as a PDF for your next session. Nothing is sent anywhere unless you choose to share it.</p></div></div>
-    <div class="road" id="road" aria-hidden="true">
-      <svg viewBox="0 0 170 110">
-        <path class="ground" d="M20 104 C 40 80, 60 70, 80 62"/>
-        <path class="ground" d="M80 62 C 96 50, 110 34, 150 14"/><path class="ground" d="M80 62 C 66 46, 50 30, 22 14"/>
-        <path class="taken" d="M20 104 C 40 80, 60 70, 80 62 C 96 50, 110 34, 150 14"/>
-        <path class="other" d="M80 62 C 66 46, 50 30, 22 14"/>
-        <g class="mist"><circle cx="30" cy="18" r="14"/><circle cx="46" cy="26" r="12"/><circle cx="20" cy="30" r="10"/><circle cx="56" cy="36" r="9"/></g>
-        <circle class="walker" cx="80" cy="62" r="5"/>
+    <figure class="scene" id="scene" aria-hidden="true">
+      <svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9E4CF"/><stop offset=".55" stop-color="#FBF3EA"/><stop offset="1" stop-color="#E8F3EF"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3B3" stop-opacity=".95"/><stop offset="1" stop-color="#FFE3B3" stop-opacity="0"/></radialGradient>
+          <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E6D3"/><stop offset="1" stop-color="#E7D4BA"/></linearGradient>
+          <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+        <rect width="640" height="240" fill="url(#sky)"/>
+        <circle class="sunray" cx="500" cy="88" r="74" fill="url(#glow)"/>
+        <circle cx="500" cy="88" r="22" fill="#F7CB8C"/>
+        <path d="M430 58 q5 -5 10 0 q5 -5 10 0 M452 44 q4 -4 8 0 q4 -4 8 0" fill="none" stroke="#5E6B7A" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M0 128 C 80 98, 150 104, 230 118 C 320 132, 400 96, 480 104 C 560 112, 610 100, 640 106 L640 240 L0 240 Z" fill="#D3E7E2"/>
+        <path d="M0 146 C 70 122, 140 118, 210 132 C 260 142, 290 146, 320 146 L320 240 L0 240 Z" fill="#B3D7CF"/>
+        <path d="M320 146 C 380 140, 430 122, 520 128 C 580 132, 620 140, 640 142 L640 240 L320 240 Z" fill="#C2DFD8"/>
+        <path d="M0 176 C 120 160, 240 160, 320 164 C 420 168, 540 156, 640 168 L640 240 L0 240 Z" fill="#E4EFE6"/>
+        <g fill="#3F7F72"><path d="M58 140 l10 -30 l10 30 z"/><path d="M76 144 l8 -24 l8 24 z"/><path d="M150 134 l9 -26 l9 26 z"/></g>
+        <g fill="#2F6B5E"><path d="M560 138 l9 -26 l9 26 z"/><path d="M578 142 l7 -20 l7 20 z"/><ellipse cx="612" cy="140" rx="12" ry="15"/></g>
+        <g class="other-road"><path d="M312 168 C 290 150, 230 138, 150 132 L 160 128 C 236 132, 296 142, 320 160 Z" fill="url(#path)" stroke="#D9C4A6" stroke-width=".8"/></g>
+        <path d="M322 160 C 360 140, 420 120, 486 108 L 492 112 C 430 126, 372 146, 334 168 Z" fill="url(#path)" stroke="#D9C4A6" stroke-width=".8"/>
+        <path d="M262 240 C 290 210, 306 186, 312 168 L 334 168 C 340 188, 356 212, 392 240 Z" fill="url(#path)" stroke="#D9C4A6" stroke-width=".8"/>
+        <g stroke="#7FAF9F" stroke-width="1.2" stroke-linecap="round"><path d="M230 214 l-3 -8 M234 214 l0 -9 M238 214 l3 -8"/><path d="M420 206 l-3 -7 M424 206 l0 -8 M428 206 l3 -7"/><path d="M120 196 l-2 -6 M123 196 l0 -7 M126 196 l2 -6"/><path d="M540 214 l-3 -7 M544 214 l0 -8"/></g>
+        <g class="fog" filter="url(#blur)" fill="#FFFFFF"><ellipse cx="170" cy="128" rx="80" ry="20"/><ellipse cx="236" cy="142" rx="70" ry="16"/><ellipse cx="120" cy="146" rx="70" ry="14"/><ellipse cx="270" cy="152" rx="40" ry="12"/></g>
+        <g class="walker">
+          <ellipse cx="323" cy="196" rx="9" ry="2.6" fill="#0F1B2D" opacity=".18"/>
+          <path d="M317 195 l2 -14 h8 l2 14 h-4 l-1 -9 l-1 9 z" fill="#2B3A4F"/>
+          <path d="M315 182 c0 -10 3 -16 8 -16 s8 6 8 16 z" fill="#0F1B2D"/>
+          <path d="M316 170 c4 3 10 3 14 0 l-1 4 c-4 2 -8 2 -12 0 z" fill="#0E7C72"/>
+          <circle cx="323" cy="161" r="5.4" fill="#0F1B2D"/>
+        </g>
       </svg>
-      <p id="road-p">Two roads: the one you <b>took</b>, and the one you <b>didn't</b>. We'll honor both, then turn toward the one you're on.</p>
-    </div>
+      <span class="lbl l-other" id="lbl-other"></span>
+      <span class="lbl l-taken">The road I'm on</span>
+      <figcaption id="scene-cap">Two roads: the one you took, and the one you didn't.</figcaption>
+    </figure>
     <div class="toolbar"><ol class="progress" id="progress" aria-hidden="true"></ol></div>
     <section id="stage"></section>
     <section class="rel" aria-labelledby="rel-h" style="margin-top:48px">
@@ -440,7 +466,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     </section>
   </main>
   <footer class="disclaimer">
-    <p>Draws on Acceptance and Commitment Therapy (values, and noticing thoughts without arguing with them), self-compassion, the dual process model of grief (moving between feeling a loss and rebuilding), and research on counterfactual "if only" thinking. A self-guided practice, not a substitute for care.</p>
+    <p>Draws on Viktor Frankl's logotherapy (the freedom to choose our stance, and meaning found through what we give, what we experience, and how we face what we can't change), Acceptance and Commitment Therapy (values, and noticing thoughts without arguing with them), self-compassion, the dual process model of grief, and research on counterfactual "if only" thinking. A self-guided practice, not a substitute for care.</p>
     <p>If you're having thoughts of harming yourself, in the U.S. call or text 988, or call 911.</p>
     <p>Your answers stay on your device. Nothing is saved, tracked, or sent anywhere.</p>
     <p class="feedback-line">These tools are evolving, and your feedback helps shape them. <a href="mailto:hello@beyondtheroomtherapy.com?subject=Feedback%20on%20The%20Road%20Not%20Taken&amp;body=What%20helped%3A%0A%0AWhat%20was%20confusing%20or%20could%20be%20better%3A%0A%0A%28Please%20leave%20out%20personal%20or%20health%20details.%29%0A">Share feedback</a> (please leave out personal or health details).</p>
@@ -500,6 +526,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function printNow() { const ph = $("ph-line"); if (ph) ph.textContent = (therapist ? `For a session with ${therapist.name} · ` : "") + new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); window.print(); }
 
   /* ================== CONTENT (clinical review: Elise) ================== */
+  const CATS = ["A job or career choice", "A money decision", "A relationship", "Something I said, or didn't say", "A chance I didn't take", "A loss I couldn't prevent", "Something else"];
   const KIND = [
     { id: "grief", label: "Mostly grief", sub: "Something I wanted is gone" },
     { id: "regret", label: "Mostly regret", sub: "I wish I'd chosen differently" },
@@ -512,35 +539,74 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   ];
   const FEEL = ["Sad", "Angry at myself", "Anxious", "Ashamed", "Longing", "Empty", "Stuck", "Numb"];
   const BODY = ["Chest", "Throat", "Stomach", "Shoulders", "Head", "Hard to say"];
+  const WEIGHING = ["Security or money", "What others needed", "Timing", "Fear of the unknown", "Not enough information", "My health or energy", "What felt right then", "Other people's advice"];
+  const KNOWN = [
+    { id: "no", label: "No, I couldn't have known", say: "Then you made a real choice, with real reasons, and without the information you have today. That isn't a failure of judgment. It's what it means to choose without seeing the future." },
+    { id: "partly", label: "Partly. There were some signs.", say: "Signs often look clearer looking back than they did at the time, when they were mixed in with everything else you were weighing. You chose with what you could see then." },
+    { id: "yes", label: "Yes, I had a sense", say: "Sometimes we do sense it, and choose otherwise for reasons that mattered then: fear, loyalty, timing, or simply being tired. That's human too. It can still be held with understanding." }
+  ];
   const VALUES = ["Security", "Providing for my family", "Freedom", "Time with people I love", "Meaningful work", "Health", "Growth", "Peace of mind", "Being true to myself", "Adventure"];
-  const FORGIVE = ["I chose with what I knew.", "I'm human, and humans can't see the future.", "This hurts because I care.", "I can grieve this and still move forward.", "I can be gentle with myself about this.", "The person I was then was doing the best they could."];
+  const OTHER_GAVE = ["Freedom", "Security", "Time", "Recognition", "Closeness", "Rest", "A fresh start", "Adventure"];
+  const TAKEN_GAVE = ["Time with people I love", "Stability", "Lessons I needed", "Who I am now", "Not sure yet, and that's okay"];
+  /* Frankl: we can't always choose what happens, but we keep the freedom to choose our stance toward it */
+  const STANCE = ["I chose with what I knew. I can be gentle with that.", "I'll let this teach me, not define me.", "I can carry this, and still move forward.", "I'll let this deepen my compassion for others.", "Next time, I'll choose a little more bravely."];
+  /* Frankl's three paths to meaning: what we give, what we experience, the stance we take */
+  const PATHS = { give: "Give", exp: "Experience", stance: "Stance" };
+  const STEPS_BY_VALUE = {
+    "Security": ["Make one small plan for the next month", "Write down three things that are steady right now", "Look at the numbers once, calmly, then close them"],
+    "Providing for my family": ["Do one caring thing for my family today", "Spend one unhurried hour with them", "Notice the ways I already provide that aren't money"],
+    "Freedom": ["Take one small step toward an option I want", "Block one hour that's just mine", "Say no to one thing that drains me"],
+    "Time with people I love": ["Reach out to someone I miss", "Plan one unhurried hour together", "Put my phone away when we're together"],
+    "Meaningful work": ["Spend 20 minutes on work that matters to me", "Talk with someone whose work inspires me", "Write down what I want my work to mean"],
+    "Health": ["Make one nourishing meal", "Take a walk outside", "Go to bed 30 minutes earlier, kindly"],
+    "Growth": ["Write down the lesson this taught me", "Learn one small new thing this week", "Ask for feedback on something I care about"],
+    "Peace of mind": ["Write the thought down and set it aside", "Spend 10 quiet minutes outside", "Take five slow breaths when the thought comes"],
+    "Being true to myself": ["Make one small choice that's fully mine", "Do one thing I love, just for me", "Say out loud one thing I want"],
+    "Adventure": ["Plan something to look forward to", "Try one new thing this week", "Say yes to one small invitation"]
+  };
+  const PATH_ORDER = ["give", "exp", "stance"];
   const WHEN = ["Today", "This week", "This month"];
+  const LINES = [
+    () => "I can't change what happened. I can choose what it means.",
+    () => "I'm grieving a door that closed. I chose with what I knew.",
+    () => d.values.length ? `This hurts because ${valuesText()} ${d.values.length > 1 ? "matter" : "matters"}. I'll take one step toward ${d.values.length > 1 ? "them" : "it"}.` : "This hurts because it mattered. I'll take one step toward what matters.",
+    () => "Both roads were real. I'm walking this one, with care."
+  ];
 
   /* ================== STATE ================== */
-  const blank = () => ({ step: 0, what: "", wish: "", kind: "", weight: "", feel: [], body: "", knewThen: "", weighing: "", knowNow: "", values: [], otherGave: "", takenGave: "", bye: false, forgive: "", stepText: "", when: "", carry: "", carryTouched: false });
+  const blank = () => ({ step: 0, cat: "", what: "", kind: "", weight: "", feel: [], body: "", weighing: [], known: "", knowNow: "", values: [], otherGave: [], takenGave: [], bye: false, stance: "", pick: "", pickOwn: "", when: "", line: 0 });
   let d = blank(), lastView = -1;
   const STEPS = 7;
   const label = (t) => `<p class="step-label">${t}</p>`;
   const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
   const chipsMulti = (field, list, aria, max) => `<div class="chipset" role="group" aria-label="${aria}">${list.map((x) => `<button type="button" class="chip" data-multi="${field}" data-max="${max || 99}" data-v="${esc(x)}" aria-pressed="${d[field].includes(x)}">${esc(x)}</button>`).join("")}</div>`;
+  const chipsOne = (field, list, aria) => `<div class="chipset" role="group" aria-label="${aria}">${list.map((x) => `<button type="button" class="chip" data-one="${field}" data-v="${esc(x)}" aria-pressed="${d[field] === x}">${esc(x)}</button>`).join("")}</div>`;
   const kindOf = () => KIND.find((k) => k.id === d.kind);
+  const knownOf = () => KNOWN.find((k) => k.id === d.known);
   const valuesText = () => d.values.length === 2 ? `${d.values[0].toLowerCase()} and ${d.values[1].toLowerCase()}` : (d.values[0] || "").toLowerCase();
   const short = (t, n) => { t = String(t || "").trim().replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1).trim() + "…" : t; };
-  const defaultCarry = () => `I'm grieving a door that closed. I chose with what I knew.${d.values.length ? ` What matters now is ${valuesText()}.` : ""}`;
+  const lineText = () => LINES[d.line] ? LINES[d.line]() : LINES[0]();
+  const stepChoice = () => d.pick === "__own" ? d.pickOwn.trim() : d.pick;
+  const suggestions = () => {
+    const vs = d.values.length ? d.values : ["Peace of mind"], out = [];
+    vs.forEach((v) => (STEPS_BY_VALUE[v] || []).forEach((t, i) => out.push({ t, path: PATH_ORDER[i], v })));
+    return out;
+  };
   const compassAngle = () => { if (!d.values.length) return -35; const i = VALUES.indexOf(d.values[0]); return -150 + (i / (VALUES.length - 1)) * 300; };
   const compassSvg = () => {
     let ticks = ""; for (let i = 0; i < 24; i++) { const a = i * 15 * Math.PI / 180; ticks += `<line class="tick" x1="${80 + 62 * Math.sin(a)}" y1="${80 - 62 * Math.cos(a)}" x2="${80 + (i % 6 ? 66 : 70) * Math.sin(a)}" y2="${80 - (i % 6 ? 66 : 70) * Math.cos(a)}"/>`; }
     return `<svg class="compass" viewBox="0 0 160 160" aria-hidden="true"><circle class="ring" cx="80" cy="80" r="72"/>${ticks}<text x="80" y="30">N</text>
       <g class="needle" id="needle" style="transform:rotate(${compassAngle()}deg)"><path d="M80 26 L88 80 L80 88 L72 80 Z" fill="#0E7C72"/><path d="M80 134 L88 80 L80 72 L72 80 Z" fill="#DFE3E9"/></g><circle cx="80" cy="80" r="5" fill="#0F1B2D"/></svg>`;
   };
+  const CAPTIONS = ["Two roads: the one you took, and the one you didn't.", "Wherever you are on this road, you can pause here.", "Standing at the fork, you couldn't see around the bend.", "What made the other road matter?", "", "You can't choose what happened. You can choose how you stand.", "One step on the road you're on."];
 
   const views = {
     0: () => `
       ${label("Step 1 of 7 · Name it")}
       <h2 class="q" tabindex="-1">What's the road not taken?</h2>
-      <p class="hint">A few words is enough. You can keep it vague if that feels better.</p>
-      <div class="field"><label for="what">What happened</label><input id="what" type="text" maxlength="140" data-field="what" value="${esc(d.what)}" placeholder="e.g. I didn't take the exit package at work"></div>
-      <div class="field"><label for="wish">What I wish had happened</label><input id="wish" type="text" maxlength="140" data-field="wish" value="${esc(d.wish)}" placeholder="e.g. Taken it, and had more breathing room"></div>
+      <p class="hint">Choose what's closest. You can add a few words, or keep it private.</p>
+      ${chipsOne("cat", CATS, "What kind of road")}
+      <div class="field"><label for="what">In a few words, if you like</label><input id="what" type="text" maxlength="140" data-field="what" value="${esc(d.what)}" placeholder="e.g. I turned down an offer"></div>
       <p class="group-name" style="margin-top:22px">Is this more grief, or regret?</p>
       <div class="weights" role="group" aria-label="Grief or regret">${KIND.map((k) => `<button type="button" data-kind="${k.id}" aria-pressed="${d.kind === k.id}"><b>${k.label}</b><small>${k.sub}</small></button>`).join("")}</div>
       <p class="group-name" style="margin-top:18px">How heavy does it feel right now?</p>
@@ -551,93 +617,81 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     1: () => `
       ${label("Step 2 of 7 · Feel it first")}
       <h2 class="q" tabindex="-1">Before anything else, let it be felt</h2>
-      <div class="validate">Regret hurts because it mattered.<small>${d.kind === "grief" ? "Grief is the cost of caring about something. Nothing here needs fixing yet." : "If it didn't matter to you, it wouldn't sting. Nothing here needs fixing yet."}</small></div>
+      <div class="validate">${d.kind === "grief" ? "Grief is the cost of caring." : "Regret hurts because it mattered."}<small>If it didn't matter to you, it wouldn't sting. Nothing here needs fixing or arguing with yet.</small></div>
       <p class="group-name">What are you feeling? <span class="optional">(choose any)</span></p>
       ${chipsMulti("feel", FEEL, "Feelings")}
       <p class="group-name" style="margin-top:14px">Where do you notice it in your body?</p>
-      <div class="chipset" role="group" aria-label="Where in your body">${BODY.map((b) => `<button type="button" class="chip" data-body="${esc(b)}" aria-pressed="${d.body === b}">${esc(b)}</button>`).join("")}</div>
-      <p class="reply" id="body-say" aria-live="polite" ${d.body ? "" : "hidden"}>${bodySay()}</p>
+      ${chipsOne("body", BODY, "Where in your body")}
+      <p class="reply" id="body-say" aria-live="polite" ${d.body ? "" : "hidden"}>${d.body ? esc(bodySay()) : ""}</p>
       ${nav("Continue", true)}`,
 
     2: () => `
       ${label("Step 3 of 7 · Then and now")}
       <h2 class="q" tabindex="-1">See the choice from where you stood</h2>
-      <p class="hint">Hindsight shows us the road clearly only after we've walked past it. Put yourself back in that moment.</p>
+      <p class="hint">Hindsight shows the road clearly only after we've walked past the fork. Go back to that moment.</p>
       <div class="then-now">
-        <div><h3>Then</h3><p class="sub">When you made the choice</p>
-          <label for="knew">What did you know at the time?</label><textarea id="knew" rows="3" maxlength="400" data-field="knewThen" placeholder="e.g. I didn't know layoffs were coming">${esc(d.knewThen)}</textarea>
-          <label for="weigh">What were you weighing, or worried about?</label><textarea id="weigh" rows="3" maxlength="400" data-field="weighing" placeholder="e.g. Steady income while I finished school">${esc(d.weighing)}</textarea></div>
-        <div><h3>Now</h3><p class="sub">With what you know today</p>
-          <label for="now">What do you know now that you couldn't have known then?</label><textarea id="now" rows="7" maxlength="400" data-field="knowNow" placeholder="e.g. That the package would have covered most of a year">${esc(d.knowNow)}</textarea></div>
+        <div><h3>Then</h3><p class="sub">What were you weighing? Choose any.</p>${chipsMulti("weighing", WEIGHING, "What you were weighing")}</div>
+        <div><h3>Now</h3><p class="sub">What do you know now that you didn't then? <span class="optional">(optional)</span></p>
+          <label for="now" style="position:absolute;left:-9999px">What you know now</label><textarea id="now" rows="4" maxlength="300" data-field="knowNow" placeholder="e.g. How it all turned out">${esc(d.knowNow)}</textarea></div>
       </div>
-      <div class="hindsight" id="hindsight" ${hindsightReady() ? "" : "hidden"}><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 20c8-10 16-14 24-14s16 4 24 14c-8 10-16 14-24 14S12 30 4 20z"/><circle cx="28" cy="20" r="6"/></svg>
-        <p>Look at the two sides together. The "now" column holds things the earlier you had no way of seeing. You made a real choice, with real reasons, and without the information you have today. That isn't a failure of judgment. It's what it means to choose without knowing the future.</p></div>
-      ${nav("Continue", true)}`,
+      <p class="group-name" style="margin-top:20px">Back then, could you really have known how it would turn out?</p>
+      <div class="phrases" role="group" aria-label="Could you have known">${KNOWN.map((k) => `<button type="button" class="phrase" data-known="${k.id}" aria-pressed="${d.known === k.id}">${k.label}</button>`).join("")}</div>
+      <div class="hindsight" id="hindsight" ${knownOf() ? "" : "hidden"}><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 20c8-10 16-14 24-14s16 4 24 14c-8 10-16 14-24 14S12 30 4 20z"/><circle cx="28" cy="20" r="6"/></svg><p id="hindsight-p">${knownOf() ? esc(knownOf().say) : ""}</p></div>
+      ${nav("Continue", !!d.known)}`,
 
     3: () => `
       ${label("Step 4 of 7 · What it points to")}
       <h2 class="q" tabindex="-1">What is this regret pointing to?</h2>
       <p class="hint">Underneath most regret is something we care about. Choose up to two. The regret can become a compass instead of a verdict.</p>
-      <div class="compass-wrap">${compassSvg()}<p class="compass-say" id="compass-say">${d.values.length ? `This hurts because <em>${esc(valuesText())}</em> ${d.values.length > 1 ? "matter" : "matters"} to you.` : "Choose what matters most."}</p></div>
+      <div class="compass-wrap">${compassSvg()}<p class="compass-say" id="compass-say">${compassSay()}</p></div>
       ${chipsMulti("values", VALUES, "Values", 2)}
       ${nav("Continue", d.values.length > 0)}`,
 
     4: () => `
       ${label("Step 5 of 7 · Say goodbye")}
       <h2 class="q" tabindex="-1">Honor the road you didn't take</h2>
-      <p class="hint">That other life was never fully real, but the hope in it was. Let yourself name what it would have given you.</p>
-      <div class="field" style="margin-top:0"><label for="og">What would that road have given you?</label><textarea id="og" rows="3" maxlength="300" data-field="otherGave" placeholder="e.g. Less worry about money. Room to breathe.">${esc(d.otherGave)}</textarea></div>
-      <div class="goodbye${d.bye ? " gone" : ""}" id="goodbye" aria-hidden="true">
-        <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid meet">
-          <path class="g-ground" d="M300 186 C 300 150, 300 130, 300 110"/><path class="g-ground" d="M300 110 C 320 80, 400 50, 540 26"/><path class="g-ground" d="M300 110 C 280 80, 200 50, 60 26"/>
-          <path class="g-taken" d="M300 186 C 300 150, 300 130, 300 110 C 320 80, 400 50, 540 26"/>
-          <path class="g-other" d="M300 110 C 280 80, 200 50, 60 26"/>
-          <g class="g-mist"><circle cx="80" cy="30" r="34"/><circle cx="140" cy="44" r="30"/><circle cx="200" cy="58" r="26"/><circle cx="50" cy="56" r="26"/><circle cx="240" cy="78" r="20"/><circle cx="110" cy="16" r="24"/></g>
-          <circle cx="300" cy="150" r="7" fill="#0E7C72"/>
-        </svg>
-        <span class="lbl l-other">${esc(short(d.wish || "The road not taken", 60))}</span>
-        <span class="lbl l-taken">The road I'm on</span>
-        <p class="bye">Goodbye to what might have been.</p>
-      </div>
-      <div class="actions" style="margin-top:0"><button type="button" class="btn btn-ghost" data-act="bye">${d.bye ? "Say It Again" : "Let It Go Into the Mist"}</button></div>
+      <p class="hint">That other life was never fully real, but the hope in it was. What would it have given you? Choose up to three.</p>
+      ${chipsMulti("otherGave", OTHER_GAVE, "What the other road would have given", 3)}
+      <div class="actions" style="margin-top:18px"><button type="button" class="btn btn-primary" data-act="bye">${d.bye ? "Say Goodbye Again" : "Let It Go Into the Mist"}</button></div>
+      <p class="hint" style="margin-top:8px">Watch the picture above. You can come back to this feeling any time. Letting go doesn't mean it didn't matter.</p>
       <h3 class="sub-h">And the road you're on <span class="optional">(only if it feels true)</span></h3>
       <p class="hint">Not to argue the loss away. Both can be true. Has this road given you anything?</p>
-      <div class="field" style="margin-top:0"><label for="tg" style="position:absolute;left:-9999px">What the road you took has given you</label><textarea id="tg" rows="2" maxlength="300" data-field="takenGave" placeholder="You can skip this">${esc(d.takenGave)}</textarea></div>
+      ${chipsMulti("takenGave", TAKEN_GAVE, "What the road you took has given")}
       ${nav("Continue", true)}`,
 
     5: () => `
-      ${label("Step 6 of 7 · Forgive")}
-      <h2 class="q" tabindex="-1">What can you offer the person you were?</h2>
-      <p class="hint">Imagine speaking to yourself back then, the one who made the choice. Which words fit?</p>
-      <div class="phrases" role="group" aria-label="Self-forgiveness phrases">${FORGIVE.map((p) => `<button type="button" class="phrase" data-forgive="${esc(p)}" aria-pressed="${d.forgive === p}">${esc(p)}</button>`).join("")}</div>
-      <div class="field"><label for="own-f">Or in my own words</label><input id="own-f" type="text" maxlength="120" data-own="forgive" value="${FORGIVE.includes(d.forgive) ? "" : esc(d.forgive)}" placeholder="Words that feel true for you"></div>
-      <p class="say-big" id="say-forgive" aria-live="polite">${esc(d.forgive)}</p>
-      ${nav("Continue", !!d.forgive)}`,
+      ${label("Step 6 of 7 · Choose your stance")}
+      <h2 class="q" tabindex="-1">How do you want to stand toward this?</h2>
+      <div class="frankl"><p>The psychiatrist Viktor Frankl observed that even when we can't change what has happened, we keep one freedom: choosing our attitude toward it. Meaning isn't found by undoing the past. It's found in how we respond to it.</p></div>
+      <div class="phrases" role="group" aria-label="Your stance">${STANCE.map((p) => `<button type="button" class="phrase" data-stance="${esc(p)}" aria-pressed="${d.stance === p}">${esc(p)}</button>`).join("")}</div>
+      <div class="field"><label for="own-s">Or in my own words</label><input id="own-s" type="text" maxlength="120" data-own="stance" value="${STANCE.includes(d.stance) ? "" : esc(d.stance)}" placeholder="Words that feel true for you"></div>
+      <p class="say-big" id="say-stance" aria-live="polite">${esc(d.stance)}</p>
+      ${nav("Continue", !!d.stance)}`,
 
     6: () => `
       ${label("Step 7 of 7 · One step")}
-      <h2 class="q" tabindex="-1">One step toward ${d.values.length ? esc(valuesText()) : "what matters"}, now</h2>
-      <p class="hint">You can't change the road you took. You can choose your next step on this one. Small and specific is best.</p>
-      <div class="field" style="margin-top:0"><label for="st" style="position:absolute;left:-9999px">One next step</label><input id="st" type="text" maxlength="120" data-field="stepText" value="${esc(d.stepText)}" placeholder="${esc(stepIdea())}"></div>
+      <h2 class="q" tabindex="-1">One step on the road you're on</h2>
+      <p class="hint">Frankl saw three ways we find meaning: what we <b>give</b>, what we <b>experience</b>, and the <b>stance</b> we take. Pick one small step.</p>
+      <div class="picks" role="group" aria-label="One step">${suggestions().map((s) => `<button type="button" class="pick" data-pick="${esc(s.t)}" aria-pressed="${d.pick === s.t}"><span class="tag">${PATHS[s.path]}</span>${esc(s.t)}</button>`).join("")}
+        <button type="button" class="pick" data-pick="__own" aria-pressed="${d.pick === "__own"}"><span class="tag">Mine</span>Something else</button></div>
+      <div class="field" id="own-step" ${d.pick === "__own" ? "" : "hidden"}><label for="pick-own" style="position:absolute;left:-9999px">Your step</label><input id="pick-own" type="text" maxlength="120" data-field="pickOwn" value="${esc(d.pickOwn)}" placeholder="One small, doable step"></div>
       <p class="group-name" style="margin-top:14px">When?</p>
-      <div class="chipset" role="group" aria-label="When">${WHEN.map((w) => `<button type="button" class="chip" data-when="${w}" aria-pressed="${d.when === w}">${w}</button>`).join("")}</div>
-      <h3 class="sub-h">For when it comes back</h3>
-      <p class="hint">It probably will, maybe at an unexpected moment. Here's a line to come back to. Change it so it sounds like you.</p>
-      <div class="carry"><p class="k">When the "if only" shows up</p><label for="carry" style="position:absolute;left:-9999px">Your line</label><textarea id="carry" rows="5" maxlength="240" data-field="carry">${esc(d.carry || defaultCarry())}</textarea><small>Then take one slow breath, and come back to where you are.</small></div>
-      ${nav("See My Card", true)}`,
+      ${chipsOne("when", WHEN, "When")}
+      ${nav("See My Card", !!stepChoice())}`,
 
     7: () => `
       <article class="card fade-in">
         <div class="print-head"><b>The Road Not Taken</b><span id="ph-line"></span></div>
         ${label(new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }))}
         <h2 class="q" tabindex="-1">Making peace with the road not taken</h2>
-        <div class="carry" style="margin-top:6px"><p class="k">When the "if only" shows up</p><p style="margin:0;font-family:var(--font-display);font-size:22px;line-height:1.45">${esc((d.carry || defaultCarry()).trim())}</p></div>
-        ${d.what.trim() || d.wish.trim() ? `<div class="card-sec"><h3>The road not taken</h3><p>${esc(d.what.trim())}${d.wish.trim() ? `${d.what.trim() ? " · " : ""}I wish: ${esc(d.wish.trim())}` : ""}</p></div>` : ""}
-        ${d.knewThen.trim() || d.weighing.trim() || d.knowNow.trim() ? `<div class="card-sec"><h3>Then and now</h3><div class="pair"><div><h4>Then I knew, and was weighing</h4><p>${esc([d.knewThen.trim(), d.weighing.trim()].filter(Boolean).join("\n"))}</p></div><div><h4>Now I know</h4><p>${esc(d.knowNow.trim())}</p></div></div></div>` : ""}
+        <div class="carry" style="margin-top:6px"><p class="k">When the "if only" shows up</p><p class="carry-line" id="carry-line">${esc(lineText())}</p><small>Then take one slow breath, and come back to where you are.</small></div>
+        <div class="line-pick no-print"><span>Choose the line that fits:</span>${LINES.map((_, i) => `<button type="button" class="chip" data-line="${i}" aria-pressed="${d.line === i}">${i + 1}</button>`).join("")}</div>
+        ${d.stance ? `<div class="card-sec"><h3>My stance</h3><p style="font-family:var(--font-display);font-size:20px">${esc(d.stance)}</p></div>` : ""}
+        ${stepChoice() ? `<div class="card-sec"><h3>My next step</h3><p>${esc(stepChoice())}${d.when ? ` · ${esc(d.when)}` : ""}</p></div>` : ""}
         <div class="card-sec"><h3>What it points to</h3><p>${esc(d.values.join(" · "))}</p></div>
-        ${d.forgive ? `<div class="card-sec"><h3>To the person I was</h3><p style="font-family:var(--font-display);font-size:20px">${esc(d.forgive)}</p></div>` : ""}
-        ${d.stepText.trim() ? `<div class="card-sec"><h3>My next step</h3><p>${esc(d.stepText.trim())}${d.when ? ` · ${esc(d.when)}` : ""}</p></div>` : ""}
-        ${d.takenGave.trim() ? `<div class="card-sec"><h3>What the road I'm on has given me</h3><p>${esc(d.takenGave.trim())}</p></div>` : ""}
+        ${d.cat || d.what.trim() ? `<div class="card-sec"><h3>The road not taken</h3><p>${esc(d.cat)}${d.what.trim() ? `${d.cat ? ": " : ""}${esc(d.what.trim())}` : ""}</p></div>` : ""}
+        ${d.weighing.length || knownOf() || d.knowNow.trim() ? `<div class="card-sec"><h3>Then and now</h3><div class="pair"><div><h4>Then, I was weighing</h4><p>${esc(d.weighing.join(", ") || "Not named")}</p></div><div><h4>Now I know</h4><p>${esc(d.knowNow.trim() || (knownOf() ? knownOf().label : ""))}</p></div></div></div>` : ""}
+        ${d.takenGave.length ? `<div class="card-sec"><h3>What the road I'm on has given me</h3><p>${esc(d.takenGave.join(" · "))}</p></div>` : ""}
         <div class="notice"><b>Grief comes in waves.</b> It's normal for this to return, often when something reminds you. If you find yourself replaying it most days for weeks, or it's getting in the way of sleep or daily life, that's worth bringing to your therapist.</div>
         ${shareBox()}
       </article>
@@ -659,33 +713,32 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       </div>
       <p class="erase-row"><button type="button" class="btn-text" data-act="back">← Back</button> · <button type="button" class="btn-text" data-act="restart">Start again</button></p>`
   };
-  const ok0 = () => !!(d.kind && d.weight);
-  const hindsightReady = () => !!(d.knowNow.trim() && (d.knewThen.trim() || d.weighing.trim()));
+  const ok0 = () => !!(d.cat && d.kind && d.weight);
   function heavyNote() { return `<p class="soft-note">That sounds like a lot to carry. Go slowly, and skip anything. If it starts to feel like too much, it's okay to pause and reach out to someone you trust. If you're having thoughts of hurting yourself, call or text <a href="tel:988">988</a>.</p>`; }
   function bodySay() { return d.body === "Hard to say" ? "That's okay. Sometimes grief feels like a general heaviness, or nothing at all. Just notice what's here." : `Rest your attention on your ${d.body.toLowerCase()} for a breath or two. You don't need to change anything. Breathe toward it, and let it be there.`; }
-  function stepIdea() {
-    const v = (d.values[0] || "").toLowerCase();
-    if (/security|peace/.test(v)) return "e.g. Spend 20 minutes looking at our budget together, kindly";
-    if (/family|people/.test(v)) return "e.g. Plan one unhurried evening with my family";
-    if (/freedom|adventure|true/.test(v)) return "e.g. Block one afternoon for something I've been putting off";
-    if (/work|growth/.test(v)) return "e.g. Reach out to one person about the next thing I want";
-    if (/health/.test(v)) return "e.g. A walk outside tomorrow morning";
-    return "One small, doable step";
-  }
+  function compassSay() { return d.values.length ? `This hurts because <em>${esc(valuesText())}</em> ${d.values.length > 1 ? "matter" : "matters"} to you.` : "Choose what matters most."; }
 
-  function setRoad() { $("road").classList.toggle("misted", d.bye || d.step > 4); $("road").classList.toggle("walking", d.step >= 6); }
+  function setScene() {
+    const sc = $("scene");
+    sc.classList.toggle("misted", d.bye || d.step > 4);
+    sc.classList.toggle("walking", d.step >= 6);
+    sc.classList.toggle("labels", d.step === 4);
+    $("lbl-other").textContent = short(d.what || d.cat || "The road not taken", 48);
+    const cap = d.step === 4 ? (d.bye ? "Goodbye to what might have been." : "The road you didn't take, still in view.") : d.step === 7 ? "You're on your road now." : CAPTIONS[d.step];
+    $("scene-cap").textContent = cap;
+  }
   function render(focus = true) {
     const same = lastView === d.step; lastView = d.step;
     $("stage").innerHTML = views[d.step]();
     if (same) $("stage").querySelectorAll(".fade-in").forEach((el) => el.classList.remove("fade-in"));
     $("progress").innerHTML = Array.from({ length: STEPS }, (_, i) => `<li class="${i <= d.step ? "on" : ""}"></li>`).join("");
     $("progress").parentElement.hidden = d.step === 7;
-    setRoad();
+    setScene();
     if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
   }
   function sync() {
     const n = $("stage").querySelector('[data-act="next"]'); if (!n) return;
-    const ok = { 0: ok0(), 1: true, 2: true, 3: d.values.length > 0, 4: true, 5: !!d.forgive, 6: true }[d.step];
+    const ok = { 0: ok0(), 1: true, 2: !!d.known, 3: d.values.length > 0, 4: true, 5: !!d.stance, 6: !!stepChoice() }[d.step];
     n.disabled = !ok;
   }
 
@@ -693,18 +746,19 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function textSummary() {
     const L = ["THE ROAD NOT TAKEN · " + dateLong(), ""];
     if (therapist) L.push(`For a session with ${therapist.name}`, "");
-    if (d.what.trim()) L.push(`What happened: ${d.what.trim()}`);
-    if (d.wish.trim()) L.push(`What I wish had happened: ${d.wish.trim()}`);
+    if (d.cat) L.push(`The road not taken: ${d.cat}${d.what.trim() ? " (" + d.what.trim() + ")" : ""}`);
     if (kindOf()) L.push(`Mostly: ${kindOf().label.replace("Mostly ", "")}`);
     const w = WEIGHT.find((x) => x.id === d.weight); if (w) L.push(`How heavy: ${w.label.toLowerCase()}`);
     if (d.feel.length || d.body) L.push("", `Feelings: ${d.feel.join(", ") || "not named"}${d.body ? ` · noticed in: ${d.body.toLowerCase()}` : ""}`);
-    if (d.knewThen.trim() || d.weighing.trim() || d.knowNow.trim()) { L.push("", "Then:"); if (d.knewThen.trim()) L.push(`  What I knew: ${d.knewThen.trim()}`); if (d.weighing.trim()) L.push(`  What I was weighing: ${d.weighing.trim()}`); if (d.knowNow.trim()) L.push(`Now I know: ${d.knowNow.trim()}`); }
-    if (d.values.length) L.push("", `What this regret points to: ${d.values.join(", ")}`);
-    if (d.otherGave.trim()) L.push("", `What the other road would have given me: ${d.otherGave.trim()}`);
-    if (d.takenGave.trim()) L.push(`What the road I'm on has given me: ${d.takenGave.trim()}`);
-    if (d.forgive) L.push("", `To the person I was: ${d.forgive}`);
-    if (d.stepText.trim()) L.push("", `My next step: ${d.stepText.trim()}${d.when ? " (" + d.when.toLowerCase() + ")" : ""}`);
-    L.push("", "When the “if only” shows up:", (d.carry || defaultCarry()).trim());
+    if (d.weighing.length) L.push("", `Then, I was weighing: ${d.weighing.join(", ")}`);
+    if (knownOf()) L.push(`Could I have known? ${knownOf().label}`);
+    if (d.knowNow.trim()) L.push(`Now I know: ${d.knowNow.trim()}`);
+    if (d.values.length) L.push("", `What this points to: ${d.values.join(", ")}`);
+    if (d.otherGave.length) L.push(`The other road would have given me: ${d.otherGave.join(", ")}`);
+    if (d.takenGave.length) L.push(`The road I'm on has given me: ${d.takenGave.join(", ")}`);
+    if (d.stance) L.push("", `My stance: ${d.stance}`);
+    if (stepChoice()) L.push(`My next step: ${stepChoice()}${d.when ? " (" + d.when.toLowerCase() + ")" : ""}`);
+    L.push("", "When the “if only” shows up:", lineText());
     L.push("", "The Road Not Taken · beyondtheroomtherapy.com/tools/road-not-taken.html");
     return L.join("\n");
   }
@@ -729,12 +783,12 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     ctx.fillStyle = "#7FD3C9"; ctx.font = '600 28px "DM Sans"'; ctx.fillText("When the “if only” shows up", P, P + 10);
     ctx.fillStyle = "#FFFFFF"; ctx.font = '400 58px "Bricolage Grotesque"';
     let y = P + 80;
-    wrapLines(ctx, (d.carry || defaultCarry()).trim(), inner).slice(0, 9).forEach((ln) => { ctx.fillText(ln, P, y); y += 74; });
+    wrapLines(ctx, lineText(), inner).slice(0, 9).forEach((ln) => { ctx.fillText(ln, P, y); y += 74; });
     y += 30;
-    if (d.stepText.trim() && y < H - 560) {
+    if (stepChoice() && y < H - 560) {
       ctx.fillStyle = "#AFBACA"; ctx.font = '600 24px "DM Sans"'; ctx.fillText("My next step", P, y); y += 38;
       ctx.fillStyle = "#FFFFFF"; ctx.font = '400 32px "DM Sans"';
-      wrapLines(ctx, d.stepText.trim() + (d.when ? " · " + d.when : ""), inner).slice(0, 3).forEach((ln) => { ctx.fillText(ln, P, y); y += 44; });
+      wrapLines(ctx, stepChoice() + (d.when ? " · " + d.when : ""), inner).slice(0, 3).forEach((ln) => { ctx.fillText(ln, P, y); y += 44; });
     }
     ctx.font = '400 22px "DM Sans"'; ctx.fillStyle = "#AFBACA"; ctx.fillText("The Road Not Taken · beyondtheroomtherapy.com", P, P - 50 + 0);
     return new Promise((res) => cv.toBlob(res, "image/png"));
@@ -757,36 +811,40 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   /* ---------- events ---------- */
   $("stage").addEventListener("input", (e) => {
     const t = e.target;
-    if (t.dataset.field) {
-      d[t.dataset.field] = t.value;
-      if (t.dataset.field === "carry") d.carryTouched = true;
-      if (d.step === 2) $("hindsight").hidden = !hindsightReady();
-      sync(); return;
-    }
-    if (t.dataset.own === "forgive") { d.forgive = t.value.trim(); $("stage").querySelectorAll("[data-forgive]").forEach((b) => b.setAttribute("aria-pressed", "false")); $("say-forgive").textContent = d.forgive; sync(); }
+    if (t.dataset.field) { d[t.dataset.field] = t.value; if (t.dataset.field === "what") setScene(); sync(); return; }
+    if (t.dataset.own === "stance") { d.stance = t.value.trim(); $("stage").querySelectorAll("[data-stance]").forEach((b) => b.setAttribute("aria-pressed", "false")); $("say-stance").textContent = d.stance; sync(); }
   });
   $("stage").addEventListener("click", (e) => {
     const t = e.target;
     const k = t.closest("[data-kind]"); if (k) { d.kind = k.dataset.kind; $("stage").querySelectorAll("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", b === k)); sync(); return; }
     const w = t.closest("[data-weight]"); if (w) { d.weight = w.dataset.weight; $("stage").querySelectorAll("[data-weight]").forEach((b) => b.setAttribute("aria-pressed", b === w)); $("heavy-note").innerHTML = d.weight === "heavy" ? heavyNote() : ""; sync(); return; }
+    const o = t.closest("[data-one]"); if (o) {
+      const f = o.dataset.one, v = o.dataset.v; d[f] = d[f] === v ? "" : v;
+      $("stage").querySelectorAll(`[data-one="${f}"]`).forEach((b) => b.setAttribute("aria-pressed", d[f] === b.dataset.v));
+      if (f === "body") { const s = $("body-say"); s.hidden = !d.body; s.textContent = d.body ? bodySay() : ""; }
+      if (f === "cat") setScene();
+      sync(); return;
+    }
     const m = t.closest("[data-multi]"); if (m) {
       const f = m.dataset.multi, v = m.dataset.v, max = +m.dataset.max, arr = d[f], i = arr.indexOf(v);
       if (i > -1) arr.splice(i, 1); else { if (arr.length >= max) arr.shift(); arr.push(v); }
       $("stage").querySelectorAll(`[data-multi="${f}"]`).forEach((b) => b.setAttribute("aria-pressed", arr.includes(b.dataset.v)));
-      if (f === "values") {
-        $("needle").style.transform = `rotate(${compassAngle()}deg)`;
-        $("compass-say").innerHTML = d.values.length ? `This hurts because <em>${esc(valuesText())}</em> ${d.values.length > 1 ? "matter" : "matters"} to you.` : "Choose what matters most.";
-        if (!d.carryTouched) d.carry = "";
-      }
+      if (f === "values") { $("needle").style.transform = `rotate(${compassAngle()}deg)`; $("compass-say").innerHTML = compassSay(); if (d.pick && d.pick !== "__own") d.pick = ""; }
       sync(); return;
     }
-    const bd = t.closest("[data-body]"); if (bd) { d.body = d.body === bd.dataset.body ? "" : bd.dataset.body; $("stage").querySelectorAll("[data-body]").forEach((b) => b.setAttribute("aria-pressed", d.body === b.dataset.body)); const s = $("body-say"); s.hidden = !d.body; s.textContent = d.body ? bodySay() : ""; return; }
-    const fg = t.closest("[data-forgive]"); if (fg) { d.forgive = fg.dataset.forgive; $("stage").querySelectorAll("[data-forgive]").forEach((b) => b.setAttribute("aria-pressed", b === fg)); $("own-f").value = ""; $("say-forgive").textContent = d.forgive; sync(); return; }
-    const wh = t.closest("[data-when]"); if (wh) { d.when = d.when === wh.dataset.when ? "" : wh.dataset.when; $("stage").querySelectorAll("[data-when]").forEach((b) => b.setAttribute("aria-pressed", d.when === b.dataset.when)); return; }
+    const kn = t.closest("[data-known]"); if (kn) { d.known = kn.dataset.known; $("stage").querySelectorAll("[data-known]").forEach((b) => b.setAttribute("aria-pressed", b === kn)); $("hindsight").hidden = false; $("hindsight-p").textContent = knownOf().say; sync(); return; }
+    const st = t.closest("[data-stance]"); if (st) { d.stance = st.dataset.stance; $("stage").querySelectorAll("[data-stance]").forEach((b) => b.setAttribute("aria-pressed", b === st)); $("own-s").value = ""; $("say-stance").textContent = d.stance; sync(); return; }
+    const pk = t.closest("[data-pick]"); if (pk) { d.pick = pk.dataset.pick; $("stage").querySelectorAll("[data-pick]").forEach((b) => b.setAttribute("aria-pressed", b === pk)); $("own-step").hidden = d.pick !== "__own"; if (d.pick === "__own") $("pick-own").focus(); sync(); return; }
+    const ln = t.closest("[data-line]"); if (ln) { d.line = +ln.dataset.line; $("stage").querySelectorAll("[data-line]").forEach((b) => b.setAttribute("aria-pressed", b === ln)); $("carry-line").textContent = lineText(); return; }
     const btn = t.closest("[data-act]"), a = btn?.dataset.act; if (!a) return;
-    if (a === "next") { if (d.step === 6) { const c = $("carry"); if (c) d.carry = c.value; } d.step = Math.min(d.step + 1, STEPS); render(); }
+    if (a === "next") { d.step = Math.min(d.step + 1, STEPS); render(); }
     else if (a === "back") { d.step = Math.max(d.step - 1, 0); render(); }
-    else if (a === "bye") { const g = $("goodbye"); if (d.bye) { g.classList.remove("gone"); void g.offsetWidth; } d.bye = true; g.classList.add("gone"); setRoad(); btn.textContent = "Say It Again"; }
+    else if (a === "bye") {
+      const sc = $("scene");
+      if (d.bye) { sc.classList.remove("misted"); void sc.offsetWidth; }
+      d.bye = true; setScene(); btn.textContent = "Say Goodbye Again";
+      sc.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    }
     else if (a === "restart") { d = blank(); render(); }
     else if (a === "photo") showPhoto(btn);
     else if (a === "photo-close") $("photo-box").hidden = true;
