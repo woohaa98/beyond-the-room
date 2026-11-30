@@ -400,6 +400,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
+<script src="/assets/app-bridge.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
@@ -532,11 +533,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function vHome() {
     const n = S.jar.length, w = week();
     return `
-      <div class="how" aria-label="How it works">
+      ${hasSaved() ? "" : `<div class="how" aria-label="How it works">
         <div><b>01</b><span>Notice</span><small>A worry shows up during your day.</small></div>
         <div><b>02</b><span>Park it</span><small>Write it down and put it in your jar, for later.</small></div>
         <div><b>03</b><span>Return</span><small>At worry time, see what faded and sort what's left.</small></div>
-      </div>
+      </div>`}
       <div class="jar-home">
         <div class="jar-wrap" id="jar-wrap">${jarSvg(n)}</div>
         <div>

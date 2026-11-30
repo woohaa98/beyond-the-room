@@ -240,6 +240,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
+<script src="/assets/app-bridge.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
@@ -429,7 +430,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <path id="wv3" fill="url(#sea3)" d=""/><path id="wv2" fill="url(#sea2)" d=""/><path id="wv1" fill="url(#sea1)" d=""/>
       <path id="foam" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round" d=""/>
     </svg><p class="breath" id="breath">Breathe in as the wave rises</p>
-      <button type="button" class="sound-btn" id="sound-btn" aria-pressed="${oceanOn}">🌊 Ocean sound</button></div>`;
+      <button type="button" class="sound-btn" id="sound-btn" aria-pressed="${oceanOn}">🌊 Ocean sound</button><span data-breath-cues></span></div>`;
   }
 
   function chartSvg() {
@@ -704,7 +705,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const inhale = t % 10 < 4, swell = swellAt(t); // 0 to 1 to 0
     if (oceanOn && ocean) ocean.update(t);
     const label = reduceMotion ? "" : inhale ? "Breathe in as the wave rises" : "and out, slowly, as it falls";
-    if (label && label !== lastBreath) { lastBreath = label; $("breath").textContent = label; }
+    if (label && label !== lastBreath) { lastBreath = label; $("breath").textContent = label; if (window.BTR) window.BTR.breath(inhale ? "in" : "out", inhale ? "Breathe in" : "And out, slowly"); }
     const layer = (base, amp, k, speed, off) => {
       const ys = [];
       for (let x = 0; x <= 600; x += 6) ys.push([x, base - swell * 10 - amp * (0.62 * Math.sin(x * k + t * speed + off) + 0.28 * Math.sin(x * k * 2.1 - t * speed * 1.3 + off * 2) + 0.1 * Math.sin(x * k * 4.3 + t * speed * 0.7))]);

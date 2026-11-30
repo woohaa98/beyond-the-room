@@ -389,6 +389,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
+<script src="/assets/app-bridge.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
@@ -535,7 +536,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   /* ================== STATE + VIEWS ================== */
   const blank = () => ({ step: 0, hard: "", line: "", weight: "", notice: "", human: "", touch: "", friend: "", kind: "", after: "" });
   let d = blank(), lastView = -1, breathTimer = null;
-  const STEPS = 5;
+  const STEPS = 6;
   const hardOf = () => HARD.find((h) => h.id === d.hard);
   const touchOf = () => TOUCH.find((t) => t.id === d.touch);
   const afterOf = () => AFTER.find((a) => a.id === d.after);
@@ -551,7 +552,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   const views = {
     0: () => `
-      ${label("Step 1 of 5 · What's hard")}
+      ${label("Step 1 of 6 · What's hard")}
       <h2 class="q" tabindex="-1">What's hard right now?</h2>
       <p class="hint">Choose what's closest. If you can, start with something mild or moderate rather than the hardest thing in your life. It's easier to learn this way.</p>
       <div class="chipset" role="group" aria-label="What's hard">${HARD.map((h) => `<button type="button" class="chip" data-hard="${h.id}" aria-pressed="${d.hard === h.id}">${esc(h.label)}</button>`).join("")}</div>
@@ -562,10 +563,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Begin", !!d.hard && !!d.weight, false)}`,
 
     1: () => `
-      ${label("Step 2 of 5 · Notice")}
+      ${label("Step 2 of 6 · Notice")}
       <h2 class="q" tabindex="-1">First, notice it, kindly</h2>
       <p class="hint">Not fixing it, not pushing it away. Just acknowledging that this is hard. Take a few breaths with the circle if you'd like.</p>
-      <div class="breath" id="breath"><div class="orb"></div><p class="cue" id="cue" aria-live="polite">Ready when you are</p>
+      <div class="breath" id="breath"><div class="orb"></div><p class="cue" id="cue" aria-live="polite">Ready when you are</p><div data-breath-cues></div>
         <button type="button" class="btn btn-ghost" data-act="breathe" style="min-height:40px;padding:10px 18px">${reduceMotion ? "Take three slow breaths" : "Breathe with the circle"}</button></div>
       <p class="group-name">Which words fit this moment?</p>
       ${phraseSet("notice", NOTICE, "Words for noticing")}
@@ -573,7 +574,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Continue", !!d.notice)}`,
 
     2: () => `
-      ${label("Step 3 of 5 · Not alone")}
+      ${label("Step 3 of 6 · Not alone")}
       <h2 class="q" tabindex="-1">You're not the only one</h2>
       <p class="hint">Pain can make us feel isolated, as if we're the only one. But struggling is part of the shared human experience.</p>
       <div class="lights${d.human ? " lit" : ""}" id="lights">${lightsSvg()}
@@ -585,7 +586,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Continue", !!d.human)}`,
 
     3: () => `
-      ${label("Step 4 of 5 · Kindness")}
+      ${label("Step 4 of 6 · Kindness")}
       <h2 class="q" tabindex="-1">Offer yourself some kindness</h2>
       <p class="hint">Soothing touch can help your body feel cared for. It's optional, and it may feel unusual at first.</p>
       <div class="touches" role="group" aria-label="Soothing touch">${TOUCH.map((t) => `<button type="button" class="touch" data-touch="${t.id}" aria-pressed="${d.touch === t.id}">${ico[t.id]}<span>${t.label}</span></button>`).join("")}</div>
@@ -595,20 +596,25 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <div class="field" style="margin-top:0"><label for="friend" class="sr" style="position:absolute;left:-9999px">Your words to a friend</label><textarea id="friend" rows="4" maxlength="600" data-field="friend" placeholder="Write it the way you'd say it to them">${esc(d.friend)}</textarea></div>
       <details class="examples"><summary>Need a starting point?</summary><ul>${EXAMPLES.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
       <div id="letter" aria-live="polite">${letter()}</div>
-      <h3 class="sub-h">And a kind phrase for yourself</h3>
+      ${nav("Continue", true)}`,
+
+    4: () => `
+      ${label("Step 5 of 6 · A kind phrase")}
+      <h2 class="q" tabindex="-1">And a kind phrase for yourself</h2>
+      <p class="hint">Choose words you'd like to hear right now, or write your own.</p>
       ${phraseSet("kind", KIND, "Kind phrases")}
       <p class="say-big" id="say-kind" aria-live="polite">${esc(d.kind)}</p>
       ${nav("Continue", !!d.kind)}`,
 
-    4: () => `
-      ${label("Step 5 of 5 · Check in")}
+    5: () => `
+      ${label("Step 6 of 6 · Check in")}
       <h2 class="q" tabindex="-1">How does it feel now?</h2>
       <p class="hint">Any answer is okay. There's nothing to get right.</p>
       <div class="phrases" role="group" aria-label="How it feels now">${AFTER.map((a) => `<button type="button" class="phrase" data-after="${a.id}" aria-pressed="${d.after === a.id}">${a.label}</button>`).join("")}</div>
       <div id="after-say" aria-live="polite">${afterSay()}</div>
       ${nav("See My Card", !!d.after)}`,
 
-    5: () => `
+    6: () => `
       <article class="card fade-in">
         <div class="print-head"><b>Self-Compassion Break</b><span id="ph-line"></span></div>
         ${label(new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }))}
@@ -651,7 +657,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   }
 
   function setMap() {
-    const on = [d.step >= 1 && !!d.notice || d.step > 1, d.step >= 2 && !!d.human || d.step > 2, d.step >= 3 && !!d.kind || d.step > 3];
+    const on = [d.step >= 1 && !!d.notice || d.step > 1, d.step >= 2 && !!d.human || d.step > 2, d.step >= 3 && (!!d.touch || !!d.friend.trim()) || d.step >= 4 && !!d.kind || d.step > 4];
     on.forEach((v, i) => { $("c" + i).classList.toggle("on", v); $("t" + i).classList.toggle("on", v); });
     $("map").classList.toggle("done", on.every(Boolean));
   }
@@ -661,7 +667,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     stopBreath(); let n = 0;
     if (reduceMotion) { cue.textContent = "Breathe in slowly… and out, a little longer."; return; }
     box.classList.add("run");
-    const tick = () => { if (!$("cue")) return stopBreath(); const ph = n % 2 === 0; $("cue").textContent = ph ? "Breathe in" : "And out, slowly"; n++; if (n > 6) { stopBreath(); $("cue").textContent = "Notice how you feel."; $("breath").classList.remove("run"); } };
+    const tick = () => { if (!$("cue")) return stopBreath(); const ph = n % 2 === 0; $("cue").textContent = ph ? "Breathe in" : "And out, slowly"; if (window.BTR) window.BTR.breath(ph ? "in" : "out", ph ? "Breathe in" : "And out, slowly"); n++; if (n > 6) { stopBreath(); $("cue").textContent = "Notice how you feel."; $("breath").classList.remove("run"); } };
     tick(); breathTimer = setInterval(tick, 5000);
   }
   function render(focus = true) {
@@ -670,13 +676,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     $("stage").innerHTML = views[d.step]();
     if (same) $("stage").querySelectorAll(".fade-in").forEach((el) => el.classList.remove("fade-in"));
     $("progress").innerHTML = Array.from({ length: STEPS }, (_, i) => `<li class="${i <= d.step ? "on" : ""}"></li>`).join("");
-    $("progress").parentElement.hidden = d.step === 5;
+    $("progress").parentElement.hidden = d.step === 6;
     setMap();
     if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
   }
   function sync() {
     const n = $("stage").querySelector('[data-act="next"]'); if (!n) return;
-    const ok = { 0: d.hard && d.weight, 1: d.notice, 2: d.human, 3: d.kind, 4: d.after }[d.step];
+    const ok = { 0: d.hard && d.weight, 1: d.notice, 2: d.human, 3: true, 4: d.kind, 5: d.after }[d.step];
     n.disabled = !ok; setMap();
   }
 

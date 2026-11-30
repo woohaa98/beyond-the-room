@@ -410,6 +410,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
+<script src="/assets/app-bridge.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
@@ -616,11 +617,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="hint">Choose what's closest. You can add a few words, or keep it private.</p>
       ${chipsOne("cat", CATS, "What kind of road")}
       <div class="field"><label for="what">In a few words, if you like</label><input id="what" type="text" maxlength="140" data-field="what" value="${esc(d.what)}" placeholder="e.g. I turned down an offer"></div>
+      <div id="step0-more" ${d.cat ? "" : "hidden"}>
       <p class="group-name" style="margin-top:22px">Is this more grief, or regret?</p>
       <div class="weights" role="group" aria-label="Grief or regret">${KIND.map((k) => `<button type="button" data-kind="${k.id}" aria-pressed="${d.kind === k.id}"><b>${k.label}</b><small>${k.sub}</small></button>`).join("")}</div>
       <p class="group-name" style="margin-top:18px">How heavy does it feel right now?</p>
       <div class="weights" role="group" aria-label="How heavy">${WEIGHT.map((w) => `<button type="button" data-weight="${w.id}" aria-pressed="${d.weight === w.id}"><b>${w.label}</b><small>${w.sub}</small><span class="bar"><i style="width:${w.w}%"></i></span></button>`).join("")}</div>
       <div id="heavy-note" aria-live="polite">${d.weight === "heavy" ? heavyNote() : ""}</div>
+      </div>
       ${nav("Begin", ok0(), false)}`,
 
     1: () => `
@@ -831,7 +834,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       const f = o.dataset.one, v = o.dataset.v; d[f] = d[f] === v ? "" : v;
       $("stage").querySelectorAll(`[data-one="${f}"]`).forEach((b) => b.setAttribute("aria-pressed", d[f] === b.dataset.v));
       if (f === "body") { const s = $("body-say"); s.hidden = !d.body; s.textContent = d.body ? bodySay() : ""; }
-      if (f === "cat") setScene();
+      if (f === "cat") { setScene(); const more = $("step0-more"); if (more && more.hidden && d.cat) { more.hidden = false; more.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); } }
       sync(); return;
     }
     const m = t.closest("[data-multi]"); if (m) {

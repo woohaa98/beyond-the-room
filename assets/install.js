@@ -3,7 +3,8 @@
 (function () {
   try {
     var secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
-    if ("serviceWorker" in navigator && secure) navigator.serviceWorker.register("/sw.js").catch(function () {});
+    var inApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if ("serviceWorker" in navigator && secure && !inApp) navigator.serviceWorker.register("/sw.js").catch(function () {});
   } catch (e) {}
   var deferred = null;
   var standalone = false;

@@ -308,6 +308,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
+<script src="/assets/app-bridge.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
@@ -754,7 +755,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
             <div class="p-bar"><i id="p-bar"></i></div>
             <p class="p-count" id="p-count">About ${Math.round(totalSecs(ex) / 10) * 10} seconds</p>
             <div class="p-ctrl">
-              <button type="button" class="vbtn" id="p-start" aria-pressed="false">▶ Start</button>
+              <button type="button" class="vbtn" id="p-start" aria-pressed="false">▶ Start</button><span data-breath-cues="vibe"></span>
               <button type="button" class="vbtn" id="p-stop">■ Stop</button>
             </div>
           </div>
@@ -853,6 +854,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       const s = seq[i];
       $("p-step").textContent = s.text;
       if (s.say !== "" ) say(s.say || s.text);
+      if (window.BTR && (s.kind === "in" || s.kind === "out")) window.BTR.vibe(s.kind);
       const o = $("orb");
       if (o && !reduceMotion) { o.style.transitionDuration = s.secs + "s"; o.style.transform = s.kind === "in" ? "scale(1)" : s.kind === "out" ? "scale(.7)" : "scale(.82)"; }
       const left = Math.max(0, Math.round(total - elapsed));

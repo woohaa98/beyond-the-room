@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAM_ID.com.beyondtheroomtherapy.app"],
+        "components": [{ "/": "/tools/*", "comment": "Therapist links to tools open in the app" }]
+      }
+    ]
+  }
+}

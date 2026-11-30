@@ -2,6 +2,8 @@
 
 Product site for the Beyond the Room framework by Woohee (Elise) Kwak, served by GitHub Pages from `main` at beyondtheroomtherapy.com. It hosts the interactive tools (`tools/`), the Therapy Resources library (`resources/`), the For Therapists toolkit (`therapists/`), the privacy page (`privacy/`) and the partner page (`partners/`). Work on a branch and open a pull request. Nothing merges to `main` (which publishes the site) without Elise's explicit approval, and any clinical or psychoeducational content gets her review first.
 
+The phone app lives in `app/` (Capacitor; see `app/README.md`). It bundles the site's tools, so edit tools on the site and run `npm run sync` in `app/`. `assets/app-bridge.js` swaps web actions for native ones inside the app and adds the optional Voice guide and Vibration switches to breathing tools (mark a spot with `data-breath-cues` and call `BTR.breath("in"|"out")`). Read-aloud uses only on-device voices. Never add analytics, crash reporting, or ad SDKs to the app.
+
 The site is installable (`manifest.webmanifest`, `assets/install.js`, `sw.js`). When adding a page or tool, add it to `CORE` in `sw.js` and bump the `CACHE` version so phones pick up changes.
 
 ## Privacy guardrails (apply to every page and tool)
