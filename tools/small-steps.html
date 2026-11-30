@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small Steps · Beyond the Room</title>
 <meta name="description" content="For low mood, burnout, or feeling stuck: choose one to three small, doable steps for today, matched to your energy, and notice how your mood responds. Based on behavioral activation.">
-<!-- Privacy: no analytics, tracking, or data requests. Nothing is saved. -->
+<!-- Privacy: no analytics, tracking, or data requests. Past steps and what helped save only in this browser (localStorage), with Erase my answers. -->
 <link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -316,6 +316,39 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   body.printing-summary > *:not(#print-summary) { display: none !important; }
   body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
 }
+
+/* Small Steps v2 */
+.pulls { display: grid; gap: 8px; }
+.pull { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.pull .pi { font-size: 20px; line-height: 1.2; }
+.pull b { display: block; font-weight: 600; }
+.pull small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.pull[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pull-feedback { margin-top: 14px; }
+.opt-lbl { font-weight: 400; color: var(--muted); }
+.field-tip { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+.filters { display: grid; gap: 12px; margin: 4px 0 22px; padding: 14px; background: var(--sand); border-radius: 8px; }
+.f-k { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cat.mine { padding: 14px; border: 1px solid var(--accent); border-radius: 8px; background: #fff; }
+.act.dim { opacity: .6; }
+.act.dim[aria-pressed="true"] { opacity: 1; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin: 0 0 6px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.area-sub { margin: 4px 0 10px; font-size: 13.5px; color: var(--muted); }
+.more-btn { margin-top: 10px; font-weight: 600; }
+.checkin { margin: 0 0 28px; padding: 18px; border-radius: 8px; background: var(--accent-soft); border: 1px solid #BFE0DC; }
+.checkin h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.ci-row { margin-top: 12px; }
+.ci-row p { margin: 0 0 6px; font-weight: 600; }
+.ci-say { margin: 12px 0 0; font-size: 14.5px; }
+.saved-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 28px; font-size: 13.5px; color: var(--muted); }
+.btn-erase { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: #8E2F2F; border: 1px solid #E5C9C9; border-radius: 6px; padding: 8px 14px; }
+.erase-done { margin-top: 12px; font-size: 14px; color: var(--accent); }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -338,8 +371,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     <header>
       <p class="eyebrow">Beyond the Room · Low Mood &amp; Burnout</p>
       <h1>Small <em>Steps</em></h1>
-      <p class="lede">When mood is low, we tend to do less, and doing less makes mood lower. Choose one to three small, doable steps for today, matched to your energy, and notice what happens. You don't have to feel motivated first. About 3 minutes.</p>
-      <p class="privacy-line">Your answers stay on this device. Nothing is saved, tracked, or sent anywhere.</p>
+      <p class="lede">When mood is low, we tend to do less, and doing less makes mood lower. Choose one to three small steps from your own life, sized to your energy and your time, and notice what happens. You don't have to feel motivated first. About 3 minutes.</p>
+      <p class="privacy-line">What helped saves on this device, so next time can start from it. Nothing is sent anywhere unless you choose to share it.</p>
     </header>
     <div class="session-banner" id="session-banner" role="note" hidden><span aria-hidden="true">🌿</span>
       <div><b>Shared by your therapist, <span class="th-name"></span></b><p>Work through this at your own pace. At the end, you can email your summary to <span class="th-name"></span> or save it as a PDF for your next session. Nothing is sent anywhere unless you choose to share it.</p></div></div>
@@ -357,7 +390,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   <footer class="disclaimer">
     <p>Based on behavioral activation, a well-researched approach for low mood and depression. A self-guided practice, not a substitute for care. If low mood lasts more than two weeks or makes daily life hard, please talk with a doctor or therapist.</p>
     <p>If you're having thoughts of harming yourself, in the U.S. call or text 988, or call 911.</p>
-    <p>Your answers stay on your device. Nothing is saved, tracked, or sent anywhere.</p>
+    <p>Your past steps and what helped save only in this browser, on this device. Nothing is sent anywhere. Use "Erase my answers" to clear them.</p>
       <p class="feedback-line">These tools are evolving, and your feedback helps shape them. <a href="mailto:hello@beyondtheroomtherapy.com?subject=Feedback%20on%20Small%20Steps&amp;body=What%20helped%3A%0A%0AWhat%20was%20confusing%20or%20could%20be%20better%3A%0A%0A%28Please%20leave%20out%20personal%20or%20health%20details.%29%0A">Share feedback</a> (please leave out personal or health details).</p>
   </footer>
 </div>
@@ -436,22 +469,63 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
 
   /* ================== CONTENT (edit freely) ================== */
-  const CATS = [
-    { id: "pleasure", icon: "🌸", name: "Something enjoyable", sub: "small pleasures, even if they feel flat right now", acts: [
-      ["Listen to one song you used to love", "Tiny"], ["Sit outside or by a window with a warm drink", "Tiny"], ["Watch something that makes you laugh", "Small"], ["Take a slow shower or bath", "Small"], ["Cook or order a favorite meal", "Medium"], ["Spend 20 minutes on an old hobby", "Medium"] ] },
-    { id: "mastery", icon: "✅", name: "Something accomplished", sub: "a sense of getting something done", acts: [
-      ["Make your bed", "Tiny"], ["Wash the dishes in the sink", "Small"], ["Reply to one message you've been avoiding", "Small"], ["Do 10 minutes on a task you've put off", "Small"], ["Put away one pile of clothes", "Small"], ["Pay one bill or handle one errand", "Medium"] ] },
-    { id: "connection", icon: "🤝", name: "Someone to connect with", sub: "even brief contact counts", acts: [
-      ["Send a short text to someone you like", "Tiny"], ["Say hi to a neighbor or coworker", "Tiny"], ["Call or voice-message a friend for 5 minutes", "Small"], ["Eat a meal with someone", "Medium"], ["Join one plan you'd usually skip, for 30 minutes", "Medium"] ] },
-    { id: "body", icon: "🚶", name: "Something for your body", sub: "movement, light, rest, food", acts: [
-      ["Step outside for 5 minutes of daylight", "Tiny"], ["Drink a glass of water", "Tiny"], ["Stretch for 5 minutes", "Tiny"], ["Take a 10-minute walk", "Small"], ["Eat one real meal at a regular time", "Small"], ["Go to bed 30 minutes earlier", "Medium"] ] },
-    { id: "values", icon: "🧭", name: "Something that matters to you", sub: "small acts in the direction of your values", acts: [
-      ["Do one kind thing for someone", "Tiny"], ["Read or learn something for 10 minutes", "Small"], ["Spend 15 minutes on something creative", "Small"], ["Help someone with a small task", "Small"], ["Take one step on a project you care about", "Medium"] ] }
+  /* ================== CONTENT (clinical review: Elise) ================== */
+  /* Life areas, each with specific ideas sized by minutes (2, 10, 30) and where they fit (home, work, out, any). */
+  const AREAS = [
+    { id: "people", icon: "🤝", name: "People", sub: "even brief contact counts", acts: [
+      ["Send a photo of something nice to someone", 2, "any"], ["Text one person \"thinking of you\"", 2, "any"], ["Reply to one message you've been avoiding", 2, "any"],
+      ["Ask a coworker or neighbor one real question about their day", 2, "work"], ["Voice-message a friend instead of texting", 10, "any"], ["Call a family member while you walk", 10, "out"],
+      ["Write a short thank-you note to someone", 10, "any"], ["Invite someone for a coffee or a walk this week", 10, "any"], ["Have lunch with someone instead of alone", 30, "work"],
+      ["Video-call someone you miss", 30, "home"], ["Go to one plan you'd usually skip, just for 30 minutes", 30, "out"] ] },
+    { id: "body", icon: "🚶", name: "Body", sub: "movement, light, food, rest", acts: [
+      ["Drink a full glass of water, slowly", 2, "any"], ["Open a window and take five deep breaths", 2, "home"], ["Stand up and stretch your arms over your head", 2, "work"],
+      ["Step outside and feel the air for 2 minutes", 2, "any"], ["Walk around the block once", 10, "out"], ["Put on music and move to one song", 10, "home"],
+      ["Make a simple snack with protein (toast with peanut butter, an egg, yogurt)", 10, "home"], ["Take a walk at lunch instead of eating at your desk", 30, "work"],
+      ["Take a warm shower and put on clean clothes", 10, "home"], ["Cook one real meal", 30, "home"], ["Get ready for bed 30 minutes earlier tonight", 30, "home"] ] },
+    { id: "home", icon: "🏡", name: "Home & tasks", sub: "a sense of getting something done", acts: [
+      ["Put away five things", 2, "home"], ["Make your bed", 2, "home"], ["Clear one small surface, like a nightstand", 2, "home"], ["Write tomorrow's top task on a sticky note", 2, "any"],
+      ["Wash the dishes in the sink", 10, "home"], ["Do 10 minutes on the task you've been putting off, then stop", 10, "any"], ["Clear your inbox of just the junk mail", 10, "work"],
+      ["Start one load of laundry", 10, "home"], ["Handle one errand you've been avoiding", 30, "out"], ["Tidy one room with a podcast on", 30, "home"], ["Pay one bill or book one appointment", 10, "any"] ] },
+    { id: "fun", icon: "🌸", name: "Fun & rest", sub: "small pleasures, even if they feel flat right now", acts: [
+      ["Listen to one song you used to love", 2, "any"], ["Look at photos from a good day", 2, "any"], ["Make a warm drink and drink it without your phone", 10, "home"],
+      ["Sit somewhere with a view for a few minutes", 10, "out"], ["Watch one funny video or comedy clip you love", 10, "any"], ["Read a few pages of something just for you", 10, "any"],
+      ["Doodle, color, or sketch for 10 minutes", 10, "home"], ["Bake or cook something simple you like", 30, "home"], ["Spend 30 minutes on an old hobby", 30, "home"], ["Visit a park, café, or library", 30, "out"] ] },
+    { id: "meaning", icon: "🧭", name: "Meaning", sub: "small acts toward what matters to you", acts: [
+      ["Write one sentence about something you're grateful for", 2, "any"], ["Hold the door or let someone go ahead of you", 2, "out"], ["Water a plant or care for something alive", 2, "home"],
+      ["Help someone with one small task", 10, "any"], ["Learn something for 10 minutes", 10, "any"], ["Spend 10 minutes in prayer, meditation, or quiet reflection", 10, "any"],
+      ["Take one step on a project you care about", 30, "any"], ["Spend time in nature and really notice it", 30, "out"], ["Give your full attention to one person for 30 minutes", 30, "any"] ] }
   ];
+  /* Things people enjoy or want more of, each with a 2, 10 and 30 minute version. Anything typed gets a ready-made ladder too. */
+  const LIKES = {
+    "Playing music": ["Take your instrument out and play one note", "Play one song you know", "Practice for 20 to 30 minutes"],
+    "Listening to music": ["Put on one favorite song", "Make a short playlist for today", "Listen to a whole album with nothing else going on"],
+    "Cooking or baking": ["Look up one recipe you'd like to try", "Make a simple snack you enjoy", "Cook or bake one thing from start to finish"],
+    "Walking": ["Step outside and walk to the corner", "Walk around the block", "Take a 30-minute walk somewhere you like"],
+    "Reading": ["Read one page", "Read for 10 minutes", "Read for 30 minutes somewhere cozy"],
+    "Drawing or crafts": ["Draw one line, shape, or doodle", "Sketch or craft for 10 minutes", "Spend 30 minutes on a creative project"],
+    "Gardening or plants": ["Water one plant", "Repot, prune, or tidy one plant", "Spend 30 minutes in the garden"],
+    "Exercise or sports": ["Do five stretches", "Do a 10-minute workout or shoot hoops", "Go for a run, swim, or class"],
+    "Being in nature": ["Look at the sky for 2 minutes", "Sit outside under a tree", "Go to a park or trail"],
+    "Writing or journaling": ["Write one sentence about today", "Journal for 10 minutes", "Write freely for 30 minutes"],
+    "Games or puzzles": ["Do one puzzle or one quick round", "Play a game for 10 minutes", "Play a game with someone"],
+    "Prayer or meditation": ["Take three slow breaths with intention", "Pray or meditate for 10 minutes", "Go to a service or a quiet place"],
+    "Time with a pet": ["Pet your animal for two minutes", "Play with them for 10 minutes", "Take them on a longer walk"]
+  };
+  const LIKE_KEYS = Object.keys(LIKES);
+  const ladderFor = (like) => {
+    if (LIKES[like]) return LIKES[like];
+    const x = like.trim().replace(/[.!]+$/, ""), lc = x.charAt(0).toLowerCase() + x.slice(1);
+    return [`Set out what you need for ${lc}`, `${x} for 5 to 10 minutes`, `${x} for 20 to 30 minutes`];
+  };
+  const personLadder = (who) => { const w = who.trim(); return [`Send ${w} a photo, a heart, or "thinking of you"`, `Text or voice-message ${w} to check in`, `Call ${w}, or plan a time to see them`]; };
+  const MINS = [2, 10, 30];
+  const MINS_LABEL = { 2: "2 min", 10: "10 min", 30: "30 min" };
+  const TIME = [{ v: 2, label: "A couple of minutes" }, { v: 10, label: "About 10 minutes" }, { v: 30, label: "30 minutes or more" }];
+  const PLACE = [{ v: "home", label: "At home" }, { v: "work", label: "At work or school" }, { v: "out", label: "Out and about" }];
   const ENERGY = [
-    { id: "empty", label: "Running on empty", sub: "Getting through the day is hard", say: "On a heavy day, one tiny step is a real step. You don't have to feel ready." },
-    { id: "low", label: "Low, but I can do a little", sub: "Things feel flat or hard to start", say: "You don't need motivation first. Start small, and let the feeling catch up." },
-    { id: "okay", label: "Okay-ish", sub: "Some energy, and I want to build on it", say: "Small steps add up. Today you're choosing the way back up." }
+    { id: "empty", say: "On a heavy day, one tiny step is a real step. You don't have to feel ready." },
+    { id: "low", say: "You don't need motivation first. Start small, and let the feeling catch up." },
+    { id: "okay", say: "Small steps add up. Today you're choosing the way back up." }
   ];
   const MOODS = [
     { max: 1, icon: "⛈️", name: "Very low", desc: "Everything feels heavy, numb, or really hard. Even small things take a lot.", say: "Thank you for checking in on a day this heavy. That takes real effort. Today, getting through counts, and one tiny step is more than enough." },
@@ -462,48 +536,61 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   ];
   const MOOD_PICK = [1, 3, 5, 7, 9];
   const moodBand = (m) => MOODS.find((b) => m <= b.max);
+  /* Common pulls of low mood, with concrete examples so they're easy to recognize */
   const PULLS = [
-    { id: "bed", icon: "🛏️", label: "Staying in bed or on the couch longer", cat: "body", opp: "Step outside for 5 minutes of daylight", gentle: "Sit by a window, or step outside for a minute" },
-    { id: "msgs", icon: "📵", label: "Not answering messages or calls", cat: "connection", opp: "Send one short text to someone you like", gentle: "Send one emoji or \"thinking of you\" to someone" },
-    { id: "plans", icon: "🗓️", label: "Canceling or skipping plans", cat: "connection", opp: "Call or voice-message a friend for 5 minutes", gentle: "Reply to one person, even just to say not today" },
-    { id: "scroll", icon: "📱", label: "Scrolling or zoning out to pass time", cat: "pleasure", opp: "Swap 10 minutes of scrolling for one song you love", gentle: "Put on one song you like while you rest" },
-    { id: "pile", icon: "🧺", label: "Letting chores or tasks pile up", cat: "mastery", opp: "Do 10 minutes on one task, then stop", gentle: "Do one tiny thing, like putting away one cup" },
-    { id: "care", icon: "🍽️", label: "Skipping meals, movement, or sleep routines", cat: "body", opp: "Eat one real meal at a regular time", gentle: "Have a glass of water or a small snack" },
-    { id: "joy", icon: "🎨", label: "Dropping things I used to enjoy", cat: "pleasure", opp: "Spend 10 minutes on something you used to enjoy", gentle: "Spend 2 minutes near something you used to enjoy" },
-    { id: "ready", icon: "⏳", label: "Waiting until I feel ready", cat: "values", opp: "Start for just 2 minutes, before you feel ready", gentle: "Try 2 minutes. Stopping after is completely okay" }
+    { id: "bed", icon: "🛏️", label: "Staying in bed or on the couch longer", ex: "snoozing, long naps, not getting dressed", area: "body", opp: "Get dressed and step outside for 5 minutes", gentle: "Sit up, open the curtains, and let some light in" },
+    { id: "msgs", icon: "📵", label: "Not answering messages or calls", ex: "unread texts piling up, letting calls go to voicemail", area: "people", opp: "Reply to one message you've been avoiding", gentle: "Send one emoji or \"thinking of you\" to someone" },
+    { id: "plans", icon: "🗓️", label: "Canceling or skipping plans", ex: "saying no, leaving early, not making plans at all", area: "people", opp: "Say yes to one small plan, even for 30 minutes", gentle: "Reply to one person, even just to say not today" },
+    { id: "scroll", icon: "📱", label: "Scrolling or zoning out to pass time", ex: "hours on the phone, TV on without really watching", area: "fun", opp: "Swap 10 minutes of scrolling for one thing you used to enjoy", gentle: "Put on one song you like while you rest" },
+    { id: "pile", icon: "🧺", label: "Letting chores or tasks pile up", ex: "dishes, laundry, bills, an inbox you avoid", area: "home", opp: "Do 10 minutes on the task you've put off, then stop", gentle: "Put away five things" },
+    { id: "care", icon: "🍽️", label: "Skipping meals, movement, or sleep routines", ex: "grazing instead of meals, staying up late, no movement", area: "body", opp: "Cook or eat one real meal at a regular time", gentle: "Drink a full glass of water, slowly" },
+    { id: "joy", icon: "🎨", label: "Dropping things I used to enjoy", ex: "hobbies, music, time outside, creative things", area: "fun", opp: "Spend 10 minutes on something you used to enjoy", gentle: "Spend 2 minutes near something you used to enjoy" },
+    { id: "ready", icon: "⏳", label: "Waiting until I feel ready or motivated", ex: "\"I'll do it when I feel better\"", area: "meaning", opp: "Start one thing for just 2 minutes, before you feel ready", gentle: "Try 2 minutes. Stopping after is completely okay" }
   ];
   const tier = () => d.mood <= 3 ? "low" : d.mood <= 5 ? "flat" : "good";
   const PULL_COPY = {
-    low: { h: "Low mood pulls us to do less", p: "Which of these have you noticed lately? Tap any that fit. They're very common, and they'll help suggest steps that fit you.",
-      down: ["The pull down", "We do less and pull back", "Fewer good moments", "Mood dips further"], up: ["A gentle way back up", "One tiny step, if you can", "A small moment of relief", "A little more energy, over time"],
-      fb: "That makes sense. Pulling back is how low mood tries to protect us, and there's nothing to fix about you here. There's no pressure. When you're ready, the next screen shows a few very small options. One is plenty, and resting counts too.", card: "What I've noticed lately",
-      mine: "A gentle way back up, if it feels possible", more: "Gentle options, if one feels possible", pick: "opp" },
-    flat: { h: "On flat days, it's easy to drift", p: "Which of these have crept in lately? Tap any that fit. Catching them early helps suggest steps that fit you.",
-      down: ["The slow drift", "We start to pull back", "Fewer good moments", "Mood sinks lower"], up: ["The way back up", "One small step anyway", "A moment of \"I did it\"", "A little more energy"],
-      fb: "Good catch. Drifts like these are easier to turn around early. Next, you'll see small steps that gently do the opposite, suggested first.", card: "What I've noticed lately" },
+    low: { h: "Low mood pulls us to do less", p: "Which of these have you noticed lately? Tap any that fit. They're very common, and they help point to steps that fit you.",
+      fb: "That makes sense. Pulling back is how low mood tries to protect us, and there's nothing to fix about you here. Next, you'll see a few very small options. One is plenty, and resting counts too.", card: "What I've noticed lately" },
+    flat: { h: "On flat days, it's easy to drift", p: "Which of these have crept in lately? Tap any that fit. Catching them early helps point to steps that fit you.",
+      fb: "Good catch. Drifts like these are easier to turn around early.", card: "What I've noticed lately" },
     good: { h: "Protect what's working", p: "Good days are a great time to build habits for harder ones. Which of these tend to show up when your mood dips? Tap any that fit, or skip this.",
-      down: ["On harder days", "We start to pull back", "Fewer good moments", "Mood dips"], up: ["Keep the upward cycle going", "Keep doing small things", "More good moments", "Energy to keep going"],
-      fb: "Knowing your early signs is a real strength. Next, you'll see small steps that help keep them from creeping back, suggested first.", card: "Early signs to watch for" }
+      fb: "Knowing your early signs is a real strength.", card: "Early signs to watch for" }
   };
   const pc = () => PULL_COPY[tier()];
-  const suggested = () => [...new Set(PULLS.filter((x) => d.noticed.includes(x.id)).map((x) => x.cat))];
   const WHEN = ["Right now", "Morning", "Midday", "Afternoon", "Evening"];
   const MAX = 3;
+  const OUTCOME = [{ v: "helped", label: "It helped" }, { v: "little", label: "A little" }, { v: "no", label: "Not really" }, { v: "skip", label: "Didn't get to it" }];
 
-  /* ================== STATE (not saved) ================== */
-  const blank = () => ({ step: 0, mood: null, noticed: [], picks: [], own: "", ownOn: false, when: "", showAll: false });
+  /* ================== SAVED ON THIS DEVICE ONLY (localStorage), and the tool works without it ================== */
+  const STORE = "btr-small-steps";
+  const fresh = () => ({ last: null, mine: [] });   /* last: { date, picks }, mine: [{ t, helped, tried }] */
+  let S = fresh();
+  try { const raw = localStorage.getItem(STORE); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (_) {}
+  const saveS = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (_) {} };
+  const hasSaved = () => !!(S.last || S.mine.length);
+  const today = () => new Date().toISOString().slice(0, 10);
+  const pendingCheck = () => S.last && S.last.date !== today() && S.last.picks.length && !S.last.checked;
+  const goTos = () => S.mine.filter((m) => m.helped > 0).sort((a, b) => b.helped - a.helped).slice(0, 6);
+
+  /* ================== STATE ================== */
+  const blank = () => ({ step: 0, mood: null, noticed: [], like: "", likeOwn: "", who: "", picks: [], own: "", ownOn: false, when: "", time: null, place: "home", area: null, shuffle: 0, outcomes: {} });
   let d = blank(), lastView = -1;
-  const STEPS = 4;
+  const STEPS = 5;
   $("progress").innerHTML = "<li></li>".repeat(STEPS);
   const ownStep = () => d.ownOn && d.own.trim() ? [d.own.trim()] : [];
   const allPicks = () => d.picks.concat(ownStep());
   const stepFor = (x) => tier() === "low" ? x.gentle : x.opp;
   const sel = () => PULLS.filter((x) => d.noticed.includes(x.id)).sort((a, b) => d.noticed.indexOf(a.id) - d.noticed.indexOf(b.id));
-  const catOf = (a) => CATS.find((c) => c.acts.some(([t]) => t === a)) || CATS.find((c) => PULLS.some((x) => x.cat === c.id && (x.opp === a || x.gentle === a))) || { icon: "✨", name: "My own" };
+  const areaOfText = (t) => AREAS.find((c) => c.acts.some(([a]) => a === t)) || AREAS.find((c) => PULLS.some((x) => x.area === c.id && (x.opp === t || x.gentle === t)));
+  const catOf = (a) => areaOfText(a) || { icon: "✨", name: "My own" };
   const energyId = () => d.mood === null ? "low" : d.mood <= 1 ? "empty" : d.mood <= 5 ? "low" : "okay";
   const energy = () => ENERGY.find((e) => e.id === energyId());
-  const effOk = (e) => d.showAll || energyId() !== "empty" || e === "Tiny";
   const band = () => d.mood === null ? null : moodBand(d.mood);
+  const likeText = () => (d.likeOwn.trim() || d.like).trim();
+  const timeNow = () => d.time ?? (energyId() === "empty" ? 2 : energyId() === "low" ? 10 : 30);
+  const fits = ([, m, p]) => m <= timeNow() && (p === "any" || p === d.place);
+  const pullAreas = () => [...new Set(sel().map((x) => x.area))];
+  const areaNow = () => d.area || pullAreas()[0] || "people";
 
   /* ================== A NOTE FOR YOU ================== */
   const joinList = (xs) => { const l = xs.map((x) => x.charAt(0).toLowerCase() + x.slice(1)); return l.length < 2 ? l[0] || "" : l.slice(0, -1).join(", ") + " and " + l[l.length - 1]; };
@@ -556,51 +643,72 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const label = (t) => `<p class="step-label">${t}</p>`;
   const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
   const full = () => allPicks().length >= MAX;
-  const actBtn = (t, e) => { const on = d.picks.includes(t); return `<button type="button" class="act" data-pick="${esc(t)}" aria-pressed="${on}"${!on && full() ? " disabled" : ""}><span class="plus" aria-hidden="true">${on ? "✓" : "+"}</span><span>${esc(t)}</span>${e ? `<span class="eff">${e}</span>` : ""}</button>`; };
-  function pullOut() {
-    const c = pc(), s = sel();
-    if (!s.length) return "";
-    return `<div class="pairs"><p class="pairs-k">${tier() === "low" ? "A gentle way back up, if it feels possible" : "Your way back up"}</p><ul>${s.map((x) => `<li><span class="from"><span aria-hidden="true">${x.icon}</span> ${esc(x.label)}</span><i aria-hidden="true">→</i><span class="to">${esc(stepFor(x))}</span></li>`).join("")}</ul></div><p class="pull-feedback">${c.fb}</p>`;
-  }
-
+  const actBtn = (t, e, dim) => { const on = d.picks.includes(t); return `<button type="button" class="act${dim ? " dim" : ""}" data-pick="${esc(t)}" aria-pressed="${on}"${!on && full() ? " disabled" : ""}><span class="plus" aria-hidden="true">${on ? "✓" : "+"}</span><span>${esc(t)}</span>${e ? `<span class="eff">${e}</span>` : ""}</button>`; };
   const views = {
     0: () => `
-      ${label("Step 1 of 3 · Check in")}
+      ${pendingCheck() ? checkInCard() : ""}
+      ${label("Step 1 of 4 · Check in")}
       <h2 class="q" tabindex="-1">How is your mood <em>today</em>?</h2>
       <p class="hint">Tap the one that fits best. There's no wrong answer.</p>
       <div class="moods" role="group" aria-label="Your mood today">${MOODS.map((m, k) => `<button type="button" class="mood-btn" data-mood="${MOOD_PICK[k]}" aria-pressed="${band() === m}"><span class="mi" aria-hidden="true">${m.icon}</span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`).join("")}</div>
       <div id="mood-say" aria-live="polite">${moodSay()}</div>
-      ${nav("Continue", d.mood !== null, false)}`,
+      ${nav("Continue", d.mood !== null, false)}
+      ${eraseRow()}`,
 
     1: () => `
-      ${label("Step 2 of 3 · Notice")}
+      ${label("Step 2 of 4 · Notice")}
       <h2 class="q" tabindex="-1">${esc(pc().h)}</h2>
       <p class="hint">${esc(pc().p)}</p>
-      <div class="chipset pull-chips" role="group" aria-label="What you've noticed">${PULLS.map((x) => `<button type="button" class="chip" data-pull="${x.id}" aria-pressed="${d.noticed.includes(x.id)}"><span aria-hidden="true">${x.icon}</span>${esc(x.label)}</button>`).join("")}</div>
-      <div id="pull-out" aria-live="polite">${pullOut()}</div>
-      ${nav(d.noticed.length ? "Choose My Steps" : "Skip for Now")}`,
+      <div class="pulls" role="group" aria-label="What you've noticed">${PULLS.map((x) => `<button type="button" class="pull" data-pull="${x.id}" aria-pressed="${d.noticed.includes(x.id)}"><span class="pi" aria-hidden="true">${x.icon}</span><span><b>${esc(x.label)}</b><small>${esc(x.ex)}</small></span></button>`).join("")}</div>
+      <p class="pull-feedback" id="pull-out" aria-live="polite">${d.noticed.length ? esc(pc().fb) : ""}</p>
+      ${nav(d.noticed.length ? "Continue" : "Skip for Now")}`,
 
-    2: () => {
-      const sug = [...new Set(sel().map(stepFor))];
-      const cats = [...CATS].sort((x, y) => suggested().includes(y.id) - suggested().includes(x.id));
-      const ideas = cats.map((c) => { const acts = c.acts.filter(([, e]) => effOk(e)); return acts.length ? `<div class="cat"><h3><span aria-hidden="true">${c.icon}</span>${esc(c.name)} <small>${esc(c.sub)}</small></h3><div class="acts">${acts.map(([t, e]) => actBtn(t, e)).join("")}</div></div>` : ""; }).join("");
+    2: () => `
+      ${label("Step 3 of 4 · Your life")}
+      <h2 class="q" tabindex="-1">What do you want <em>more of</em>?</h2>
+      <p class="hint">Steps work best when they come from your own life. Choose something you enjoy, used to enjoy, or miss.</p>
+      <div class="chipset" role="group" aria-label="Something you enjoy">${LIKE_KEYS.map((k) => `<button type="button" class="chip" data-like="${esc(k)}" aria-pressed="${d.like === k && !d.likeOwn.trim()}">${esc(k)}</button>`).join("")}</div>
+      <div class="field"><label for="like-own">Or in my own words</label><input id="like-own" type="text" maxlength="60" data-field="likeOwn" value="${esc(d.likeOwn)}" placeholder="e.g. Knitting, Fixing my bike, Singing"></div>
+      <div class="field" style="margin-top:22px"><label for="who">Someone who matters to you <span class="opt-lbl">(optional)</span></label><input id="who" type="text" maxlength="40" data-field="who" value="${esc(d.who)}" placeholder="e.g. my sister, Sam, my best friend"><small class="field-tip">Only used to word your steps. It stays on this page.</small></div>
+      ${nav(likeText() || d.who.trim() ? "Show My Steps" : "Skip for Now")}`,
+
+    3: () => {
+      const T = timeNow(), mineLadder = [];
+      if (likeText()) ladderFor(likeText()).forEach((t, i) => mineLadder.push([t, MINS[i]]));
+      if (d.who.trim()) personLadder(d.who).forEach((t, i) => mineLadder.push([t, MINS[i]]));
+      const sug = [...new Set(sel().map(stepFor))].filter((t) => !mineLadder.some(([m]) => m === t));
+      const gos = goTos().map((m) => m.t).filter((t) => !mineLadder.some(([m]) => m === t) && !sug.includes(t));
+      const area = AREAS.find((a) => a.id === areaNow());
+      const fitting = area.acts.filter(fits);
+      const pool = fitting.length ? fitting : area.acts.filter(([, m]) => m <= T);
+      const start = pool.length ? (d.shuffle * 5) % pool.length : 0;
+      const shown = pool.length <= 5 ? pool : pool.slice(start, start + 5).concat(pool.slice(0, Math.max(0, start + 5 - pool.length)));
       return `
-      ${label("Step 3 of 3 · Choose")}
+      ${label("Step 4 of 4 · Choose")}
       <h2 class="q" tabindex="-1">Pick <em>1 to 3</em> small steps</h2>
       <p class="hint">${tier() === "low" ? "One is plenty. Resting can be part of today too." : "Choose what feels doable. Small counts."}</p>
-      ${sug.length ? `<div class="cat"><h3><span aria-hidden="true">💡</span>Suggested for you <small>based on what you noticed</small></h3><div class="acts">${sug.map((t) => actBtn(t, "")).join("")}</div></div>` : ""}
-      <details class="more-ideas"${sug.length ? "" : " open"}><summary>${sug.length ? "More ideas" : "Ideas to choose from"}</summary>
-        ${energyId() === "empty" ? `<p class="hint" style="margin-top:10px">Showing the tiniest steps for a heavy day. <button type="button" class="btn-text" data-act="showall">${d.showAll ? "Show tiny steps only" : "Show all steps"}</button></p>` : ""}
-        ${ideas}
-        <div class="own-words"><label for="own" class="group-name">Or write my own</label><input id="own" type="text" data-field="own" maxlength="80" placeholder="e.g. Water the plants" value="${esc(d.own)}"></div>
-      </details>
+      <div class="filters">
+        <div><p class="f-k">I have</p><div class="seg" role="group" aria-label="Time you have">${TIME.map((x) => `<button type="button" data-time="${x.v}" aria-pressed="${T === x.v}">${x.label}</button>`).join("")}</div></div>
+        <div><p class="f-k">I'm</p><div class="seg" role="group" aria-label="Where you are">${PLACE.map((x) => `<button type="button" data-place="${x.v}" aria-pressed="${d.place === x.v}">${x.label}</button>`).join("")}</div></div>
+      </div>
+      ${mineLadder.length ? `<div class="cat mine"><h3><span aria-hidden="true">💛</span>From your life <small>pick the size that fits today</small></h3><div class="acts">${mineLadder.map(([t, m]) => actBtn(t, MINS_LABEL[m], m > T)).join("")}</div></div>` : ""}
+      ${gos.length ? `<div class="cat"><h3><span aria-hidden="true">⭐</span>Helped you before</h3><div class="acts">${gos.map((t) => actBtn(t, "")).join("")}</div></div>` : ""}
+      ${sug.length ? `<div class="cat"><h3><span aria-hidden="true">💡</span>For what you noticed</h3><div class="acts">${sug.map((t) => actBtn(t, "")).join("")}</div></div>` : ""}
+      <div class="cat ideas">
+        <h3><span aria-hidden="true">🗂️</span>More ideas <small>that fit ${T === 2 ? "a couple of minutes" : T === 10 ? "about 10 minutes" : "your time"}${d.place === "home" ? " at home" : d.place === "work" ? " at work or school" : " out and about"}</small></h3>
+        <div class="tabs" role="tablist" aria-label="Life areas">${AREAS.map((a) => `<button type="button" role="tab" data-area="${a.id}" aria-selected="${a.id === area.id}">${a.icon} ${esc(a.name)}</button>`).join("")}</div>
+        <p class="area-sub">${esc(area.sub)}</p>
+        <div class="acts">${shown.map(([t, m]) => actBtn(t, MINS_LABEL[m])).join("") || `<p class="hint">Nothing here fits right now. Try another area, or more time.</p>`}</div>
+        ${pool.length > 5 ? `<button type="button" class="btn-text more-btn" data-act="shuffle">Show me others ↻</button>` : ""}
+      </div>
+      <div class="own-words"><label for="own" class="group-name">Or write my own step</label><input id="own" type="text" data-field="own" maxlength="80" placeholder="e.g. Water the plants" value="${esc(d.own)}"></div>
       <p class="count-note" id="count-note">${countNote()}</p>
       <p class="group-name" style="margin-top:20px">When will you try? <small style="font-weight:400;color:var(--muted)">Picking a time makes it more likely to happen.</small></p>
       <div class="chipset" role="group" aria-label="When">${WHEN.map((w) => `<button type="button" class="chip" data-when="${w}" aria-pressed="${d.when === w}">${w}</button>`).join("")}</div>
       ${nav("See My Card", allPicks().length >= 1)}`;
     },
 
-    3: () => {
+    4: () => {
       const items = allPicks();
       return `
       <article class="card fade-in">
@@ -615,7 +723,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
           ${noteText().map((t) => `<p>${esc(t)}</p>`).join("")}
           <p class="note-tip no-print" id="note-voice-tip" hidden>Read aloud by your device's own voice. Nothing is sent anywhere.</p>
         </section>
-        <div class="notice"><b>If you don't feel like it when the time comes,</b> try the 2-minute version. That still counts. Afterward, notice: did your mood shift, even a little?</div>
+        <div class="notice"><b>If you don't feel like it when the time comes,</b> try the 2-minute version. That still counts. Afterward, notice: did your mood shift, even a little? <span class="no-print">Next time you open Small Steps, it will ask how it went, so it can suggest what helps you.</span></div>
         ${sessionNote()}
       </article>
       <div class="actions">
@@ -637,9 +745,28 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <div class="remind no-print"><label for="remind-time">Daily nudge to take one small step, at</label>
         <input type="time" id="remind-time" value="10:00"><button type="button" class="btn btn-ghost" data-act="ics" style="padding:10px 16px;min-height:40px">Add to Calendar</button></div>
       <p class="hint" id="remind-tip" style="margin-top:8px">Creates a 14-day reminder in your own calendar app. Your calendar keeps it, not this site.</p>
-      <p class="erase-row"><button type="button" class="btn-text" data-act="back">← Back</button> · <button type="button" class="btn-text" data-act="restart">Start again</button></p>`;
+      <p class="erase-row"><button type="button" class="btn-text" data-act="back">← Back</button> · <button type="button" class="btn-text" data-act="restart">Start again</button></p>
+      ${eraseRow()}`;
     }
   };
+  function checkInCard() {
+    const when = new Date(S.last.date + "T12:00:00").toLocaleDateString(undefined, { weekday: "long" });
+    return `<section class="checkin" aria-labelledby="ci-h">
+      <h2 id="ci-h">How did ${S.last.picks.length > 1 ? "your steps" : "your step"} from ${esc(when)} go?</h2>
+      <p class="hint">Your answers help suggest what works for you. Skip anything.</p>
+      ${S.last.picks.map((t, i) => `<div class="ci-row"><p>${esc(t)}</p><div class="seg" role="group" aria-label="How it went">${OUTCOME.map((o) => `<button type="button" data-out="${i}" data-v="${o.v}" aria-pressed="${d.outcomes[i] === o.v}">${o.label}</button>`).join("")}</div></div>`).join("")}
+      <p class="ci-say" id="ci-say" aria-live="polite">${ciSay()}</p>
+    </section>`;
+  }
+  function ciSay() {
+    const vs = Object.values(d.outcomes); if (!vs.length) return "";
+    if (vs.some((v) => v === "helped" || v === "little")) return "That's worth knowing. Steps that helped will show up first today, under “Helped you before.”";
+    if (vs.every((v) => v === "skip")) return "That's okay. Not getting to it is part of this too. Today, try making the step even smaller.";
+    return "Thanks for noticing. Not every step lifts mood, and that's useful to know. Today, try something from a different area.";
+  }
+  function eraseRow() {
+    return hasSaved() ? `<p class="erase-row saved-row"><span>Your past steps and what helped are saved on this device only.</span> <button type="button" class="btn-erase" data-act="erase">Erase my answers</button><span id="erase-status" role="status" aria-live="polite"></span></p>` : "";
+  }
   function countNote() { const n = allPicks().length; return n >= MAX ? `${n} chosen · that's plenty for today` : `${n} chosen`; }
 
   function render(focus = true) {
@@ -653,7 +780,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function sync() {
     const n = $("stage").querySelector('[data-act="next"]');
     if (n && d.step === 0) n.disabled = d.mood === null;
-    if (n && d.step === 2) n.disabled = !allPicks().length;
+    if (n && d.step === 3) n.disabled = !allPicks().length;
     const c = $("count-note"); if (c) c.textContent = countNote();
     $("stage").querySelectorAll("[data-pick]").forEach((b) => { b.disabled = b.getAttribute("aria-pressed") !== "true" && full(); });
   }
@@ -663,6 +790,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     if (therapist) L.push(`For a session with ${therapist.name}`, "");
     L.push(`Mood today: ${band().name}`);
     if (d.noticed.length) L.push(pc().card + ": " + sel().map((x) => x.label.toLowerCase()).join("; "));
+    if (likeText()) L.push(`Something I want more of: ${likeText()}`);
     L.push("", "Today's small steps:");
     allPicks().forEach((a) => L.push(`[ ] ${a} (${(d.when || "sometime today").toLowerCase()})`));
         L.push("", "A note for me:", ...noteText(), "", "If I don't feel like it when the time comes, I'll try the 2-minute version. Afterward, notice: did my mood shift, even a little?", "", "Small Steps · beyondtheroomtherapy.com/tools/small-steps.html");
@@ -755,21 +883,54 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   $("stage").addEventListener("input", (e) => {
     const t = e.target, f = t.dataset.field; if (!f) return;
-    if (f === "own") { const was = allPicks().length; d.own = t.value; d.ownOn = !!t.value.trim(); if (allPicks().length > MAX) { d.ownOn = false; $("count-note").textContent = "Three is plenty for today. Remove one to add your own."; return; } }
+    if (f === "own") { d.own = t.value; d.ownOn = !!t.value.trim(); if (allPicks().length > MAX) { d.ownOn = false; $("count-note").textContent = "Three is plenty for today. Remove one to add your own."; return; } }
+    else if (f === "likeOwn") { d.likeOwn = t.value; if (t.value.trim()) $("stage").querySelectorAll("[data-like]").forEach((b) => b.setAttribute("aria-pressed", "false")); }
+    else if (f === "who") d.who = t.value;
+    const n = $("stage").querySelector('[data-act="next"]'); if (n && d.step === 2) n.textContent = likeText() || d.who.trim() ? "Show My Steps" : "Skip for Now";
     sync();
   });
+  function applyOutcomes() {
+    if (!pendingCheck() || !Object.keys(d.outcomes).length) return;
+    S.last.picks.forEach((t, i) => {
+      const v = d.outcomes[i]; if (!v) return;
+      let m = S.mine.find((x) => x.t === t); if (!m) { m = { t, helped: 0, tried: 0 }; S.mine.push(m); }
+      if (v === "helped") m.helped += 2; else if (v === "little") m.helped += 1;
+    });
+    S.last.checked = true; saveS();
+  }
+  function rememberPicks() {
+    S.last = { date: today(), picks: allPicks().slice(0, MAX), checked: false };
+    allPicks().forEach((t) => { let m = S.mine.find((x) => x.t === t); if (!m) { m = { t, helped: 0, tried: 0 }; S.mine.push(m); } m.tried += 1; });
+    S.mine = S.mine.sort((a, b) => b.helped - a.helped).slice(0, 40);
+    saveS();
+  }
   $("stage").addEventListener("click", (e) => {
     const t = e.target;
-    const md = t.closest("[data-mood]"); if (md) { d.mood = +md.dataset.mood; $("stage").querySelectorAll("[data-mood]").forEach((b) => b.setAttribute("aria-pressed", b === md)); $("mood-say").innerHTML = moodSay(); sync(); return; }
-    const pl = t.closest("[data-pull]"); if (pl) { const v = pl.dataset.pull, i = d.noticed.indexOf(v); if (i >= 0) d.noticed.splice(i, 1); else d.noticed.push(v); pl.setAttribute("aria-pressed", i < 0); $("pull-out").innerHTML = pullOut(); const n = $("stage").querySelector('[data-act="next"]'); if (n) n.textContent = d.noticed.length ? "Choose My Steps" : "Skip for Now"; return; }
-    const pk = t.closest("[data-pick]"); if (pk) { const v = pk.dataset.pick, i = d.picks.indexOf(v); if (i >= 0) d.picks.splice(i, 1); else if (!full()) d.picks.push(v); else return; $("stage").querySelectorAll(`[data-pick="${CSS.escape(v)}"]`).forEach((b) => { b.setAttribute("aria-pressed", i < 0); b.querySelector(".plus").textContent = i < 0 ? "✓" : "+"; }); sync(); return; }
+    const md = t.closest("[data-mood]"); if (md) { d.mood = +md.dataset.mood; $("stage").querySelectorAll("[data-mood]").forEach((b) => b.setAttribute("aria-pressed", b === md)); $("mood-say").innerHTML = moodSay(); d.time = null; sync(); return; }
+    const oc = t.closest("[data-out]"); if (oc) { d.outcomes[oc.dataset.out] = oc.dataset.v; $("stage").querySelectorAll(`[data-out="${oc.dataset.out}"]`).forEach((b) => b.setAttribute("aria-pressed", b === oc)); $("ci-say").textContent = ciSay(); return; }
+    const pl = t.closest("[data-pull]"); if (pl) { const v = pl.dataset.pull, i = d.noticed.indexOf(v); if (i >= 0) d.noticed.splice(i, 1); else d.noticed.push(v); pl.setAttribute("aria-pressed", i < 0); $("pull-out").textContent = d.noticed.length ? pc().fb : ""; const n = $("stage").querySelector('[data-act="next"]'); if (n) n.textContent = d.noticed.length ? "Continue" : "Skip for Now"; d.area = null; return; }
+    const lk = t.closest("[data-like]"); if (lk) { d.like = d.like === lk.dataset.like && !d.likeOwn.trim() ? "" : lk.dataset.like; d.likeOwn = ""; $("like-own").value = ""; $("stage").querySelectorAll("[data-like]").forEach((b) => b.setAttribute("aria-pressed", d.like === b.dataset.like)); const n = $("stage").querySelector('[data-act="next"]'); if (n) n.textContent = likeText() || d.who.trim() ? "Show My Steps" : "Skip for Now"; return; }
+    const tm = t.closest("[data-time]"); if (tm) { d.time = +tm.dataset.time; d.shuffle = 0; render(false); return; }
+    const pc2 = t.closest("[data-place]"); if (pc2) { d.place = pc2.dataset.place; d.shuffle = 0; render(false); return; }
+    const ar = t.closest("[data-area]"); if (ar) { d.area = ar.dataset.area; d.shuffle = 0; render(false); const tabs = $("stage").querySelector(".tabs"); if (tabs) tabs.scrollIntoView({ block: "nearest" }); return; }
+    const pk = t.closest("[data-pick]"); if (pk) { const v = pk.dataset.pick, i = d.picks.indexOf(v); if (i >= 0) d.picks.splice(i, 1); else if (!full()) d.picks.push(v); else return; $("stage").querySelectorAll("[data-pick]").forEach((b) => { const on = d.picks.includes(b.dataset.pick); b.setAttribute("aria-pressed", on); b.querySelector(".plus").textContent = on ? "✓" : "+"; }); sync(); return; }
     const wh = t.closest("[data-when]"); if (wh) { d.when = d.when === wh.dataset.when ? "" : wh.dataset.when; $("stage").querySelectorAll("[data-when]").forEach((b) => b.setAttribute("aria-pressed", d.when === b.dataset.when)); return; }
     const btn = t.closest("[data-act]"), a = btn?.dataset.act; if (!a) return;
     if (a === "listen") { readNote(); return; }
-    if (a === "next") { d.step = Math.min(d.step + 1, STEPS - 1); render(); }
+    if (a === "next") {
+      if (d.step === 0) applyOutcomes();
+      if (d.step === 3) rememberPicks();
+      d.step = Math.min(d.step + 1, STEPS - 1); render();
+    }
     else if (a === "back") { d.step = Math.max(d.step - 1, 0); render(); }
-    else if (a === "showall") { d.showAll = !d.showAll; render(false); }
+    else if (a === "shuffle") { d.shuffle++; render(false); }
     else if (a === "restart") { d = blank(); render(); }
+    else if (a === "erase") {
+      try { localStorage.removeItem(STORE); } catch (_) {}
+      S = fresh(); render(false);
+      const st = document.createElement("p"); st.className = "erase-done"; st.setAttribute("role", "status"); st.textContent = "Erased. Nothing from Small Steps is stored on this device now.";
+      $("stage").appendChild(st);
+    }
     else if (a === "photo") showPhoto(btn);
     else if (a === "photo-close") $("photo-box").hidden = true;
     else if (a === "ics") saveIcs();

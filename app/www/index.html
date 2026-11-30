@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the Room</title>
+<meta name="theme-color" content="#0F1B2D">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/btr-theme.css">
+<style>
+  @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: #0F1B2D; background: #F3F5F8; -webkit-tap-highlight-color: transparent; }
+  header { background: #0F1B2D; color: #fff; padding: calc(env(safe-area-inset-top) + 22px) 22px 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-weight: 700; font-size: 22px; }
+  .brand svg { width: 34px; height: 20px; }
+  header p { margin: 10px 0 0; color: #C9D3DF; font-size: 15.5px; line-height: 1.5; }
+  .private { display: flex; gap: 6px; align-items: center; margin-top: 12px !important; font-size: 13px !important; color: #7FD3C9 !important; }
+  .private svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+  main { padding: 6px 16px calc(env(safe-area-inset-bottom) + 28px); max-width: 640px; margin: 0 auto; }
+  h2 { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-size: 18px; margin: 24px 4px 10px; }
+  .list { display: grid; gap: 10px; }
+  .tool { display: grid; gap: 4px; padding: 16px 16px 14px; background: #fff; border: 1px solid #DFE3E9; border-radius: 12px; text-decoration: none; color: inherit; }
+  .tool:active { background: #E3F2F0; }
+  .tool.big { border-left: 3px solid #0E7C72; }
+  .t-name { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-weight: 700; font-size: 18px; }
+  .t-desc { color: #3B4656; font-size: 15px; line-height: 1.45; }
+  .t-meta { color: #657083; font-size: 13px; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .more a { display: block; padding: 14px 16px; background: #fff; border: 1px solid #DFE3E9; border-radius: 12px; text-decoration: none; color: #0F1B2D; font-weight: 600; font-size: 15px; }
+  .more a small { display: block; font-weight: 400; color: #657083; font-size: 13px; margin-top: 2px; }
+  footer { margin-top: 26px; font-size: 13px; color: #657083; line-height: 1.55; padding: 0 4px; }
+  footer a { color: #0F1B2D; }
+</style>
+<script src="assets/app-bridge.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 11 C 5 3, 9 18, 11 9 C 12.5 3, 6.5 4, 9 12 C 11 17, 15 10, 17 10 C 21 10, 23 6, 30 10" fill="none" stroke="#5FC4B8" stroke-width="2.2" stroke-linecap="round"/></svg>Beyond the Room</div>
+  <p>Small, guided practices to carry the work of therapy into everyday life.</p>
+  <p class="private"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>No account. Nothing is tracked or sent anywhere.</p>
+</header>
+<main>
+    <section>
+      <h2>Calm in the moment</h2>
+      <div class="list">
+      <a class="tool big" href="tools/ride-the-wave.html">
+        <span class="t-name">Ride the Wave</span>
+        <span class="t-desc">For OCD, panic, and urges you feel you must act on: map the cycle, then practice letting the urge rise and fall without checking, washing, escaping, or seeking reassurance.</span>
+        <span class="t-meta">About 10 min · CBT &amp; behavioral</span>
+      </a>
+      <a class="tool big" href="tools/meet-the-feeling.html">
+        <span class="t-name">Meet the Feeling</span>
+        <span class="t-desc">Name what you feel, find it in your body, ease that place with a short guided exercise, and let the feeling pass in its own time.</span>
+        <span class="t-meta">About 5 min · Acceptance &amp; mindfulness</span>
+      </a>
+      <a class="tool big" href="tools/self-compassion-break.html">
+        <span class="t-name">Self-Compassion Break</span>
+        <span class="t-desc">When you're being hard on yourself: notice the hurt, remember you're not alone, and offer yourself the kindness you'd give a friend.</span>
+        <span class="t-meta">About 4 min · Parts work &amp; self-compassion</span>
+      </a>
+      </div>
+    </section>
+    <section>
+      <h2>Between sessions</h2>
+      <div class="list">
+      <a class="tool" href="tools/worry-time.html">
+        <span class="t-name">Worry Time</span>
+        <span class="t-desc">For anxious, looping worry: park each worry in a jar as it comes up, then return at a set worry time to see what faded and sort what's left.</span>
+        <span class="t-meta">About 15 min · CBT &amp; behavioral · Acceptance &amp; mindfulness</span>
+      </a>
+      <a class="tool" href="tools/small-steps.html">
+        <span class="t-name">Small Steps</span>
+        <span class="t-desc">For low mood, burnout, or feeling stuck: choose one to three small, doable steps for today, matched to your energy, and notice how your mood responds.</span>
+        <span class="t-meta">About 3 min · CBT &amp; behavioral</span>
+      </a>
+      <a class="tool" href="tools/road-not-taken.html">
+        <span class="t-name">The Road Not Taken</span>
+        <span class="t-desc">For regret and the if-only that keeps coming back: honor what was lost, see your choice with kinder eyes, choose your stance, and take one step on the road you're on.</span>
+        <span class="t-meta">About 8 min · Acceptance &amp; mindfulness · Narrative, meaning &amp; strengths</span>
+      </a>
+      </div>
+    </section>
+  <div class="more">
+    <a href="resources/index.html">Therapy Resources<small>Short guides to read</small></a>
+    <a href="privacy/index.html">Privacy<small>How your answers stay yours</small></a>
+  </div>
+  <footer>
+    <p>These tools support your care. They aren't therapy or crisis support. If you're having thoughts of harming yourself, in the U.S. call or text <a href="tel:988">988</a>, or call 911.</p>
+    <p>Made by Woohee (Elise) Kwak. More at <a href="https://beyondtheroomtherapy.com">beyondtheroomtherapy.com</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

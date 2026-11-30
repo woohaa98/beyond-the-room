@@ -1,0 +1,18 @@
+{
+	"appId": "com.beyondtheroomtherapy.app",
+	"appName": "Beyond the Room",
+	"webDir": "www",
+	"backgroundColor": "#FFFFFF",
+	"ios": {
+		"contentInset": "never",
+		"limitsNavigationsToAppBoundDomains": false
+	},
+	"android": {
+		"allowMixedContent": false
+	},
+	"plugins": {
+		"LocalNotifications": {
+			"iconColor": "#0E7C72"
+		}
+	}
+}
