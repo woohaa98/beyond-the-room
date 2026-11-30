@@ -2,9 +2,11 @@
 
 Product site for the Beyond the Room framework by Woohee (Elise) Kwak, served by GitHub Pages from `main` at beyondtheroomtherapy.com. It hosts the interactive tools (`tools/`), the Therapy Resources library (`resources/`), the For Therapists toolkit (`therapists/`), the privacy page (`privacy/`) and the partner page (`partners/`). Work on a branch and open a pull request. Nothing merges to `main` (which publishes the site) without Elise's explicit approval, and any clinical or psychoeducational content gets her review first.
 
+The site is installable (`manifest.webmanifest`, `assets/install.js`, `sw.js`). When adding a page or tool, add it to `CORE` in `sw.js` and bump the `CACHE` version so phones pick up changes.
+
 ## Privacy guardrails (apply to every page and tool)
 
-1. **Collect nothing.** No accounts, form submissions, server endpoints, analytics, tracking pixels, cookies, or error reporting. No `fetch`, `XMLHttpRequest`, `sendBeacon` or WebSockets that send what a person types. The one allowed `fetch` is in `resources/assets/app.js`, which reads this site's own diagram files (a same-site GET; nothing is sent).
+1. **Collect nothing.** No accounts, form submissions, server endpoints, analytics, tracking pixels, cookies, or error reporting. No `fetch`, `XMLHttpRequest`, `sendBeacon` or WebSockets that send what a person types. The allowed `fetch` uses are `resources/assets/app.js`, which reads this site's own diagram files, and `sw.js`, the offline copy that caches this site's own pages and assets (same-site GETs only; nothing is sent, and it never stores what a person types).
 2. **No third parties that see visitors.** No external scripts, embeds, CDNs or web fonts. Fonts are self-hosted (`fonts/`, `resources/assets/fonts/`, `tools/assets/`). Plain outbound links are fine.
 3. **Save only on the device.** If a tool saves progress, use `localStorage` on that browser only, wrapped in try/catch, and the tool must work without it.
 4. **One-tap erase.** Any tool that saves must have a visible "Erase my answers" button that clears everything it stored.
@@ -15,6 +17,6 @@ Product site for the Beyond the Room framework by Woohee (Elise) Kwak, served by
 
 Therapist links use `?from=Name&reply=email`; tools show the therapist's name only when opened from such a link.
 
-Before merging, check: `grep -rnE "googleapis|gstatic|gtag|analytics|fetch\(|sendBeacon|XMLHttpRequest" --include=*.html --include=*.js --include=*.css .` returns nothing new (allowed: the `resources/assets/app.js` diagram fetch, comments, and "no analytics" prose).
+Before merging, check: `grep -rnE "googleapis|gstatic|gtag|analytics|fetch\(|sendBeacon|XMLHttpRequest" --include=*.html --include=*.js --include=*.css .` returns nothing new (allowed: the `resources/assets/app.js` diagram fetch, the same-site cache in `sw.js`, comments, and "no analytics" prose).
 
 The public-facing version of these rules is `privacy/index.html`. Keep the two in step.
