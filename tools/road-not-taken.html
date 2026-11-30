@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Road Not Taken · Beyond the Room</title>
+<meta name="description" content="For regret and the if-only that keeps coming back: honor what was lost, see your choice with kinder eyes, find what it points to, and take one step on the road you're on.">
+<!-- Privacy: no analytics, tracking, or data requests. Nothing is saved. -->
+<link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
+  --font-body: "DM Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #0F1B2D; --muted: #657083; --line: #DFE3E9;
+  --accent: #0E7C72; --accent-ink: #FFFFFF; --accent-soft: #E3F2F0;
+  --warm: #1F3A5F; --warm-ink: #0B6158; --warm-soft: #E9EDF3; --sand: #F3F5F8; --focus: #0F1B2D;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 48px; font-size: 14px; }
+.topbar a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.topbar a:hover { color: var(--ink); }
+.brand { font-family: var(--font-display); font-size: 20px; color: var(--ink) !important; font-weight: 500; }
+
+.eyebrow { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 14px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em; }
+h1 em, .q em { color: var(--warm); font-style: italic; }
+.lede { color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 22px; }
+.progress { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.progress li { height: 4px; flex: 1; border-radius: 4px; background: var(--line); transition: background .3s; }
+.progress li.on { background: var(--accent); }
+.ground-btn { appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; color: var(--accent); white-space: nowrap; transition: border-color .2s; }
+.ground-btn:hover { border-color: var(--accent); }
+.grounding { display: flex; gap: 14px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: 0 0 22px; }
+.grounding strong { display: block; color: var(--accent); font-weight: 600; }
+.grounding p { margin: 0; font-size: 14.5px; }
+.grounding .x { appearance: none; background: none; border: 0; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; margin-left: auto; padding: 0 4px; }
+
+.step-label { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 10px; }
+.q { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.5vw, 32px); line-height: 1.2; margin: 0 0 6px; outline: none; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; max-width: 58ch; }
+
+.options { display: grid; gap: 10px; }
+.options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .options.two { grid-template-columns: 1fr; } }
+.opt {
+  appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%;
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 15px 18px;
+  transition: border-color .2s, background-color .2s;
+}
+.opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt .icon { font-size: 20px; line-height: 1.2; }
+.opt b { display: block; font-weight: 600; font-size: 15.5px; }
+.opt small { display: block; color: var(--muted); font-size: 14px; margin-top: 1px; }
+.opt.dashed { border-style: dashed; }
+.group-name { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 18px 0 8px; }
+.group-name:first-child { margin-top: 0; }
+
+.field { margin-top: 16px; }
+.field > label { display: block; font-weight: 500; margin-bottom: 8px; }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; line-height: 1.6; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+textarea:focus, input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,124,114,.15); }
+::placeholder { color: #8A95A5; }
+
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.chip { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px; color: var(--ink); transition: all .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* mood gauge */
+.mood { margin-top: 26px; padding: 20px 20px 18px; background: var(--sand); border-radius: 8px; }
+.mood-top { display: flex; align-items: center; gap: 14px; }
+.mood-face { font-size: 44px; line-height: 1; width: 56px; height: 56px; display: grid; place-items: center; background: #fff; border-radius: 50%; flex: none; transition: transform .25s; }
+.mood-k { margin: 0; font-weight: 500; }
+.mood-num { margin: 0; font-size: 15px; color: var(--muted); }
+.mood-num output { font-family: var(--font-display); font-size: 26px; color: var(--ink); }
+.mood-num b { color: var(--ink); font-weight: 600; }
+.mood-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 999px; margin: 20px 0 6px; background: linear-gradient(90deg, #8E5B49 0%, #1F3A5F 22%, #D9B98F 45%, #9DB8A4 70%, #0E7C72 100%); cursor: pointer; }
+.mood-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mood-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.mood-scale button { appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 6px 2px; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.25; }
+.mood-scale button span { font-size: 22px; }
+.mood-scale button:hover { background: rgba(255,255,255,.6); }
+.mood-scale button[aria-pressed="true"] { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 600; }
+.mood-desc { margin: 14px 0 0; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.mood-say { margin: 10px 0 0; display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--accent); }
+.mood-say::before { content: ""; flex: none; width: 4px; align-self: stretch; border-radius: 4px; background: var(--accent); opacity: .5; }
+.mood-tip { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.mood-crisis { margin: 10px 0 0; font-size: 14px; background: var(--warm-soft); border-radius: 12px; padding: 10px 14px; }
+.mood-crisis a { color: var(--warm-ink); font-weight: 600; }
+.note { margin: 22px 0 0; background: linear-gradient(160deg, #F3F7F4 0%, #F8FAFC 100%); border: 1px solid #DCE8DF; border-radius: 8px; padding: 20px 22px 16px; }
+.note-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.note h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 22px; color: var(--accent); }
+.note p { margin: 0 0 10px; font-family: var(--font-display); font-size: 18px; line-height: 1.6; color: var(--ink); }
+.note .note-tip { font-family: var(--font-body); font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.vbtn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.moods { display: grid; gap: 10px; margin-top: 6px; }
+.mood-btn { appearance: none; font: inherit; text-align: left; cursor: pointer; display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; color: var(--ink); transition: border-color .2s, background .2s; }
+.mood-btn:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.mood-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mood-btn .mi { font-size: 30px; line-height: 1; width: 44px; text-align: center; flex: none; }
+.mood-btn b { display: block; font-weight: 600; }
+.mood-btn small { display: block; color: var(--muted); font-size: 14px; }
+#mood-say .mood-say { margin-top: 16px; }
+.pull-chips .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.more-ideas { margin-top: 18px; }
+.more-ideas > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.own-words { margin-top: 16px; }
+.own-words input { width: 100%; margin-top: 6px; }
+/* notice the pull */
+.pull { margin-top: 26px; border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: #fff; }
+.pull h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0 0 4px; }
+.pull > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.pull .chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.pull .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.loops { display: grid; gap: 10px; margin-top: 18px; }
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.loop b { flex-basis: 100%; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.loop span.n { background: #fff; border-radius: 8px; padding: 4px 10px; }
+.loop i { font-style: normal; opacity: .7; }
+.loop.down { background: var(--warm-soft); } .loop.down b { color: var(--warm-ink); }
+.loop.up { background: var(--accent-soft); } .loop.up b { color: var(--accent); }
+.loop.down .you { outline: 2px solid var(--warm); }
+.loop.up .you { outline: 2px solid var(--accent); font-weight: 600; }
+.pairs { margin-top: 12px; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
+.pairs-k { margin: 0 0 8px; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.pairs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pairs li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); gap: 10px; align-items: center; font-size: 14px; }
+.pairs .from { color: var(--muted); }
+.pairs .to { background: #fff; border-radius: 8px; padding: 4px 10px; color: var(--ink); font-weight: 500; }
+.pairs i { font-style: normal; color: var(--accent); }
+@media (max-width: 520px) { .pairs li { grid-template-columns: 1fr; gap: 2px; } .pairs i { display: none; } .pairs .to { justify-self: start; } }
+.pull-feedback { margin: 14px 0 0; font-size: 15px; }
+.cat .sugg { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+.scale { margin-top: 26px; padding: 18px 20px; background: var(--sand); border-radius: 8px; }
+.scale label { font-weight: 500; display: block; margin-bottom: 8px; }
+.scale input[type=range] { width: 100%; accent-color: var(--accent); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.scale output { font-family: var(--font-display); font-size: 20px; color: var(--accent); }
+.note { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0 0; }
+.note strong { color: var(--warm-ink); }
+
+.prompt-card { background: var(--sand); border-radius: 8px; padding: 18px 20px; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 14px; }
+.subcount { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+.reflection { display: flex; gap: 14px; align-items: flex-start; border-left: 3px solid var(--warm); background: var(--surface); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 16px 0 0; box-shadow: var(--shadow); }
+.reflection .mark { color: var(--warm); font-size: 18px; line-height: 1.5; }
+.reflection p { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.55; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.btn { appearance: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer; font: 500 15px/1 var(--font-body); padding: 15px 26px; min-height: 48px; transition: background-color .2s, color .2s, border-color .2s, opacity .2s, transform .2s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-text { background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 15px 6px; }
+.btn-text:hover { color: var(--ink); }
+.status { font-size: 14px; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); padding: clamp(24px, 6vw, 44px); }
+.welcome-list { margin: 0 0 18px; padding-left: 20px; }
+.welcome-list li { margin-bottom: 6px; }
+.safety { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 0 0 20px; }
+.safety strong { color: var(--warm-ink); }
+.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-weight: 500; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+
+.part-pill { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; margin: 0 0 16px; }
+.summary { display: grid; gap: 12px; margin: 6px 0 0; }
+.summary div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.summary div:last-child { border-bottom: 0; }
+.summary dt { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted); padding-top: 2px; }
+.summary dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 520px) { .summary div { grid-template-columns: 1fr; gap: 2px; } }
+.pick-hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.answers { margin-bottom: 6px; }
+.own-words { margin: 8px 0 0; }
+.own-words summary { cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; list-style: none; }
+.own-words summary::-webkit-details-marker { display: none; }
+.own-words[open] summary { margin-bottom: 8px; }
+.message-card { margin: 22px 0 0; background: var(--accent-soft); border-radius: 8px; padding: 18px 20px; }
+.message-card .mc-label { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.message-card .mc-text { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.5; }
+.closing-line { font-family: var(--font-display); font-style: italic; font-size: 20px; text-align: center; color: var(--muted); margin: 28px 0 0; }
+
+.disclaimer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.disclaimer p { margin: 0 0 6px; }
+
+.fade-in { animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}
+@media print {
+  body { background: #fff; }
+  .topbar, header, .toolbar, .grounding, .actions, .disclaimer, .no-print { display: none !important; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+}
+
+
+
+/* ---- shared by Small Steps, Kind Boundaries, Gentle Start-Up ---- */
+.privacy-line { font-size: 13.5px; color: var(--muted); margin: -20px 0 28px; }
+.session-banner { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: -12px 0 28px; font-size: 14.5px; }
+.session-banner b { display: block; color: var(--accent); font-weight: 600; }
+.session-banner p { margin: 0; }
+.explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.explain div { background: var(--sand); border-radius: 8px; padding: 14px 16px; }
+.explain b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 17px; margin-bottom: 2px; }
+.explain span { font-size: 14px; color: var(--muted); }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 14px 18px; margin: 16px 0 0; font-size: 15px; }
+.callout strong { color: var(--accent); }
+.callout.warm { background: var(--warm-soft); }
+.callout.warm strong { color: var(--warm-ink); }
+.script { background: #EEF7F6; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px; margin: 6px 0 0; }
+.script .k { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+.script p.say { font-family: var(--font-display); font-size: 20px; line-height: 1.5; margin: 0; }
+.script textarea { width: 100%; font: inherit; font-family: var(--font-display); font-size: 19px; line-height: 1.5; padding: 12px 14px; border: 1px solid #BFE0DC; border-radius: 12px; background: #fff; color: var(--ink); resize: vertical; min-height: 120px; }
+.tone { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.card-sec { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.card-sec h3 { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 600; }
+.card-sec p { margin: 0; }
+.card-sec ul { margin: 0; padding-left: 20px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-row span { font-size: 13px; background: var(--sand); border-radius: 999px; padding: 4px 12px; }
+.print-head { display: none; }
+.erase-row { margin-top: 14px; font-size: 14px; }
+.vbtn { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #BFE0DC; color: var(--accent); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
+.vbtn:disabled { opacity: .45; cursor: not-allowed; }
+@media print {
+  .print-head { display: block !important; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 14px; font-size: 10pt; color: #444; }
+  .print-head b { display: block; font-size: 13pt; color: #000; }
+  .session-banner, .erase-row, .rel, .privacy-line, .no-print { display: none !important; }
+}
+
+/* ---- Small Steps ---- */
+.cycle2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 6px; }
+@media (max-width: 600px) { .cycle2 { grid-template-columns: 1fr; } }
+.cycle2 > div { border-radius: 8px; padding: 16px 18px; }
+.cycle2 .down { background: var(--warm-soft); }
+.cycle2 .up { background: var(--accent-soft); }
+.cycle2 h3 { margin: 0 0 8px; font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.cycle2 .down h3 { color: var(--warm-ink); } .cycle2 .up h3 { color: var(--accent); }
+.cycle2 ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.cycle2 li { background: rgba(255,255,255,.75); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; position: relative; }
+.cycle2 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); font-size: 12px; z-index: 1; }
+.cycle2 .down li:not(:last-child)::after { color: var(--warm-ink); } .cycle2 .up li:not(:last-child)::after { color: var(--accent); }
+.cat { margin: 0 0 18px; }
+.cat h3 { display: flex; gap: 8px; align-items: baseline; margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.cat h3 small { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.acts { display: grid; gap: 8px; }
+.act { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; transition: border-color .2s, background-color .2s; }
+.act:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.act .plus { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 14px; color: var(--accent); line-height: 1; }
+.act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.act[aria-pressed="true"] .plus { background: var(--accent); border-color: var(--accent); color: #fff; }
+.act .eff { font-size: 12px; color: var(--muted); background: var(--sand); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.count-note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.act[disabled] { opacity: .45; cursor: not-allowed; }
+.energy { display: grid; gap: 8px; }
+.plan-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+.plan-item h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.plan-item .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 8px; }
+@media (max-width: 480px) { .plan-item .row { grid-template-columns: 1fr; gap: 4px; } }
+.plan-item .row > span { font-size: 13px; color: var(--muted); }
+.plan-item .chipset { gap: 6px; }
+.plan-item .chip { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+.today { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.today li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.today .box { width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 6px; margin-top: 2px; }
+.today b { font-weight: 600; display: block; }
+.today small { color: var(--muted); font-size: 13.5px; }
+.encourage { margin: 18px 0 0; font-family: var(--font-display); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--ink); }
+.notice { margin-top: 16px; background: var(--accent-soft); border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+.notice b { color: var(--accent); }
+.photo-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; box-shadow: var(--shadow); }
+.photo-tip { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+.photo-box img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 0 auto; -webkit-touch-callout: default; }
+.remind { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14.5px; }
+.remind input[type="time"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+@media print { .photo-box, .remind { display: none !important; } }
+.feedback-line a { color: var(--accent); font-weight: 500; }
+
+/* ---- share with your therapist (session mode) ---- */
+.share-th { margin: 24px 0 4px; background: #fff; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px 16px; box-shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06); text-align: left; }
+.share-th .st-h { margin: 0 0 2px; font-family: var(--font-display); font-size: 22px; }
+.share-th .st-h b { font-weight: 400; font-style: italic; color: #0E7C72; }
+.share-th .st-sub { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.share-th .st-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-th .st-tip { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+#print-summary { display: none; }
+@media print {
+  .share-th { display: none !important; }
+  body.printing-summary > *:not(#print-summary) { display: none !important; }
+  body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
+}
+</style>
+<style>
+/* The Road Not Taken */
+.road { display: flex; gap: 18px; align-items: center; margin: 0 0 26px; }
+.road svg { width: 170px; height: 110px; flex: none; overflow: visible; }
+.road .ground { fill: none; stroke: #DFE3E9; stroke-width: 14; stroke-linecap: round; }
+.road .taken { fill: none; stroke: #0F1B2D; stroke-width: 3; stroke-linecap: round; }
+.road .other { fill: none; stroke: #0E7C72; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 7; transition: opacity 1.6s ease, stroke 1.6s; }
+.road .mist { fill: #fff; opacity: 0; transition: opacity 1.6s ease; }
+.road.misted .other { opacity: .25; }
+.road.misted .mist { opacity: .9; }
+.road .walker { fill: #0E7C72; transition: transform 1.4s ease; transform: translate(0, 0); }
+.road.walking .walker { transform: translate(46px, -30px); }
+.road p { margin: 0; font-size: 14px; color: var(--muted); max-width: 42ch; }
+.road p b { color: var(--ink); font-weight: 600; }
+@media (max-width: 520px) { .road svg { width: 130px; height: 84px; } }
+.weights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.weights button { appearance: none; font: inherit; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 10px; text-align: left; color: var(--ink); }
+.weights button b { display: block; font-weight: 600; font-size: 15px; }
+.weights button small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.weights button .bar { display: block; height: 4px; border-radius: 2px; background: var(--line); margin-top: 10px; overflow: hidden; }
+.weights button .bar i { display: block; height: 100%; background: #0F1B2D; }
+.weights button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 520px) { .weights { grid-template-columns: 1fr; } }
+.phrases { display: grid; gap: 8px; }
+.phrase { appearance: none; font: inherit; font-size: 16px; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 13px 16px; color: var(--ink); }
+.phrase:hover { border-color: var(--accent); }
+.phrase[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+.say-big { font-family: var(--font-display); font-size: clamp(22px, 4.4vw, 30px); line-height: 1.3; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); color: var(--ink); }
+.say-big:empty { display: none; }
+.say-big::before { content: ""; display: block; width: 28px; height: 2px; background: var(--accent); margin-bottom: 14px; }
+.soft-note { margin-top: 12px; font-size: 14.5px; background: var(--warm-soft); border-radius: 8px; padding: 12px 14px; }
+.soft-note a, .reply a { color: var(--warm-ink); font-weight: 600; }
+.reply { margin-top: 16px; padding: 16px 18px; border-radius: 8px; background: var(--sand); font-size: 15.5px; }
+.validate { font-family: var(--font-display); font-size: clamp(22px, 4.4vw, 28px); line-height: 1.35; margin: 0 0 18px; padding: 22px 24px; background: #0F1B2D; color: #fff; border-radius: 8px; }
+.validate small { display: block; font-family: var(--font-body); font-size: 14.5px; color: #AFBACA; margin-top: 10px; line-height: 1.5; }
+.then-now { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 6px; }
+.then-now > div { padding: 18px 18px 14px; }
+.then-now > div + div { border-left: 1px solid var(--line); background: #FBFAF7; }
+.then-now h3 { margin: 0 0 2px; font-family: var(--font-display); font-weight: 500; font-size: 19px; }
+.then-now .sub { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.then-now label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-soft, #3B4656); margin: 12px 0 5px; }
+.then-now textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; resize: vertical; }
+@media (max-width: 620px) { .then-now { grid-template-columns: 1fr; } .then-now > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+.hindsight { margin-top: 18px; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-left: 2px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.hindsight svg { width: 56px; height: 40px; stroke: #0E7C72; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.hindsight p { margin: 0; font-size: 15.5px; }
+.compass-wrap { display: grid; grid-template-columns: 170px 1fr; gap: 22px; align-items: center; margin: 4px 0 18px; }
+@media (max-width: 560px) { .compass-wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+.compass { width: 160px; height: 160px; }
+.compass .ring { fill: #fff; stroke: #0F1B2D; stroke-width: 2; }
+.compass .tick { stroke: #AFBACA; stroke-width: 1.5; }
+.compass .needle { transition: transform 1.1s cubic-bezier(.3,1.4,.5,1); transform-origin: 80px 80px; }
+.compass text { font: 600 11px "DM Sans", sans-serif; fill: #657083; text-anchor: middle; }
+.compass-say { font-family: var(--font-display); font-size: clamp(20px, 4vw, 26px); line-height: 1.35; margin: 0; }
+.compass-say em { font-style: normal; color: var(--accent); }
+.goodbye { position: relative; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #F3F5F8, #fff); border: 1px solid var(--line); margin: 6px 0 16px; }
+.goodbye svg { display: block; width: 100%; height: 190px; }
+.goodbye .g-ground { fill: none; stroke: #E6EAF0; stroke-width: 26; stroke-linecap: round; }
+.goodbye .g-taken { fill: none; stroke: #0F1B2D; stroke-width: 3.5; stroke-linecap: round; }
+.goodbye .g-other { fill: none; stroke: #0E7C72; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 3 9; transition: opacity 2.4s ease; }
+.goodbye .g-mist circle { fill: #fff; opacity: 0; transition: opacity 2.6s ease; }
+.goodbye.gone .g-other { opacity: .15; }
+.goodbye.gone .g-mist circle { opacity: .92; }
+.goodbye .lbl { position: absolute; font-size: 13px; line-height: 1.35; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,.95); box-shadow: 0 2px 8px rgba(15,27,45,.08); max-width: 42%; transition: opacity 2.4s ease; }
+.goodbye .lbl.l-other { left: 12px; top: 14px; color: #0B6158; }
+.goodbye .lbl.l-taken { right: 12px; top: 14px; color: #0F1B2D; text-align: right; }
+.goodbye.gone .lbl.l-other { opacity: .25; }
+.goodbye .bye { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--font-display); font-size: 17px; color: #0F1B2D; opacity: 0; transition: opacity 1.4s 1.6s; }
+.goodbye.gone .bye { opacity: 1; }
+.sub-h { font-family: var(--font-display); font-weight: 500; font-size: 19px; margin: 26px 0 6px; }
+.optional { font-size: 13px; color: var(--muted); font-weight: 400; }
+.carry { margin: 16px 0 0; padding: 22px 24px; border-radius: 8px; background: #0F1B2D; color: #fff; }
+.carry p.k { margin: 0 0 8px; font-size: 13px; color: #7FD3C9; font-weight: 600; }
+.carry textarea { width: 100%; box-sizing: border-box; background: transparent; border: 1px dashed #3B4A60; border-radius: 6px; color: #fff; font-family: var(--font-display); font-size: 21px; line-height: 1.45; padding: 10px 12px; resize: vertical; }
+.carry small { display: block; color: #AFBACA; font-size: 13px; margin-top: 8px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); margin-top: 6px; }
+.pair div { padding: 12px 14px 12px 0; }
+.pair div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.pair h4 { margin: 0 0 4px; font-size: 13px; color: var(--accent); font-weight: 600; }
+.pair p { margin: 0; white-space: pre-wrap; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } .pair div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
+@media (prefers-reduced-motion: reduce) { .road *, .goodbye *, .compass .needle { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="../assets/btr-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Site">
+    <a class="brand" href="../">Beyond the Room</a>
+    <a href="./">← All tools</a>
+  </nav>
+  <main id="main">
+    <header>
+      <p class="eyebrow">Beyond the Room · Grief &amp; Regret</p>
+      <h1>The Road Not Taken</h1>
+      <p class="lede">For the "if only" that keeps coming back: a choice you regret, a chance that passed, a door that closed. This isn't about arguing with the feeling. It's about honoring what was lost, seeing your choice with kinder eyes, and finding what still matters now. About 10 minutes.</p>
+      <p class="privacy-line">Your answers stay on this device. Nothing is saved, tracked, or sent anywhere.</p>
+    </header>
+    <div class="session-banner" id="session-banner" role="note" hidden>
+      <div><b>Shared by your therapist, <span class="th-name"></span></b><p>Work through this at your own pace, and skip anything you'd rather not answer. At the end, you can email your summary to <span class="th-name"></span> or save it as a PDF for your next session. Nothing is sent anywhere unless you choose to share it.</p></div></div>
+    <div class="road" id="road" aria-hidden="true">
+      <svg viewBox="0 0 170 110">
+        <path class="ground" d="M20 104 C 40 80, 60 70, 80 62"/>
+        <path class="ground" d="M80 62 C 96 50, 110 34, 150 14"/><path class="ground" d="M80 62 C 66 46, 50 30, 22 14"/>
+        <path class="taken" d="M20 104 C 40 80, 60 70, 80 62 C 96 50, 110 34, 150 14"/>
+        <path class="other" d="M80 62 C 66 46, 50 30, 22 14"/>
+        <g class="mist"><circle cx="30" cy="18" r="14"/><circle cx="46" cy="26" r="12"/><circle cx="20" cy="30" r="10"/><circle cx="56" cy="36" r="9"/></g>
+        <circle class="walker" cx="80" cy="62" r="5"/>
+      </svg>
+      <p id="road-p">Two roads: the one you <b>took</b>, and the one you <b>didn't</b>. We'll honor both, then turn toward the one you're on.</p>
+    </div>
+    <div class="toolbar"><ol class="progress" id="progress" aria-hidden="true"></ol></div>
+    <section id="stage"></section>
+    <section class="rel" aria-labelledby="rel-h" style="margin-top:48px">
+      <p class="eyebrow" style="margin-bottom:6px">Keep going</p>
+      <h2 id="rel-h" style="font-family:var(--font-display);font-weight:400;font-size:24px;margin:0 0 12px">Related tools</h2>
+      <div class="options two">
+        <a class="opt" style="text-decoration:none" href="self-compassion-break.html"><span><b>Self-Compassion Break</b><small>When you're being hard on yourself: notice, not alone, kindness.</small></span></a>
+        <a class="opt" style="text-decoration:none" href="values-clarification.html"><span><b>Values Clarification</b><small>Find what matters most, so it can guide what's next.</small></span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="disclaimer">
+    <p>Draws on Acceptance and Commitment Therapy (values, and noticing thoughts without arguing with them), self-compassion, the dual process model of grief (moving between feeling a loss and rebuilding), and research on counterfactual "if only" thinking. A self-guided practice, not a substitute for care.</p>
+    <p>If you're having thoughts of harming yourself, in the U.S. call or text 988, or call 911.</p>
+    <p>Your answers stay on your device. Nothing is saved, tracked, or sent anywhere.</p>
+    <p class="feedback-line">These tools are evolving, and your feedback helps shape them. <a href="mailto:hello@beyondtheroomtherapy.com?subject=Feedback%20on%20The%20Road%20Not%20Taken&amp;body=What%20helped%3A%0A%0AWhat%20was%20confusing%20or%20could%20be%20better%3A%0A%0A%28Please%20leave%20out%20personal%20or%20health%20details.%29%0A">Share feedback</a> (please leave out personal or health details).</p>
+  </footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const SESSION_KEY = "wk-road-not-taken-session";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* session mode (?from=Name&reply=email), as in the other tools */
+  let therapist = null;
+  (function () {
+    const q = new URLSearchParams(location.search), from = (q.get("from") || "").trim().slice(0, 60);
+    try {
+      if (from) {
+        const t = { name: from.toLowerCase() === "elise" ? "Elise Kwak" : from, reply: "" };
+        const r = (q.get("reply") || "").trim().slice(0, 120);
+        if (r && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(r)) t.reply = r; else if (from.toLowerCase() === "elise") t.reply = "elise@selfspaceseattle.com";
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(t)); therapist = t;
+      } else { const raw = sessionStorage.getItem(SESSION_KEY); if (raw) therapist = JSON.parse(raw); }
+    } catch (_) { if (from) therapist = { name: from, reply: "" }; }
+    if (therapist && therapist.name) { $("session-banner").hidden = false; document.querySelectorAll(".th-name").forEach((el) => { el.textContent = therapist.name; }); }
+    else therapist = null;
+  })();
+
+  /* share: leaves this device only through the person's own email app or printer */
+  const shareBox = () => {
+    if (!therapist) return `<div class="share-th no-print">
+      <p class="st-h">Bring this to your <b>therapy session</b></p>
+      <p class="st-sub">Your reflections, ready to explore together with your therapist.</p>
+      <div class="st-row"><button type="button" class="btn btn-primary" data-share="email">Email It</button><button type="button" class="btn btn-ghost" data-share="print">Print or Save as PDF</button></div>
+      <p class="st-tip"><b>Email It</b> opens your own email app with your summary written in, so you can send it to your therapist or anyone you choose. You can read or change anything before you send it. Email isn't fully private, so only share what you're comfortable sending that way.</p>
+    </div>`;
+    const first = therapist.name.split(" ")[0];
+    return `<div class="share-th no-print">
+      <p class="st-h">Share this with <b>${esc(therapist.name)}</b></p>
+      <p class="st-sub">Your reflections, ready to explore together in your next session.</p>
+      <div class="st-row"><button type="button" class="btn btn-primary" data-share="email">Email It to ${esc(first)}</button><button type="button" class="btn btn-ghost" data-share="print">Print or Save as PDF</button></div>
+      <p class="st-tip"><b>Email It</b> opens your own email app with your summary written in${therapist.reply ? `, addressed to ${esc(therapist.reply)}` : `; add ${esc(first)}'s email address`}. You can read or change anything before you send it. Email isn't fully private, so only share what you're comfortable sending that way.</p>
+    </div>`;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-share]"); if (!b) return;
+    if (b.dataset.share === "email") window.location.href = `mailto:${therapist && therapist.reply ? encodeURIComponent(therapist.reply) : ""}?subject=${encodeURIComponent("The road not taken" + (therapist ? " · for our session" : " · for my therapy session"))}&body=${encodeURIComponent(textSummary())}`;
+    else printNow();
+  });
+  function copyText(text) {
+    const done = (m) => { const s = $("copy-status"); if (s) s.textContent = m; };
+    const fb = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done("Copied."); } catch (_) { done("Couldn't copy."); } ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done("Copied."), fb); else fb();
+  }
+  function emailMe() { window.location.href = "mailto:?subject=" + encodeURIComponent("The road not taken") + "&body=" + encodeURIComponent(textSummary()); const s = $("copy-status"); if (s) s.textContent = "Your email app should open. Add your own address and send."; }
+  function printNow() { const ph = $("ph-line"); if (ph) ph.textContent = (therapist ? `For a session with ${therapist.name} · ` : "") + new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); window.print(); }
+
+  /* ================== CONTENT (clinical review: Elise) ================== */
+  const KIND = [
+    { id: "grief", label: "Mostly grief", sub: "Something I wanted is gone" },
+    { id: "regret", label: "Mostly regret", sub: "I wish I'd chosen differently" },
+    { id: "both", label: "Both", sub: "A loss, and my part in it" }
+  ];
+  const WEIGHT = [
+    { id: "light", label: "Light", sub: "A passing sting", w: 33 },
+    { id: "medium", label: "Medium", sub: "It keeps coming back", w: 66 },
+    { id: "heavy", label: "Heavy", sub: "It's a lot right now", w: 100 }
+  ];
+  const FEEL = ["Sad", "Angry at myself", "Anxious", "Ashamed", "Longing", "Empty", "Stuck", "Numb"];
+  const BODY = ["Chest", "Throat", "Stomach", "Shoulders", "Head", "Hard to say"];
+  const VALUES = ["Security", "Providing for my family", "Freedom", "Time with people I love", "Meaningful work", "Health", "Growth", "Peace of mind", "Being true to myself", "Adventure"];
+  const FORGIVE = ["I chose with what I knew.", "I'm human, and humans can't see the future.", "This hurts because I care.", "I can grieve this and still move forward.", "I can be gentle with myself about this.", "The person I was then was doing the best they could."];
+  const WHEN = ["Today", "This week", "This month"];
+
+  /* ================== STATE ================== */
+  const blank = () => ({ step: 0, what: "", wish: "", kind: "", weight: "", feel: [], body: "", knewThen: "", weighing: "", knowNow: "", values: [], otherGave: "", takenGave: "", bye: false, forgive: "", stepText: "", when: "", carry: "", carryTouched: false });
+  let d = blank(), lastView = -1;
+  const STEPS = 7;
+  const label = (t) => `<p class="step-label">${t}</p>`;
+  const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
+  const chipsMulti = (field, list, aria, max) => `<div class="chipset" role="group" aria-label="${aria}">${list.map((x) => `<button type="button" class="chip" data-multi="${field}" data-max="${max || 99}" data-v="${esc(x)}" aria-pressed="${d[field].includes(x)}">${esc(x)}</button>`).join("")}</div>`;
+  const kindOf = () => KIND.find((k) => k.id === d.kind);
+  const valuesText = () => d.values.length === 2 ? `${d.values[0].toLowerCase()} and ${d.values[1].toLowerCase()}` : (d.values[0] || "").toLowerCase();
+  const short = (t, n) => { t = String(t || "").trim().replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1).trim() + "…" : t; };
+  const defaultCarry = () => `I'm grieving a door that closed. I chose with what I knew.${d.values.length ? ` What matters now is ${valuesText()}.` : ""}`;
+  const compassAngle = () => { if (!d.values.length) return -35; const i = VALUES.indexOf(d.values[0]); return -150 + (i / (VALUES.length - 1)) * 300; };
+  const compassSvg = () => {
+    let ticks = ""; for (let i = 0; i < 24; i++) { const a = i * 15 * Math.PI / 180; ticks += `<line class="tick" x1="${80 + 62 * Math.sin(a)}" y1="${80 - 62 * Math.cos(a)}" x2="${80 + (i % 6 ? 66 : 70) * Math.sin(a)}" y2="${80 - (i % 6 ? 66 : 70) * Math.cos(a)}"/>`; }
+    return `<svg class="compass" viewBox="0 0 160 160" aria-hidden="true"><circle class="ring" cx="80" cy="80" r="72"/>${ticks}<text x="80" y="30">N</text>
+      <g class="needle" id="needle" style="transform:rotate(${compassAngle()}deg)"><path d="M80 26 L88 80 L80 88 L72 80 Z" fill="#0E7C72"/><path d="M80 134 L88 80 L80 72 L72 80 Z" fill="#DFE3E9"/></g><circle cx="80" cy="80" r="5" fill="#0F1B2D"/></svg>`;
+  };
+
+  const views = {
+    0: () => `
+      ${label("Step 1 of 7 · Name it")}
+      <h2 class="q" tabindex="-1">What's the road not taken?</h2>
+      <p class="hint">A few words is enough. You can keep it vague if that feels better.</p>
+      <div class="field"><label for="what">What happened</label><input id="what" type="text" maxlength="140" data-field="what" value="${esc(d.what)}" placeholder="e.g. I didn't take the exit package at work"></div>
+      <div class="field"><label for="wish">What I wish had happened</label><input id="wish" type="text" maxlength="140" data-field="wish" value="${esc(d.wish)}" placeholder="e.g. Taken it, and had more breathing room"></div>
+      <p class="group-name" style="margin-top:22px">Is this more grief, or regret?</p>
+      <div class="weights" role="group" aria-label="Grief or regret">${KIND.map((k) => `<button type="button" data-kind="${k.id}" aria-pressed="${d.kind === k.id}"><b>${k.label}</b><small>${k.sub}</small></button>`).join("")}</div>
+      <p class="group-name" style="margin-top:18px">How heavy does it feel right now?</p>
+      <div class="weights" role="group" aria-label="How heavy">${WEIGHT.map((w) => `<button type="button" data-weight="${w.id}" aria-pressed="${d.weight === w.id}"><b>${w.label}</b><small>${w.sub}</small><span class="bar"><i style="width:${w.w}%"></i></span></button>`).join("")}</div>
+      <div id="heavy-note" aria-live="polite">${d.weight === "heavy" ? heavyNote() : ""}</div>
+      ${nav("Begin", ok0(), false)}`,
+
+    1: () => `
+      ${label("Step 2 of 7 · Feel it first")}
+      <h2 class="q" tabindex="-1">Before anything else, let it be felt</h2>
+      <div class="validate">Regret hurts because it mattered.<small>${d.kind === "grief" ? "Grief is the cost of caring about something. Nothing here needs fixing yet." : "If it didn't matter to you, it wouldn't sting. Nothing here needs fixing yet."}</small></div>
+      <p class="group-name">What are you feeling? <span class="optional">(choose any)</span></p>
+      ${chipsMulti("feel", FEEL, "Feelings")}
+      <p class="group-name" style="margin-top:14px">Where do you notice it in your body?</p>
+      <div class="chipset" role="group" aria-label="Where in your body">${BODY.map((b) => `<button type="button" class="chip" data-body="${esc(b)}" aria-pressed="${d.body === b}">${esc(b)}</button>`).join("")}</div>
+      <p class="reply" id="body-say" aria-live="polite" ${d.body ? "" : "hidden"}>${bodySay()}</p>
+      ${nav("Continue", true)}`,
+
+    2: () => `
+      ${label("Step 3 of 7 · Then and now")}
+      <h2 class="q" tabindex="-1">See the choice from where you stood</h2>
+      <p class="hint">Hindsight shows us the road clearly only after we've walked past it. Put yourself back in that moment.</p>
+      <div class="then-now">
+        <div><h3>Then</h3><p class="sub">When you made the choice</p>
+          <label for="knew">What did you know at the time?</label><textarea id="knew" rows="3" maxlength="400" data-field="knewThen" placeholder="e.g. I didn't know layoffs were coming">${esc(d.knewThen)}</textarea>
+          <label for="weigh">What were you weighing, or worried about?</label><textarea id="weigh" rows="3" maxlength="400" data-field="weighing" placeholder="e.g. Steady income while I finished school">${esc(d.weighing)}</textarea></div>
+        <div><h3>Now</h3><p class="sub">With what you know today</p>
+          <label for="now">What do you know now that you couldn't have known then?</label><textarea id="now" rows="7" maxlength="400" data-field="knowNow" placeholder="e.g. That the package would have covered most of a year">${esc(d.knowNow)}</textarea></div>
+      </div>
+      <div class="hindsight" id="hindsight" ${hindsightReady() ? "" : "hidden"}><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 20c8-10 16-14 24-14s16 4 24 14c-8 10-16 14-24 14S12 30 4 20z"/><circle cx="28" cy="20" r="6"/></svg>
+        <p>Look at the two sides together. The "now" column holds things the earlier you had no way of seeing. You made a real choice, with real reasons, and without the information you have today. That isn't a failure of judgment. It's what it means to choose without knowing the future.</p></div>
+      ${nav("Continue", true)}`,
+
+    3: () => `
+      ${label("Step 4 of 7 · What it points to")}
+      <h2 class="q" tabindex="-1">What is this regret pointing to?</h2>
+      <p class="hint">Underneath most regret is something we care about. Choose up to two. The regret can become a compass instead of a verdict.</p>
+      <div class="compass-wrap">${compassSvg()}<p class="compass-say" id="compass-say">${d.values.length ? `This hurts because <em>${esc(valuesText())}</em> ${d.values.length > 1 ? "matter" : "matters"} to you.` : "Choose what matters most."}</p></div>
+      ${chipsMulti("values", VALUES, "Values", 2)}
+      ${nav("Continue", d.values.length > 0)}`,
+
+    4: () => `
+      ${label("Step 5 of 7 · Say goodbye")}
+      <h2 class="q" tabindex="-1">Honor the road you didn't take</h2>
+      <p class="hint">That other life was never fully real, but the hope in it was. Let yourself name what it would have given you.</p>
+      <div class="field" style="margin-top:0"><label for="og">What would that road have given you?</label><textarea id="og" rows="3" maxlength="300" data-field="otherGave" placeholder="e.g. Less worry about money. Room to breathe.">${esc(d.otherGave)}</textarea></div>
+      <div class="goodbye${d.bye ? " gone" : ""}" id="goodbye" aria-hidden="true">
+        <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid meet">
+          <path class="g-ground" d="M300 186 C 300 150, 300 130, 300 110"/><path class="g-ground" d="M300 110 C 320 80, 400 50, 540 26"/><path class="g-ground" d="M300 110 C 280 80, 200 50, 60 26"/>
+          <path class="g-taken" d="M300 186 C 300 150, 300 130, 300 110 C 320 80, 400 50, 540 26"/>
+          <path class="g-other" d="M300 110 C 280 80, 200 50, 60 26"/>
+          <g class="g-mist"><circle cx="80" cy="30" r="34"/><circle cx="140" cy="44" r="30"/><circle cx="200" cy="58" r="26"/><circle cx="50" cy="56" r="26"/><circle cx="240" cy="78" r="20"/><circle cx="110" cy="16" r="24"/></g>
+          <circle cx="300" cy="150" r="7" fill="#0E7C72"/>
+        </svg>
+        <span class="lbl l-other">${esc(short(d.wish || "The road not taken", 60))}</span>
+        <span class="lbl l-taken">The road I'm on</span>
+        <p class="bye">Goodbye to what might have been.</p>
+      </div>
+      <div class="actions" style="margin-top:0"><button type="button" class="btn btn-ghost" data-act="bye">${d.bye ? "Say It Again" : "Let It Go Into the Mist"}</button></div>
+      <h3 class="sub-h">And the road you're on <span class="optional">(only if it feels true)</span></h3>
+      <p class="hint">Not to argue the loss away. Both can be true. Has this road given you anything?</p>
+      <div class="field" style="margin-top:0"><label for="tg" style="position:absolute;left:-9999px">What the road you took has given you</label><textarea id="tg" rows="2" maxlength="300" data-field="takenGave" placeholder="You can skip this">${esc(d.takenGave)}</textarea></div>
+      ${nav("Continue", true)}`,
+
+    5: () => `
+      ${label("Step 6 of 7 · Forgive")}
+      <h2 class="q" tabindex="-1">What can you offer the person you were?</h2>
+      <p class="hint">Imagine speaking to yourself back then, the one who made the choice. Which words fit?</p>
+      <div class="phrases" role="group" aria-label="Self-forgiveness phrases">${FORGIVE.map((p) => `<button type="button" class="phrase" data-forgive="${esc(p)}" aria-pressed="${d.forgive === p}">${esc(p)}</button>`).join("")}</div>
+      <div class="field"><label for="own-f">Or in my own words</label><input id="own-f" type="text" maxlength="120" data-own="forgive" value="${FORGIVE.includes(d.forgive) ? "" : esc(d.forgive)}" placeholder="Words that feel true for you"></div>
+      <p class="say-big" id="say-forgive" aria-live="polite">${esc(d.forgive)}</p>
+      ${nav("Continue", !!d.forgive)}`,
+
+    6: () => `
+      ${label("Step 7 of 7 · One step")}
+      <h2 class="q" tabindex="-1">One step toward ${d.values.length ? esc(valuesText()) : "what matters"}, now</h2>
+      <p class="hint">You can't change the road you took. You can choose your next step on this one. Small and specific is best.</p>
+      <div class="field" style="margin-top:0"><label for="st" style="position:absolute;left:-9999px">One next step</label><input id="st" type="text" maxlength="120" data-field="stepText" value="${esc(d.stepText)}" placeholder="${esc(stepIdea())}"></div>
+      <p class="group-name" style="margin-top:14px">When?</p>
+      <div class="chipset" role="group" aria-label="When">${WHEN.map((w) => `<button type="button" class="chip" data-when="${w}" aria-pressed="${d.when === w}">${w}</button>`).join("")}</div>
+      <h3 class="sub-h">For when it comes back</h3>
+      <p class="hint">It probably will, maybe at an unexpected moment. Here's a line to come back to. Change it so it sounds like you.</p>
+      <div class="carry"><p class="k">When the "if only" shows up</p><label for="carry" style="position:absolute;left:-9999px">Your line</label><textarea id="carry" rows="5" maxlength="240" data-field="carry">${esc(d.carry || defaultCarry())}</textarea><small>Then take one slow breath, and come back to where you are.</small></div>
+      ${nav("See My Card", true)}`,
+
+    7: () => `
+      <article class="card fade-in">
+        <div class="print-head"><b>The Road Not Taken</b><span id="ph-line"></span></div>
+        ${label(new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }))}
+        <h2 class="q" tabindex="-1">Making peace with the road not taken</h2>
+        <div class="carry" style="margin-top:6px"><p class="k">When the "if only" shows up</p><p style="margin:0;font-family:var(--font-display);font-size:22px;line-height:1.45">${esc((d.carry || defaultCarry()).trim())}</p></div>
+        ${d.what.trim() || d.wish.trim() ? `<div class="card-sec"><h3>The road not taken</h3><p>${esc(d.what.trim())}${d.wish.trim() ? `${d.what.trim() ? " · " : ""}I wish: ${esc(d.wish.trim())}` : ""}</p></div>` : ""}
+        ${d.knewThen.trim() || d.weighing.trim() || d.knowNow.trim() ? `<div class="card-sec"><h3>Then and now</h3><div class="pair"><div><h4>Then I knew, and was weighing</h4><p>${esc([d.knewThen.trim(), d.weighing.trim()].filter(Boolean).join("\n"))}</p></div><div><h4>Now I know</h4><p>${esc(d.knowNow.trim())}</p></div></div></div>` : ""}
+        <div class="card-sec"><h3>What it points to</h3><p>${esc(d.values.join(" · "))}</p></div>
+        ${d.forgive ? `<div class="card-sec"><h3>To the person I was</h3><p style="font-family:var(--font-display);font-size:20px">${esc(d.forgive)}</p></div>` : ""}
+        ${d.stepText.trim() ? `<div class="card-sec"><h3>My next step</h3><p>${esc(d.stepText.trim())}${d.when ? ` · ${esc(d.when)}` : ""}</p></div>` : ""}
+        ${d.takenGave.trim() ? `<div class="card-sec"><h3>What the road I'm on has given me</h3><p>${esc(d.takenGave.trim())}</p></div>` : ""}
+        <div class="notice"><b>Grief comes in waves.</b> It's normal for this to return, often when something reminds you. If you find yourself replaying it most days for weeks, or it's getting in the way of sleep or daily life, that's worth bringing to your therapist.</div>
+        ${shareBox()}
+      </article>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-act="photo">Save as Photo</button>
+        <button type="button" class="btn btn-ghost" data-act="email">Email to Myself</button>
+        <button type="button" class="btn btn-ghost" data-act="copy">Copy</button>
+        <button type="button" class="btn btn-ghost" data-act="print">Print or Save as PDF</button>
+        <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="photo-box" id="photo-box" hidden>
+        <p class="photo-tip" id="photo-tip">Here's your card.</p>
+        <img id="photo-img" alt="Your line for when the regret comes back.">
+        <div class="actions" style="margin-top:14px">
+          <button type="button" class="btn btn-primary" id="photo-share" hidden>Save or Email</button>
+          <a class="btn btn-ghost" id="photo-dl" download="the-road-not-taken.png" style="text-decoration:none;display:inline-flex;align-items:center">Download</a>
+          <button type="button" class="btn-text" data-act="photo-close">Close</button>
+        </div>
+      </div>
+      <p class="erase-row"><button type="button" class="btn-text" data-act="back">← Back</button> · <button type="button" class="btn-text" data-act="restart">Start again</button></p>`
+  };
+  const ok0 = () => !!(d.kind && d.weight);
+  const hindsightReady = () => !!(d.knowNow.trim() && (d.knewThen.trim() || d.weighing.trim()));
+  function heavyNote() { return `<p class="soft-note">That sounds like a lot to carry. Go slowly, and skip anything. If it starts to feel like too much, it's okay to pause and reach out to someone you trust. If you're having thoughts of hurting yourself, call or text <a href="tel:988">988</a>.</p>`; }
+  function bodySay() { return d.body === "Hard to say" ? "That's okay. Sometimes grief feels like a general heaviness, or nothing at all. Just notice what's here." : `Rest your attention on your ${d.body.toLowerCase()} for a breath or two. You don't need to change anything. Breathe toward it, and let it be there.`; }
+  function stepIdea() {
+    const v = (d.values[0] || "").toLowerCase();
+    if (/security|peace/.test(v)) return "e.g. Spend 20 minutes looking at our budget together, kindly";
+    if (/family|people/.test(v)) return "e.g. Plan one unhurried evening with my family";
+    if (/freedom|adventure|true/.test(v)) return "e.g. Block one afternoon for something I've been putting off";
+    if (/work|growth/.test(v)) return "e.g. Reach out to one person about the next thing I want";
+    if (/health/.test(v)) return "e.g. A walk outside tomorrow morning";
+    return "One small, doable step";
+  }
+
+  function setRoad() { $("road").classList.toggle("misted", d.bye || d.step > 4); $("road").classList.toggle("walking", d.step >= 6); }
+  function render(focus = true) {
+    const same = lastView === d.step; lastView = d.step;
+    $("stage").innerHTML = views[d.step]();
+    if (same) $("stage").querySelectorAll(".fade-in").forEach((el) => el.classList.remove("fade-in"));
+    $("progress").innerHTML = Array.from({ length: STEPS }, (_, i) => `<li class="${i <= d.step ? "on" : ""}"></li>`).join("");
+    $("progress").parentElement.hidden = d.step === 7;
+    setRoad();
+    if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
+  }
+  function sync() {
+    const n = $("stage").querySelector('[data-act="next"]'); if (!n) return;
+    const ok = { 0: ok0(), 1: true, 2: true, 3: d.values.length > 0, 4: true, 5: !!d.forgive, 6: true }[d.step];
+    n.disabled = !ok;
+  }
+
+  const dateLong = () => new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  function textSummary() {
+    const L = ["THE ROAD NOT TAKEN · " + dateLong(), ""];
+    if (therapist) L.push(`For a session with ${therapist.name}`, "");
+    if (d.what.trim()) L.push(`What happened: ${d.what.trim()}`);
+    if (d.wish.trim()) L.push(`What I wish had happened: ${d.wish.trim()}`);
+    if (kindOf()) L.push(`Mostly: ${kindOf().label.replace("Mostly ", "")}`);
+    const w = WEIGHT.find((x) => x.id === d.weight); if (w) L.push(`How heavy: ${w.label.toLowerCase()}`);
+    if (d.feel.length || d.body) L.push("", `Feelings: ${d.feel.join(", ") || "not named"}${d.body ? ` · noticed in: ${d.body.toLowerCase()}` : ""}`);
+    if (d.knewThen.trim() || d.weighing.trim() || d.knowNow.trim()) { L.push("", "Then:"); if (d.knewThen.trim()) L.push(`  What I knew: ${d.knewThen.trim()}`); if (d.weighing.trim()) L.push(`  What I was weighing: ${d.weighing.trim()}`); if (d.knowNow.trim()) L.push(`Now I know: ${d.knowNow.trim()}`); }
+    if (d.values.length) L.push("", `What this regret points to: ${d.values.join(", ")}`);
+    if (d.otherGave.trim()) L.push("", `What the other road would have given me: ${d.otherGave.trim()}`);
+    if (d.takenGave.trim()) L.push(`What the road I'm on has given me: ${d.takenGave.trim()}`);
+    if (d.forgive) L.push("", `To the person I was: ${d.forgive}`);
+    if (d.stepText.trim()) L.push("", `My next step: ${d.stepText.trim()}${d.when ? " (" + d.when.toLowerCase() + ")" : ""}`);
+    L.push("", "When the “if only” shows up:", (d.carry || defaultCarry()).trim());
+    L.push("", "The Road Not Taken · beyondtheroomtherapy.com/tools/road-not-taken.html");
+    return L.join("\n");
+  }
+
+  /* ---------- Save as photo (drawn on this device; nothing is uploaded) ---------- */
+  function wrapLines(ctx, text, maxW) { const out = []; String(text).split("\n").forEach((para) => { let line = ""; para.split(/\s+/).forEach((w) => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }); out.push(line); }); return out; }
+  async function makeCard() {
+    try { await Promise.all(['400 40px "Bricolage Grotesque"', '400 30px "DM Sans"', '600 30px "DM Sans"'].map((f) => document.fonts.load(f))); } catch (_) {}
+    const W = 1080, H = 1350, P = 96, inner = W - P * 2;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#0F1B2D"; ctx.fillRect(0, 0, W, H);
+    // roads
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 40;
+    ctx.beginPath(); ctx.moveTo(W / 2, H); ctx.bezierCurveTo(W / 2, H - 160, W / 2, H - 220, W / 2, H - 260); ctx.bezierCurveTo(W / 2 + 60, H - 340, W / 2 + 220, H - 420, W - 60, H - 470); ctx.stroke();
+    ctx.strokeStyle = "#7FD3C9"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(W / 2, H); ctx.bezierCurveTo(W / 2, H - 160, W / 2, H - 220, W / 2, H - 260); ctx.bezierCurveTo(W / 2 + 60, H - 340, W / 2 + 220, H - 420, W - 60, H - 470); ctx.stroke();
+    ctx.setLineDash([6, 18]); ctx.strokeStyle = "rgba(127,211,201,0.25)";
+    ctx.beginPath(); ctx.moveTo(W / 2, H - 260); ctx.bezierCurveTo(W / 2 - 60, H - 340, W / 2 - 220, H - 420, 60, H - 470); ctx.stroke(); ctx.setLineDash([]);
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "#7FD3C9"; ctx.font = '600 28px "DM Sans"'; ctx.fillText("When the “if only” shows up", P, P + 10);
+    ctx.fillStyle = "#FFFFFF"; ctx.font = '400 58px "Bricolage Grotesque"';
+    let y = P + 80;
+    wrapLines(ctx, (d.carry || defaultCarry()).trim(), inner).slice(0, 9).forEach((ln) => { ctx.fillText(ln, P, y); y += 74; });
+    y += 30;
+    if (d.stepText.trim() && y < H - 560) {
+      ctx.fillStyle = "#AFBACA"; ctx.font = '600 24px "DM Sans"'; ctx.fillText("My next step", P, y); y += 38;
+      ctx.fillStyle = "#FFFFFF"; ctx.font = '400 32px "DM Sans"';
+      wrapLines(ctx, d.stepText.trim() + (d.when ? " · " + d.when : ""), inner).slice(0, 3).forEach((ln) => { ctx.fillText(ln, P, y); y += 44; });
+    }
+    ctx.font = '400 22px "DM Sans"'; ctx.fillStyle = "#AFBACA"; ctx.fillText("The Road Not Taken · beyondtheroomtherapy.com", P, P - 50 + 0);
+    return new Promise((res) => cv.toBlob(res, "image/png"));
+  }
+  let photoUrl = null;
+  async function showPhoto(btn) {
+    btn.disabled = true; btn.textContent = "Making your card…";
+    let blob = null; try { blob = await makeCard(); } catch (_) {}
+    btn.disabled = false; btn.textContent = "Save as Photo";
+    if (!blob) { $("copy-status").textContent = "Couldn't make the photo on this device. Try Copy or Print instead."; return; }
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = URL.createObjectURL(blob); $("photo-img").src = photoUrl; $("photo-dl").href = photoUrl;
+    let file = null, canShare = false;
+    try { file = new File([blob], "the-road-not-taken.png", { type: "image/png" }); canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+    $("photo-share").hidden = !canShare; $("photo-share").onclick = async () => { try { await navigator.share({ files: [file] }); } catch (_) {} };
+    $("photo-tip").textContent = canShare ? "Here's your card. Tap “Save or Email” and choose Save Image to keep it in Photos, or set it as a lock screen." : "Here's your card. Use Download, or press and hold (or right-click) the picture to save it.";
+    $("photo-box").hidden = false; $("photo-box").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }
+
+  /* ---------- events ---------- */
+  $("stage").addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.dataset.field) {
+      d[t.dataset.field] = t.value;
+      if (t.dataset.field === "carry") d.carryTouched = true;
+      if (d.step === 2) $("hindsight").hidden = !hindsightReady();
+      sync(); return;
+    }
+    if (t.dataset.own === "forgive") { d.forgive = t.value.trim(); $("stage").querySelectorAll("[data-forgive]").forEach((b) => b.setAttribute("aria-pressed", "false")); $("say-forgive").textContent = d.forgive; sync(); }
+  });
+  $("stage").addEventListener("click", (e) => {
+    const t = e.target;
+    const k = t.closest("[data-kind]"); if (k) { d.kind = k.dataset.kind; $("stage").querySelectorAll("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", b === k)); sync(); return; }
+    const w = t.closest("[data-weight]"); if (w) { d.weight = w.dataset.weight; $("stage").querySelectorAll("[data-weight]").forEach((b) => b.setAttribute("aria-pressed", b === w)); $("heavy-note").innerHTML = d.weight === "heavy" ? heavyNote() : ""; sync(); return; }
+    const m = t.closest("[data-multi]"); if (m) {
+      const f = m.dataset.multi, v = m.dataset.v, max = +m.dataset.max, arr = d[f], i = arr.indexOf(v);
+      if (i > -1) arr.splice(i, 1); else { if (arr.length >= max) arr.shift(); arr.push(v); }
+      $("stage").querySelectorAll(`[data-multi="${f}"]`).forEach((b) => b.setAttribute("aria-pressed", arr.includes(b.dataset.v)));
+      if (f === "values") {
+        $("needle").style.transform = `rotate(${compassAngle()}deg)`;
+        $("compass-say").innerHTML = d.values.length ? `This hurts because <em>${esc(valuesText())}</em> ${d.values.length > 1 ? "matter" : "matters"} to you.` : "Choose what matters most.";
+        if (!d.carryTouched) d.carry = "";
+      }
+      sync(); return;
+    }
+    const bd = t.closest("[data-body]"); if (bd) { d.body = d.body === bd.dataset.body ? "" : bd.dataset.body; $("stage").querySelectorAll("[data-body]").forEach((b) => b.setAttribute("aria-pressed", d.body === b.dataset.body)); const s = $("body-say"); s.hidden = !d.body; s.textContent = d.body ? bodySay() : ""; return; }
+    const fg = t.closest("[data-forgive]"); if (fg) { d.forgive = fg.dataset.forgive; $("stage").querySelectorAll("[data-forgive]").forEach((b) => b.setAttribute("aria-pressed", b === fg)); $("own-f").value = ""; $("say-forgive").textContent = d.forgive; sync(); return; }
+    const wh = t.closest("[data-when]"); if (wh) { d.when = d.when === wh.dataset.when ? "" : wh.dataset.when; $("stage").querySelectorAll("[data-when]").forEach((b) => b.setAttribute("aria-pressed", d.when === b.dataset.when)); return; }
+    const btn = t.closest("[data-act]"), a = btn?.dataset.act; if (!a) return;
+    if (a === "next") { if (d.step === 6) { const c = $("carry"); if (c) d.carry = c.value; } d.step = Math.min(d.step + 1, STEPS); render(); }
+    else if (a === "back") { d.step = Math.max(d.step - 1, 0); render(); }
+    else if (a === "bye") { const g = $("goodbye"); if (d.bye) { g.classList.remove("gone"); void g.offsetWidth; } d.bye = true; g.classList.add("gone"); setRoad(); btn.textContent = "Say It Again"; }
+    else if (a === "restart") { d = blank(); render(); }
+    else if (a === "photo") showPhoto(btn);
+    else if (a === "photo-close") $("photo-box").hidden = true;
+    else if (a === "print") printNow();
+    else if (a === "copy") copyText(textSummary());
+    else if (a === "email") emailMe();
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>

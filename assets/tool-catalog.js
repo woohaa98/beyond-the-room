@@ -10,7 +10,7 @@
     { key: "dbt",       label: "DBT skills",                  includes: "Dialectical Behavior Therapy skills" },
     { key: "parts",     label: "Parts work & self-compassion", includes: "Internal Family Systems-informed, self-compassion, compassion-focused" },
     { key: "systems",   label: "Couples & family systems",    includes: "Gottman Method, family systems, genograms" },
-    { key: "meaning",   label: "Narrative, meaning & strengths", includes: "Narrative Therapy, meaning-centered, positive psychology" }
+    { key: "meaning",   label: "Narrative, meaning & strengths", includes: "Narrative Therapy, meaning-centered, positive psychology, grief work" }
   ];
 
   var CONCERNS = [
@@ -27,7 +27,8 @@
     { key: "identity",   label: "Identity & life transitions" },
     { key: "values",     label: "Values & direction" },
     { key: "hope",       label: "Hope & motivation" },
-    { key: "selfcare",   label: "Self-care" }
+    { key: "selfcare",   label: "Self-care" },
+    { key: "grief",      label: "Grief, loss & regret" }
   ];
 
   /* card: the id of the tool's card on the tools page.
@@ -50,6 +51,7 @@
     { id: "drop-the-rope",        card: "tool-rope",       approaches: ["act"],             modalities: ["ACT: willingness & acceptance"],              concerns: ["avoidance", "emotions"],   mins: 6,  summary: true,  format: "individual" },
     { id: "self-compassion-break", card: "tool-compassion", approaches: ["parts"],           modalities: ["Self-compassion (Neff)", "Compassion-focused"], concerns: ["critic", "emotions"],     mins: 4,  summary: true,  format: "individual" },
     { id: "worry-time",           card: "tool-worry",      approaches: ["cbt", "act"],      modalities: ["Worry postponement", "Defusion"],           concerns: ["anxiety", "thoughts"],     mins: 15, summary: true,  format: "individual" },
+    { id: "road-not-taken",       card: "tool-road",       approaches: ["act", "meaning"],  modalities: ["ACT values", "Self-compassion", "Dual process model of grief"], concerns: ["grief", "values"], mins: 10, summary: true, format: "individual" },
     { id: "roots-and-messages",   card: "tool-roots",      approaches: ["systems"],         modalities: ["Genogram", "Family systems"],                 concerns: ["family", "identity"],      mins: 12, summary: true,  format: "individual" }
   ];
 
