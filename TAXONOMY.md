@@ -37,7 +37,7 @@ How Beyond the Room tools are grouped so therapists can find one to send. The da
 | Drop the Rope | Acceptance & mindfulness | ACT willingness | avoidance, emotions | 6 | yes | one |
 | Self-Compassion Break | Parts work & self-compassion | Self-compassion (Neff), compassion-focused | inner critic, emotions | 4 | yes | one |
 | Worry Time | CBT & behavioral; Acceptance & mindfulness | Worry postponement, defusion | anxiety, thinking | 15 | yes | one |
-| The Road Not Taken | Acceptance & mindfulness; Narrative, meaning & strengths | ACT values, self-compassion, dual process model of grief | grief, values | 10 | yes | one |
+| The Road Not Taken | Acceptance & mindfulness; Narrative, meaning & strengths | Logotherapy (Frankl), ACT values, self-compassion, dual process model of grief | grief, values | 8 | yes | one |
 | Roots & Messages | Couples & family systems | Genogram, family systems | family, identity | 12 | yes | one |
 
 ## Adding a tool
