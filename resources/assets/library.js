@@ -25,7 +25,9 @@ window.RESOURCE_LIBRARY = {
     { id: "awareness",     letter: "D", tone: "tc", title: "Emotional Awareness & Self-Compassion",
       blurb: "Noticing what you feel and meeting it with kindness rather than criticism." },
     { id: "growth",        letter: "E", tone: "sg", title: "Personal Growth & Behavioral Patterns",
-      blurb: "Understanding the habits of mind that keep us stuck, and how flexibility helps." }
+      blurb: "Understanding the habits of mind that keep us stuck, and how flexibility helps." },
+    { id: "conditions",    letter: "F", tone: "tc", title: "Understanding Common Conditions",
+      blurb: "Plain-language guides to common diagnoses: how they develop, how they're recognized and treated, and what brain science shows. For understanding, not labeling." }
   ],
 
   /* Interactive tools on the site. Each guide below can list related tools by id. */
@@ -42,6 +44,9 @@ window.RESOURCE_LIBRARY = {
     "best-possible-self":   { title: "Best Possible Self", href: "../tools/best-possible-self.html", blurb: "Imagine your future going well, and get a letter from your future self." },
     "drop-the-rope":        { title: "Drop the Rope", href: "../tools/drop-the-rope.html", blurb: "What you resist persists: make room for discomfort and take one willing step." },
     "roots-and-messages":   { title: "Roots & Messages", href: "../tools/roots-and-messages.html", blurb: "Map your family and choose which messages to carry, rewrite, or leave." },
+    "worry-time":           { title: "Worry Time", href: "../tools/worry-time.html", blurb: "Postpone worries to a short daily window, then sort what you can act on from what you can let be." },
+    "self-compassion-break":{ title: "Self-Compassion Break", href: "../tools/self-compassion-break.html", blurb: "Three short steps to meet a hard moment with kindness instead of criticism." },
+    "staying-well-plan":    { title: "Staying-Well Plan", href: "../tools/staying-well-plan.html", blurb: "For bipolar disorder: map your early warning signs and what you and your supporters will do." },
     "gentle-start-up":      { title: "Gentle Start-Up", href: "../tools/gentle-start-up.html", blurb: "For couples: raise a concern with I feel… about… I need…, plus repair phrases." },
   },
 
@@ -120,6 +125,7 @@ window.RESOURCE_LIBRARY = {
     /* ---------------------------------------------------------- 3 */
     {
       id: "understanding-ocd",
+      navIcon: "ocd", short: "OCD", hint: "Obsessions and compulsions",
       tools: ["ride-the-wave"],
       category: "mind-body",
       status: "published",
@@ -327,6 +333,546 @@ window.RESOURCE_LIBRARY = {
         "Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. <em>Psychological Science, 18</em>(5), 421–428.",
         "MacBeth, A., & Gumley, A. (2012). Exploring compassion: A meta-analysis of the association between self-compassion and psychopathology. <em>Clinical Psychology Review, 32</em>(6), 545–552.",
         "Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity, 2</em>(2), 85–101."
+      ]
+    },
+
+    /* ==========================================================
+       UNDERSTANDING COMMON CONDITIONS (kind: "condition")
+       Longer guides with five sections: what it is, how it
+       develops, how it's recognized, how it's treated, and what
+       brain science shows. Rendered by the condition layout in
+       app.js. Brain regions are drawn from `brain.regions`
+       (pfc, acc, insula, striatum, amygdala, hippo, hypothal, dmn).
+       ========================================================== */
+
+    /* ---------------------------------------------------------- C1 */
+    {
+      id: "understanding-depression",
+      kind: "condition",
+      icon: "depression",
+      short: "Depression",
+      hint: "Low mood, energy, and interest",
+      tools: ["small-steps", "self-compassion-break", "daily-nourishment"],
+      category: "conditions",
+      status: "published",
+      lastReviewed: "2026-12-01",
+      title: "Understanding Depression",
+      description: "How depression develops, how it's recognized, how therapy and medication help, and what brain science shows, in plain language.",
+      framework: "Draws on the biopsychosocial model, DSM-5-TR, and current treatment research",
+      tags: ["depression", "major depressive disorder", "MDD", "low mood", "sadness", "antidepressants", "SSRI", "therapy", "CBT", "behavioral activation", "neuroscience", "diagnosis", "medication"],
+      crisis: true,
+      what: "Depression (clinically, major depressive disorder) is more than sadness or a rough week. It's a lasting change in mood, energy, and interest that colors how you sleep, think, and see yourself. It's common, it isn't a character flaw or a lack of willpower, and it's one of the most treatable conditions in mental health.",
+      glance: [
+        { label: "How common", value: "About 8 in 100 U.S. adults have a depressive episode in a given year." },
+        { label: "When it starts", value: "At any age. It's most common in young adults, ages 18 to 25." },
+        { label: "Treatable?", value: "Yes. Many people improve with the first treatment they try, and others with the next." }
+      ],
+      develop: {
+        intro: "There's no single cause. Depression usually grows from a mix of what you bring, what life brings, and what's there to buffer it.",
+        cols: [
+          { tone: "slate", title: "What you bring", items: ["Genes and family history", "A sensitive temperament", "Early hardships"] },
+          { tone: "warm", title: "What life brings", items: ["Loss, conflict, or loneliness", "Long-running stress", "Illness, pain, or hormone shifts"] },
+          { tone: "sage", title: "What protects", items: ["People who care", "Sleep, movement, and daylight", "Getting support early"] }
+        ],
+        outcome: "When the load outweighs your resources for long enough, depression can take hold.",
+        caption: "The stress-vulnerability idea, simplified. A map for understanding, not a formula.",
+        points: [
+          { title: "Genes load the dice a little", text: "Depression runs in families, and twin studies suggest genes account for roughly a third of the risk. There's no single “depression gene.” Many small differences add up, and none of them decide your future." },
+          { title: "Stress is often the spark", text: "First episodes often follow a major loss or stress. After several episodes, smaller stresses can be enough to set one off, which is one reason early, steady care helps." },
+          { title: "The body is part of the story", text: "Thyroid problems, chronic pain, some medications, alcohol, poor sleep, and hormone changes (after childbirth or around menopause) can all contribute." }
+        ]
+      },
+      recognize: {
+        groups: [
+          { icon: "feel", title: "Feelings", items: ["Low, empty, or numb most of the day", "Little interest or joy in things you used to like", "Irritability, especially in teens and some men"] },
+          { icon: "think", title: "Thoughts", items: ["Harsh self-criticism or guilt", "Trouble focusing or deciding", "Hopelessness, or thoughts of death"] },
+          { icon: "body", title: "Body", items: ["Sleeping much more or much less", "Tired, heavy, or slowed down", "Appetite or weight changes"] },
+          { icon: "act", title: "Actions", items: ["Pulling away from people", "Everyday tasks feel huge", "Moving or talking more slowly, or restless"] }
+        ],
+        steps: [
+          { title: "A conversation", text: "A doctor, therapist, or psychiatrist asks what you've noticed, for how long, and how it affects your days." },
+          { title: "The two-week marker", text: "They look for low mood or loss of interest most of the day, nearly every day, for at least two weeks, along with several of the signs above." },
+          { title: "Short questionnaires", text: "Tools like the PHQ-9 help measure and track symptoms. They support the conversation; they don't diagnose on their own." },
+          { title: "Checking the body", text: "A checkup or blood test can rule out look-alikes like thyroid problems or anemia. A clinician also asks about past highs, since depression in bipolar disorder is treated differently." }
+        ],
+        note: { label: "Normal or a concern?", text: "Sadness and grief are part of being human. It's worth reaching out when low mood or numbness lasts most days for two weeks or more, or makes it hard to work, connect, or care for yourself." }
+      },
+      treat: {
+        intro: "The best plan fits you: how severe things are, what you prefer, and what's helped before. For milder depression, therapy and lifestyle changes often come first. For moderate to severe depression, therapy plus medication tends to work better than either alone.",
+        therapy: [
+          { title: "Cognitive behavioral therapy (CBT)", text: "Notice the harsh, all-or-nothing thoughts depression brings, test them, and practice new responses." },
+          { title: "Behavioral activation", text: "Rebuild energy with small, meaningful activities, before motivation shows up. Action often comes first, and mood follows." },
+          { title: "Interpersonal therapy (IPT)", text: "Work on the relationships, grief, conflict, or life changes that may be feeding the depression." },
+          { title: "Mindfulness-based cognitive therapy", text: "Helps prevent relapse, especially for people who've had several episodes." }
+        ],
+        meds: [
+          { title: "Antidepressants", text: "Common types include SSRIs (such as sertraline or escitalopram), SNRIs, bupropion, and mirtazapine. On average they help more than placebo, especially for moderate to severe depression." },
+          { title: "Give it a few weeks", text: "Benefits usually build over 2 to 6 weeks, while side effects can show up first and often ease. Finding the right medicine or dose can take a few tries." },
+          { title: "Stop with a plan", text: "Don't stop suddenly. Guidelines often suggest continuing for at least 6 months after you feel well, then tapering slowly with your prescriber." },
+          { title: "If first steps don't help", text: "Options include switching or adding a medicine, esketamine nasal spray, transcranial magnetic stimulation (TMS), and electroconvulsive therapy (ECT), which is safe and effective with modern care." }
+        ],
+        daily: [
+          { title: "Move a little", text: "Walking, jogging, yoga, and strength training all show real antidepressant effects in research." },
+          { title: "Anchor your rhythm", text: "A steady wake-up time and morning daylight support sleep and mood." },
+          { title: "Stay in touch", text: "One message or one short visit counts. Isolation feeds depression." },
+          { title: "Go easy on alcohol", text: "It can numb for a night but deepens low mood and disrupts sleep." }
+        ],
+        medNote: "Decisions about medication are made together with a prescriber who knows your health history. This guide is for understanding your options, not choosing a medicine."
+      },
+      brain: {
+        intro: "Depression isn't one thing going wrong in one place. It involves changes in how several brain systems work together, and those changes can shift back.",
+        regions: ["pfc", "amygdala", "striatum", "hippo", "hypothal"],
+        caption: "A simplified side view. Numbers mark areas linked to depression in research. These are average findings across many people, not something a scan can diagnose.",
+        points: [
+          { region: "pfc", title: "Thinking and feeling fall out of sync", text: "The prefrontal cortex helps put feelings in context. In depression it has a harder time calming the amygdala, so painful events feel louder and harder to shake." },
+          { region: "amygdala", title: "A brain tuned to the negative", text: "The amygdala, which flags what matters, reacts more to sad or threatening cues. That's part of why the world can look darker than it is." },
+          { region: "striatum", title: "The reward system goes quiet", text: "Areas that help us want and look forward to things respond less. That flatness (anhedonia) is a symptom, not laziness." },
+          { region: "hippo", title: "Stress and memory", text: "The hippocampus, important for memory and mood, is sensitive to long-term stress hormones and tends to be slightly smaller in people with long or repeated depression." },
+          { region: "hypothal", title: "A stress system stuck on", text: "The hypothalamus helps run the body's stress response. In depression it can stay switched on, keeping cortisol high and sleep and appetite off balance." },
+          { region: null, title: "Not a simple “chemical imbalance”", text: "The idea that depression is caused by low serotonin hasn't held up well. Antidepressants still help many people; they may work partly by helping the brain form new connections, which may be why they take weeks." },
+          { region: null, title: "The brain can change back", text: "Therapy, medication, exercise, and sleep are all linked to neuroplasticity, the brain's ability to rewire. Recovery is biology too." }
+        ]
+      },
+      myths: [
+        { myth: "Depression is just being sad.", fact: "It affects sleep, energy, thinking, appetite, and the body, not only mood." },
+        { myth: "I should be able to snap out of it.", fact: "Depression changes motivation itself. Small, supported steps work better than willpower." },
+        { myth: "If I start medication, I'll need it forever.", fact: "Many people take an antidepressant for a period, then taper with their prescriber. Others do better with longer use. Both are valid." }
+      ],
+      reflection: "What's one small thing that used to bring you a little ease or connection, and what would a five-minute version of it look like this week?",
+      takeaway: "Depression is common, has many causes, and is treatable. Feeling flat isn't a verdict on who you are.",
+      references: [
+        "American Psychiatric Association. (2022). <em>Diagnostic and statistical manual of mental disorders</em> (5th ed., text rev.).",
+        "Cipriani, A., Furukawa, T. A., Salanti, G., et al. (2018). Comparative efficacy and acceptability of 21 antidepressant drugs for the acute treatment of adults with major depressive disorder: A systematic review and network meta-analysis. <em>The Lancet, 391</em>(10128), 1357–1366.",
+        "Cuijpers, P., Noma, H., Karyotaki, E., Vinkers, C. H., Cipriani, A., & Furukawa, T. A. (2020). A network meta-analysis of the effects of psychotherapies, pharmacotherapies and their combination in the treatment of adult depression. <em>World Psychiatry, 19</em>(1), 92–107.",
+        "Duman, R. S., & Aghajanian, G. K. (2012). Synaptic dysfunction in depression: Potential therapeutic targets. <em>Science, 338</em>(6103), 68–72.",
+        "Kendler, K. S., Thornton, L. M., & Gardner, C. O. (2000). Stressful life events and previous episodes in the etiology of major depression in women: An evaluation of the “kindling” hypothesis. <em>American Journal of Psychiatry, 157</em>(8), 1243–1251.",
+        "Moncrieff, J., Cooper, R. E., Stockmann, T., Amendola, S., Hengartner, M. P., & Horowitz, M. A. (2023). The serotonin theory of depression: A systematic umbrella review of the evidence. <em>Molecular Psychiatry, 28</em>, 3243–3256.",
+        "National Institute of Mental Health. (2023). <em>Major depression</em> [Statistics]. nimh.nih.gov.",
+        "Noetel, M., Sanders, T., Gallardo-Gómez, D., et al. (2024). Effect of exercise for depression: Systematic review and network meta-analysis of randomised controlled trials. <em>BMJ, 384</em>, e075847.",
+        "Pizzagalli, D. A. (2014). Depression, stress, and anhedonia: Toward a synthesis and integrated model. <em>Annual Review of Clinical Psychology, 10</em>, 393–423.",
+        "Sullivan, P. F., Neale, M. C., & Kendler, K. S. (2000). Genetic epidemiology of major depression: Review and meta-analysis. <em>American Journal of Psychiatry, 157</em>(10), 1552–1562."
+      ]
+    },
+
+    /* ---------------------------------------------------------- C2 */
+    {
+      id: "understanding-gad",
+      kind: "condition",
+      icon: "anxiety",
+      short: "Generalized anxiety",
+      hint: "Worry that's hard to switch off",
+      tools: ["worry-time", "ride-the-wave", "drop-the-rope"],
+      category: "conditions",
+      status: "published",
+      lastReviewed: "2026-12-01",
+      title: "Understanding Generalized Anxiety (GAD)",
+      description: "Why worry can become hard to switch off, how GAD is recognized and treated, and what's happening in the brain and body.",
+      framework: "Draws on cognitive behavioral models of worry, DSM-5-TR, and current treatment research",
+      tags: ["anxiety", "generalized anxiety disorder", "GAD", "worry", "uncertainty", "CBT", "SSRI", "tension", "neuroscience", "diagnosis", "medication"],
+      what: "Generalized anxiety disorder (GAD) is worry that's hard to turn off. It jumps from topic to topic (work, health, family, money) and shows up most days for months, often with a tense, tired, keyed-up body. Everyone worries. In GAD, worry takes up more room than the situation calls for, and it's hard to set down.",
+      glance: [
+        { label: "How common", value: "About 6 in 100 U.S. adults have GAD at some point in their lives." },
+        { label: "When it starts", value: "Often gradually, in teens through mid-adulthood. Many people say they've “always been a worrier.”" },
+        { label: "Treatable?", value: "Yes. CBT and several medications have strong research support." }
+      ],
+      develop: {
+        intro: "GAD tends to grow when a sensitive alarm system meets ongoing stress, and then gets held in place by habits that feel protective.",
+        cols: [
+          { tone: "slate", title: "What you bring", items: ["A sensitive, cautious temperament", "Family history of anxiety or depression", "Growing up with unpredictability"] },
+          { tone: "warm", title: "What life brings", items: ["Ongoing stress", "Big changes or responsibilities", "Health, money, or family worries"] },
+          { tone: "sage", title: "What keeps it going", items: ["Believing worry keeps you safe", "Needing certainty first", "Reassurance and over-planning"] }
+        ],
+        outcome: "Worry becomes a habit the mind reaches for, even when it no longer helps.",
+        caption: "A simplified map of how GAD develops and is maintained, based on cognitive behavioral models.",
+        points: [
+          { title: "A sensitive alarm", text: "Some people are born more cautious and reactive. Genes play a moderate part (roughly a third of the risk), and they overlap with those for depression." },
+          { title: "Worry as a strategy", text: "Worry can feel like preparing or protecting. Research suggests it also keeps people braced so bad news won't hit as hard, and the belief that worry prevents bad outcomes keeps it going." },
+          { title: "Trouble with not knowing", text: "Many people with GAD find uncertainty itself very hard to bear. The mind tries to solve every “what if” in advance, which is impossible, so the worry continues." }
+        ]
+      },
+      recognize: {
+        groups: [
+          { icon: "feel", title: "Feelings", items: ["Restless, keyed up, or on edge", "Irritable", "A sense something bad might happen"] },
+          { icon: "think", title: "Thoughts", items: ["Worry that's hard to stop", "“What if” chains about many things", "Mind going blank, hard to focus"] },
+          { icon: "body", title: "Body", items: ["Tight muscles, aches, headaches", "Tiring easily", "Trouble falling or staying asleep"] },
+          { icon: "act", title: "Actions", items: ["Over-planning, checking, seeking reassurance", "Putting off tasks or decisions", "Avoiding uncertainty"] }
+        ],
+        steps: [
+          { title: "A conversation", text: "A clinician asks what you worry about, how much of the day it takes, and how it affects work, sleep, and relationships." },
+          { title: "The six-month marker", text: "They look for worry more days than not for at least six months that's hard to control, plus body signs like tension, fatigue, or poor sleep." },
+          { title: "Short questionnaires", text: "Tools like the GAD-7 help measure and track symptoms. They support the conversation; they don't diagnose on their own." },
+          { title: "Checking the body", text: "Thyroid problems, heart rhythm issues, caffeine, and some medications can mimic anxiety. Depression and panic often travel with GAD, so a clinician checks for those too." }
+        ],
+        note: { label: "Normal or a concern?", text: "Worry is a normal part of life. It's worth reaching out when worry feels out of your control, shows up most days, and wears down your sleep, body, or relationships." }
+      },
+      treat: {
+        intro: "GAD responds well to treatment. On average, CBT and medication work about equally well, so the choice can rest on what you prefer, what's available, and what's helped before. Some people use both.",
+        therapy: [
+          { title: "Cognitive behavioral therapy (CBT)", text: "Learn how worry works, test worried predictions, and practice facing uncertainty in small steps instead of trying to settle it." },
+          { title: "Scheduled worry time", text: "Postpone worries to a short daily window. It teaches the mind that worry can wait." },
+          { title: "Applied relaxation", text: "Train your body to release tension quickly, then use it in everyday moments." },
+          { title: "ACT and mindfulness-based therapy", text: "Make room for anxious thoughts without following every one, and move toward what matters." }
+        ],
+        meds: [
+          { title: "First-line options", text: "SSRIs (such as escitalopram or sertraline) and SNRIs (such as venlafaxine or duloxetine) are the most common. Buspirone is another option." },
+          { title: "Give it a few weeks", text: "Benefits usually build over 2 to 6 weeks. Some people feel a bit jittery at first, so prescribers often start low and go slow." },
+          { title: "About benzodiazepines", text: "Medicines like lorazepam or alprazolam calm anxiety fast but can lead to dependence, so they're generally not recommended for long-term GAD treatment." },
+          { title: "Stop with a plan", text: "Don't stop suddenly. Taper with your prescriber once you've been well for a while." }
+        ],
+        daily: [
+          { title: "Cut back on caffeine", text: "It can mimic and amplify anxiety, especially in the afternoon." },
+          { title: "Move your body", text: "Regular aerobic exercise lowers anxiety and burns off stress chemistry." },
+          { title: "Lengthen your exhale", text: "Slow breathing with a longer out-breath signals safety to the body." },
+          { title: "Drop one safety habit", text: "Try one less reassurance check or a little less over-preparing, and see what you learn." }
+        ],
+        medNote: "Decisions about medication are made together with a prescriber who knows your health history. This guide is for understanding your options, not choosing a medicine."
+      },
+      brain: {
+        intro: "In GAD, the brain's threat system is tuned toward “just in case,” and the systems that would usually turn it down get less of a say.",
+        regions: ["amygdala", "pfc", "insula", "acc"],
+        caption: "A simplified side view. Numbers mark areas linked to anxiety in research. These are average findings, not something a scan can diagnose.",
+        points: [
+          { region: "amygdala", title: "An alarm set to sensitive", text: "The amygdala detects possible threats. In GAD it can react strongly to uncertain or mildly negative situations." },
+          { region: "pfc", title: "A weaker “all clear”", text: "The prefrontal cortex helps judge whether a threat is real and calm the alarm. Research shows its communication with the amygdala works differently in GAD." },
+          { region: "insula", title: "Body signals feel urgent", text: "The insula reads signals from inside the body, like heartbeat and tension. When it's on high alert, normal sensations can feel like signs of danger." },
+          { region: "acc", title: "Uncertainty feels like a problem to solve", text: "The anterior cingulate flags conflict and uncertainty. In anxiety it's more active when outcomes are unknown, nudging the mind to keep scanning." },
+          { region: null, title: "Worry is mostly words", text: "Worry runs on verbal thinking. It can briefly mute body arousal, which feels like relief, but it keeps the loop going and blocks new learning." },
+          { region: null, title: "The circuit can retrain", text: "Studies suggest that successful treatment is linked with calmer threat responses and stronger regulation. Practice changes the brain." }
+        ]
+      },
+      myths: [
+        { myth: "Worrying helps me prepare.", fact: "Planning has an end point and leads to action. Worry loops. In one study, about 9 in 10 worries of people with GAD didn't come true." },
+        { myth: "It's just my personality.", fact: "A careful temperament is real, but GAD is a recognized, treatable condition. You can keep your conscientiousness and lose much of the suffering." },
+        { myth: "I need to get rid of anxiety to live well.", fact: "The aim is a different relationship with anxiety, so it no longer runs the show." }
+      ],
+      reflection: "What does worry promise to do for you, and does it keep that promise?",
+      takeaway: "Worry is trying to protect you. You can thank it, and still learn to live with not knowing.",
+      references: [
+        "American Psychiatric Association. (2022). <em>Diagnostic and statistical manual of mental disorders</em> (5th ed., text rev.).",
+        "Borkovec, T. D., Alcaine, O. M., & Behar, E. (2004). Avoidance theory of worry and generalized anxiety disorder. In R. G. Heimberg, C. L. Turk, & D. S. Mennin (Eds.), <em>Generalized anxiety disorder: Advances in research and practice</em> (pp. 77–108). Guilford Press.",
+        "Carl, E., Witcraft, S. M., Kauffman, B. Y., et al. (2020). Psychological and pharmacological treatments for generalized anxiety disorder (GAD): A meta-analysis of randomized controlled trials. <em>Cognitive Behaviour Therapy, 49</em>(1), 1–21.",
+        "Dugas, M. J., Gagnon, F., Ladouceur, R., & Freeston, M. H. (1998). Generalized anxiety disorder: A preliminary test of a conceptual model. <em>Behaviour Research and Therapy, 36</em>(2), 215–226.",
+        "Etkin, A., Prater, K. E., Schatzberg, A. F., Menon, V., & Greicius, M. D. (2009). Disrupted amygdalar subregion functional connectivity and evidence of a compensatory network in generalized anxiety disorder. <em>Archives of General Psychiatry, 66</em>(12), 1361–1372.",
+        "Grupe, D. W., & Nitschke, J. B. (2013). Uncertainty and anticipation in anxiety: An integrated neurobiological and psychological perspective. <em>Nature Reviews Neuroscience, 14</em>(7), 488–501.",
+        "Hettema, J. M., Neale, M. C., & Kendler, K. S. (2001). A review and meta-analysis of the genetic epidemiology of anxiety disorders. <em>American Journal of Psychiatry, 158</em>(10), 1568–1578.",
+        "Kessler, R. C., Berglund, P., Demler, O., Jin, R., Merikangas, K. R., & Walters, E. E. (2005). Lifetime prevalence and age-of-onset distributions of DSM-IV disorders in the National Comorbidity Survey Replication. <em>Archives of General Psychiatry, 62</em>(6), 593–602.",
+        "LaFreniere, L. S., & Newman, M. G. (2020). Exposing worry's deceit: Percentage of untrue worries in generalized anxiety disorder treatment. <em>Behavior Therapy, 51</em>(3), 413–423.",
+        "Newman, M. G., & Llera, S. J. (2011). A novel theory of experiential avoidance in generalized anxiety disorder: A review and synthesis of research supporting a contrast avoidance model of worry. <em>Clinical Psychology Review, 31</em>(3), 371–382."
+      ]
+    },
+
+    /* ---------------------------------------------------------- C3 */
+    {
+      id: "understanding-bipolar",
+      kind: "condition",
+      icon: "bipolar",
+      short: "Bipolar disorder",
+      hint: "Shifts between highs and lows",
+      tools: ["staying-well-plan", "small-steps"],
+      category: "conditions",
+      status: "published",
+      lastReviewed: "2026-12-01",
+      title: "Understanding Bipolar Disorder",
+      description: "What mood episodes are, why rhythm and sleep matter so much, how bipolar disorder is recognized and treated, and what the brain science shows.",
+      framework: "Draws on DSM-5-TR, circadian and social rhythm research, and current treatment guidelines",
+      tags: ["bipolar", "bipolar disorder", "mania", "hypomania", "mood episodes", "lithium", "mood stabilizer", "sleep", "circadian", "IPSRT", "neuroscience", "diagnosis", "medication"],
+      crisis: true,
+      what: "Bipolar disorder is a long-term condition in which mood and energy shift in distinct episodes: periods of unusually high or irritable energy (mania, or the milder hypomania) and, for most people, periods of depression. Between episodes, many people feel like themselves for long stretches. With steady care, many people with bipolar disorder live full, stable lives.",
+      glance: [
+        { label: "How common", value: "About 4 in 100 U.S. adults experience bipolar disorder at some point." },
+        { label: "When it starts", value: "Usually in the late teens to mid-20s." },
+        { label: "Treatable?", value: "Yes. Steady treatment helps prevent episodes and makes them milder." }
+      ],
+      develop: {
+        intro: "Bipolar disorder is strongly shaped by genes. Life events and daily rhythms then influence when episodes happen.",
+        cols: [
+          { tone: "slate", title: "What you bring", items: ["Family history", "A body clock that's easily thrown off", "A sensitive reward system"] },
+          { tone: "warm", title: "What can tip the balance", items: ["Lost sleep, jet lag, night shifts", "Big stress, or big exciting goals", "Alcohol or drugs", "An antidepressant on its own"] },
+          { tone: "sage", title: "What protects", items: ["Steady sleep and routine", "Medication taken as planned", "An early warning plan"] }
+        ],
+        outcome: "Mood can move into an episode when triggers outweigh protection.",
+        caption: "A simplified map of risks and protections in bipolar disorder. Episodes can also happen with no clear trigger.",
+        points: [
+          { title: "Genes play a big part", text: "Twin studies suggest genes explain much of the risk, more than for most mental health conditions. Many genes each add a little. A family history raises the odds but doesn't decide anything." },
+          { title: "Rhythm is central", text: "Losing sleep or changing daily routines can trigger episodes, especially mania. That's why sleep and routine are part of treatment, not extras." },
+          { title: "Why it's often missed", text: "Many people first seek help while depressed, so bipolar disorder can look like depression alone. On average it takes about six years to reach an accurate diagnosis." }
+        ]
+      },
+      recognize: {
+        groups: [
+          { icon: "up", title: "Highs: mood and energy", items: ["Unusually up, wired, or irritable", "Much less need for sleep, without feeling tired", "A big surge in energy or activity"] },
+          { icon: "think", title: "Highs: thinking and actions", items: ["Racing thoughts, talking fast", "Big plans, feeling unusually important", "Risky spending, driving, or decisions"] },
+          { icon: "down", title: "Lows", items: ["Low or empty mood, little interest", "Exhaustion, sleeping a lot", "Hopelessness, or thoughts of death"] },
+          { icon: "mixed", title: "Mixed or in between", items: ["Highs and lows at once: agitated and despairing", "Long stretches of feeling well between episodes"] }
+        ],
+        steps: [
+          { title: "A full life history", text: "A clinician asks about past highs and lows, sleep, and family history. Someone who knows you well can help, since highs are hard to see from the inside." },
+          { title: "Episode markers", text: "Mania lasts at least a week (or any length if hospital care is needed). Hypomania lasts at least four days and is noticeable to others. Bipolar I involves mania; bipolar II involves hypomania and depression." },
+          { title: "Charts and questionnaires", text: "Tracking mood and sleep over weeks, and screeners like the Mood Disorder Questionnaire, help show the pattern." },
+          { title: "Checking the body", text: "Thyroid problems, substances, some medications (like steroids), and neurological conditions can cause mood changes, so these are ruled out." }
+        ],
+        note: { label: "Normal or a concern?", text: "Everyone has good and bad days. Bipolar episodes are different: a clear change from your usual self, lasting days to weeks, often with much less need for sleep, that other people notice." }
+      },
+      treat: {
+        intro: "Medication is usually the foundation, with therapy and daily rhythm work built around it. Treatment continues while you feel well, because preventing the next episode is the goal.",
+        meds: [
+          { title: "Mood stabilizers", text: "Lithium is one of the best-studied and is linked with lower suicide risk. Others include valproate and lamotrigine, which is often used to prevent depressive episodes." },
+          { title: "Some newer antipsychotics", text: "Several treat mania, bipolar depression, or both, and some help prevent episodes." },
+          { title: "Antidepressants, with care", text: "On their own they can trigger mania or faster cycling in some people, so they're usually used only alongside a mood stabilizer, if at all." },
+          { title: "Checks along the way", text: "Some medicines need regular blood tests (such as lithium levels, kidney, and thyroid). Some, like valproate, carry pregnancy risks, so tell your prescriber if pregnancy is possible." }
+        ],
+        therapy: [
+          { title: "Psychoeducation", text: "Learn your pattern, triggers, and early warning signs. Group programs lower the chance of relapse." },
+          { title: "Interpersonal and social rhythm therapy (IPSRT)", text: "Keep sleep, meals, and daily activity steady, and work through relationship stress." },
+          { title: "Family-focused therapy", text: "Loved ones learn the condition, communicate with less strain, and help spot early signs." },
+          { title: "Cognitive behavioral therapy (CBT)", text: "Helps with depressive thinking and with sticking to the plan that keeps you well." }
+        ],
+        daily: [
+          { title: "Guard your sleep", text: "Keep bed and wake times steady. A short night can be both an early warning sign and a trigger." },
+          { title: "Keep a rhythm", text: "Regular meals, light, and activity steady the body clock." },
+          { title: "Track mood and sleep", text: "Small daily notes help you and your supporters spot changes early." },
+          { title: "Limit alcohol, avoid drugs", text: "Both can trigger episodes and get in the way of medication." }
+        ],
+        medNote: "Decisions about medication are made together with a prescriber who knows your health history. Please don't change or stop a bipolar medication without talking with them first."
+      },
+      brain: {
+        intro: "Research points to differences in the body clock, emotion circuits, and the reward system. Together they help explain why rhythm and steady care matter so much.",
+        regions: ["hypothal", "amygdala", "pfc", "striatum"],
+        caption: "A simplified side view. Numbers mark areas linked to bipolar disorder in research. These are average findings, not something a scan can diagnose.",
+        points: [
+          { region: "hypothal", title: "A body clock that's easily thrown off", text: "A small master clock in the hypothalamus keeps daily rhythms. In bipolar disorder this system seems more sensitive, so lost sleep or a big schedule change can tip mood." },
+          { region: "amygdala", title: "Emotion circuits with more swing", text: "The amygdala tends to react more strongly to emotional cues, during episodes and sometimes between them." },
+          { region: "pfc", title: "Less steady brakes", text: "The prefrontal cortex helps regulate emotion and impulses. Its control over emotional areas is less steady, especially during episodes." },
+          { region: "striatum", title: "A reward system that revs up", text: "The reward system may be extra-responsive to goals and success, which may help explain why big wins or ambitious projects can sometimes tip into mania." },
+          { region: null, title: "Why steady treatment protects the brain", text: "Some research suggests untreated episodes can make later ones come more easily. Preventing episodes protects long-term health, thinking, and quality of life." }
+        ]
+      },
+      myths: [
+        { myth: "Bipolar means quick mood swings during the day.", fact: "Episodes usually last days to weeks and are a clear change from your usual self. Everyday moodiness is something different." },
+        { myth: "Mania is just being really happy.", fact: "It can feel good at first, but it often brings irritability, little sleep, risky choices, and consequences that last." },
+        { myth: "If I feel well, I can stop my medication.", fact: "Feeling well often means treatment is working. Stopping suddenly, especially lithium, raises relapse risk. Make changes together with your prescriber." }
+      ],
+      reflection: "What are your earliest signs that things are shifting, and who could you ask to help you notice them?",
+      takeaway: "Bipolar disorder is a long-term condition with real, effective care. Rhythm, early warning signs, and steady treatment are your strongest allies.",
+      references: [
+        "American Psychiatric Association. (2022). <em>Diagnostic and statistical manual of mental disorders</em> (5th ed., text rev.).",
+        "Cipriani, A., Hawton, K., Stockton, S., & Geddes, J. R. (2013). Lithium in the prevention of suicide in mood disorders: Updated systematic review and meta-analysis. <em>BMJ, 346</em>, f3646.",
+        "Colom, F., Vieta, E., Sánchez-Moreno, J., et al. (2009). Group psychoeducation for stabilised bipolar disorders: 5-year outcome of a randomised clinical trial. <em>British Journal of Psychiatry, 194</em>(3), 260–265.",
+        "Dagani, J., Signorini, G., Nielssen, O., et al. (2017). Meta-analysis of the interval between the onset and management of bipolar disorder. <em>Canadian Journal of Psychiatry, 62</em>(4), 247–258.",
+        "Frank, E., Kupfer, D. J., Thase, M. E., et al. (2005). Two-year outcomes for interpersonal and social rhythm therapy in individuals with bipolar I disorder. <em>Archives of General Psychiatry, 62</em>(9), 996–1004.",
+        "Geddes, J. R., & Miklowitz, D. J. (2013). Treatment of bipolar disorder. <em>The Lancet, 381</em>(9878), 1672–1682.",
+        "Johnson, S. L. (2005). Mania and dysregulation in goal pursuit: A review. <em>Clinical Psychology Review, 25</em>(2), 241–262.",
+        "McGuffin, P., Rijsdijk, F., Andrew, M., Sham, P., Katz, R., & Cardno, A. (2003). The heritability of bipolar affective disorder and the genetic relationship to unipolar depression. <em>Archives of General Psychiatry, 60</em>(5), 497–502.",
+        "Merikangas, K. R., Akiskal, H. S., Angst, J., et al. (2007). Lifetime and 12-month prevalence of bipolar spectrum disorder in the National Comorbidity Survey Replication. <em>Archives of General Psychiatry, 64</em>(5), 543–552.",
+        "Phillips, M. L., & Swartz, H. A. (2014). A critical appraisal of neuroimaging studies of bipolar disorder: Toward a new conceptualization of underlying neural circuitry and a road map for future research. <em>American Journal of Psychiatry, 171</em>(8), 829–843."
+      ]
+    },
+
+    /* ---------------------------------------------------------- C4 */
+    {
+      id: "understanding-adhd",
+      kind: "condition",
+      icon: "adhd",
+      short: "ADHD",
+      hint: "Attention, activity, and impulses",
+      tools: ["small-steps", "self-compassion-break"],
+      category: "conditions",
+      status: "published",
+      lastReviewed: "2026-12-01",
+      title: "Understanding ADHD",
+      description: "What ADHD is (and isn't), how it's recognized in children and adults, how medication and skills help, and what the brain science shows.",
+      framework: "Draws on the World Federation of ADHD International Consensus Statement, DSM-5-TR, and current treatment research",
+      tags: ["ADHD", "ADD", "attention", "focus", "hyperactivity", "impulsivity", "executive function", "adult ADHD", "stimulants", "neurodevelopmental", "neuroscience", "diagnosis", "medication"],
+      what: "Attention-deficit/hyperactivity disorder (ADHD) is a difference in how the brain develops and manages attention, activity, and impulses. It isn't a lack of effort or intelligence. People with ADHD can often focus intensely on what grabs them, but find it harder to direct attention on demand, start and finish tasks, and pause before acting. It begins in childhood and often continues into adulthood.",
+      glance: [
+        { label: "How common", value: "About 5 to 6 in 100 children and 2 to 3 in 100 adults worldwide." },
+        { label: "When it starts", value: "Signs appear in childhood, though many people, especially girls and women, are recognized only as adults." },
+        { label: "Treatable?", value: "Yes. Medication, skills, and support make a real difference." }
+      ],
+      develop: {
+        intro: "ADHD is mostly shaped by genes and early brain development. What happens later shapes how much it gets in the way.",
+        cols: [
+          { tone: "slate", title: "What you're born with", items: ["Genes (ADHD runs in families)", "How the brain develops early on"] },
+          { tone: "warm", title: "Early-life factors", items: ["Very early birth or low birth weight", "Exposure to alcohol, tobacco, or lead early in life"] },
+          { tone: "sage", title: "What shapes how it goes", items: ["Understanding at home and school", "Structure and support", "Treatment and accommodations"] }
+        ],
+        outcome: "ADHD is present from early on. Support shapes how much it gets in the way.",
+        caption: "A simplified map. Most ADHD comes from many genetic and early-life factors adding up, not one cause.",
+        points: [
+          { title: "Mostly genetic", text: "ADHD runs strongly in families. Twin studies suggest genes explain about three-quarters of the differences between people in ADHD traits." },
+          { title: "Not caused by parenting or sugar", text: "Stressful environments and screens can make focus harder for anyone, but they don't create ADHD. Supportive parenting does help children with ADHD thrive." },
+          { title: "It changes shape over time", text: "Running and climbing in childhood often becomes inner restlessness in adults. More demands in adult life (jobs, bills, parenting) can make ADHD more visible, not less." }
+        ]
+      },
+      recognize: {
+        groups: [
+          { icon: "think", title: "Attention", items: ["Drifting off during dull tasks", "Losing things, missing appointments", "Careless mistakes, trouble following through"] },
+          { icon: "body", title: "Activity", items: ["Fidgeting, hard to sit still", "Feeling driven by a motor (often inner restlessness in adults)", "Talking a lot"] },
+          { icon: "act", title: "Impulses and feelings", items: ["Interrupting or blurting out", "Hard to wait your turn", "Strong feelings that rise fast"] },
+          { icon: "clock", title: "Time and organization", items: ["Starting late, then rushing", "Underestimating how long things take", "Hyperfocus on interesting things, losing track of time"] }
+        ],
+        steps: [
+          { title: "A life history", text: "A clinician asks about now and about childhood. Several signs should have been present before age 12. School reports or a family member's view help." },
+          { title: "More than one setting", text: "Signs show up in two or more places (home, school, work) for at least six months and get in the way." },
+          { title: "Rating scales", text: "Tools like the Adult ADHD Self-Report Scale, or parent and teacher scales for children, support the conversation. They don't diagnose on their own." },
+          { title: "Ruling out look-alikes", text: "Sleep problems, anxiety, depression, thyroid issues, hearing or learning differences, and substance use can look like ADHD or travel with it." }
+        ],
+        note: { label: "Normal or a concern?", text: "Everyone gets distracted, especially when tired or stressed. ADHD is a lifelong pattern, starting in childhood, that shows up across settings and makes daily life harder." }
+      },
+      treat: {
+        intro: "Treatment aims to make daily life work better. For school-age children and adults, medication is often the most effective single option, and skills, support, and accommodations add a lot. For young children, parent training usually comes first.",
+        meds: [
+          { title: "Stimulants", text: "Methylphenidate and amphetamine-based medicines are the best-studied ADHD treatments. They work within about an hour, and many people notice clearer focus and fewer impulsive moments." },
+          { title: "Non-stimulants", text: "Atomoxetine, viloxazine, guanfacine, and clonidine are options when stimulants aren't a good fit. They take a few weeks to work." },
+          { title: "Finding the fit", text: "Doses are adjusted step by step. Lower appetite and trouble sleeping are common side effects. Prescribers check blood pressure and heart rate." },
+          { title: "About safety", text: "Taken as prescribed and monitored, these medicines are safe for most people. Treated ADHD is linked with fewer accidents and injuries." }
+        ],
+        therapy: [
+          { title: "CBT for ADHD", text: "Practical skills for planning, time, procrastination, and the self-talk that years of struggle can leave behind." },
+          { title: "Coaching and skills groups", text: "Build systems that work with your brain: external reminders, routines, and accountability." },
+          { title: "Parent training", text: "For children, helps parents use clear routines, praise, and calm limits that make home life smoother." },
+          { title: "Support for the feelings", text: "Years of being misunderstood can bring shame, anxiety, or low self-worth. Therapy helps with these too." }
+        ],
+        daily: [
+          { title: "Make it visible", text: "Calendars, timers, and lists where you can see them do the remembering for you." },
+          { title: "Shrink the first step", text: "Start with two minutes, or work alongside someone (body doubling)." },
+          { title: "Move and sleep", text: "Exercise sharpens focus for a while after, and sleep makes everything easier." },
+          { title: "Ask for accommodations", text: "Schools and workplaces can adjust deadlines, settings, and instructions." }
+        ],
+        medNote: "Decisions about medication are made together with a prescriber who knows your health history. This guide is for understanding your options, not choosing a medicine."
+      },
+      brain: {
+        intro: "ADHD reflects small, average differences in how brain networks for attention, planning, and reward develop and communicate.",
+        regions: ["pfc", "striatum", "dmn"],
+        caption: "A simplified side view. Numbers mark areas linked to ADHD in research. These are small average differences across groups. No brain scan can diagnose ADHD in one person.",
+        points: [
+          { region: "pfc", title: "The brain's planner develops on its own timeline", text: "On average, parts of the cortex involved in attention and planning reach their peak thickness about three years later in children with ADHD, following the same overall pattern." },
+          { region: "striatum", title: "Dopamine and the reward system", text: "ADHD involves differences in dopamine and norepinephrine signaling, which help the brain weigh rewards and stay on task. Interest, urgency, and novelty boost these signals, which is why exciting tasks can feel easy and dull ones nearly impossible." },
+          { region: "dmn", title: "A wandering mind that barges in", text: "The default mode network is active when the mind wanders. In ADHD it doesn't quiet down as easily during tasks, so daydreams can interrupt focus." },
+          { region: null, title: "Why stimulants calm, not rev up", text: "Stimulant medicines boost dopamine and norepinephrine where they're needed for focus, helping the brain's “manager” do its job." }
+        ]
+      },
+      myths: [
+        { myth: "Everyone's a little ADHD.", fact: "Everyone gets distracted. ADHD is persistent, starts in childhood, and causes real problems across settings." },
+        { myth: "Adults outgrow it.", fact: "Many adults keep having symptoms, though they may look different, like inner restlessness or disorganization." },
+        { myth: "ADHD medication leads to addiction.", fact: "Taken as prescribed and monitored, treatment doesn't raise the risk of later substance problems, and studies link it with lower risk." }
+      ],
+      reflection: "When does your attention work best, and what about those moments could you bring into the harder parts of your day?",
+      takeaway: "ADHD is a brain-based difference, not a character flaw. The right supports can turn “why can't I?” into “here's how I do it.”",
+      references: [
+        "American Psychiatric Association. (2022). <em>Diagnostic and statistical manual of mental disorders</em> (5th ed., text rev.).",
+        "Cortese, S., Adamo, N., Del Giovane, C., et al. (2018). Comparative efficacy and tolerability of medications for attention-deficit hyperactivity disorder in children, adolescents, and adults: A systematic review and network meta-analysis. <em>The Lancet Psychiatry, 5</em>(9), 727–738.",
+        "Faraone, S. V., Banaschewski, T., Coghill, D., et al. (2021). The World Federation of ADHD International Consensus Statement: 208 evidence-based conclusions about the disorder. <em>Neuroscience & Biobehavioral Reviews, 128</em>, 789–818.",
+        "Faraone, S. V., & Larsson, H. (2019). Genetics of attention deficit hyperactivity disorder. <em>Molecular Psychiatry, 24</em>(4), 562–575.",
+        "Safren, S. A., Sprich, S., Mimiaga, M. J., et al. (2010). Cognitive behavioral therapy vs relaxation with educational support for medication-treated adults with ADHD and persistent symptoms: A randomized controlled trial. <em>JAMA, 304</em>(8), 875–880.",
+        "Shaw, P., Eckstrand, K., Sharp, W., et al. (2007). Attention-deficit/hyperactivity disorder is characterized by a delay in cortical maturation. <em>Proceedings of the National Academy of Sciences, 104</em>(49), 19649–19654.",
+        "Sonuga-Barke, E. J. S., & Castellanos, F. X. (2007). Spontaneous attentional fluctuations in impaired states and pathological conditions: A neurobiological hypothesis. <em>Neuroscience & Biobehavioral Reviews, 31</em>(7), 977–986.",
+        "Volkow, N. D., Wang, G.-J., Kollins, S. H., et al. (2009). Evaluating dopamine reward pathway in ADHD: Clinical implications. <em>JAMA, 302</em>(10), 1084–1091.",
+        "Wolraich, M. L., Hagan, J. F., Allan, C., et al. (2019). Clinical practice guideline for the diagnosis, evaluation, and treatment of attention-deficit/hyperactivity disorder in children and adolescents. <em>Pediatrics, 144</em>(4), e20192528."
+      ]
+    },
+
+    /* ---------------------------------------------------------- C5 */
+    {
+      id: "understanding-ptsd",
+      kind: "condition",
+      icon: "ptsd",
+      short: "PTSD and trauma",
+      hint: "When trauma's alarm stays on",
+      tools: ["meet-the-feeling", "self-compassion-break"],
+      category: "conditions",
+      status: "published",
+      lastReviewed: "2026-12-01",
+      title: "Understanding PTSD & Trauma",
+      description: "Why some reactions to trauma linger, how PTSD is recognized, which therapies and medications help, and how the brain learns safety again.",
+      framework: "Draws on DSM-5-TR, ICD-11, the VA/DoD PTSD guideline, and fear-learning research",
+      tags: ["PTSD", "trauma", "post-traumatic stress", "complex PTSD", "flashbacks", "nightmares", "CPT", "prolonged exposure", "EMDR", "neuroscience", "diagnosis", "medication"],
+      crisis: true,
+      what: "Post-traumatic stress disorder (PTSD) can develop after living through or witnessing something terrifying, such as violence, an accident, a disaster, combat, or sexual assault, or after learning it happened to someone close. Most people have strong reactions at first and recover over the following weeks and months. In PTSD, the mind and body stay on alert as if the danger isn't over. It's a survival response that got stuck, not a sign of weakness.",
+      glance: [
+        { label: "How common", value: "About 6 in 100 U.S. adults have PTSD at some point. Most people who face trauma don't develop it." },
+        { label: "When it starts", value: "Usually within the first months after a trauma, though it can appear later." },
+        { label: "Treatable?", value: "Yes, even years later. Trauma-focused therapies help many people a great deal." }
+      ],
+      develop: {
+        intro: "Whether PTSD develops depends on what came before, what happened, and, very importantly, what comes after.",
+        cols: [
+          { tone: "slate", title: "Before", items: ["Earlier trauma or adversity", "Ongoing stress", "Family history of anxiety or depression"] },
+          { tone: "warm", title: "During", items: ["How severe or long it was", "Being harmed by another person", "Intense fear or helplessness"] },
+          { tone: "sage", title: "After", items: ["Support from others", "Safety and stability", "Room to make sense of it"] }
+        ],
+        outcome: "Support after trauma is one of the strongest protections against PTSD.",
+        caption: "Risk and protective factors before, during, and after a traumatic event. Not developing PTSD isn't a measure of strength, and developing it isn't a failure.",
+        points: [
+          { title: "Strong reactions at first are normal", text: "Shock, fear, poor sleep, and replaying what happened are common in the first days and weeks. For most people they ease with time and support." },
+          { title: "What makes it stick", text: "Avoiding every reminder, ongoing danger, little support, and painful conclusions (“it was my fault,” “nowhere is safe”) can keep the alarm from switching off." },
+          { title: "Repeated trauma can look different", text: "Long-lasting or repeated trauma, such as childhood abuse or ongoing violence, can lead to complex PTSD, which adds struggles with emotions, self-worth, and relationships." }
+        ]
+      },
+      recognize: {
+        groups: [
+          { icon: "replay", title: "Reliving", items: ["Unwanted memories or nightmares", "Flashbacks, as if it's happening again", "Strong body reactions to reminders"] },
+          { icon: "act", title: "Avoiding", items: ["Steering clear of places, people, or conversations", "Pushing memories and feelings away"] },
+          { icon: "think", title: "Thoughts and mood", items: ["Blame, guilt, or shame", "Feeling cut off or numb", "Seeing the world as completely dangerous"] },
+          { icon: "body", title: "On alert", items: ["Jumpy, easily startled", "Trouble sleeping or concentrating", "Irritability or anger"] }
+        ],
+        steps: [
+          { title: "A conversation", text: "A trauma-informed clinician asks what you're experiencing now. You don't have to share every detail of what happened to get help." },
+          { title: "The one-month marker", text: "Symptoms in all four areas above lasting more than a month after the event, and causing distress or problems, point toward PTSD." },
+          { title: "Short questionnaires", text: "Tools like the PCL-5 help measure and track symptoms. They support the conversation; they don't diagnose on their own." },
+          { title: "The whole picture", text: "Depression, substance use, sleep problems, head injury, and physical health often travel with PTSD, so they're part of the check-in." }
+        ],
+        note: { label: "Normal or a concern?", text: "Strong reactions in the first weeks after trauma are common and often ease with time and support. If they last more than a month, or are getting worse, it's a good time to reach out." }
+      },
+      treat: {
+        intro: "PTSD is very treatable, even years after the event. Guidelines recommend trauma-focused therapy as the first choice, and medication can help too. You set the pace.",
+        therapy: [
+          { title: "Cognitive processing therapy (CPT)", text: "Look closely at stuck beliefs about the trauma, like blame, safety, and trust, and loosen their grip." },
+          { title: "Prolonged exposure (PE)", text: "Gradually and safely approach memories and avoided places, so they lose their power." },
+          { title: "EMDR", text: "Recall the memory while following guided eye movements, helping it become less vivid and more like the past." },
+          { title: "Trauma-focused CBT", text: "A well-supported approach for children and teens, with caregivers involved." }
+        ],
+        meds: [
+          { title: "SSRIs and SNRIs", text: "Sertraline, paroxetine, and venlafaxine have the most evidence and can ease intrusive memories, low mood, and anxiety." },
+          { title: "For nightmares", text: "Prazosin is sometimes used for trauma-related nightmares, though research results are mixed." },
+          { title: "About benzodiazepines", text: "Generally not recommended for PTSD. They don't treat it and may get in the way of recovery." },
+          { title: "Medication and therapy together", text: "For some people, medication takes enough of the edge off to make therapy easier to engage in." }
+        ],
+        daily: [
+          { title: "Ground in the present", text: "Name five things you see, feel your feet on the floor, and remind yourself of today's date." },
+          { title: "Rebuild routine", text: "Predictable days help the nervous system learn that now is different from then." },
+          { title: "Let people in", text: "Being with supportive people helps, even if you never talk about the trauma." },
+          { title: "Go gently with alcohol", text: "It can numb for a night but worsens sleep and symptoms over time." }
+        ],
+        medNote: "Decisions about medication are made together with a prescriber who knows your health history. This guide is for understanding your options, not choosing a medicine."
+      },
+      brain: {
+        intro: "After trauma, the brain's job is to keep you safe. In PTSD, the systems that tell the difference between “then” and “now” have a harder time doing their work.",
+        regions: ["amygdala", "hippo", "pfc"],
+        caption: "A simplified side view. Numbers mark areas linked to PTSD in research. These are average findings, not something a scan can diagnose.",
+        points: [
+          { region: "amygdala", title: "An alarm that stays sensitive", text: "The amygdala reacts quickly and strongly to anything that resembles the trauma: a sound, a smell, a tone of voice." },
+          { region: "hippo", title: "A memory without a timestamp", text: "The hippocampus helps file memories with a time and place. When trauma memories aren't fully filed, reminders can feel like it's happening now." },
+          { region: "pfc", title: "Brakes that need strengthening", text: "The front of the brain helps signal “that was then, I'm safe now.” In PTSD it's less active, so the alarm is harder to calm." },
+          { region: null, title: "Fear can be unlearned", text: "Trauma-focused therapies build new safety memories that compete with old fear. This is called extinction learning, and it's a core reason these therapies work." }
+        ]
+      },
+      myths: [
+        { myth: "Only soldiers get PTSD.", fact: "Anyone can develop PTSD after a frightening event, including accidents, assault, disasters, medical emergencies, or sudden loss." },
+        { myth: "If it didn't start right away, it's not PTSD.", fact: "Symptoms can appear or worsen months or even years later." },
+        { myth: "Talking about it will only make it worse.", fact: "In trauma-focused therapy, approaching memories gradually and with support is what helps them lose their grip. You stay in control of the pace." }
+      ],
+      reflection: "What helps you feel even a little safer in your body right now, and who helps you feel less alone?",
+      takeaway: "PTSD is the mind trying to keep you safe after the danger has passed. With the right help, memories can belong to your past instead of your present.",
+      references: [
+        "American Psychiatric Association. (2022). <em>Diagnostic and statistical manual of mental disorders</em> (5th ed., text rev.).",
+        "Brewin, C. R., Andrews, B., & Valentine, J. D. (2000). Meta-analysis of risk factors for posttraumatic stress disorder in trauma-exposed adults. <em>Journal of Consulting and Clinical Psychology, 68</em>(5), 748–766.",
+        "Kessler, R. C., Berglund, P., Demler, O., Jin, R., Merikangas, K. R., & Walters, E. E. (2005). Lifetime prevalence and age-of-onset distributions of DSM-IV disorders in the National Comorbidity Survey Replication. <em>Archives of General Psychiatry, 62</em>(6), 593–602.",
+        "Milad, M. R., & Quirk, G. J. (2012). Fear extinction as a model for translational neuroscience: Ten years of progress. <em>Annual Review of Psychology, 63</em>, 129–151.",
+        "Ozer, E. J., Best, S. R., Lipsey, T. L., & Weiss, D. S. (2003). Predictors of posttraumatic stress disorder and symptoms in adults: A meta-analysis. <em>Psychological Bulletin, 129</em>(1), 52–73.",
+        "Shin, L. M., & Liberzon, I. (2010). The neurocircuitry of fear, stress, and anxiety disorders. <em>Neuropsychopharmacology, 35</em>(1), 169–191.",
+        "U.S. Department of Veterans Affairs & Department of Defense. (2023). <em>VA/DoD clinical practice guideline for the management of posttraumatic stress disorder and acute stress disorder</em>.",
+        "World Health Organization. (2019). <em>International classification of diseases</em> (11th rev.). Complex post-traumatic stress disorder (6B41)."
       ]
     }
   ],
