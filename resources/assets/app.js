@@ -296,6 +296,15 @@
     if (meta) meta.setAttribute("content", r.description);
     sheet.dataset.tone = c.tone;
 
+    /* Email to a client: opens the therapist's own email app (mailto). Nothing is sent by the site. */
+    var mail = document.getElementById("email-link");
+    if (mail) {
+      var link = "https://beyondtheroomtherapy.com/resources/resource.html?id=" + encodeURIComponent(r.id);
+      var body = "Hi,\n\nHere's a guide I thought might be helpful to read before our next session:\n\n" +
+        r.title + "\n" + r.description + "\n\n" + link + "\n\n" +
+        "You can read it online, download a PDF, or print it. It's free, and nothing you read is tracked. We can talk about anything that stood out when we meet.\n";
+      mail.href = "mailto:?subject=" + encodeURIComponent("A guide for you: " + r.title) + "&body=" + encodeURIComponent(body);
+    }
     var pdf = document.getElementById("pdf-link");
     pdf.href = "pdf/" + r.id + ".pdf";
     pdf.setAttribute("download", r.id + ".pdf");
