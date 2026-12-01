@@ -127,7 +127,7 @@ window.RESOURCE_LIBRARY = {
       id: "understanding-ocd",
       navIcon: "ocd", short: "OCD", hint: "Obsessions and compulsions",
       tools: ["ride-the-wave"],
-      category: "mind-body",
+      category: "conditions",
       status: "published",
       lastReviewed: "2026-11-02",
       title: "Understanding OCD: Obsessions & Compulsions",
