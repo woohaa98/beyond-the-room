@@ -73,9 +73,30 @@ h2 em, h1 em { font-style: normal; color: inherit; }
 .hero .lede { margin: 0 0 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-note { font-size: .86rem; color: var(--muted); margin: 18px 0 0; }
-.hero-art { background: #F3F5F8; border: 1px solid var(--line); border-radius: 12px; padding: 22px 18px 18px; box-shadow: var(--shadow); }
-.hero-art .cap { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin: 4px 6px 0; }
-.hero-art .cap span:last-child { color: var(--sage-ink); }
+.hero-art { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0 0 14px; box-shadow: var(--shadow); overflow: hidden; }
+.hero-art .ha-svg { display: block; width: 100%; height: auto; }
+.hero-art .cap { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; color: var(--muted); margin: 12px 18px 0; }
+.ha-cap { font: 500 11px "DM Sans", sans-serif; letter-spacing: 2.4px; fill: #657083; }
+.ha-t { font: 600 11.5px "DM Sans", sans-serif; fill: #1C2A3D; }
+.ha-s { font: 400 11px "DM Sans", sans-serif; fill: #657083; }
+.ha-m { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ha-pop .7s cubic-bezier(.2,.8,.3,1.2) forwards; }
+.ha-m.m1 { animation-delay: 1.9s; } .ha-m.m2 { animation-delay: 2.3s; } .ha-m.m3 { animation-delay: 2.7s; }
+@keyframes ha-pop { from { opacity: 0; transform: translateY(6px) scale(.92); } to { opacity: 1; transform: none; } }
+.ha-lampglow { animation: ha-breathe 6s ease-in-out infinite; }
+.ha-sunglow { animation: ha-breathe 7s ease-in-out infinite 1s; }
+@keyframes ha-breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.ha-stars path, .ha-stars circle { animation: ha-twinkle 4s ease-in-out infinite; }
+.ha-stars .tw2 { animation-delay: 1.3s; } .ha-stars .tw3 { animation-delay: 2.6s; }
+@keyframes ha-twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .35; } }
+.ha-spark { offset-path: path("M136 228C150 226 160 214 156 202S140 196 146 206C152 216 168 212 176 206c28-20 56 10 86 8 36-2 58-46 98-46s58 40 100 38c38-2 58-24 92-30"); offset-rotate: 0deg; opacity: 0; animation: ha-travel 7s ease-in-out 3.4s infinite; }
+@keyframes ha-travel { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .draw { animation: none; stroke-dashoffset: 0; }
+  .ha-m { animation: none; opacity: 1; }
+  .ha-lampglow, .ha-sunglow, .ha-stars path, .ha-stars circle { animation: none; }
+  .ha-spark { display: none; }
+}
+.hero-art .cap span:last-child { color: var(--sage-ink); text-align: right; }
 .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s ease forwards; }
 .draw.d2 { animation-delay: 1.5s; animation-duration: 1.8s; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -382,21 +403,91 @@ footer a { color: var(--ink-2); }
       <p class="hero-diff"><a href="partners/#different">Used other tools before? See how this is different →</a></p>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 540 250">
-        <defs><radialGradient id="glow"><stop offset="0" stop-color="#9FD8D0" stop-opacity=".9"/><stop offset="1" stop-color="#9FD8D0" stop-opacity="0"/></radialGradient></defs>
-        <!-- the room -->
-        <rect x="18" y="52" width="150" height="150" rx="20" fill="#fff" stroke="#DFE3E9" stroke-width="1.5"/>
-        <text x="93" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" letter-spacing="2" fill="#657083">THE ROOM</text>
-        <circle cx="72" cy="128" r="16" fill="#E3F2F0" stroke="#0E7C72" stroke-width="1.5"/><circle cx="116" cy="128" r="16" fill="#E9EDF3" stroke="#0F1B2D" stroke-width="1.5"/>
-        <text x="72" y="160" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#657083">therapist</text><text x="116" y="160" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#657083">client</text>
-        <!-- thread: tangled inside, loosening out into the week -->
-        <path class="draw" pathLength="1" d="M116 128 C 130 100, 150 150, 140 120 C 132 96, 168 108, 158 136 C 150 158, 188 148, 196 126" fill="none" stroke="#0F1B2D" stroke-width="2.6" stroke-linecap="round"/>
-        <path class="draw d2" pathLength="1" d="M196 126 C 236 100, 262 152, 302 126 S 372 100, 412 126 S 482 150, 522 122" fill="none" stroke="#0E7C72" stroke-width="2.6" stroke-linecap="round"/>
+      <svg viewBox="0 0 560 330" class="ha-svg">
+        <defs>
+          <linearGradient id="ha-sky" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#F3F5F8"/><stop offset=".42" stop-color="#E4EAF3"/><stop offset=".7" stop-color="#EEF0F1"/><stop offset="1" stop-color="#FBF0E3"/>
+          </linearGradient>
+          <linearGradient id="ha-in" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF9F1"/><stop offset="1" stop-color="#F5EADB"/></linearGradient>
+          <radialGradient id="ha-lamp"><stop offset="0" stop-color="#FFE3B8" stop-opacity=".95"/><stop offset=".55" stop-color="#FFE9C9" stop-opacity=".45"/><stop offset="1" stop-color="#FFF3E2" stop-opacity="0"/></radialGradient>
+          <radialGradient id="ha-sun"><stop offset="0" stop-color="#F6C98C" stop-opacity=".9"/><stop offset="1" stop-color="#F9DDB4" stop-opacity="0"/></radialGradient>
+          <radialGradient id="ha-glow"><stop offset="0" stop-color="#9FD8D0" stop-opacity=".85"/><stop offset="1" stop-color="#9FD8D0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ha-thread" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="552" y2="0"><stop offset="0" stop-color="#0F1B2D"/><stop offset=".35" stop-color="#1F5E62"/><stop offset="1" stop-color="#2FA092"/></linearGradient>
+          <clipPath id="ha-arch"><path d="M30 292V122a70 70 0 01140 0v170z"/></clipPath>
+          <filter id="ha-soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F1B2D" flood-opacity=".14"/></filter>
+        </defs>
+
+        <!-- the week: dusk to morning -->
+        <rect width="560" height="330" fill="url(#ha-sky)"/>
+        <g class="ha-stars" fill="#9FB3CC">
+          <path d="M236 64l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>
+          <path class="tw2" d="M276 44l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/>
+          <path class="tw3" d="M212 102l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>
+          <circle cx="306" cy="88" r="1.4"/><circle cx="250" cy="120" r="1.2"/><circle cx="198" cy="58" r="1.1"/>
+        </g>
+        <path d="M268 86a17 17 0 1 0 14-27 13 13 0 1 1-14 27z" fill="#C9D3DE"/>
+        <circle class="ha-sunglow" cx="508" cy="96" r="58" fill="url(#ha-sun)"/>
+        <circle cx="508" cy="96" r="17" fill="#F4C47F"/>
+
+        <!-- hills -->
+        <path d="M150 262c70-34 140-20 200-32s130-30 210-20v120H150z" fill="#DCEAE7"/>
+        <path d="M120 300c90-30 170-12 250-24s120-24 190-14v68H120z" fill="#CFE3DF"/>
+        <path d="M0 300h180v30H0z" fill="#CFE3DF"/>
+
+        <!-- the room: a warm, lit doorway -->
+        <text x="100" y="38" text-anchor="middle" class="ha-cap">THE ROOM</text>
+        <g clip-path="url(#ha-arch)">
+          <rect x="30" y="40" width="140" height="260" fill="url(#ha-in)"/>
+          <circle class="ha-lampglow" cx="100" cy="112" r="78" fill="url(#ha-lamp)"/>
+          <path d="M100 40v44" stroke="#B9A48A" stroke-width="1.4"/>
+          <path d="M86 98l6-14h16l6 14z" fill="#E7B877"/>
+          <ellipse cx="100" cy="282" rx="58" ry="7" fill="#EADBC8"/>
+          <!-- a small plant -->
+          <path d="M150 276h12l-2 14h-8z" fill="#C79A74"/>
+          <path d="M156 276c-2-10-8-14-12-16 6 0 11 5 12 12 1-9 6-14 12-15-4 4-8 10-12 19z" fill="#7FB8A8"/>
+          <!-- therapist, seated, facing right -->
+          <g>
+            <rect x="40" y="224" width="12" height="54" rx="6" fill="#D8C3A8"/>
+            <rect x="42" y="256" width="44" height="12" rx="6" fill="#D8C3A8"/>
+            <path d="M52 256c-2-22 3-36 14-37 10 1 13 14 11 37z" fill="#0E7C72"/>
+            <circle cx="67" cy="206" r="9" fill="#0E7C72"/>
+            <path d="M58 258h22l2 22" fill="none" stroke="#0B5F57" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- client, seated, facing left -->
+          <g>
+            <rect x="136" y="222" width="12" height="56" rx="6" fill="#C8D2DE"/>
+            <rect x="104" y="256" width="44" height="12" rx="6" fill="#C8D2DE"/>
+            <path d="M136 256c2-22-3-36-14-37-10 1-13 14-11 37z" fill="#0F1B2D"/>
+            <circle cx="121" cy="206" r="9" fill="#0F1B2D"/>
+            <path d="M130 258h-22l-2 22" fill="none" stroke="#0F1B2D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <path d="M30 292V122a70 70 0 01140 0v170" fill="none" stroke="#C9D3DE" stroke-width="2"/>
+
+        <!-- the thread: from the conversation, out into the week -->
+        <path class="ha-halo draw" pathLength="1" d="M136 228C150 226 160 214 156 202S140 196 146 206C152 216 168 212 176 206c28-20 56 10 86 8 36-2 58-46 98-46s58 40 100 38c38-2 58-24 92-30" fill="none" stroke="#2FA092" stroke-width="12" stroke-linecap="round" opacity=".14"/>
+        <path id="ha-path" class="draw" pathLength="1" d="M136 228C150 226 160 214 156 202S140 196 146 206C152 216 168 212 176 206c28-20 56 10 86 8 36-2 58-46 98-46s58 40 100 38c38-2 58-24 92-30" fill="none" stroke="url(#ha-thread)" stroke-width="3" stroke-linecap="round"/>
+        <circle class="ha-spark" r="3.2" fill="#fff" stroke="#2FA092" stroke-width="1.5"/>
+
         <!-- moments in the week -->
-        <g class="fade" style="animation-delay:2.2s" font-family="DM Sans, sans-serif" font-size="11" fill="#3B4656">
-          <circle cx="262" cy="134" r="22" fill="url(#glow)"/><circle cx="262" cy="134" r="7" fill="#fff" stroke="#0E7C72" stroke-width="2"/><text x="262" y="174" text-anchor="middle">Tue, 11pm</text><text x="262" y="188" text-anchor="middle" fill="#657083">rides the wave</text>
-          <circle cx="372" cy="112" r="22" fill="url(#glow)"/><circle cx="372" cy="112" r="7" fill="#fff" stroke="#0E7C72" stroke-width="2"/><text x="372" y="80" text-anchor="middle">Thu, lunch</text><text x="372" y="94" text-anchor="middle" fill="#657083">untangles a thought</text>
-          <circle cx="482" cy="140" r="22" fill="url(#glow)"/><circle cx="482" cy="140" r="7" fill="#fff" stroke="#0E7C72" stroke-width="2"/><text x="482" y="178" text-anchor="middle">Sun</text><text x="482" y="192" text-anchor="middle" fill="#657083">shares a summary</text>
+        <g class="ha-m m1">
+          <circle cx="262" cy="214" r="30" fill="url(#ha-glow)"/>
+          <circle cx="262" cy="214" r="17" fill="#fff" filter="url(#ha-soft)"/>
+          <path d="M266 205a9 9 0 1 0 2 15 7 7 0 1 1-2-15z" fill="#1F3A5F"/>
+          <text x="262" y="252" text-anchor="middle" class="ha-t">Tue, 11pm</text><text x="262" y="266" text-anchor="middle" class="ha-s">rides the wave</text>
+        </g>
+        <g class="ha-m m2">
+          <circle cx="360" cy="168" r="30" fill="url(#ha-glow)"/>
+          <circle cx="360" cy="168" r="17" fill="#fff" filter="url(#ha-soft)"/>
+          <path d="M352 165h14v5a7 7 0 01-14 0z" fill="#0E7C72"/><path d="M366 166h2.5a2.6 2.6 0 010 5.2H366" fill="none" stroke="#0E7C72" stroke-width="1.6"/>
+          <path d="M356 161c0-2 2-2 2-4M361 161c0-2 2-2 2-4" fill="none" stroke="#9FB3CC" stroke-width="1.4" stroke-linecap="round"/>
+          <text x="360" y="128" text-anchor="middle" class="ha-t">Thu, lunch</text><text x="360" y="142" text-anchor="middle" class="ha-s">untangles a thought</text>
+        </g>
+        <g class="ha-m m3">
+          <circle cx="462" cy="206" r="30" fill="url(#ha-glow)"/>
+          <circle cx="462" cy="206" r="17" fill="#fff" filter="url(#ha-soft)"/>
+          <path d="M462 214s-8-5-8-10a4.3 4.3 0 018-2.2 4.3 4.3 0 018 2.2c0 5-8 10-8 10z" fill="#C4714A"/>
+          <text x="462" y="244" text-anchor="middle" class="ha-t">Sun, morning</text><text x="462" y="258" text-anchor="middle" class="ha-s">shares a summary</text>
         </g>
       </svg>
       <div class="cap"><span>One hour in the room</span><span>The rest of the week, supported</span></div>
