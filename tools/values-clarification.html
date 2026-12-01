@@ -358,6 +358,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="hint">Your answer tailors the rest of the exercise: the questions, the fields to explore, and the next steps you'll see.</p>
       <div class="stages" id="stages" role="group" aria-label="Your stage"></div>
 
+      <div id="role-wrap" hidden>
       <p class="sub-q" id="role-q">What do you do now? <span class="opt-tag">(optional, choose any)</span></p>
       <div class="chips" id="roles" role="group" aria-labelledby="role-q"></div>
       <label class="sr-only" for="role-text">Your role in your own words</label>
@@ -367,6 +368,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <p class="write-hint" style="margin:-4px 0 10px">Tap any that fit.</p>
         <div class="chips" id="role-means" role="group" aria-labelledby="role-means-q"></div>
         <p class="role-orient" id="role-orient" aria-live="polite" hidden></p>
+      </div>
       </div>
 
       <p class="sub-q" id="peak-q">Warm-up: when do you feel most alive, proud, or like yourself?</p>
@@ -796,10 +798,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     "Wisdom": ["Pause before a big decision and ask what really matters", "Share what you've learned with someone newer"]
   };
   const craftFor = (n) => CRAFT[n] || [`Find one small way to bring ${n.toLowerCase()} into a task you already do`, `Talk with your manager or a colleague about making more room for ${n.toLowerCase()}`];
-  const roleName = () => (S.roleText || "").trim();
-  const hasRole = () => !!(roleName() || (S.roles || []).length);
-  const inWorkRole = () => !!roleName() || (S.roles || []).some((r) => !["Between jobs", "Retired"].includes(r));
+  /* The role questions are for people already working: early career, feeling stuck, or changing direction. */
+  const ROLE_STAGES = ["early", "stuck", "change"];
+  const roleOn = () => ROLE_STAGES.includes(S.stage);
+  const roleName = () => roleOn() ? (S.roleText || "").trim() : "";
+  const hasRole = () => roleOn() && !!(roleName() || (S.roles || []).length);
+  const inWorkRole = () => roleOn() && (!!roleName() || (S.roles || []).some((r) => !["Between jobs", "Retired"].includes(r)));
   function roleLiving() {
+    if (!roleOn()) return null;
     const r = roleName(), roles = S.roles || [];
     if (r) return `How much does your role as ${r} let you live this?`;
     if (roles.length === 1 && roles[0] === "Student") return "How much does your life as a student let you live this?";
@@ -815,6 +821,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     return top.length > 1 && c[top[0]] === c[top[1]] ? ORIENT.mixed : ORIENT[top[0]];
   }
   function renderRole() {
+    $("role-wrap").hidden = !roleOn();
     $("roles").innerHTML = ROLES.map((r) => `<button type="button" class="chip" data-role="${esc(r)}" aria-pressed="${(S.roles || []).includes(r)}">${esc(r)}</button>`).join("");
     $("role-text").value = S.roleText || "";
     $("role-means-wrap").hidden = !hasRole();
