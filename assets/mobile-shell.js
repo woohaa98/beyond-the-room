@@ -14,6 +14,7 @@
     bar.className = "m-bar";
     bar.innerHTML = '<a href="./" aria-label="All tools">← Tools</a><span class="m-title"></span><button type="button" aria-expanded="false" aria-controls="m-about">About</button>';
     bar.querySelector(".m-title").textContent = title;
+    var C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform()) bar.querySelector("a").setAttribute("href", "/");
 
     var about = document.createElement("div");
     about.className = "m-about"; about.id = "m-about";

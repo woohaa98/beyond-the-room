@@ -1,6 +1,16 @@
 /* Beyond the Room: simpler layout for tools on phones.
    Desktop is unchanged. Everything here applies at 640px wide and below. */
 .m-bar, .m-private, .m-about { display: none; }
+/* Breathing guide switches and confirmations (assets/app-bridge.js) */
+.btr-cues { display: inline-flex; gap: 8px; flex-wrap: wrap; vertical-align: middle; margin: 8px 0 0 8px; }
+.btr-cues button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; background: #fff; color: #0F1B2D; border: 1px solid #DFE3E9; border-radius: 999px; padding: 7px 12px; min-height: 36px; }
+.btr-cues button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.btr-cues button[aria-pressed="true"] { background: #0F1B2D; color: #fff; border-color: #0F1B2D; }
+.btr-toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 99; background: #0F1B2D; color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 15px; box-shadow: 0 8px 24px rgba(15,27,45,.25); transition: opacity .5s; max-width: 90vw; text-align: center; }
+.btr-toast.out { opacity: 0; }
+/* inside the phone app: hide website-only parts */
+html.btr-app [data-install-box], html.btr-app .nav-links a[href*="pilot"], html.btr-app .nav-links a[href*="partners"], html.btr-app .nav-cta, html.btr-app .feedback-line { display: none !important; }
+
 
 @media (max-width: 640px) {
   .wrap { padding-top: 0 !important; }

@@ -1,0 +1,8 @@
+{
+  "_note": "Which tools the app's home screen lists. All tools are bundled either way, so links between tools keep working offline. Set \"show\" to \"all\" to list every tool.",
+  "show": "focus",
+  "focus": {
+    "Calm in the moment": ["ride-the-wave", "meet-the-feeling", "self-compassion-break"],
+    "Between sessions": ["worry-time", "small-steps", "road-not-taken"]
+  }
+}

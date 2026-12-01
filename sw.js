@@ -33,6 +33,7 @@ const CORE = [
   "/assets/install.js",
   "/assets/mobile-shell.css",
   "/assets/mobile-shell.js",
+  "/assets/app-bridge.js",
   "/assets/icons/icon-192.png",
   "/assets/icons/apple-touch-icon.png",
   "/favicon.svg",
