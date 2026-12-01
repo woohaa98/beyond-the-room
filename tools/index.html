@@ -989,6 +989,11 @@
   }
   .rf-topics li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   @media (max-width: 520px) { .rf-topics { grid-template-columns: 1fr; } }
+  .rf-conditions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding-top: 26px; border-top: 1px solid var(--divider); }
+  .rf-cond-label { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--terracotta); }
+  .rf-conditions ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+  .rf-conditions a { display: inline-block; padding: 9px 16px; border-radius: 100px; border: 1px solid var(--divider); background: var(--sand); color: var(--text-dark); text-decoration: none; font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-size: 0.95rem; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+  .rf-conditions a:hover { transform: translateY(-2px); background: #E9EDF3; border-color: var(--terracotta-light); }
 
   /* ---- HERO TOOLS HINT ---- */
   .hero-tools-hint {
@@ -1524,7 +1529,7 @@
     <div class="rf-text">
       <div class="section-label">Therapy Resources</div>
       <h3>A psychoeducation <em>library</em></h3>
-      <p>One-page guides that explain emotions, anxiety, relationships, and growth in plain language grounded in research. Read them online, download a PDF, or bring one to a session.</p>
+      <p>Guides that explain emotions, anxiety, relationships, and growth in plain language grounded in research, plus guides to common conditions: how they develop, how they're recognized and treated, and what brain science shows. Read them online, download a PDF, or bring one to a session.</p>
       <div class="rf-actions">
         <a href="../resources/" class="btn-primary">Explore the Library →</a>
       </div>
@@ -1533,13 +1538,23 @@
     <ul class="rf-topics">
       <li><a href="../resources/resource.html?id=brain-and-emotions"><span>Mind &amp; Body</span>How the Brain Creates &amp; Regulates Emotions</a></li>
       <li><a href="../resources/resource.html?id=anxiety-cycle"><span>Mind &amp; Body</span>Understanding the Anxiety Cycle</a></li>
-      <li><a href="../resources/resource.html?id=understanding-ocd"><span>Mind &amp; Body</span>Understanding OCD: Obsessions &amp; Compulsions</a></li>
       <li><a href="../resources/resource.html?id=four-horsemen" class="tc"><span>Relationships</span>The Four Horsemen &amp; Their Antidotes</a></li>
       <li><a href="../resources/resource.html?id=attachment-styles" class="tc"><span>Relationships</span>Attachment Styles in Relationships</a></li>
       <li><a href="../resources/resource.html?id=values-vs-goals"><span>Identity &amp; Meaning</span>Values vs. Goals</a></li>
       <li><a href="../resources/resource.html?id=turning-toward-emotions"><span>Emotional Awareness</span>Turning Toward Difficult Emotions</a></li>
       <li><a href="../resources/resource.html?id=perfectionism" class="tc"><span>Personal Growth</span>Perfectionism &amp; Fear of Failure</a></li>
     </ul>
+    <div class="rf-conditions">
+      <span class="rf-cond-label">Understanding common conditions</span>
+      <ul>
+        <li><a href="../resources/resource.html?id=understanding-depression">Depression</a></li>
+        <li><a href="../resources/resource.html?id=understanding-gad">Generalized Anxiety</a></li>
+        <li><a href="../resources/resource.html?id=understanding-bipolar">Bipolar Disorder</a></li>
+        <li><a href="../resources/resource.html?id=understanding-adhd">ADHD</a></li>
+        <li><a href="../resources/resource.html?id=understanding-ptsd">PTSD &amp; Trauma</a></li>
+        <li><a href="../resources/resource.html?id=understanding-ocd">OCD</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- FOR THERAPISTS -->
