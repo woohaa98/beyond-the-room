@@ -291,6 +291,19 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   .prompt { break-inside: avoid; }
 }
 .feedback-line a { color: var(--accent); font-weight: 500; }
+
+/* current role */
+.opt-tag { font-weight: 400; color: var(--muted); font-size: 14px; }
+.role-text { width: 100%; box-sizing: border-box; margin-top: 10px; font: inherit; font-size: 15px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 8px; }
+.role-orient { margin: 12px 0 0; padding: 12px 14px; border-left: 2px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 15px; }
+.craft { margin: 6px 0 26px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.craft h3 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.craft-fit { margin: 12px 0 0; font-size: 15px; }
+.craft-list { display: grid; gap: 10px; margin-top: 12px; }
+.craft-item { padding: 12px 14px; border-radius: 8px; background: var(--sand); }
+.craft-item b { display: flex; justify-content: space-between; font-size: 15px; }
+.craft-item b small { color: var(--muted); font-weight: 500; }
+.craft-item ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -344,6 +357,17 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <h2 class="q" id="q-start" tabindex="-1">Where are you <em>right now</em>?</h2>
       <p class="hint">Your answer tailors the rest of the exercise: the questions, the fields to explore, and the next steps you'll see.</p>
       <div class="stages" id="stages" role="group" aria-label="Your stage"></div>
+
+      <p class="sub-q" id="role-q">What do you do now? <span class="opt-tag">(optional, choose any)</span></p>
+      <div class="chips" id="roles" role="group" aria-labelledby="role-q"></div>
+      <label class="sr-only" for="role-text">Your role in your own words</label>
+      <input type="text" id="role-text" class="role-text" maxlength="60" placeholder="In my words, e.g. ICU nurse, teacher, new parent">
+      <div id="role-means-wrap" hidden>
+        <p class="sub-q" id="role-means-q">What does this role mean to you right now?</p>
+        <p class="write-hint" style="margin:-4px 0 10px">Tap any that fit.</p>
+        <div class="chips" id="role-means" role="group" aria-labelledby="role-means-q"></div>
+        <p class="role-orient" id="role-orient" aria-live="polite" hidden></p>
+      </div>
 
       <p class="sub-q" id="peak-q">Warm-up: when do you feel most alive, proud, or like yourself?</p>
       <p class="write-hint" style="margin:-4px 0 10px">Tap any that fit.</p>
@@ -446,6 +470,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="stage-note" id="work-stage" hidden></p>
       <h2 class="q" id="q-work" tabindex="-1">Where your values might <em>fit at work</em></h2>
       <p class="hint" id="work-hint"></p>
+      <div class="craft" id="craft" hidden></div>
       <div class="fields" id="fields"></div>
       <div class="look">
         <h3 id="look-h">What to look for in a workplace</h3>
@@ -479,6 +504,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <article class="summary">
         <p class="details-h">The details</p>
         <p class="sum-stage" id="sum-stage" hidden><span>Where I am:</span> <b></b></p>
+        <p class="sum-stage" id="sum-role" hidden><span>My role:</span> <b></b></p>
         <h3>My core values</h3>
         <ol class="sum-values" id="sum-values"></ol>
         <div class="sum-block" id="sum-peak" hidden><h4>When I feel most like myself</h4><p></p></div>
@@ -716,6 +742,101 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   };
   const SI = () => STAGE_INFO[S.stage] || STAGE_INFO[""];
 
+  /* ---------- Your current role (optional): what you do now, and what it means to you ---------- */
+  const ROLES = ["Student", "Working full-time", "Working part-time", "Between jobs", "Running my own business", "Caregiving or parenting", "Volunteering", "Retired"];
+  /* Each meaning leans toward seeing work as a job (supports the rest of life), a career (a path to grow), or a calling (part of who I am). */
+  const ROLE_MEANS = [
+    ["A paycheck that pays the bills", "job"], ["Security for me or my family", "job"], ["Something I'm good at, but not excited about", "job"],
+    ["A stepping stone to something else", "career"], ["A way to grow and move up", "career"],
+    ["Part of who I am", "calling"], ["Where I get to help people", "calling"],
+    ["Something I'm outgrowing", ""], ["A big source of stress", ""], ["Still figuring that out", ""]
+  ];
+  const ORIENT = {
+    job: "Right now your role sounds mostly like a job: something that supports the rest of your life. That's a valid way to hold work. Your values may live mostly outside it, or in small corners of it.",
+    career: "Right now your role sounds mostly like a career: a path you're building and growing along. Your values can help you choose where that path goes next.",
+    calling: "Right now your role sounds like a calling: part of who you are, not just what you do. That can be deeply meaningful, and it's worth protecting your other values too, so the role doesn't take everything.",
+    mixed: "Your role holds a mix of meanings right now. Most roles do. Notice which meaning feels strongest on a good day, and on a hard one."
+  };
+  /* Small changes inside a current role (job crafting): tasks, people, and how you see the work. */
+  const CRAFT = {
+    "Achievement": ["Set one small, visible goal for this week and mark it done", "Ask for a project with a clear finish line"],
+    "Adventure": ["Volunteer for something new or unfamiliar at work", "Change one routine: a new route, setting, or way of doing a task"],
+    "Authenticity": ["Share one honest opinion in a meeting, kindly", "Bring one part of yourself you usually hide into your work"],
+    "Autonomy": ["Ask to own one decision or project from start to finish", "Propose how you'd do a task, instead of waiting to be told"],
+    "Balance": ["Protect one boundary this week, like a real lunch break or end time", "Say no, or not now, to one request"],
+    "Beauty": ["Make your workspace a little more beautiful", "Put extra care into how one thing looks or feels"],
+    "Belonging": ["Have lunch or coffee with a colleague you'd like to know", "Join or start a group at work around a shared interest"],
+    "Collaboration": ["Invite someone to work on a problem with you", "Offer to pair up on a task you'd usually do alone"],
+    "Compassion": ["Check in on a coworker who seems to be struggling", "Notice the people your work helps, and how"],
+    "Contribution": ["Write down who benefits from your work this week", "Offer a skill to help a project beyond your own"],
+    "Creativity": ["Propose a better way to do one routine task", "Ask for a project where you get to design or invent something"],
+    "Curiosity": ["Learn how another team or role works", "Ask one \"why\" question about how things are done"],
+    "Family": ["Protect one evening this week for family time", "Ask about flexible hours that fit your family's needs"],
+    "Fairness": ["Speak up when something seems unfair, calmly and specifically", "Make sure quieter voices get heard in one meeting"],
+    "Financial security": ["Learn exactly what you'd need to ask for a raise", "Look into one benefit you haven't used yet"],
+    "Growth": ["Ask for one stretch assignment", "Spend 20 minutes a week learning a skill for your next step"],
+    "Health": ["Take a walking meeting or a real break outside", "Set one boundary that protects your sleep"],
+    "Honesty": ["Give one piece of honest, kind feedback", "Name a concern early instead of working around it"],
+    "Humor & play": ["Bring a little lightness to one meeting or task", "Turn one dull task into a game or a challenge"],
+    "Influence": ["Share one idea with a decision-maker", "Volunteer for a committee or working group"],
+    "Leadership": ["Mentor someone newer than you", "Offer to lead one small project or meeting"],
+    "Mastery": ["Pick one skill to get really good at, and practice it on purpose", "Ask an expert to show you how they do something"],
+    "Nature": ["Take breaks or calls outside", "Bring a plant or a window view into your workday"],
+    "Order": ["Organize one messy process or shared space", "Create a simple checklist others can use"],
+    "Purpose": ["Connect your work to the people it helps, and write it down", "Ask to work on the project that matters most to you"],
+    "Recognition": ["Share a recent win with your manager", "Ask for feedback on something you're proud of"],
+    "Relationships": ["Have one real conversation with a colleague this week", "Thank someone specifically for their help"],
+    "Responsibility": ["Take ownership of one thing that's been falling through the cracks", "Follow through visibly on one commitment"],
+    "Security": ["Clarify what's expected of you in your role", "Build one skill that makes you more confident in your future"],
+    "Service": ["Find one way to make someone's day easier at work", "Volunteer through your workplace"],
+    "Spirituality": ["Take two quiet minutes before a demanding task", "Notice where your work connects to something larger"],
+    "Sustainability": ["Suggest one less wasteful way of doing something", "Join or start a green team at work"],
+    "Tradition & heritage": ["Share a tradition or story from your background with your team", "Honor a ritual that marks the start or end of your week"],
+    "Variety": ["Ask to rotate one task or try a different kind of work", "Change up where or how you work one day this week"],
+    "Wisdom": ["Pause before a big decision and ask what really matters", "Share what you've learned with someone newer"]
+  };
+  const craftFor = (n) => CRAFT[n] || [`Find one small way to bring ${n.toLowerCase()} into a task you already do`, `Talk with your manager or a colleague about making more room for ${n.toLowerCase()}`];
+  const roleName = () => (S.roleText || "").trim();
+  const hasRole = () => !!(roleName() || (S.roles || []).length);
+  const inWorkRole = () => !!roleName() || (S.roles || []).some((r) => !["Between jobs", "Retired"].includes(r));
+  function roleLiving() {
+    const r = roleName(), roles = S.roles || [];
+    if (r) return `How much does your role as ${r} let you live this?`;
+    if (roles.length === 1 && roles[0] === "Student") return "How much does your life as a student let you live this?";
+    if (roles.length === 1 && roles[0] === "Caregiving or parenting") return "How much does your caregiving role let you live this?";
+    return null;
+  }
+  const roleWhere = () => roleName() ? `in your role as ${roleName()}` : "in your life right now";
+  function orientText() {
+    const ks = (S.roleMeans || []).map((m) => (ROLE_MEANS.find((x) => x[0] === m) || [])[1]).filter(Boolean);
+    if (!ks.length) return "";
+    const c = {}; ks.forEach((k) => { c[k] = (c[k] || 0) + 1; });
+    const top = Object.keys(c).sort((a, b) => c[b] - c[a]);
+    return top.length > 1 && c[top[0]] === c[top[1]] ? ORIENT.mixed : ORIENT[top[0]];
+  }
+  function renderRole() {
+    $("roles").innerHTML = ROLES.map((r) => `<button type="button" class="chip" data-role="${esc(r)}" aria-pressed="${(S.roles || []).includes(r)}">${esc(r)}</button>`).join("");
+    $("role-text").value = S.roleText || "";
+    $("role-means-wrap").hidden = !hasRole();
+    $("role-means-q").textContent = roleName() ? `What does being ${/^[aeiou]/i.test(roleName()) ? "an" : "a"} ${roleName()} mean to you right now?` : "What does this role mean to you right now?";
+    $("role-means").innerHTML = ROLE_MEANS.map(([m]) => `<button type="button" class="chip" data-rmean="${esc(m)}" aria-pressed="${(S.roleMeans || []).includes(m)}">${esc(m)}</button>`).join("");
+    const o = orientText(); $("role-orient").hidden = !o; $("role-orient").textContent = o;
+  }
+  function renderCraft() {
+    const box = $("craft"); if (!box) return;
+    if (!inWorkRole() || !S.ranked.length) { box.hidden = true; return; }
+    const live = (n) => S.living[n] ?? 5;
+    const top = S.ranked.slice(0, 5);
+    const fits = top.filter((n) => live(n) >= 7);
+    const pinch = top.map((n, i) => ({ n, i, l: live(n), g: (5 - i) * (10 - live(n)) })).filter((x) => x.l <= 6).sort((a, b) => b.g - a.g).slice(0, 3);
+    const where = roleName() ? `your role as ${esc(roleName())}` : "your current role";
+    box.hidden = false;
+    box.innerHTML = `<h3>Within ${where}</h3>
+      <p class="hint" style="margin-top:4px">Before thinking about a change, notice what small shifts inside the role could do. Psychologists call this job crafting: adjusting your tasks, your connections, or how you see the work.</p>
+      ${fits.length ? `<p class="craft-fit"><strong>Already fits:</strong> ${esc(listAnd(fits))}. Notice what makes ${fits.length > 1 ? "these" : "this"} possible, and protect ${fits.length > 1 ? "them" : "it"}.</p>` : ""}
+      ${pinch.length ? `<div class="craft-list">${pinch.map((x) => `<div class="craft-item"><b>${esc(x.n)} <small>${x.l}/10</small></b><ul>${craftFor(x.n).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}</div>` : `<p class="craft-fit">Your top values have room in this role right now. The fields below are there if you're curious, not because you need them.</p>`}`;
+  }
+
   const STAGE_PROMPTS = {
     pre: ["Which classes, activities, or projects make time disappear for you? What do they have in common?", "If you could spend a whole summer learning anything, what would it be, and why?"],
     college: ["Which courses or projects made you lose track of time? Which of your values did they touch?", "Who has a job you're curious about? What three questions would you ask them over coffee?"],
@@ -734,7 +855,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const STEP_NAMES = ["Where you are","Choose values","Top five","Rank","Make them yours","Fields to explore","Reflect"];
   const CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  const blank = () => ({ step: 0, stage: "", peak: "", peakPicks: [], custom: [], chosen: [], top: [], ranked: [], defs: {}, meanings: {}, living: {}, fieldReflect: "", reactions: {}, nextSteps: [], journal: {} });
+  const blank = () => ({ step: 0, stage: "", peak: "", peakPicks: [], custom: [], chosen: [], top: [], ranked: [], defs: {}, meanings: {}, living: {}, fieldReflect: "", reactions: {}, nextSteps: [], journal: {}, roles: [], roleText: "", roleMeans: [] });
   let S = load();
 
   /* session mode: a therapist shared this link (?from=Name&reply=email, or ?from=elise). Remembered on this device. */
@@ -814,6 +935,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     $("peak").value = S.peak;
     if (S.peak.trim()) $("peak-more").open = true;
     $("peak-q").textContent = SI().warm;
+    renderRole();
     $("peak-picks").innerHTML = MOMENTS.map((m) => `<button type="button" class="chip" data-peak="${esc(m)}" aria-pressed="${S.peakPicks.includes(m)}">${esc(m)}</button>`).join("");
   }
   $("peak-picks").addEventListener("click", (e) => {
@@ -821,6 +943,21 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const m = b.dataset.peak;
     S.peakPicks = S.peakPicks.includes(m) ? S.peakPicks.filter((x) => x !== m) : S.peakPicks.concat(m);
     b.setAttribute("aria-pressed", String(S.peakPicks.includes(m))); save();
+  });
+  $("roles").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-role]"); if (!b) return;
+    const r = b.dataset.role, cur = S.roles || [];
+    S.roles = cur.includes(r) ? cur.filter((x) => x !== r) : cur.concat(r); save(); renderRole();
+    $("roles").querySelector(`[data-role="${CSS.escape(r)}"]`).focus();
+  });
+  $("role-text").addEventListener("input", (e) => { S.roleText = e.target.value; save(); renderRoleLight(); });
+  function renderRoleLight() { $("role-means-wrap").hidden = !hasRole(); $("role-means-q").textContent = roleName() ? `What does being ${/^[aeiou]/i.test(roleName()) ? "an" : "a"} ${roleName()} mean to you right now?` : "What does this role mean to you right now?"; }
+  $("role-means").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rmean]"); if (!b) return;
+    const m = b.dataset.rmean, cur = S.roleMeans || [];
+    S.roleMeans = cur.includes(m) ? cur.filter((x) => x !== m) : cur.concat(m); save();
+    b.setAttribute("aria-pressed", String(S.roleMeans.includes(m)));
+    const o = orientText(); $("role-orient").hidden = !o; $("role-orient").textContent = o;
   });
   $("stages").addEventListener("click", (e) => {
     const b = e.target.closest(".pick"); if (!b) return;
@@ -959,7 +1096,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <details class="optional-line"${own.trim() || !opts.length ? " open" : ""}><summary>${opts.length ? "Or say it in your own words (optional)" : "What it means to you (optional)"}</summary>
         <label class="sr-only" for="def-${i}">What ${esc(n.toLowerCase())} means to you</label>
         <input type="text" id="def-${i}" data-def="${esc(n)}" maxlength="160" placeholder="For me, ${esc(n.toLowerCase())} means…" value="${esc(own)}"></details>
-        <div class="living"><label for="live-${i}">${esc(SI().living)}<output for="live-${i}">${live}</output></label>
+        <div class="living"><label for="live-${i}">${esc(roleLiving() || SI().living)}<output for="live-${i}">${live}</output></label>
         <input type="range" id="live-${i}" min="0" max="10" step="1" value="${live}" data-live="${esc(n)}">
         <div class="ends"><span>not at all</span><span>fully</span></div></div></div>`;
     }).join("");
@@ -1002,6 +1139,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
           <div class="react" role="group" aria-label="How does ${esc(f)} feel?">${REACT.map(([k, l]) => `<button type="button" class="chip" data-field="${esc(f)}" data-r="${k}" aria-pressed="${r === k}">${l}</button>`).join("")}</div></div>`; }).join("")
       : `<p class="hint">Your values are your own, so there's no ready-made list here. Use the links below to explore fields, and notice which ones match what matters to you.</p>`;
     $("look").innerHTML = S.ranked.map((n) => info(n)[3] ? `<li><strong>${esc(n)}:</strong> ${esc(info(n)[3])}</li>` : "").join("") || "<li>Notice which settings let you live your values day to day.</li>";
+    renderCraft();
     $("next-steps").innerHTML = si.steps.map((t) => `<button type="button" class="chip" data-step="${esc(t)}" aria-pressed="${S.nextSteps.includes(t)}">${esc(t)}</button>`).join("");
     $("field-reflect").value = S.fieldReflect;
     if (S.fieldReflect.trim()) $("fr-more").open = true;
@@ -1028,7 +1166,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const sp = STAGE_PROMPTS[S.stage] || ["What would you want your work to give you, beyond a paycheck?", "What are you moving toward, not just away from?"];
     out.push(["stage0", sp[0]]);
     const gaps = r.map((n) => [n, S.living[n] ?? 5]).sort((a, b) => a[1] - b[1]);
-    if (gaps[0] && gaps[0][1] <= 6) out.push(["gap", `${gaps[0][0]} matters to you, but you rated it ${gaps[0][1]} out of 10 in your life right now. What's one small way to make more room for it this month?`]);
+    if (gaps[0] && gaps[0][1] <= 6) out.push(["gap", `${gaps[0][0]} matters to you, but you rated it ${gaps[0][1]} out of 10 ${roleWhere()}. What's one small way to make more room for it this month?`]);
     if (r[0] && r[1]) out.push(["tension", `When ${r[0].toLowerCase()} and ${r[1].toLowerCase()} pull you in different directions, which do you choose, and how does that feel?`]);
     out.push(["stage1", sp[1]]);
     out.push(["future", "Imagine yourself five years from now, living your top values. Describe an ordinary Tuesday."]);
@@ -1052,7 +1190,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     let gapText, gapSoft;
     if (gap.l >= 7) { gapText = `Your top values are already showing up in your life, with ${strong.n} strongest at ${strong.l} out of 10.`; gapSoft = "The question now may be how to protect that as life changes."; }
     else if (avg <= 4) { gapText = `Most of your top values aren't getting much room right now. That can feel heavy, and it often explains a sense that something's missing.`; gapSoft = `It isn't a verdict on you. It's information. Start with ${gap.n}, the one that matters most and feels furthest away.`; }
-    else { gapText = `${gap.n} is #${gap.i + 1} for you, but you're living it only ${gap.l} out of 10 right now. A gap like this often shows up as restlessness, frustration, or a sense that something's missing.`;
+    else { gapText = `${gap.n} is #${gap.i + 1} for you, but you're living it only ${gap.l} out of 10 ${roleWhere()}. A gap like this often shows up as restlessness, frustration, or a sense that something's missing.`;
       gapSoft = strong.n !== gap.n && strong.l >= 6 ? `Meanwhile, ${strong.n} is already strong (${strong.l} out of 10). Notice what makes that possible. You may be able to borrow from it.` : "It's also where a small change can make the biggest difference."; }
     // 3. at your best
     let best = "";
@@ -1103,6 +1241,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     renderInsight();
     const st = STAGES.find((x) => x.id === S.stage);
     $("sum-stage").hidden = !st; if (st) $("sum-stage").querySelector("b").textContent = `${st.name}, ${st.sub}`;
+    const rl = [roleName() || (S.roles || []).join(", "), (S.roleMeans || []).length ? "for me right now, " + (S.roleMeans || []).map(lc).join("; ") : ""].filter(Boolean).join(" · ");
+    $("sum-role").hidden = !hasRole(); if (hasRole()) $("sum-role").querySelector("b").textContent = rl;
     $("sum-values").innerHTML = S.ranked.map((n, i) => {
       const live = S.living[n] ?? 5, def = meaningText(n);
       return `<li><span class="num">${i + 1}</span><div><b>${esc(n)}</b>${def ? `<p>${esc(def)}</p>` : (S.custom.includes(n) ? "" : `<p>${esc(info(n)[1])}</p>`)}<div class="bar" title="Living it now: ${live} of 10"><i style="width:${live * 10}%"></i></div><p style="font-size:12.5px">Living it now: ${live} of 10</p></div></li>`;
@@ -1135,6 +1275,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const L = ["MY VALUES CLARIFICATION", ""];
     if (session) { const n = $("client-name").value.trim(); L.splice(1, 0, `${n ? "From " + n + " · " : ""}For a session with ${therapist.name} · ${new Date().toLocaleDateString()}`); }
     const st = STAGES.find((s) => s.id === S.stage); if (st) L.push(`Where I am: ${st.name}`, "");
+    if (hasRole()) { L.push(`My role: ${roleName() || (S.roles || []).join(", ")}`); if ((S.roleMeans || []).length) L.push(`What it means to me right now: ${S.roleMeans.join("; ")}`); const o = orientText(); if (o) L.push(o); L.push(""); }
     const r = insights();
     if (r) {
       L.push("WHAT MY VALUES ARE TELLING ME", "", `“${r.compass}”`, "", r.gapText, r.gapSoft, "");
@@ -1149,6 +1290,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const lab = { yes: "curious", maybe: "maybe", no: "not for me" };
     const fl = fieldScores(); if (fl.length) { L.push("Fields to explore:"); fl.forEach(({ f, why }) => L.push(`- ${f} (${why.join(", ")})${S.reactions[f] ? " · " + lab[S.reactions[f]] : ""}`)); L.push(""); }
     if (S.fieldReflect.trim()) L.push("What sparked my curiosity:", S.fieldReflect.trim(), "");
+    if (inWorkRole() && S.ranked.length) { const pin = S.ranked.slice(0, 5).filter((n) => (S.living[n] ?? 5) <= 6).slice(0, 3); if (pin.length) { L.push(`Small shifts within ${roleName() ? "my role as " + roleName() : "my current role"}:`); pin.forEach((n) => L.push(`- ${n}: ${craftFor(n)[0]}`)); L.push(""); } }
     if (S.nextSteps.length) { L.push("My next steps:"); S.nextSteps.forEach((t) => L.push(`- ${t}`)); L.push(""); }
     const written = prompts().filter(([k]) => (S.journal[k] || "").trim());
     if (written.length) { L.push("In my own words:"); written.forEach(([k, p]) => { L.push("", p, S.journal[k].trim()); }); L.push(""); }
