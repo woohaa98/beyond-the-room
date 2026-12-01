@@ -10,6 +10,7 @@
     { key: "dbt",       label: "DBT skills",                  includes: "Dialectical Behavior Therapy skills" },
     { key: "parts",     label: "Parts work & self-compassion", includes: "Internal Family Systems-informed, self-compassion, compassion-focused" },
     { key: "systems",   label: "Couples & family systems",    includes: "Gottman Method, family systems, genograms" },
+    { key: "psychoed",  label: "Psychoeducation & rhythms",   includes: "Psychoeducation for bipolar disorder, early warning signs and relapse prevention, Interpersonal and Social Rhythm Therapy" },
     { key: "meaning",   label: "Narrative, meaning & strengths", includes: "Narrative Therapy, meaning-centered, positive psychology, grief work" }
   ];
 
@@ -28,7 +29,8 @@
     { key: "values",     label: "Values & direction" },
     { key: "hope",       label: "Hope & motivation" },
     { key: "selfcare",   label: "Self-care" },
-    { key: "grief",      label: "Grief, loss & regret" }
+    { key: "grief",      label: "Grief, loss & regret" },
+    { key: "bipolar",    label: "Mood swings & bipolar" }
   ];
 
   /* card: the id of the tool's card on the tools page.
@@ -52,6 +54,7 @@
     { id: "self-compassion-break", card: "tool-compassion", approaches: ["parts"],           modalities: ["Self-compassion (Neff)", "Compassion-focused"], concerns: ["critic", "emotions"],     mins: 4,  summary: true,  format: "individual" },
     { id: "worry-time",           card: "tool-worry",      approaches: ["cbt", "act"],      modalities: ["Worry postponement", "Defusion"],           concerns: ["anxiety", "thoughts"],     mins: 15, summary: true,  format: "individual" },
     { id: "road-not-taken",       card: "tool-road",       approaches: ["act", "meaning"],  modalities: ["Logotherapy (Frankl)", "ACT values", "Self-compassion", "Dual process model of grief"], concerns: ["grief", "values"], mins: 8, summary: true, format: "individual" },
+    { id: "staying-well-plan",    card: "tool-staywell",   approaches: ["psychoed"],        modalities: ["Bipolar psychoeducation", "Early warning signs", "IPSRT"], concerns: ["bipolar"], mins: 15, summary: true, format: "individual" },
     { id: "roots-and-messages",   card: "tool-roots",      approaches: ["systems"],         modalities: ["Genogram", "Family systems"],                 concerns: ["family", "identity"],      mins: 12, summary: true,  format: "individual" }
   ];
 

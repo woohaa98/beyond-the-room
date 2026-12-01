@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Staying-Well Plan · Beyond the Room</title>
+<meta name="description" content="For people living with bipolar disorder or big mood swings: while steady, map your early warning signs for highs and lows, triggers, what helps, and agreements made while well. Share it with your care team and someone you trust.">
+<!-- Privacy: no analytics, tracking, or data requests. The plan saves only in this browser (localStorage), with Erase my answers. -->
+<link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
+  --font-body: "DM Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #0F1B2D; --muted: #657083; --line: #DFE3E9;
+  --accent: #0E7C72; --accent-ink: #FFFFFF; --accent-soft: #E3F2F0;
+  --warm: #1F3A5F; --warm-ink: #0B6158; --warm-soft: #E9EDF3; --sand: #F3F5F8; --focus: #0F1B2D;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 48px; font-size: 14px; }
+.topbar a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.topbar a:hover { color: var(--ink); }
+.brand { font-family: var(--font-display); font-size: 20px; color: var(--ink) !important; font-weight: 500; }
+
+.eyebrow { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 14px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em; }
+h1 em, .q em { color: var(--warm); font-style: italic; }
+.lede { color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 22px; }
+.progress { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.progress li { height: 4px; flex: 1; border-radius: 4px; background: var(--line); transition: background .3s; }
+.progress li.on { background: var(--accent); }
+.ground-btn { appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; color: var(--accent); white-space: nowrap; transition: border-color .2s; }
+.ground-btn:hover { border-color: var(--accent); }
+.grounding { display: flex; gap: 14px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: 0 0 22px; }
+.grounding strong { display: block; color: var(--accent); font-weight: 600; }
+.grounding p { margin: 0; font-size: 14.5px; }
+.grounding .x { appearance: none; background: none; border: 0; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; margin-left: auto; padding: 0 4px; }
+
+.step-label { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 10px; }
+.q { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.5vw, 32px); line-height: 1.2; margin: 0 0 6px; outline: none; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; max-width: 58ch; }
+
+.options { display: grid; gap: 10px; }
+.options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .options.two { grid-template-columns: 1fr; } }
+.opt {
+  appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%;
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 15px 18px;
+  transition: border-color .2s, background-color .2s;
+}
+.opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt .icon { font-size: 20px; line-height: 1.2; }
+.opt b { display: block; font-weight: 600; font-size: 15.5px; }
+.opt small { display: block; color: var(--muted); font-size: 14px; margin-top: 1px; }
+.opt.dashed { border-style: dashed; }
+.group-name { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 18px 0 8px; }
+.group-name:first-child { margin-top: 0; }
+
+.field { margin-top: 16px; }
+.field > label { display: block; font-weight: 500; margin-bottom: 8px; }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; line-height: 1.6; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+textarea:focus, input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,124,114,.15); }
+::placeholder { color: #8A95A5; }
+
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.chip { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px; color: var(--ink); transition: all .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* mood gauge */
+.mood { margin-top: 26px; padding: 20px 20px 18px; background: var(--sand); border-radius: 8px; }
+.mood-top { display: flex; align-items: center; gap: 14px; }
+.mood-face { font-size: 44px; line-height: 1; width: 56px; height: 56px; display: grid; place-items: center; background: #fff; border-radius: 50%; flex: none; transition: transform .25s; }
+.mood-k { margin: 0; font-weight: 500; }
+.mood-num { margin: 0; font-size: 15px; color: var(--muted); }
+.mood-num output { font-family: var(--font-display); font-size: 26px; color: var(--ink); }
+.mood-num b { color: var(--ink); font-weight: 600; }
+.mood-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 999px; margin: 20px 0 6px; background: linear-gradient(90deg, #8E5B49 0%, #1F3A5F 22%, #D9B98F 45%, #9DB8A4 70%, #0E7C72 100%); cursor: pointer; }
+.mood-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mood-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.mood-scale button { appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 6px 2px; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.25; }
+.mood-scale button span { font-size: 22px; }
+.mood-scale button:hover { background: rgba(255,255,255,.6); }
+.mood-scale button[aria-pressed="true"] { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 600; }
+.mood-desc { margin: 14px 0 0; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.mood-say { margin: 10px 0 0; display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--accent); }
+.mood-say::before { content: ""; flex: none; width: 4px; align-self: stretch; border-radius: 4px; background: var(--accent); opacity: .5; }
+.mood-tip { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.mood-crisis { margin: 10px 0 0; font-size: 14px; background: var(--warm-soft); border-radius: 12px; padding: 10px 14px; }
+.mood-crisis a { color: var(--warm-ink); font-weight: 600; }
+.note { margin: 22px 0 0; background: linear-gradient(160deg, #F3F7F4 0%, #F8FAFC 100%); border: 1px solid #DCE8DF; border-radius: 8px; padding: 20px 22px 16px; }
+.note-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.note h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 22px; color: var(--accent); }
+.note p { margin: 0 0 10px; font-family: var(--font-display); font-size: 18px; line-height: 1.6; color: var(--ink); }
+.note .note-tip { font-family: var(--font-body); font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.vbtn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.moods { display: grid; gap: 10px; margin-top: 6px; }
+.mood-btn { appearance: none; font: inherit; text-align: left; cursor: pointer; display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; color: var(--ink); transition: border-color .2s, background .2s; }
+.mood-btn:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.mood-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mood-btn .mi { font-size: 30px; line-height: 1; width: 44px; text-align: center; flex: none; }
+.mood-btn b { display: block; font-weight: 600; }
+.mood-btn small { display: block; color: var(--muted); font-size: 14px; }
+#mood-say .mood-say { margin-top: 16px; }
+.pull-chips .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.more-ideas { margin-top: 18px; }
+.more-ideas > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.own-words { margin-top: 16px; }
+.own-words input { width: 100%; margin-top: 6px; }
+/* notice the pull */
+.pull { margin-top: 26px; border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: #fff; }
+.pull h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0 0 4px; }
+.pull > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.pull .chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.pull .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.loops { display: grid; gap: 10px; margin-top: 18px; }
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.loop b { flex-basis: 100%; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.loop span.n { background: #fff; border-radius: 8px; padding: 4px 10px; }
+.loop i { font-style: normal; opacity: .7; }
+.loop.down { background: var(--warm-soft); } .loop.down b { color: var(--warm-ink); }
+.loop.up { background: var(--accent-soft); } .loop.up b { color: var(--accent); }
+.loop.down .you { outline: 2px solid var(--warm); }
+.loop.up .you { outline: 2px solid var(--accent); font-weight: 600; }
+.pairs { margin-top: 12px; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
+.pairs-k { margin: 0 0 8px; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.pairs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pairs li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); gap: 10px; align-items: center; font-size: 14px; }
+.pairs .from { color: var(--muted); }
+.pairs .to { background: #fff; border-radius: 8px; padding: 4px 10px; color: var(--ink); font-weight: 500; }
+.pairs i { font-style: normal; color: var(--accent); }
+@media (max-width: 520px) { .pairs li { grid-template-columns: 1fr; gap: 2px; } .pairs i { display: none; } .pairs .to { justify-self: start; } }
+.pull-feedback { margin: 14px 0 0; font-size: 15px; }
+.cat .sugg { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+.scale { margin-top: 26px; padding: 18px 20px; background: var(--sand); border-radius: 8px; }
+.scale label { font-weight: 500; display: block; margin-bottom: 8px; }
+.scale input[type=range] { width: 100%; accent-color: var(--accent); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.scale output { font-family: var(--font-display); font-size: 20px; color: var(--accent); }
+.note { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0 0; }
+.note strong { color: var(--warm-ink); }
+
+.prompt-card { background: var(--sand); border-radius: 8px; padding: 18px 20px; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 14px; }
+.subcount { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+.reflection { display: flex; gap: 14px; align-items: flex-start; border-left: 3px solid var(--warm); background: var(--surface); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 16px 0 0; box-shadow: var(--shadow); }
+.reflection .mark { color: var(--warm); font-size: 18px; line-height: 1.5; }
+.reflection p { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.55; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.btn { appearance: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer; font: 500 15px/1 var(--font-body); padding: 15px 26px; min-height: 48px; transition: background-color .2s, color .2s, border-color .2s, opacity .2s, transform .2s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-text { background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 15px 6px; }
+.btn-text:hover { color: var(--ink); }
+.status { font-size: 14px; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); padding: clamp(24px, 6vw, 44px); }
+.welcome-list { margin: 0 0 18px; padding-left: 20px; }
+.welcome-list li { margin-bottom: 6px; }
+.safety { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 0 0 20px; }
+.safety strong { color: var(--warm-ink); }
+.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-weight: 500; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+
+.part-pill { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; margin: 0 0 16px; }
+.summary { display: grid; gap: 12px; margin: 6px 0 0; }
+.summary div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.summary div:last-child { border-bottom: 0; }
+.summary dt { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted); padding-top: 2px; }
+.summary dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 520px) { .summary div { grid-template-columns: 1fr; gap: 2px; } }
+.pick-hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.answers { margin-bottom: 6px; }
+.own-words { margin: 8px 0 0; }
+.own-words summary { cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; list-style: none; }
+.own-words summary::-webkit-details-marker { display: none; }
+.own-words[open] summary { margin-bottom: 8px; }
+.message-card { margin: 22px 0 0; background: var(--accent-soft); border-radius: 8px; padding: 18px 20px; }
+.message-card .mc-label { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.message-card .mc-text { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.5; }
+.closing-line { font-family: var(--font-display); font-style: italic; font-size: 20px; text-align: center; color: var(--muted); margin: 28px 0 0; }
+
+.disclaimer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.disclaimer p { margin: 0 0 6px; }
+
+.fade-in { animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}
+@media print {
+  body { background: #fff; }
+  .topbar, header, .toolbar, .grounding, .actions, .disclaimer, .no-print { display: none !important; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+}
+
+
+
+/* ---- shared by Small Steps, Kind Boundaries, Gentle Start-Up ---- */
+.privacy-line { font-size: 13.5px; color: var(--muted); margin: -20px 0 28px; }
+.session-banner { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: -12px 0 28px; font-size: 14.5px; }
+.session-banner b { display: block; color: var(--accent); font-weight: 600; }
+.session-banner p { margin: 0; }
+.explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.explain div { background: var(--sand); border-radius: 8px; padding: 14px 16px; }
+.explain b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 17px; margin-bottom: 2px; }
+.explain span { font-size: 14px; color: var(--muted); }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 14px 18px; margin: 16px 0 0; font-size: 15px; }
+.callout strong { color: var(--accent); }
+.callout.warm { background: var(--warm-soft); }
+.callout.warm strong { color: var(--warm-ink); }
+.script { background: #EEF7F6; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px; margin: 6px 0 0; }
+.script .k { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+.script p.say { font-family: var(--font-display); font-size: 20px; line-height: 1.5; margin: 0; }
+.script textarea { width: 100%; font: inherit; font-family: var(--font-display); font-size: 19px; line-height: 1.5; padding: 12px 14px; border: 1px solid #BFE0DC; border-radius: 12px; background: #fff; color: var(--ink); resize: vertical; min-height: 120px; }
+.tone { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.card-sec { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.card-sec h3 { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 600; }
+.card-sec p { margin: 0; }
+.card-sec ul { margin: 0; padding-left: 20px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-row span { font-size: 13px; background: var(--sand); border-radius: 999px; padding: 4px 12px; }
+.print-head { display: none; }
+.erase-row { margin-top: 14px; font-size: 14px; }
+.vbtn { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #BFE0DC; color: var(--accent); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
+.vbtn:disabled { opacity: .45; cursor: not-allowed; }
+@media print {
+  .print-head { display: block !important; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 14px; font-size: 10pt; color: #444; }
+  .print-head b { display: block; font-size: 13pt; color: #000; }
+  .session-banner, .erase-row, .rel, .privacy-line, .no-print { display: none !important; }
+}
+
+/* ---- Small Steps ---- */
+.cycle2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 6px; }
+@media (max-width: 600px) { .cycle2 { grid-template-columns: 1fr; } }
+.cycle2 > div { border-radius: 8px; padding: 16px 18px; }
+.cycle2 .down { background: var(--warm-soft); }
+.cycle2 .up { background: var(--accent-soft); }
+.cycle2 h3 { margin: 0 0 8px; font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.cycle2 .down h3 { color: var(--warm-ink); } .cycle2 .up h3 { color: var(--accent); }
+.cycle2 ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.cycle2 li { background: rgba(255,255,255,.75); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; position: relative; }
+.cycle2 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); font-size: 12px; z-index: 1; }
+.cycle2 .down li:not(:last-child)::after { color: var(--warm-ink); } .cycle2 .up li:not(:last-child)::after { color: var(--accent); }
+.cat { margin: 0 0 18px; }
+.cat h3 { display: flex; gap: 8px; align-items: baseline; margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.cat h3 small { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.acts { display: grid; gap: 8px; }
+.act { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; transition: border-color .2s, background-color .2s; }
+.act:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.act .plus { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 14px; color: var(--accent); line-height: 1; }
+.act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.act[aria-pressed="true"] .plus { background: var(--accent); border-color: var(--accent); color: #fff; }
+.act .eff { font-size: 12px; color: var(--muted); background: var(--sand); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.count-note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.act[disabled] { opacity: .45; cursor: not-allowed; }
+.energy { display: grid; gap: 8px; }
+.plan-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+.plan-item h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.plan-item .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 8px; }
+@media (max-width: 480px) { .plan-item .row { grid-template-columns: 1fr; gap: 4px; } }
+.plan-item .row > span { font-size: 13px; color: var(--muted); }
+.plan-item .chipset { gap: 6px; }
+.plan-item .chip { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+.today { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.today li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.today .box { width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 6px; margin-top: 2px; }
+.today b { font-weight: 600; display: block; }
+.today small { color: var(--muted); font-size: 13.5px; }
+.encourage { margin: 18px 0 0; font-family: var(--font-display); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--ink); }
+.notice { margin-top: 16px; background: var(--accent-soft); border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+.notice b { color: var(--accent); }
+.photo-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; box-shadow: var(--shadow); }
+.photo-tip { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+.photo-box img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 0 auto; -webkit-touch-callout: default; }
+.remind { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14.5px; }
+.remind input[type="time"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+@media print { .photo-box, .remind { display: none !important; } }
+.feedback-line a { color: var(--accent); font-weight: 500; }
+
+/* ---- share with your therapist (session mode) ---- */
+.share-th { margin: 24px 0 4px; background: #fff; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px 16px; box-shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06); text-align: left; }
+.share-th .st-h { margin: 0 0 2px; font-family: var(--font-display); font-size: 22px; }
+.share-th .st-h b { font-weight: 400; font-style: italic; color: #0E7C72; }
+.share-th .st-sub { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.share-th .st-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-th .st-tip { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+#print-summary { display: none; }
+@media print {
+  .share-th { display: none !important; }
+  body.printing-summary > *:not(#print-summary) { display: none !important; }
+  body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
+}
+
+/* Small Steps v2 */
+.pulls { display: grid; gap: 8px; }
+.pull { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.pull .pi { font-size: 20px; line-height: 1.2; }
+.pull b { display: block; font-weight: 600; }
+.pull small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.pull[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pull-feedback { margin-top: 14px; }
+.opt-lbl { font-weight: 400; color: var(--muted); }
+.field-tip { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+.filters { display: grid; gap: 12px; margin: 4px 0 22px; padding: 14px; background: var(--sand); border-radius: 8px; }
+.f-k { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cat.mine { padding: 14px; border: 1px solid var(--accent); border-radius: 8px; background: #fff; }
+.act.dim { opacity: .6; }
+.act.dim[aria-pressed="true"] { opacity: 1; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin: 0 0 6px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.area-sub { margin: 4px 0 10px; font-size: 13.5px; color: var(--muted); }
+.more-btn { margin-top: 10px; font-weight: 600; }
+.checkin { margin: 0 0 28px; padding: 18px; border-radius: 8px; background: var(--accent-soft); border: 1px solid #BFE0DC; }
+.checkin h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.ci-row { margin-top: 12px; }
+.ci-row p { margin: 0 0 6px; font-weight: 600; }
+.ci-say { margin: 12px 0 0; font-size: 14.5px; }
+.saved-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 28px; font-size: 13.5px; color: var(--muted); }
+.btn-erase { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: #8E2F2F; border: 1px solid #E5C9C9; border-radius: 6px; padding: 8px 14px; }
+.erase-done { margin-top: 12px; font-size: 14px; color: var(--accent); }
+</style>
+<style>
+/* My Staying-Well Plan */
+.map-band { display: grid; grid-template-columns: 54px 1fr; gap: 0 16px; margin: 0 0 26px; align-items: stretch; }
+.band { display: grid; grid-template-rows: 1fr 1fr 1.3fr 1fr 1fr; border-radius: 27px; overflow: hidden; border: 1px solid #DFE3E9; min-height: 210px; }
+.band span { display: block; transition: filter .4s, opacity .4s; }
+.band .hs { background: #F4B9A0; } .band .he { background: #F9DCC4; } .band .st { background: #CDEBE7; } .band .le { background: #D5DEEE; } .band .ls { background: #A9B9D8; }
+.band.lit-he .he, .band.lit-hs .hs, .band.lit-le .le, .band.lit-ls .ls { filter: saturate(1.6) brightness(.92); box-shadow: inset 0 0 0 3px #0F1B2D; }
+.band-labels { display: grid; grid-template-rows: 1fr 1fr 1.3fr 1fr 1fr; font-size: 13.5px; color: #3B4656; }
+.band-labels div { display: flex; flex-direction: column; justify-content: center; border-bottom: 1px dashed #E6EAF0; padding: 4px 0; }
+.band-labels div:last-child { border-bottom: 0; }
+.band-labels b { color: #0F1B2D; font-size: 14px; }
+.timing { display: grid; gap: 8px; }
+.tabs2 { display: flex; gap: 6px; margin: 4px 0 12px; }
+.tabs2 button { appearance: none; font: inherit; font-size: 15px; cursor: pointer; flex: 1; background: #fff; color: #0F1B2D; border: 1px solid #DFE3E9; border-radius: 8px; padding: 10px 12px; min-height: 44px; }
+.tabs2 button[aria-selected="true"] { background: #0F1B2D; color: #fff; border-color: #0F1B2D; }
+.tabs2 .n { display: inline-block; min-width: 20px; margin-left: 6px; font-size: 12px; border-radius: 999px; background: rgba(14,124,114,.15); padding: 1px 6px; }
+.tabs2 button[aria-selected="true"] .n { background: rgba(255,255,255,.2); }
+.picklist { display: grid; gap: 8px; }
+.pk { appearance: none; font: inherit; font-size: 15.5px; text-align: left; cursor: pointer; display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; background: #fff; border: 1px solid #DFE3E9; border-radius: 8px; padding: 12px 14px; color: #0F1B2D; }
+.pk .bx { width: 20px; height: 20px; border: 1.6px solid #AFBACA; border-radius: 5px; display: grid; place-items: center; font-size: 13px; color: #fff; margin-top: 1px; }
+.pk[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pk[aria-pressed="true"] .bx { background: var(--accent); border-color: var(--accent); }
+.pk.alert[aria-pressed="true"] { border-color: #B4472B; background: #FBEDE7; }
+.pk.alert[aria-pressed="true"] .bx { background: #B4472B; border-color: #B4472B; }
+.own-add { display: flex; gap: 8px; margin-top: 10px; }
+.own-add input { flex: 1; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #DFE3E9; border-radius: 8px; }
+.own-add button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; border: 1px solid #0F1B2D; color: #0F1B2D; border-radius: 8px; padding: 0 14px; }
+.safety { margin: 14px 0 0; padding: 14px 16px; border-radius: 8px; background: #FBEDE7; border-left: 3px solid #B4472B; font-size: 15px; }
+.safety a { color: #8E2F2F; font-weight: 600; }
+.agree { display: grid; gap: 8px; }
+.ag { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 12px 14px; border: 1px solid #DFE3E9; border-radius: 8px; background: #fff; cursor: pointer; }
+.ag[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.ag .bx { width: 20px; height: 20px; border: 1.6px solid #AFBACA; border-radius: 5px; display: grid; place-items: center; font-size: 13px; color: #fff; margin-top: 2px; }
+.ag[aria-pressed="true"] .bx { background: var(--accent); border-color: var(--accent); }
+.ag textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; border: 1px solid transparent; background: transparent; resize: vertical; padding: 0; color: #0F1B2D; }
+.ag[aria-pressed="true"] textarea { border-color: transparent; }
+.when-well { margin: 0 0 14px; padding: 12px 14px; border-radius: 8px; background: #FFF7E6; border: 1px solid #F0DDAE; font-size: 14.5px; }
+.people { display: grid; gap: 14px; }
+.person { border: 1px solid #DFE3E9; border-radius: 8px; padding: 12px 14px; background: #fff; }
+.person h3 { margin: 0 0 8px; font-size: 15px; }
+.person .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.person input { font: inherit; font-size: 15px; padding: 9px 11px; border: 1px solid #DFE3E9; border-radius: 6px; width: 100%; box-sizing: border-box; }
+@media (max-width: 520px) { .person .row { grid-template-columns: 1fr; } }
+.plan-sec { margin: 0; padding: 16px 0; border-top: 1px solid #DFE3E9; }
+.plan-sec h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 8px; font-size: 16px; }
+.plan-sec h3 button { font-size: 13.5px; }
+.plan-sec ul { margin: 0; padding-left: 18px; }
+.plan-sec li { margin: 3px 0; }
+.plan-sec .muted { color: var(--muted); font-size: 14px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+.two h4 { margin: 0 0 4px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+.contacts a { color: #0F1B2D; }
+.qc-result { margin-top: 16px; padding: 16px 18px; border-radius: 8px; background: var(--sand); }
+.qc-result.amber { background: #FFF4E0; border-left: 3px solid #D99A2B; }
+.qc-result.red { background: #FBEDE7; border-left: 3px solid #B4472B; }
+.qc-result h3 { margin: 0 0 6px; font-size: 17px; }
+.qc-result ul { margin: 6px 0 0; padding-left: 18px; }
+.btn-erase { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: #8E2F2F; border: 1px solid #E5C9C9; border-radius: 6px; padding: 8px 14px; }
+.saved-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 28px; font-size: 13.5px; color: var(--muted); }
+.supporter-only { display: none; }
+body.print-supporter .supporter-only { display: block; }
+.supporter-inline { display: none; }
+body.print-supporter .supporter-inline { display: inline; }
+body.print-supporter .self-only { display: none !important; }
+@media print { .qc, .saved-row, .plan-actions { display: none !important; } .plan-sec h3 button { display: none; } }
+</style>
+<link rel="stylesheet" href="../assets/btr-theme.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Beyond the Room">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script src="/assets/install.js" defer></script>
+<link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/mobile-shell.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Site">
+    <a class="brand" href="../">Beyond the Room</a>
+    <a href="./">← All tools</a>
+  </nav>
+  <main id="main">
+    <header>
+      <p class="eyebrow">Beyond the Room · Mood Swings &amp; Bipolar</p>
+      <h1>My Staying-Well Plan</h1>
+      <p class="lede">For people living with bipolar disorder or big mood swings. While you're feeling steady, map your own early warning signs for highs and lows, what tends to set them off, what helps, and the agreements you'd want in place. Share it with your care team and someone you trust, so you're not the only one watching. About 15 minutes, in one sitting or a few.</p>
+      <p class="privacy-line">Your plan saves on this device. Nothing is sent anywhere unless you choose to share it.</p>
+    </header>
+    <div class="session-banner" id="session-banner" role="note" hidden>
+      <div><b>Shared by your therapist, <span class="th-name"></span></b><p>Build your plan at your own pace. When it's ready, you can email it to <span class="th-name"></span> or print it for your next session. Nothing is sent anywhere unless you choose to share it.</p></div></div>
+    <div class="toolbar"><ol class="progress" id="progress" aria-hidden="true"></ol></div>
+    <section id="stage"></section>
+  </main>
+  <footer class="disclaimer">
+    <p>Draws on psychoeducation for bipolar disorder (recognizing early warning signs and planning ahead, as in the Barcelona program by Colom and Vieta) and on Interpersonal and Social Rhythm Therapy's focus on steady sleep and routines. It works alongside care from your prescriber and therapist. It isn't therapy, medical advice, or crisis support, and it never replaces your treatment plan.</p>
+    <p>If you're having thoughts of harming yourself, in the U.S. call or text 988, or call 911.</p>
+    <p>Your plan saves only in this browser, on this device. Nothing is sent anywhere. Use "Erase my answers" to clear it.</p>
+    <p class="feedback-line">These tools are evolving, and your feedback helps shape them. <a href="mailto:hello@beyondtheroomtherapy.com?subject=Feedback%20on%20My%20Staying-Well%20Plan&amp;body=What%20helped%3A%0A%0AWhat%20was%20confusing%20or%20could%20be%20better%3A%0A%0A%28Please%20leave%20out%20personal%20or%20health%20details.%29%0A">Share feedback</a> (please leave out personal or health details).</p>
+  </footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const SESSION_KEY = "wk-staying-well-session", STORE = "btr-staying-well";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* session mode (?from=Name&reply=email), as in the other tools */
+  let therapist = null;
+  (function () {
+    const q = new URLSearchParams(location.search), from = (q.get("from") || "").trim().slice(0, 60);
+    try {
+      if (from) {
+        const t = { name: from.toLowerCase() === "elise" ? "Elise Kwak" : from, reply: "" };
+        const r = (q.get("reply") || "").trim().slice(0, 120);
+        if (r && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(r)) t.reply = r; else if (from.toLowerCase() === "elise") t.reply = "elise@selfspaceseattle.com";
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(t)); therapist = t;
+      } else { const raw = sessionStorage.getItem(SESSION_KEY); if (raw) therapist = JSON.parse(raw); }
+    } catch (_) { if (from) therapist = { name: from, reply: "" }; }
+    if (therapist && therapist.name) { $("session-banner").hidden = false; document.querySelectorAll(".th-name").forEach((el) => { el.textContent = therapist.name; }); }
+    else therapist = null;
+  })();
+
+  /* ================== CONTENT (clinical review: Elise, and ideally a prescriber and someone with lived experience) ================== */
+  const STEADY = ["Go to bed and wake up around the same time", "See people regularly", "Keep up with work, school, or caregiving", "Enjoy everyday things", "Think clearly and make decisions at a normal pace", "Eat regular meals", "Feel like myself"];
+  const SLEEP = ["Under 6 hours", "6 to 7 hours", "7 to 8 hours", "8 to 9 hours", "9 or more hours"];
+  const HIGH_EARLY = ["Needing less sleep, but not feeling tired", "Staying up late on projects or new ideas", "Talking faster or more than usual", "Thoughts racing or jumping between ideas", "Starting lots of new things at once", "Spending more, or planning big purchases", "Feeling unusually confident, special, or full of plans", "More irritable or impatient with people", "Much more social: texting, calling, or posting a lot", "Taking more risks with driving, money, or sex", "More caffeine, alcohol, or other substances", "People telling me I seem \"different\" or \"wired\""];
+  const LOW_EARLY = ["Sleeping much more, or sleep that's broken", "Pulling away from people", "Losing interest in things I usually enjoy", "Hard to get up or start the day", "Feeling slowed down or heavy", "Hard to concentrate or make decisions", "Feeling guilty, worthless, or hopeless", "More tearful or irritable", "Eating much more or much less", "Missing work, school, or plans", "Thoughts that life isn't worth living"];
+  const HIGH_SERIOUS = ["Not sleeping at all for a night or more", "Seeing or hearing things others don't, or beliefs others find hard to follow", "Spending or decisions that could cause serious harm", "Feeling invincible, or doing dangerous things", "Anger or agitation that feels out of control"];
+  const LOW_SERIOUS = ["Thoughts of suicide or of harming myself", "Not able to take care of myself (eating, washing, getting up) for days", "Not leaving bed or the house for days", "Feeling completely cut off from everyone"];
+  const SUICIDE_SIGNS = ["Thoughts that life isn't worth living", "Thoughts of suicide or of harming myself"];
+  const TRIGGERS = ["Losing sleep, late nights, or jet lag", "Shift work or a changing schedule", "Big stress at work or school", "Conflict or a breakup", "Big happy events (new job, wedding, a trip)", "Season changes", "Stopping or changing medication without my prescriber", "Alcohol or drugs", "Too much caffeine or energy drinks", "Anniversaries, loss, or grief", "Money worries"];
+  const HELPS_HIGH = ["Protect sleep: same bedtime, and wind down an hour early", "Cut caffeine and alcohol", "Lower the stimulation: fewer plans, less screen time at night", "Wait 48 hours before big purchases or decisions", "Tell my supporter what I'm noticing", "Contact my prescriber, as we agreed", "Keep my regular routine, even if I feel I don't need it"];
+  const HELPS_LOW = ["Keep my wake-up time, even after a bad night", "Get daylight in the morning", "One small step a day (Small Steps)", "Stay in touch with one person each day", "Keep my appointments", "Tell my supporter what I'm noticing", "Contact my therapist or prescriber"];
+  const AGREE = [
+    "If I sleep less than 5 hours two nights in a row, I'll contact my prescriber.",
+    "If I notice two or more of my early signs, I'll tell my supporter.",
+    "If my supporter tells me they're worried, I'll listen, and talk with my care team within a day.",
+    "I'll wait 48 hours before any big purchase or decision, and talk it over with my supporter first.",
+    "If we agreed signs show up, my supporter can hold my credit cards or car keys for a while.",
+    "I won't stop or change my medication without talking to my prescriber.",
+    "If I have thoughts of suicide, I'll call or text 988, or go to the nearest emergency room."
+  ];
+  const ROLES = [
+    { id: "prescriber", label: "My prescriber or psychiatrist" },
+    { id: "therapist", label: "My therapist" },
+    { id: "supporter", label: "My supporter (someone I trust)" },
+    { id: "backup", label: "A second supporter" }
+  ];
+
+  /* ================== SAVED ON THIS DEVICE ONLY (localStorage); works without it ================== */
+  const freshPlan = () => ({ steady: [], steadyOwn: "", sleep: "", hiE: [], loE: [], hiS: [], loS: [], trig: [], helpHi: [], helpLo: [], agree: [], people: {}, updated: "", madeWell: "" });
+  let P = freshPlan();
+  try { const raw = localStorage.getItem(STORE); if (raw) P = Object.assign(freshPlan(), JSON.parse(raw)); } catch (_) {}
+  const save = () => { P.updated = new Date().toISOString(); try { localStorage.setItem(STORE, JSON.stringify(P)); } catch (_) {} };
+  const hasPlan = () => !!(P.hiE.length || P.loE.length || P.agree.length || P.trig.length);
+  const fmtDate = (iso) => iso ? new Date(iso).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : "";
+
+  /* ================== STATE ================== */
+  let mode = hasPlan() ? "plan" : "build";   /* build | plan | quick */
+  let step = 0, tabE = "hi", tabS = "hi", tabH = "hi", now = "", qc = { picks: [], sleep: "" }, editing = false;
+  const STEPS = 8;
+  const label = (t) => `<p class="step-label">${t}</p>`;
+  const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
+  const pickList = (field, list, alert) => `<div class="picklist">${list.concat(P[field].filter((x) => !list.includes(x))).map((x) => `<button type="button" class="pk${alert && alert.includes(x) ? " alert" : ""}" data-f="${field}" data-v="${esc(x)}" aria-pressed="${P[field].includes(x)}"><span class="bx" aria-hidden="true">✓</span><span>${esc(x)}</span></button>`).join("")}</div>
+    <div class="own-add"><input type="text" maxlength="120" data-own-for="${field}" placeholder="Add my own" aria-label="Add your own"><button type="button" data-act="own" data-for="${field}">Add</button></div>`;
+  const tabsBar = (name, cur, a, b) => `<div class="tabs2" role="tablist"><button type="button" role="tab" data-tab="${name}" data-v="hi" aria-selected="${cur === "hi"}">↑ Toward highs<span class="n">${a}</span></button><button type="button" role="tab" data-tab="${name}" data-v="lo" aria-selected="${cur === "lo"}">↓ Toward lows<span class="n">${b}</span></button></div>`;
+  const suicideNote = () => `<p class="safety">If you're having thoughts of suicide or of harming yourself right now, please call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline), or call 911. You don't have to wait for things to get worse to reach out.</p>`;
+  const hasSuicide = () => SUICIDE_SIGNS.some((s) => P.loE.includes(s) || P.loS.includes(s));
+
+  function bandSvg(lit) {
+    const L = lit || [];
+    return `<div class="map-band" aria-hidden="true"><div class="band ${L.map((x) => "lit-" + x).join(" ")}"><span class="hs"></span><span class="he"></span><span class="st"></span><span class="le"></span><span class="ls"></span></div>
+      <div class="band-labels"><div><b>Serious signs, highs</b>Others need to step in</div><div><b>Early signs, highs</b>Time to act on my plan</div><div><b>Steady</b>My usual self</div><div><b>Early signs, lows</b>Time to act on my plan</div><div><b>Serious signs, lows</b>Others need to step in</div></div></div>`;
+  }
+
+  /* ================== BUILDER ================== */
+  const B = {
+    0: () => `
+      ${label("Before we start")}
+      <h2 class="q" tabindex="-1">How are you right now?</h2>
+      <p class="hint">This plan works best when you make it while you're feeling steady, so you can think clearly about what you'd want later.</p>
+      ${bandSvg()}
+      <div class="timing" role="group" aria-label="How you are right now">
+        ${[["steady", "Pretty steady", "Like my usual self"], ["off", "A bit off", "Some changes in sleep, energy, or mood"], ["episode", "Not okay right now", "I think I'm in a high or a low"]].map(([v, t, s]) => `<button type="button" class="opt" data-now="${v}" aria-pressed="${now === v}"><span><b>${t}</b><small>${s}</small></span></button>`).join("")}
+      </div>
+      <div id="now-say" aria-live="polite">${nowSay()}</div>
+      ${now ? nav(now === "steady" ? "Let's Begin" : "Start Anyway", true, false) : ""}`,
+
+    1: () => `
+      ${label("Step 1 of 7 · My steady self")}
+      <h2 class="q" tabindex="-1">What does "steady" look like for you?</h2>
+      <p class="hint">Knowing your baseline makes changes easier to spot. Choose any that fit.</p>
+      ${pickList("steady", STEADY)}
+      <p class="group-name" style="margin-top:20px">How much do you usually sleep when you're steady?</p>
+      <div class="chipset" role="group" aria-label="Usual sleep">${SLEEP.map((s) => `<button type="button" class="chip" data-sleep="${esc(s)}" aria-pressed="${P.sleep === s}">${s}</button>`).join("")}</div>
+      ${nav("Continue")}`,
+
+    2: () => `
+      ${label("Step 2 of 7 · Early signs")}
+      <h2 class="q" tabindex="-1">What are your early warning signs?</h2>
+      <p class="hint">The first small changes that tend to show up days or weeks before a high or a low. Think back to past episodes, or ask someone close to you what they noticed. Choose the ones that are truly yours.</p>
+      ${tabsBar("e", tabE, P.hiE.length, P.loE.length)}
+      ${tabE === "hi" ? pickList("hiE", HIGH_EARLY) : pickList("loE", LOW_EARLY, SUICIDE_SIGNS)}
+      <div id="safety-e" aria-live="polite">${tabE === "lo" && hasSuicide() ? suicideNote() : ""}</div>
+      <p class="hint" style="margin-top:14px">Highs can build in days or even hours, so early signs toward highs are especially worth knowing.</p>
+      ${nav("Continue", P.hiE.length + P.loE.length > 0)}`,
+
+    3: () => `
+      ${label("Step 3 of 7 · Serious signs")}
+      <h2 class="q" tabindex="-1">When do others need to step in?</h2>
+      <p class="hint">Signs that things have gone past early, when you'd want your supporter and care team involved right away.</p>
+      ${tabsBar("s", tabS, P.hiS.length, P.loS.length)}
+      ${tabS === "hi" ? pickList("hiS", HIGH_SERIOUS) : pickList("loS", LOW_SERIOUS, SUICIDE_SIGNS)}
+      <div id="safety-s" aria-live="polite">${tabS === "lo" && hasSuicide() ? suicideNote() : ""}</div>
+      ${nav("Continue")}`,
+
+    4: () => `
+      ${label("Step 4 of 7 · Triggers")}
+      <h2 class="q" tabindex="-1">What tends to set things off for you?</h2>
+      <p class="hint">Sleep loss and big changes in routine, even happy ones, are common triggers. Knowing yours helps you plan around them.</p>
+      ${pickList("trig", TRIGGERS)}
+      ${nav("Continue")}`,
+
+    5: () => `
+      ${label("Step 5 of 7 · What helps")}
+      <h2 class="q" tabindex="-1">When early signs show up, what helps?</h2>
+      <p class="hint">Small, concrete actions you can take as soon as you notice a sign.</p>
+      ${tabsBar("h", tabH, P.helpHi.length, P.helpLo.length)}
+      ${tabH === "hi" ? pickList("helpHi", HELPS_HIGH) : pickList("helpLo", HELPS_LOW)}
+      ${nav("Continue")}`,
+
+    6: () => `
+      ${label("Step 6 of 7 · Agreements")}
+      <h2 class="q" tabindex="-1">Agreements, made while you're well</h2>
+      ${P.madeWell && editing ? `<p class="when-well">You made these agreements when you were well, on ${esc(fmtDate(P.madeWell))}. If you're thinking about changing them, consider talking it over with your supporter or care team first.</p>` : `<p class="hint">These are promises from the steady you to the future you. Choose the ones you'd want, and change the wording so it fits. It helps to agree on them with your prescriber and supporter.</p>`}
+      <div class="agree">${agreeList().map((a, i) => `<div class="ag" data-ag="${i}" aria-pressed="${P.agree.includes(a)}" role="checkbox" aria-checked="${P.agree.includes(a)}" tabindex="0"><span class="bx" aria-hidden="true">✓</span><textarea rows="2" data-agtext="${i}" aria-label="Agreement">${esc(a)}</textarea></div>`).join("")}</div>
+      <div class="own-add"><input type="text" maxlength="200" data-own-for="agree" placeholder="Add my own agreement" aria-label="Add your own agreement"><button type="button" data-act="own" data-for="agree">Add</button></div>
+      <p class="hint" style="margin-top:12px">Anything about medication should be worked out with your prescriber. This tool never gives medication advice.</p>
+      ${nav("Continue")}`,
+
+    7: () => `
+      ${label("Step 7 of 7 · My people")}
+      <h2 class="q" tabindex="-1">Who's on your team?</h2>
+      <p class="hint">Add names and numbers so they're right there when you need them. All optional, and saved only on this device.</p>
+      <div class="people">${ROLES.map((r) => { const p = P.people[r.id] || {}; return `<div class="person"><h3>${r.label}</h3><div class="row"><input type="text" maxlength="60" data-pp="${r.id}" data-k="name" value="${esc(p.name || "")}" placeholder="Name" aria-label="${r.label} name"><input type="tel" maxlength="30" data-pp="${r.id}" data-k="phone" value="${esc(p.phone || "")}" placeholder="Phone" aria-label="${r.label} phone"></div></div>`; }).join("")}
+        <div class="person"><h3>In a crisis</h3><p style="margin:0">Call or text <a href="tel:988"><b>988</b></a>, the Suicide &amp; Crisis Lifeline, any time. Or call 911, or go to the nearest emergency room.</p></div>
+      </div>
+      ${nav("See My Plan")}`
+  };
+  const agreeList = () => AGREE.concat(P.agree.filter((a) => !AGREE.includes(a)));
+  function nowSay() {
+    if (now === "steady") return `<p class="reply">Good. This is the right time to build it.</p>`;
+    if (now === "off") return `<p class="reply">Thanks for noticing that. You can still start, and keep it light today. If things are shifting, it may help to let your supporter or care team know.${hasPlan() ? " Your quick check is on your plan page." : ""}</p>`;
+    if (now === "episode") return `<div class="safety">It may be better to build this plan another time, when you're feeling steadier. For now, the most helpful step is reaching out: your prescriber, your therapist, or someone you trust. If you're having thoughts of harming yourself, call or text <a href="tel:988">988</a>, or call 911.</div>`;
+    return "";
+  }
+
+  /* ================== PLAN + QUICK CHECK ================== */
+  const list = (xs) => xs.length ? `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">Not filled in yet.</p>`;
+  const contactsHtml = () => {
+    const rows = ROLES.map((r) => { const p = P.people[r.id] || {}; const lb = r.label.replace(/^My /, ""); return p.name || p.phone ? `<li>${esc(lb.charAt(0).toUpperCase() + lb.slice(1))}: <b>${esc(p.name || "")}</b>${p.phone ? ` · <a href="tel:${esc(p.phone.replace(/[^\d+]/g, ""))}">${esc(p.phone)}</a>` : ""}</li>` : ""; }).join("");
+    return `<ul class="contacts">${rows}<li>Crisis: call or text <a href="tel:988"><b>988</b></a>, or call 911</li></ul>`;
+  };
+  function planView() {
+    return `
+      <article class="card fade-in" id="plan">
+        <div class="print-head"><b>My Staying-Well Plan</b><span id="ph-line"></span></div>
+        <p class="step-label self-only">${P.madeWell ? `Made ${esc(fmtDate(P.madeWell))}` : ""}${P.updated && P.updated.slice(0, 10) !== (P.madeWell || "").slice(0, 10) ? ` · Updated ${esc(fmtDate(P.updated))}` : ""}</p>
+        <h2 class="q self-only" tabindex="-1">My Staying-Well Plan</h2>
+        <div class="supporter-only"><h2 class="q">A plan to help me stay well</h2><p>I made this plan while I was feeling steady. Thank you for being someone I trust. If you notice any of these signs in me, please tell me kindly, and help me follow my plan.</p></div>
+        ${bandSvg()}
+        <div class="plan-actions qc self-only"><button type="button" class="btn btn-primary" data-act="quick">Quick Check: Am I Seeing My Signs?</button></div>
+        <section class="plan-sec self-only"><h3>When I'm steady <button type="button" class="btn-text" data-edit="1">Edit</button></h3>${list(P.steady)}${P.sleep ? `<p class="muted">Usual sleep: ${esc(P.sleep)}</p>` : ""}</section>
+        <section class="plan-sec"><h3><span><span class="self-only">My early warning signs</span><span class="supporter-inline">Early signs you might notice in me</span></span> <button type="button" class="btn-text self-only" data-edit="2">Edit</button></h3><div class="two"><div><h4>↑ Toward highs</h4>${list(P.hiE)}</div><div><h4>↓ Toward lows</h4>${list(P.loE)}</div></div></section>
+        <section class="plan-sec"><h3>Serious signs: please step in <button type="button" class="btn-text self-only" data-edit="3">Edit</button></h3><div class="two"><div><h4>↑ Highs</h4>${list(P.hiS)}</div><div><h4>↓ Lows</h4>${list(P.loS)}</div></div></section>
+        <section class="plan-sec"><h3>What tends to set things off <button type="button" class="btn-text self-only" data-edit="4">Edit</button></h3>${list(P.trig)}</section>
+        <section class="plan-sec"><h3>What helps when early signs show up <button type="button" class="btn-text self-only" data-edit="5">Edit</button></h3><div class="two"><div><h4>↑ Toward highs</h4>${list(P.helpHi)}</div><div><h4>↓ Toward lows</h4>${list(P.helpLo)}</div></div></section>
+        <section class="plan-sec"><h3>Agreements I made while well <button type="button" class="btn-text self-only" data-edit="6">Edit</button></h3>${list(P.agree)}${P.madeWell ? `<p class="muted">Made when I was well, ${esc(fmtDate(P.madeWell))}.</p>` : ""}</section>
+        <section class="plan-sec"><h3>My people <button type="button" class="btn-text self-only" data-edit="7">Edit</button></h3>${contactsHtml()}</section>
+        ${shareBox()}
+      </article>
+      <div class="actions plan-actions">
+        <button type="button" class="btn btn-ghost" data-act="print-me">Print or Save as PDF</button>
+        <button type="button" class="btn btn-ghost" data-act="print-supporter">Print a Copy for My Supporter</button>
+        <button type="button" class="btn btn-ghost" data-act="email">Email to Myself</button>
+        <button type="button" class="btn btn-ghost" data-act="copy">Copy</button>
+        <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="notice self-only"><b>Keep it alive.</b> Look it over with your prescriber or therapist, give your supporter a copy, and update it after any episode, when you've learned something new about your signs.</div>
+      <p class="saved-row"><span>Your plan is saved on this device only.</span> <button type="button" class="btn-erase" data-act="erase">Erase my answers</button></p>`;
+  }
+  function quickView() {
+    const signs = [...P.hiE.map((x) => ["hi", x]), ...P.loE.map((x) => ["lo", x]), ...P.hiS.map((x) => ["his", x]), ...P.loS.map((x) => ["los", x])];
+    const r = qcResult();
+    return `
+      ${label("Quick check")}
+      <h2 class="q" tabindex="-1">Am I seeing any of my signs?</h2>
+      <p class="hint">Tap any you've noticed in the last few days, or that someone close to you has mentioned. This check isn't saved.</p>
+      ${bandSvg(r.lit)}
+      <p class="group-name">How have you slept the last two nights?</p>
+      <div class="chipset" role="group" aria-label="Recent sleep">${["Much less than usual", "About my usual", "Much more than usual"].map((s) => `<button type="button" class="chip" data-qsleep="${s}" aria-pressed="${qc.sleep === s}">${s}</button>`).join("")}</div>
+      ${[["hi", "Early signs toward highs"], ["lo", "Early signs toward lows"], ["his", "Serious signs, highs"], ["los", "Serious signs, lows"]].map(([k, t]) => { const xs = signs.filter(([g]) => g === k); return xs.length ? `<p class="group-name" style="margin-top:16px">${t}</p><div class="picklist">${xs.map(([, x]) => `<button type="button" class="pk${k.endsWith("s") ? " alert" : ""}" data-qc="${esc(x)}" aria-pressed="${qc.picks.includes(x)}"><span class="bx" aria-hidden="true">✓</span><span>${esc(x)}</span></button>`).join("")}</div>` : ""; }).join("")}
+      <div id="qc-result" aria-live="polite">${r.html}</div>
+      <div class="actions"><button type="button" class="btn btn-primary" data-act="to-plan">Back to My Plan</button></div>`;
+  }
+  function qcResult() {
+    const has = (arr) => qc.picks.filter((x) => arr.includes(x));
+    const hiE = has(P.hiE), loE = has(P.loE), hiS = has(P.hiS), loS = has(P.loS);
+    const lessSleep = qc.sleep === "Much less than usual", moreSleep = qc.sleep === "Much more than usual";
+    const lit = []; if (hiS.length) lit.push("hs"); else if (hiE.length || lessSleep) lit.push("he"); if (loS.length) lit.push("ls"); else if (loE.length || moreSleep) lit.push("le");
+    if (!qc.picks.length && !qc.sleep) return { lit, html: "" };
+    const suicide = qc.picks.some((x) => SUICIDE_SIGNS.includes(x));
+    if (hiS.length || loS.length || suicide) return { lit, html: `<div class="qc-result red"><h3>Time to bring others in, today</h3><p>You're seeing signs you marked as serious. Please contact your supporter and your care team now, and follow the agreements you made while you were well.</p>${list(P.agree)}${contactsHtml()}${suicide ? suicideNote() : ""}</div>` };
+    if (hiE.length || loE.length || lessSleep || moreSleep) {
+      const up = hiE.length || lessSleep, down = loE.length || moreSleep;
+      return { lit, html: `<div class="qc-result amber"><h3>Some early signs are showing</h3><p>That's exactly what this plan is for. Acting early is easier than waiting. Here's what you said helps:</p>${up ? `<h4 style="margin:10px 0 2px">↑ Toward highs</h4>${list(P.helpHi)}` : ""}${down ? `<h4 style="margin:10px 0 2px">↓ Toward lows</h4>${list(P.helpLo)}` : ""}${P.agree.length ? `<h4 style="margin:10px 0 2px">Your agreements</h4>${list(P.agree)}` : ""}<p style="margin-top:10px">Consider telling your supporter what you're noticing today.</p>${contactsHtml()}</div>` };
+    }
+    return { lit, html: `<div class="qc-result"><h3>Nothing from your list right now</h3><p>Keep your rhythm steady: regular sleep, regular routines. Check again any time something feels different, or if someone close to you notices a change.</p></div>` };
+  }
+
+  /* ================== RENDER ================== */
+  function render(focus = true) {
+    $("progress").parentElement.hidden = mode !== "build" || step === 0;
+    $("progress").innerHTML = Array.from({ length: STEPS - 1 }, (_, i) => `<li class="${i < step ? "on" : ""}"></li>`).join("");
+    $("stage").innerHTML = mode === "build" ? B[step]() : mode === "quick" ? quickView() : planView();
+    if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
+  }
+  function sync() { const n = $("stage").querySelector('[data-act="next"]'); if (n && step === 2) n.disabled = P.hiE.length + P.loE.length === 0; }
+  function toggle(field, v) { const a = P[field], i = a.indexOf(v); if (i > -1) a.splice(i, 1); else a.push(v); save(); }
+
+  /* ================== SHARE (leaves the device only by the person's own action) ================== */
+  const shareBox = () => {
+    if (!therapist) return `<div class="share-th no-print self-only">
+      <p class="st-h">Bring this to your <b>care team</b></p>
+      <p class="st-sub">Go over it with your prescriber or therapist, and agree on the steps together.</p>
+      <div class="st-row"><button type="button" class="btn btn-primary" data-share="email">Email It</button><button type="button" class="btn btn-ghost" data-share="print">Print or Save as PDF</button></div>
+      <p class="st-tip"><b>Email It</b> opens your own email app with your plan written in, so you can send it to anyone you choose. You can read or change anything before you send it. Email isn't fully private, so only share what you're comfortable sending that way.</p>
+    </div>`;
+    const first = therapist.name.split(" ")[0];
+    return `<div class="share-th no-print self-only">
+      <p class="st-h">Share this with <b>${esc(therapist.name)}</b></p>
+      <p class="st-sub">Go over it together in your next session.</p>
+      <div class="st-row"><button type="button" class="btn btn-primary" data-share="email">Email It to ${esc(first)}</button><button type="button" class="btn btn-ghost" data-share="print">Print or Save as PDF</button></div>
+      <p class="st-tip"><b>Email It</b> opens your own email app with your plan written in${therapist.reply ? `, addressed to ${esc(therapist.reply)}` : `; add ${esc(first)}'s email address`}. You can read or change anything before you send it. Email isn't fully private, so only share what you're comfortable sending that way.</p>
+    </div>`;
+  };
+  function textSummary(forSupporter) {
+    const sec = (t, xs) => xs.length ? ["", t + ":", ...xs.map((x) => "- " + x)] : [];
+    const L = [forSupporter ? "A PLAN TO HELP ME STAY WELL" : "MY STAYING-WELL PLAN", P.madeWell ? "Made when I was well, " + fmtDate(P.madeWell) : ""];
+    if (forSupporter) L.push("", "I made this plan while I was feeling steady. If you notice any of these signs in me, please tell me kindly, and help me follow my plan.");
+    if (therapist && !forSupporter) L.push("", `For a session with ${therapist.name}`);
+    if (!forSupporter) L.push(...sec("When I'm steady", P.steady.concat(P.sleep ? ["Usual sleep: " + P.sleep] : [])));
+    L.push(...sec("Early signs toward highs", P.hiE), ...sec("Early signs toward lows", P.loE), ...sec("Serious signs (please step in): highs", P.hiS), ...sec("Serious signs (please step in): lows", P.loS));
+    L.push(...sec("What tends to set things off", P.trig), ...sec("What helps toward highs", P.helpHi), ...sec("What helps toward lows", P.helpLo), ...sec("Agreements I made while well", P.agree));
+    const ppl = ROLES.map((r) => { const p = P.people[r.id] || {}; return p.name || p.phone ? `${r.label.replace("My ", "")}: ${p.name || ""}${p.phone ? " · " + p.phone : ""}` : ""; }).filter(Boolean);
+    L.push(...sec("My people", ppl.concat(["Crisis: call or text 988, or call 911"])));
+    L.push("", "My Staying-Well Plan · beyondtheroomtherapy.com/tools/staying-well-plan.html");
+    return L.filter((x, i) => x !== "" || i > 1).join("\n");
+  }
+  function printNow(supporter) {
+    const ph = $("ph-line"); if (ph) ph.textContent = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    document.body.classList.toggle("print-supporter", !!supporter);
+    window.print();
+    setTimeout(() => document.body.classList.remove("print-supporter"), 1000);
+  }
+  function copyText(text) {
+    const done = (m) => { const s = $("copy-status"); if (s) s.textContent = m; };
+    const fb = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done("Copied."); } catch (_) { done("Couldn't copy."); } ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done("Copied."), fb); else fb();
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-share]"); if (!b) return;
+    if (b.dataset.share === "email") window.location.href = `mailto:${therapist && therapist.reply ? encodeURIComponent(therapist.reply) : ""}?subject=${encodeURIComponent("My staying-well plan")}&body=${encodeURIComponent(textSummary(false))}`;
+    else printNow(false);
+  });
+
+  /* ================== EVENTS ================== */
+  $("stage").addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.dataset.pp) { P.people[t.dataset.pp] = Object.assign({}, P.people[t.dataset.pp], { [t.dataset.k]: t.value.trim() }); save(); return; }
+    if (t.dataset.agtext !== undefined) {
+      const i = +t.dataset.agtext, old = t.dataset.cur !== undefined ? t.dataset.cur : agreeList()[i], v = t.value.trim();
+      const k = P.agree.indexOf(old);
+      if (k > -1) { if (v) P.agree[k] = v; else P.agree.splice(k, 1); save(); }
+      else if (v) { /* editing an unchosen agreement chooses it */ P.agree.push(v); save(); t.closest(".ag").setAttribute("aria-pressed", "true"); t.closest(".ag").setAttribute("aria-checked", "true"); }
+      t.dataset.cur = v;
+    }
+  });
+  $("stage").addEventListener("keydown", (e) => {
+    if (e.target.dataset && e.target.dataset.ownFor && e.key === "Enter") { e.preventDefault(); $("stage").querySelector(`[data-act="own"][data-for="${e.target.dataset.ownFor}"]`).click(); }
+    if (e.target.classList && e.target.classList.contains("ag") && (e.key === " " || e.key === "Enter")) { e.preventDefault(); e.target.click(); }
+  });
+  $("stage").addEventListener("click", (e) => {
+    const t = e.target;
+    const nw = t.closest("[data-now]"); if (nw) { now = nw.dataset.now; render(false); return; }
+    const pk = t.closest("[data-f]"); if (pk) {
+      toggle(pk.dataset.f, pk.dataset.v); pk.setAttribute("aria-pressed", P[pk.dataset.f].includes(pk.dataset.v));
+      const tabs = $("stage").querySelectorAll(".tabs2 .n"); if (tabs.length === 2) { const m = { 2: ["hiE", "loE"], 3: ["hiS", "loS"], 5: ["helpHi", "helpLo"] }[step]; if (m) { tabs[0].textContent = P[m[0]].length; tabs[1].textContent = P[m[1]].length; } }
+      const se = $("safety-e") || $("safety-s"); if (se) se.innerHTML = (step === 2 ? tabE : tabS) === "lo" && hasSuicide() ? suicideNote() : "";
+      sync(); return;
+    }
+    const sl = t.closest("[data-sleep]"); if (sl) { P.sleep = P.sleep === sl.dataset.sleep ? "" : sl.dataset.sleep; save(); $("stage").querySelectorAll("[data-sleep]").forEach((b) => b.setAttribute("aria-pressed", P.sleep === b.dataset.sleep)); return; }
+    const tb = t.closest("[data-tab]"); if (tb) { const v = tb.dataset.v; if (tb.dataset.tab === "e") tabE = v; else if (tb.dataset.tab === "s") tabS = v; else tabH = v; render(false); return; }
+    const ag = t.closest("[data-ag]"); if (ag && (!t.closest("textarea") || ag.getAttribute("aria-pressed") !== "true")) {
+      const a = ag.querySelector("textarea").value.trim(), i = P.agree.indexOf(a);
+      if (i > -1) P.agree.splice(i, 1); else if (a) P.agree.push(a);
+      save(); ag.setAttribute("aria-pressed", P.agree.includes(a)); ag.setAttribute("aria-checked", P.agree.includes(a)); return;
+    }
+    const qs = t.closest("[data-qsleep]"); if (qs) { qc.sleep = qc.sleep === qs.dataset.qsleep ? "" : qs.dataset.qsleep; render(false); return; }
+    const qp = t.closest("[data-qc]"); if (qp) { const v = qp.dataset.qc, i = qc.picks.indexOf(v); if (i > -1) qc.picks.splice(i, 1); else qc.picks.push(v); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
+    const ed = t.closest("[data-edit]"); if (ed) { mode = "build"; editing = true; step = +ed.dataset.edit; render(); return; }
+    const btn = t.closest("[data-act]"), a = btn?.dataset.act; if (!a) return;
+    if (a === "own") { const f = btn.dataset.for, inp = $("stage").querySelector(`[data-own-for="${f}"]`), v = (inp.value || "").trim(); if (!v) return; if (!P[f].includes(v)) P[f].push(v); save(); inp.value = ""; render(false); return; }
+    if (a === "next") {
+      if (step === 7) { if (!P.madeWell) P.madeWell = new Date().toISOString(); save(); mode = "plan"; editing = false; render(); return; }
+      if (editing && step !== 0) { save(); mode = "plan"; editing = false; render(); return; }
+      step = Math.min(step + 1, STEPS - 1); render();
+    }
+    else if (a === "back") { if (editing) { mode = "plan"; editing = false; render(); return; } step = Math.max(step - 1, 0); render(); }
+    else if (a === "quick") { mode = "quick"; qc = { picks: [], sleep: "" }; render(); }
+    else if (a === "to-plan") { mode = "plan"; render(); }
+    else if (a === "print-me") printNow(false);
+    else if (a === "print-supporter") printNow(true);
+    else if (a === "copy") copyText(textSummary(false));
+    else if (a === "email") { window.location.href = "mailto:?subject=" + encodeURIComponent("My staying-well plan") + "&body=" + encodeURIComponent(textSummary(false)); const s = $("copy-status"); if (s) s.textContent = "Your email app should open. Add your own address and send."; }
+    else if (a === "erase") {
+      try { localStorage.removeItem(STORE); } catch (_) {}
+      P = freshPlan(); mode = "build"; step = 0; now = ""; render();
+      const st = document.createElement("p"); st.className = "reply"; st.setAttribute("role", "status"); st.textContent = "Erased. Nothing from your plan is stored on this device now.";
+      $("stage").prepend(st);
+    }
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>
