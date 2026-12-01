@@ -12,9 +12,10 @@ How Beyond the Room tools are grouped so therapists can find one to send. The da
    | `dbt` | DBT skills | Dialectical Behavior Therapy skills |
    | `parts` | Parts work & self-compassion | Internal Family Systems-informed, self-compassion |
    | `systems` | Couples & family systems | Gottman Method, family systems, genograms |
-   | `meaning` | Narrative, meaning & strengths | Narrative Therapy, meaning-centered, positive psychology |
+   | `psychoed` | Psychoeducation & rhythms | Psychoeducation for bipolar disorder, early warning signs and relapse prevention, IPSRT |
+| `meaning` | Narrative, meaning & strengths | Narrative Therapy, meaning-centered, positive psychology |
 2. **Modalities**. The specific methods, named as on the tool card (for example "ERP", "DEAR MAN").
-3. **Client concern**. What the client is working on: anxiety, worry & panic; OCD & urges; low mood & burnout; avoidance & procrastination; difficult emotions; unhelpful thinking; inner critic; boundaries & people-pleasing; couples & communication; family & culture; identity & life transitions; values & direction; hope & motivation; self-care; grief, loss & regret. Only concerns with at least one tool appear in the filter.
+3. **Client concern**. What the client is working on: anxiety, worry & panic; OCD & urges; low mood & burnout; avoidance & procrastination; difficult emotions; unhelpful thinking; inner critic; boundaries & people-pleasing; couples & communication; family & culture; identity & life transitions; values & direction; hope & motivation; self-care; grief, loss & regret; mood swings & bipolar. Only concerns with at least one tool appear in the filter.
 4. **Time**. Typical minutes (low end): under 5, 5 to 10, more than 10.
 5. **Who it's for**. One person or couples.
 6. **Session summary**. Whether the tool ends with a summary the client can choose to share.
@@ -38,6 +39,7 @@ How Beyond the Room tools are grouped so therapists can find one to send. The da
 | Self-Compassion Break | Parts work & self-compassion | Self-compassion (Neff), compassion-focused | inner critic, emotions | 4 | yes | one |
 | Worry Time | CBT & behavioral; Acceptance & mindfulness | Worry postponement, defusion | anxiety, thinking | 15 | yes | one |
 | The Road Not Taken | Acceptance & mindfulness; Narrative, meaning & strengths | Logotherapy (Frankl), ACT values, self-compassion, dual process model of grief | grief, values | 8 | yes | one |
+| My Staying-Well Plan | Psychoeducation & rhythms | Bipolar psychoeducation, early warning signs, IPSRT | mood swings & bipolar | 15 | yes | one |
 | Roots & Messages | Couples & family systems | Genogram, family systems | family, identity | 12 | yes | one |
 
 ## Adding a tool
