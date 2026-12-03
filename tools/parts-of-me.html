@@ -249,6 +249,28 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .part-more dt { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #657083); margin-top: 8px; }
 .part-more dt:first-child { margin-top: 0; }
 .part-more dd { margin: 2px 0 0; line-height: 1.5; color: var(--ink, #0F1B2D); }
+.thanks-moment { overflow: hidden; isolation: isolate; transition: box-shadow .8s ease, border-color .8s ease; }
+.thanks-moment > *:not(.tm-orb):not(.tm-fx) { position: relative; z-index: 1; }
+.tm-orb { position: absolute; left: 50%; top: 42%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,120,.55), rgba(255,214,120,0) 70%); transform: scale(.4); opacity: 0; pointer-events: none; z-index: 0; }
+.thanks-moment.exhale .tm-orb { animation: exhale 2.6s ease-in-out forwards; }
+@keyframes exhale { 0% { transform: scale(.4); opacity: 0; } 25% { opacity: .9; } 100% { transform: scale(6); opacity: .55; } }
+.thanks-moment.exhale .tm-words { animation: wordglow 2.6s ease-in-out forwards; }
+@keyframes wordglow { 50% { text-shadow: 0 0 18px rgba(240,190,80,.75); } 100% { text-shadow: 0 0 8px rgba(240,190,80,.35); } }
+.thanks-moment.received { border-color: #E6C277; box-shadow: 0 12px 40px rgba(224,181,94,.32), inset 0 0 0 1px rgba(255,255,255,.6); }
+.thanks-moment.received::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.65) 50%, transparent 70%); transform: translateX(-100%); animation: sheen 1.4s ease .1s 1; }
+@keyframes sheen { to { transform: translateX(100%); } }
+.tm-fx { position: absolute; left: 50%; top: 60%; width: 0; height: 0; z-index: 0; pointer-events: none; }
+.tm-p { position: absolute; left: 0; top: 0; color: #D9A23A; opacity: 0; animation: float 2.2s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes float { 0% { opacity: 0; transform: translate(-50%, 0) scale(.4); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), var(--y)) rotate(var(--r)) scale(1.1); } }
+.tm-receipt:empty { display: none; }
+.tm-got { margin: 16px 0 6px; font-size: 15px; color: #7A5A1E; animation: fadeUp .6s ease both; }
+.tm-count { margin: 0; display: flex; gap: 4px; justify-content: center; align-items: center; color: #D9A23A; font-size: 14px; }
+.tm-count small { margin-left: 6px; font-size: 12px; color: #A07F3E; }
+.tm-dot { display: inline-block; animation: pop .5s ease both; }
+.tm-dot:last-of-type { animation-delay: .25s; }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.btn.tm-send:disabled { opacity: 1; background: #D9A84E; border-color: #D9A84E; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .thanks-moment.received::after, .tm-got, .tm-dot { animation: none; } }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -500,6 +522,25 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     return `<div class="learned"><p class="learned-h">What you${all ? "'re learning" : " learned"} about ${esc(midName())}</p>${rows.map(([k, v]) => `<p class="lrow${v ? "" : " empty"}"><span>${k}</span>${v ? esc(v) : "…"}</p>`).join("")}</div>`;
   }
   let sendNow = false;
+  function receiptHTML() {
+    const n = d.sends || (d.sent ? 1 : 0);
+    if (!n) return "";
+    const lines = ["Received. Your thanks reached " + midName() + ".", "Received again. Kindness lands a little deeper each time.", "It's still listening. You're building trust, one breath at a time."];
+    return `<p class="tm-got">💛 ${esc(lines[Math.min(n, 3) - 1])}</p><p class="tm-count" aria-label="Sent ${n} ${n === 1 ? "time" : "times"}">${Array.from({ length: Math.min(n, 7) }, () => '<span class="tm-dot">♥</span>').join("")}<small>sent ${n} ${n === 1 ? "time" : "times"}</small></p>`;
+  }
+  function burst() {
+    const fx = $("tm-fx"), tm = $("tm"), btn = tm && tm.querySelector(".tm-send"); if (!fx) return;
+    if (btn) { const a = tm.getBoundingClientRect(), r = btn.getBoundingClientRect(); fx.style.top = (r.top - a.top + 4) + "px"; }
+    const marks = ["💛", "✦", "♥", "✧", "🌼", "♥"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("span"); el.className = "tm-p"; el.textContent = marks[i % marks.length];
+      const a = (-90 + (Math.random() * 120 - 60)) * Math.PI / 180, dist = 150 + Math.random() * 140;
+      el.style.setProperty("--x", (Math.cos(a) * dist).toFixed(0) + "px"); el.style.setProperty("--y", (Math.sin(a) * dist).toFixed(0) + "px");
+      el.style.setProperty("--r", (Math.random() * 60 - 30).toFixed(0) + "deg"); el.style.animationDelay = (Math.random() * .25).toFixed(2) + "s";
+      el.style.fontSize = (12 + Math.random() * 12).toFixed(0) + "px";
+      fx.appendChild(el); setTimeout(() => el.remove(), 2600);
+    }
+  }
   function thanksState() { const t = d.thanks; return { glow: t.some((x) => SOFTER.includes(x)), guard: t.some((x) => GUARD.includes(x)) }; }
   function relBlock() {
     if (step === 5) return `<figure class="relfig" id="relfig">${relationSVG({ sep: 150, line: "listen" })}${learnedHTML(true)}</figure>`;
@@ -627,7 +668,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   shareText = () => header() + reflectionText(); shareSubject = "My Parts of Me reflection"; sharePrint = () => window.print();
   const STEPS = 8;
   const blank = () => ({ agree: false, topic: "", topicCustom: "", category: "", part: "", partCustom: "", bodyPlaces: [], body: "", blend: 5,
-                         q1: "", q2: "", q3: "", q4: "", a1: [], a2: [], a3: [], a4: [], thanks: [], appreciation: "", phrase: 0, sent: false, experiment: "", experimentCustom: "" });
+                         q1: "", q2: "", q3: "", q4: "", a1: [], a2: [], a3: [], a4: [], thanks: [], appreciation: "", phrase: 0, sent: false, sends: 0, experiment: "", experimentCustom: "" });
   let d = blank();
   let step = 0, sub = 0;
   const shown = {};          // which reflections have been revealed, by key
@@ -810,12 +851,15 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <h2 class="q" tabindex="-1">Thank ${esc(partName())} for its <em>care</em></h2>
       ${relBlock()}
       <p class="hint">This part has been working hard for you, maybe for a long time, even if its ways don't always help. Offer it a moment of genuine appreciation, even just for its intention.</p>
-      <div class="thanks-moment">
+      <div class="thanks-moment${d.sent ? " received" : ""}" id="tm">
+        <div class="tm-orb" aria-hidden="true"></div>
+        <div class="tm-fx" id="tm-fx" aria-hidden="true"></div>
         <p class="tm-label">Say it slowly, inwardly</p>
         <p class="tm-words" id="tm-words">${PHRASES[d.phrase].split(" ").map((w, i) => `<span style="animation-delay:${(i * 0.18).toFixed(2)}s">${esc(w)}</span>`).join(" ")}</p>
         <div class="tm-alts" role="group" aria-label="Choose the words">${PHRASES.map((ph, i) => `<button type="button" class="tm-alt" data-phrase="${i}" aria-pressed="${d.phrase === i}">${esc(ph)}</button>`).join("")}</div>
         <p class="tm-breath">Breathe in… and as you breathe out, send it to ${esc(midName())}.</p>
         <button type="button" class="btn btn-primary tm-send" data-act="send-thanks">${d.sent ? "Send It Again 💛" : "Send It 💛"}</button>
+        <div class="tm-receipt" id="tm-receipt" aria-live="polite">${receiptHTML()}</div>
       </div>
       <p class="pick-hint" style="margin-top:22px">How does it respond? Tap any that fit.</p>
       <div class="chipset answers" role="group" aria-label="How does it respond?">
@@ -1159,8 +1203,19 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const ph = e.target.closest("[data-phrase]");
     if (ph) { d.phrase = +ph.dataset.phrase; $("stage").querySelectorAll("[data-phrase]").forEach((b) => b.setAttribute("aria-pressed", b === ph)); $("tm-words").innerHTML = PHRASES[d.phrase].split(" ").map((w, i) => `<span style="animation-delay:${(i * 0.18).toFixed(2)}s">${esc(w)}</span>`).join(" "); return; }
     if (e.target.closest('[data-act="send-thanks"]')) {
-      d.sent = true; sendNow = !reduceMotion; const rf = $("relfig"); if (rf) rf.outerHTML = relBlock(); sendNow = false;
-      const b = e.target.closest('[data-act="send-thanks"]'); b.textContent = "Send It Again 💛";
+      const b = e.target.closest('[data-act="send-thanks"]'), tm = $("tm");
+      if (b.disabled) return;
+      const finish = () => {
+        d.sent = true; d.sends = (d.sends || 0) + 1;
+        sendNow = !reduceMotion; const rf = $("relfig"); if (rf) rf.outerHTML = relBlock(); sendNow = false;
+        if (tm) { tm.classList.remove("exhale"); tm.classList.remove("received"); void tm.offsetWidth; tm.classList.add("received"); }
+        if (!reduceMotion) burst();
+        const r = $("tm-receipt"); if (r) r.innerHTML = receiptHTML();
+        b.disabled = false; b.textContent = "Send It Again 💛";
+      };
+      if (reduceMotion || !tm) { finish(); return; }
+      b.disabled = true; b.textContent = "Breathe out…"; tm.classList.add("exhale");
+      setTimeout(finish, 2600);
       return;
     }
     const setBtn = e.target.closest("[data-set]");
