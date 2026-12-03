@@ -472,6 +472,15 @@ h1 em, .q em { color: var(--dusk); }
 .sound-pick button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 38px; color: var(--ink); }
 .sound-pick button[aria-pressed="true"] { border-color: var(--sea); background: #EEF5F8; color: var(--dusk-ink); font-weight: 600; }
 .sound-hint { text-align: center; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.keep-opt { display: flex; gap: 10px; align-items: center; margin: 14px 0 0; font-size: 14.5px; color: var(--muted); cursor: pointer; }
+.keep-opt input { width: 18px; height: 18px; accent-color: var(--dusk); }
+.keep-sound { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 0 0 12px; }
+.ks-play { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 8px 16px; min-height: 40px; border-radius: 999px; border: 1px solid #E3CFA4; background: #FFF8EA; color: #6B5320; }
+.ks-play[aria-pressed="true"] { background: #F6E6C2; border-color: #D9B060; }
+.ks-ic { font-size: 11px; width: 14px; text-align: center; }
+.ks-pick { display: inline-flex; gap: 6px; }
+.ks-pick button { appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; min-height: 36px; color: var(--ink); }
+.ks-pick button[aria-pressed="true"] { border-color: var(--sea); background: #EEF5F8; font-weight: 600; color: var(--dusk-ink); }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -544,7 +553,7 @@ h1 em, .q em { color: var(--dusk); }
   })();
 
   /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
-  const blank = () => ({ step: 0, done: false, kind: "", kindOwn: "", name: "", when: "", weather: [], lean: 5, loss: [], life: [], helps: [], lit: false, prompt: "", words: "", sound: "" });
+  const blank = () => ({ step: 0, done: false, kind: "", kindOwn: "", name: "", when: "", weather: [], lean: 5, loss: [], life: [], helps: [], lit: false, prompt: "", words: "", sound: "", keepSound: "music" });
   let d = blank();
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) d = Object.assign(blank(), JSON.parse(raw)); } catch (_) {}
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (_) {} };
@@ -801,6 +810,29 @@ h1 em, .q em { color: var(--dusk); }
     if (m === "music" && music) { ramp(music.g.gain, { rise: 1, fall: 0.6, idle: 0.65 }[level], secs); if (level === "rise") chime(CHIMES[waveN % CHIMES.length], AC.currentTime + 0.2); }
   }
   function seaOff(secs = 1.2) { if (!AC) return; if (waves) { ramp(waves.g.gain, 0.0001, secs); } if (music) { ramp(music.g.gain, 0.0001, secs); setTimeout(() => { if (!soundMode() || !$("sea")) stopMusic(); }, secs * 1000 + 100); } }
+  /* gentle sound for sitting with the keepsake: fades in, plays about three minutes, then fades out */
+  let keepTimer = null, keepOn = false;
+  function keepSoundUI() {
+    const b = $("ks-play"); if (!b) return;
+    b.setAttribute("aria-pressed", String(keepOn));
+    b.querySelector(".ks-ic").textContent = keepOn ? "❚❚" : "▶";
+    b.querySelector(".ks-t").textContent = keepOn ? "Pause sound" : "Play gentle sound";
+  }
+  function keepStart() {
+    const m = d.keepSound || "music"; if (!ensureCtx()) return;
+    if (m === "music") { if (waves) ramp(waves.g.gain, 0.0001, 1); startMusic(); ramp(music.g.gain, 0.7, 5); }
+    else { stopMusic(); if (music) ramp(music.g.gain, 0.0001, 1); ensureWaves(); ramp(waves.g.gain, 0.08, 5); ramp(waves.lp.frequency, 340, 5); }
+    keepOn = true; keepSoundUI();
+    if (keepTimer) clearTimeout(keepTimer);
+    keepTimer = setTimeout(() => keepStop(10), 180000);
+  }
+  function keepStop(secs = 1.5) {
+    if (keepTimer) { clearTimeout(keepTimer); keepTimer = null; }
+    keepOn = false; keepSoundUI();
+    if (!AC) return;
+    if (music) ramp(music.g.gain, 0.0001, secs); if (waves) ramp(waves.g.gain, 0.0001, secs);
+    setTimeout(() => { if (!keepOn) stopMusic(); }, secs * 1000 + 100);
+  }
   document.addEventListener("visibilitychange", () => { if (!AC) return; document.hidden ? AC.suspend() : (soundMode() && $("sea") && AC.resume()); });
   function runWave() {
     stopWave(); waveN = 0; waveDone = false;
@@ -879,6 +911,7 @@ h1 em, .q em { color: var(--dusk); }
       <p class="pick-hint" style="margin:0 0 8px">If you'd like, choose a prompt and write a few words. This is just for you.</p>
       <div class="prompts">${prompts.map((p) => chip("data-prompt", p, d.prompt === p)).join("")}</div>
       <textarea id="words" rows="4" maxlength="800" aria-label="Your words" placeholder="${d.prompt ? esc(d.prompt) + "…" : "Write anything, or nothing at all."}">${esc(d.words)}</textarea>
+      <label class="keep-opt"><input type="checkbox" id="keep-sound-opt" ${d.keepSound ? "checked" : ""}> Play gentle music while I sit with my keepsake</label>
       ${nav("See my keepsake")}`;
   }
 
@@ -889,6 +922,10 @@ h1 em, .q em { color: var(--dusk); }
     return `<p class="step-label">Your keepsake</p>
       <h2 class="q" tabindex="-1">Something to <em>keep</em></h2>
       <p class="hint">You can come back to this whenever grief rises. It's saved only on this device.</p>
+      <div class="keep-sound no-print" role="group" aria-label="Gentle sound">
+        <button type="button" class="ks-play" data-act="keep-play" id="ks-play" aria-pressed="false"><span class="ks-ic" aria-hidden="true">▶</span><span class="ks-t">Play gentle sound</span></button>
+        <span class="ks-pick">${[["music", "🎵 Music"], ["waves", "🌊 Waves"]].map(([k, l]) => `<button type="button" data-keep-sound="${k}" aria-pressed="${(d.keepSound || "music") === k}">${l}</button>`).join("")}</span>
+      </div>
       <div class="keep">${motes}
         ${candleSVG(true)}
         <p class="k-for">${isThem() ? "In loving memory of" : "Honoring"}</p>
@@ -959,7 +996,7 @@ h1 em, .q em { color: var(--dusk); }
   /* ================== RENDER ================== */
   let view = d.done ? "done" : "welcome";
   function render(focus = true) {
-    stopWave(); seaOff(0.8); stopMusic();
+    stopWave(); if (keepTimer) { clearTimeout(keepTimer); keepTimer = null; } keepOn = false; seaOff(0.8); stopMusic();
     const html = view === "welcome" ? vWelcome() : view === "quick" ? v3(true) : view === "done" ? vDone() : [null, v1, v2, () => v3(false), v4, v5, v6][d.step]();
     $("stage").innerHTML = html;
     const inFlow = view === "flow";
@@ -984,6 +1021,7 @@ h1 em, .q em { color: var(--dusk); }
       t.setAttribute("aria-valuetext", d.lean <= 3 ? "closer to feeling the loss" : d.lean >= 7 ? "closer to tending to life" : "in between");
     }
     else if (t.id === "words") { d.words = t.value; }
+    else if (t.id === "keep-sound-opt") { d.keepSound = t.checked ? "music" : ""; }
     else return;
     save();
   });
@@ -1019,6 +1057,13 @@ h1 em, .q em { color: var(--dusk); }
     if (a === "add-help") { addHelp($("help-in").value); return; }
     if (a === "light") { d.lit = true; save(); $("candle").classList.add("lit"); t.hidden = true; $("lit-note").hidden = false; return; }
     if (a === "wave") { runWave(); return; }
+    if (a === "keep-play") { keepOn ? keepStop() : keepStart(); return; }
+    if (t.dataset.keepSound) {
+      d.keepSound = t.dataset.keepSound; save();
+      $("stage").querySelectorAll("[data-keep-sound]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.keepSound === d.keepSound)));
+      if (keepOn) { keepStop(1); setTimeout(keepStart, 1100); }
+      return;
+    }
     if (t.dataset.sound !== undefined) {
       d.sound = t.dataset.sound; save();
       $("stage").querySelectorAll("[data-sound]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.sound === d.sound)));
@@ -1038,7 +1083,9 @@ h1 em, .q em { color: var(--dusk); }
     if (a === "back") { if (d.step <= 1) { view = "welcome"; render(); } else go(d.step - 1); return; }
     if (a === "next") {
       if (d.step < STEPS) { go(d.step + 1); return; }
-      d.done = true; save(); view = "done"; render(); return;
+      d.done = true; save(); view = "done"; render();
+      if (d.keepSound) keepStart();
+      return;
     }
     if (a === "copy") { copyText(textSummary()); return; }
     if (a === "print") { printNow(); return; }
