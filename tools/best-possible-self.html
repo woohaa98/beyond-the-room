@@ -198,7 +198,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .opt.bal[aria-pressed="true"] { background: #D3ECE8; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,124,114,.12); }
 .opt[disabled] { opacity: .45; cursor: not-allowed; }
 
-.horizon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.horizon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 860px) { .horizon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .horizon { grid-template-columns: 1fr; } }
 .dom { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin: 0 0 14px; }
 .dom h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
@@ -489,7 +490,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
 
   /* ================== CONTENT (edit freely) ================== */
-  const HORIZONS = [["1", "One year from now", "Close enough to feel real"], ["5", "Five years from now", "Room for bigger change"], ["10", "Ten years from now", "The long view"]];
+  const HORIZONS = [["0.5", "Six months from now", "Just around the corner"], ["1", "One year from now", "Close enough to feel real"], ["5", "Five years from now", "Room for bigger change"], ["10", "Ten years from now", "The long view"]];
   const DOMAINS = [
     { id: "rel", icon: "💞", name: "Relationships", lead: "My relationships", images: ["I have people I can be fully myself with", "My closest relationships feel warm and easy", "I feel deeply connected with my partner", "I see good friends regularly", "My family feels like a safe place", "I've made peace with someone important"], steps: ["Text one person I miss", "Plan one unhurried meal with someone I love", "Say one honest, kind thing I usually hold back"] },
     { id: "work", icon: "🌿", name: "Work & purpose", lead: "My work", images: ["My work feels meaningful to me", "I've grown into a role that fits who I am", "I made a change I was once afraid to make", "I'm using my strengths most days", "I work at a pace that feels sustainable", "I'm known for something I care about"], steps: ["Spend 20 minutes on something that matters to me", "Reach out to one person doing work I admire", "Write down what I'd try if I weren't afraid"] },
@@ -509,7 +510,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   $("progress").innerHTML = "<li></li>".repeat(STEPS);
   const dom = (id) => DOMAINS.find((x) => x.id === id);
   const horizon = () => HORIZONS.find(([k]) => k === d.horizon);
-  const futureYear = () => new Date().getFullYear() + (+d.horizon || 1);
+  /* six months shows a month and year ("June 2027"); longer horizons show the year */
+  const futureD = () => { const t = new Date(); t.setMonth(t.getMonth() + (d.horizon === "0.5" ? 6 : 12 * (+d.horizon || 1))); return t; };
+  const futureYear = () => d.horizon === "0.5" ? futureD().toLocaleDateString(undefined, { month: "long", year: "numeric" }) : futureD().getFullYear();
   const imagesFor = (id) => (d.picks[id] || []).concat((d.own[id] || "").trim() ? [(d.own[id] || "").trim().replace(/[.!]+$/, "")] : []);
   const firstStep = () => d.stepOwn.trim() || d.step1;
   const sentence = (t) => t.charAt(0).toUpperCase() + t.slice(1).replace(/[.!]+$/, "") + ".";
@@ -617,7 +620,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="erase-row"><button type="button" class="btn-text" data-act="back">← Back</button> · <button type="button" class="btn-text" data-act="restart">Start again</button></p>`
   };
   const initial = () => (d.name.trim().charAt(0) || "").toUpperCase() || "✦";
-  const futureDate = () => { const t = new Date(); t.setFullYear(futureYear()); return t.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }); };
+  const futureDate = () => futureD().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
   const letterhead = () => `<div class="lh"><span class="mono">${esc(initial())}</span><p class="lh-from">Written from ${futureYear()}</p><div class="lh-rule"></div><p class="lh-date">${esc(futureDate())}</p></div>`;
   /* ---------- the letter that writes itself (steps 1 to 3) ---------- */
   let mlPrev = [];
