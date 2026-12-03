@@ -1201,12 +1201,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       gapSoft = strong.n !== gap.n && strong.l >= 6 ? `Meanwhile, ${strong.n} is already strong (${strong.l} out of 10). Notice what makes that possible. You may be able to borrow from it.` : "It's also where a small change can make the biggest difference."; }
     // 3. at your best
     let best = "";
+    const peakOwn = (S.peak || "").trim().replace(/[.!]+$/, "");
+    if (peakOwn) best = `You described a time you felt most like yourself: “${peakOwn}.” Hold that picture as you read your values.`;
     if (S.peakPicks.length) {
       const count = {}; S.peakPicks.forEach((m) => (MOMENT_VALUES[m] || []).forEach((v) => { count[v] = (count[v] || 0) + 1; }));
       const inTop = top.filter((v) => count[v]);
       const outside = Object.keys(count).filter((v) => !top.includes(v)).sort((a, b) => count[b] - count[a]).slice(0, 2);
       const moments = listAnd(S.peakPicks.slice(0, 2).map(lc));
-      if (inTop.length) best = `When you're ${moments}, you're living ${listAnd(inTop.slice(0, 3))}. These values aren't just ideals for you. They already light you up.`;
+      if (inTop.length) best = `${best ? best + " " : ""}When you're ${moments}, you're living ${listAnd(inTop.slice(0, 3))}. These values aren't just ideals for you. They already light you up.`;
       if (outside.length) best += `${best ? " " : ""}Your best moments also draw on ${listAnd(outside)}, which didn't make your top five. Worth wondering: ${outside.length > 1 ? "do they" : "does it"} matter more than you thought?`;
     }
     // 4. tension
