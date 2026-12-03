@@ -1151,7 +1151,6 @@
   .browse-empty { margin: 16px 0 0; padding: 16px 18px; border: 1px dashed #DFE3E9; border-radius: 8px; color: #3B4656; }
   .tool-approach { display: block; margin: 4px 0 0; font-size: .84rem; color: #657083; }
   .tool-card[hidden] { display: none !important; }
-  .tool-card[data-n]::before { content: attr(data-n) !important; }
   @media (max-width: 600px) { .browse-filters select { min-width: 0; width: 100%; } .browse-filters label { width: 100%; } }
   /* Install as an app */
   .install-box { max-width: 1100px; margin: -28px auto 36px; display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border: 1px solid var(--divider); border-left: 3px solid #0E7C72; border-radius: 8px; background: #fff; }
@@ -1669,10 +1668,9 @@
   if (!C || !box) return;
   var byKey = function (list) { var m = {}; list.forEach(function (x) { m[x.key] = x; }); return m; };
   var A = byKey(C.approaches), K = byKey(C.concerns);
-  var cards = [], n = 0;
+  var cards = [];
   C.tools.forEach(function (t) {
     var el = document.getElementById(t.card); if (!el) return;
-    n++; el.setAttribute("data-n", (n < 10 ? "0" : "") + n);
     var tag = el.querySelector(".tool-tag");
     var ap = document.createElement("span"); ap.className = "tool-approach";
     ap.textContent = t.approaches.map(function (k) { return A[k].label; }).join(" · ");
