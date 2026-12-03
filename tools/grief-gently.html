@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grief, Gently · Beyond the Room</title>
+<meta name="description" content="A calm, comforting space for grief and loss that wasn't your choice: notice how grief feels today, breathe with a wave, see how life grows around grief, and keep a small light for what you carry.">
+<!-- Privacy: no analytics, tracking, or data requests. Progress saves only in this browser (localStorage). Nothing is sent. -->
+<link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
+  --font-body: "DM Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #0F1B2D; --muted: #657083; --line: #DFE3E9;
+  --accent: #0E7C72; --accent-ink: #FFFFFF; --accent-soft: #E3F2F0;
+  --warm: #1F3A5F; --warm-ink: #0B6158; --warm-soft: #E9EDF3; --sand: #F3F5F8; --focus: #0F1B2D;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 48px; font-size: 14px; }
+.topbar a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.topbar a:hover { color: var(--ink); }
+.brand { font-family: var(--font-display); font-size: 20px; color: var(--ink) !important; font-weight: 500; }
+
+.eyebrow { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 14px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em; }
+h1 em, .q em { color: var(--warm); font-style: italic; }
+.lede { color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 22px; }
+.progress { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.progress li { height: 4px; flex: 1; border-radius: 4px; background: var(--line); transition: background .3s; }
+.progress li.on { background: var(--accent); }
+.ground-btn { appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; color: var(--accent); white-space: nowrap; transition: border-color .2s; }
+.ground-btn:hover { border-color: var(--accent); }
+.grounding { display: flex; gap: 14px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: 0 0 22px; }
+.grounding strong { display: block; color: var(--accent); font-weight: 600; }
+.grounding p { margin: 0; font-size: 14.5px; }
+.grounding .x { appearance: none; background: none; border: 0; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; margin-left: auto; padding: 0 4px; }
+
+.step-label { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 10px; }
+.q { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.5vw, 32px); line-height: 1.2; margin: 0 0 6px; outline: none; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; max-width: 58ch; }
+
+.options { display: grid; gap: 10px; }
+.options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .options.two { grid-template-columns: 1fr; } }
+.opt {
+  appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%;
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 15px 18px;
+  transition: border-color .2s, background-color .2s;
+}
+.opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt .icon { font-size: 20px; line-height: 1.2; }
+.opt b { display: block; font-weight: 600; font-size: 15.5px; }
+.opt small { display: block; color: var(--muted); font-size: 14px; margin-top: 1px; }
+.opt.dashed { border-style: dashed; }
+.group-name { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 18px 0 8px; }
+.group-name:first-child { margin-top: 0; }
+
+.field { margin-top: 16px; }
+.field > label { display: block; font-weight: 500; margin-bottom: 8px; }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; line-height: 1.6; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+textarea:focus, input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,124,114,.15); }
+::placeholder { color: #8A95A5; }
+
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.chip { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px; color: var(--ink); transition: all .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* mood gauge */
+.mood { margin-top: 26px; padding: 20px 20px 18px; background: var(--sand); border-radius: 8px; }
+.mood-top { display: flex; align-items: center; gap: 14px; }
+.mood-face { font-size: 44px; line-height: 1; width: 56px; height: 56px; display: grid; place-items: center; background: #fff; border-radius: 50%; flex: none; transition: transform .25s; }
+.mood-k { margin: 0; font-weight: 500; }
+.mood-num { margin: 0; font-size: 15px; color: var(--muted); }
+.mood-num output { font-family: var(--font-display); font-size: 26px; color: var(--ink); }
+.mood-num b { color: var(--ink); font-weight: 600; }
+.mood-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 999px; margin: 20px 0 6px; background: linear-gradient(90deg, #8E5B49 0%, #1F3A5F 22%, #D9B98F 45%, #9DB8A4 70%, #0E7C72 100%); cursor: pointer; }
+.mood-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mood-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.mood-scale button { appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 6px 2px; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.25; }
+.mood-scale button span { font-size: 22px; }
+.mood-scale button:hover { background: rgba(255,255,255,.6); }
+.mood-scale button[aria-pressed="true"] { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 600; }
+.mood-desc { margin: 14px 0 0; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.mood-say { margin: 10px 0 0; display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--accent); }
+.mood-say::before { content: ""; flex: none; width: 4px; align-self: stretch; border-radius: 4px; background: var(--accent); opacity: .5; }
+.mood-tip { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.mood-crisis { margin: 10px 0 0; font-size: 14px; background: var(--warm-soft); border-radius: 12px; padding: 10px 14px; }
+.mood-crisis a { color: var(--warm-ink); font-weight: 600; }
+.note { margin: 22px 0 0; background: linear-gradient(160deg, #F3F7F4 0%, #F8FAFC 100%); border: 1px solid #DCE8DF; border-radius: 8px; padding: 20px 22px 16px; }
+.note-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.note h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 22px; color: var(--accent); }
+.note p { margin: 0 0 10px; font-family: var(--font-display); font-size: 18px; line-height: 1.6; color: var(--ink); }
+.note .note-tip { font-family: var(--font-body); font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.vbtn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.moods { display: grid; gap: 10px; margin-top: 6px; }
+.mood-btn { appearance: none; font: inherit; text-align: left; cursor: pointer; display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; color: var(--ink); transition: border-color .2s, background .2s; }
+.mood-btn:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.mood-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mood-btn .mi { font-size: 30px; line-height: 1; width: 44px; text-align: center; flex: none; }
+.mood-btn b { display: block; font-weight: 600; }
+.mood-btn small { display: block; color: var(--muted); font-size: 14px; }
+#mood-say .mood-say { margin-top: 16px; }
+.pull-chips .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.more-ideas { margin-top: 18px; }
+.more-ideas > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.own-words { margin-top: 16px; }
+.own-words input { width: 100%; margin-top: 6px; }
+/* notice the pull */
+.pull { margin-top: 26px; border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: #fff; }
+.pull h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0 0 4px; }
+.pull > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.pull .chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.pull .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.loops { display: grid; gap: 10px; margin-top: 18px; }
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.loop b { flex-basis: 100%; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.loop span.n { background: #fff; border-radius: 8px; padding: 4px 10px; }
+.loop i { font-style: normal; opacity: .7; }
+.loop.down { background: var(--warm-soft); } .loop.down b { color: var(--warm-ink); }
+.loop.up { background: var(--accent-soft); } .loop.up b { color: var(--accent); }
+.loop.down .you { outline: 2px solid var(--warm); }
+.loop.up .you { outline: 2px solid var(--accent); font-weight: 600; }
+.pairs { margin-top: 12px; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
+.pairs-k { margin: 0 0 8px; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.pairs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pairs li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); gap: 10px; align-items: center; font-size: 14px; }
+.pairs .from { color: var(--muted); }
+.pairs .to { background: #fff; border-radius: 8px; padding: 4px 10px; color: var(--ink); font-weight: 500; }
+.pairs i { font-style: normal; color: var(--accent); }
+@media (max-width: 520px) { .pairs li { grid-template-columns: 1fr; gap: 2px; } .pairs i { display: none; } .pairs .to { justify-self: start; } }
+.pull-feedback { margin: 14px 0 0; font-size: 15px; }
+.cat .sugg { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+.scale { margin-top: 26px; padding: 18px 20px; background: var(--sand); border-radius: 8px; }
+.scale label { font-weight: 500; display: block; margin-bottom: 8px; }
+.scale input[type=range] { width: 100%; accent-color: var(--accent); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.scale output { font-family: var(--font-display); font-size: 20px; color: var(--accent); }
+.note { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0 0; }
+.note strong { color: var(--warm-ink); }
+
+.prompt-card { background: var(--sand); border-radius: 8px; padding: 18px 20px; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 14px; }
+.subcount { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+.reflection { display: flex; gap: 14px; align-items: flex-start; border-left: 3px solid var(--warm); background: var(--surface); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 16px 0 0; box-shadow: var(--shadow); }
+.reflection .mark { color: var(--warm); font-size: 18px; line-height: 1.5; }
+.reflection p { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.55; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.btn { appearance: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer; font: 500 15px/1 var(--font-body); padding: 15px 26px; min-height: 48px; transition: background-color .2s, color .2s, border-color .2s, opacity .2s, transform .2s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-text { background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 15px 6px; }
+.btn-text:hover { color: var(--ink); }
+.status { font-size: 14px; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); padding: clamp(24px, 6vw, 44px); }
+.welcome-list { margin: 0 0 18px; padding-left: 20px; }
+.welcome-list li { margin-bottom: 6px; }
+.safety { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 0 0 20px; }
+.safety strong { color: var(--warm-ink); }
+.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-weight: 500; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+
+.part-pill { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; margin: 0 0 16px; }
+.summary { display: grid; gap: 12px; margin: 6px 0 0; }
+.summary div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.summary div:last-child { border-bottom: 0; }
+.summary dt { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted); padding-top: 2px; }
+.summary dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 520px) { .summary div { grid-template-columns: 1fr; gap: 2px; } }
+.pick-hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.answers { margin-bottom: 6px; }
+.own-words { margin: 8px 0 0; }
+.own-words summary { cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; list-style: none; }
+.own-words summary::-webkit-details-marker { display: none; }
+.own-words[open] summary { margin-bottom: 8px; }
+.message-card { margin: 22px 0 0; background: var(--accent-soft); border-radius: 8px; padding: 18px 20px; }
+.message-card .mc-label { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.message-card .mc-text { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.5; }
+.closing-line { font-family: var(--font-display); font-style: italic; font-size: 20px; text-align: center; color: var(--muted); margin: 28px 0 0; }
+
+.disclaimer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.disclaimer p { margin: 0 0 6px; }
+
+.fade-in { animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}
+@media print {
+  body { background: #fff; }
+  .topbar, header, .toolbar, .grounding, .actions, .disclaimer, .no-print { display: none !important; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+}
+
+
+
+/* ---- shared by Small Steps, Kind Boundaries, Gentle Start-Up ---- */
+.privacy-line { font-size: 13.5px; color: var(--muted); margin: -20px 0 28px; }
+.session-banner { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: -12px 0 28px; font-size: 14.5px; }
+.session-banner b { display: block; color: var(--accent); font-weight: 600; }
+.session-banner p { margin: 0; }
+.explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.explain div { background: var(--sand); border-radius: 8px; padding: 14px 16px; }
+.explain b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 17px; margin-bottom: 2px; }
+.explain span { font-size: 14px; color: var(--muted); }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 14px 18px; margin: 16px 0 0; font-size: 15px; }
+.callout strong { color: var(--accent); }
+.callout.warm { background: var(--warm-soft); }
+.callout.warm strong { color: var(--warm-ink); }
+.script { background: #EEF7F6; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px; margin: 6px 0 0; }
+.script .k { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+.script p.say { font-family: var(--font-display); font-size: 20px; line-height: 1.5; margin: 0; }
+.script textarea { width: 100%; font: inherit; font-family: var(--font-display); font-size: 19px; line-height: 1.5; padding: 12px 14px; border: 1px solid #BFE0DC; border-radius: 12px; background: #fff; color: var(--ink); resize: vertical; min-height: 120px; }
+.tone { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.card-sec { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.card-sec h3 { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 600; }
+.card-sec p { margin: 0; }
+.card-sec ul { margin: 0; padding-left: 20px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-row span { font-size: 13px; background: var(--sand); border-radius: 999px; padding: 4px 12px; }
+.print-head { display: none; }
+.erase-row { margin-top: 14px; font-size: 14px; }
+.vbtn { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #BFE0DC; color: var(--accent); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
+.vbtn:disabled { opacity: .45; cursor: not-allowed; }
+@media print {
+  .print-head { display: block !important; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 14px; font-size: 10pt; color: #444; }
+  .print-head b { display: block; font-size: 13pt; color: #000; }
+  .session-banner, .erase-row, .rel, .privacy-line, .no-print { display: none !important; }
+}
+
+/* ---- Small Steps ---- */
+.cycle2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 6px; }
+@media (max-width: 600px) { .cycle2 { grid-template-columns: 1fr; } }
+.cycle2 > div { border-radius: 8px; padding: 16px 18px; }
+.cycle2 .down { background: var(--warm-soft); }
+.cycle2 .up { background: var(--accent-soft); }
+.cycle2 h3 { margin: 0 0 8px; font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.cycle2 .down h3 { color: var(--warm-ink); } .cycle2 .up h3 { color: var(--accent); }
+.cycle2 ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.cycle2 li { background: rgba(255,255,255,.75); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; position: relative; }
+.cycle2 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); font-size: 12px; z-index: 1; }
+.cycle2 .down li:not(:last-child)::after { color: var(--warm-ink); } .cycle2 .up li:not(:last-child)::after { color: var(--accent); }
+.cat { margin: 0 0 18px; }
+.cat h3 { display: flex; gap: 8px; align-items: baseline; margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.cat h3 small { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.acts { display: grid; gap: 8px; }
+.act { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; transition: border-color .2s, background-color .2s; }
+.act:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.act .plus { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 14px; color: var(--accent); line-height: 1; }
+.act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.act[aria-pressed="true"] .plus { background: var(--accent); border-color: var(--accent); color: #fff; }
+.act .eff { font-size: 12px; color: var(--muted); background: var(--sand); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.count-note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.act[disabled] { opacity: .45; cursor: not-allowed; }
+.energy { display: grid; gap: 8px; }
+.plan-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+.plan-item h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.plan-item .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 8px; }
+@media (max-width: 480px) { .plan-item .row { grid-template-columns: 1fr; gap: 4px; } }
+.plan-item .row > span { font-size: 13px; color: var(--muted); }
+.plan-item .chipset { gap: 6px; }
+.plan-item .chip { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+.today { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.today li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.today .box { width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 6px; margin-top: 2px; }
+.today b { font-weight: 600; display: block; }
+.today small { color: var(--muted); font-size: 13.5px; }
+.encourage { margin: 18px 0 0; font-family: var(--font-display); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--ink); }
+.notice { margin-top: 16px; background: var(--accent-soft); border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+.notice b { color: var(--accent); }
+.photo-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; box-shadow: var(--shadow); }
+.photo-tip { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+.photo-box img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 0 auto; -webkit-touch-callout: default; }
+.remind { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14.5px; }
+.remind input[type="time"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+@media print { .photo-box, .remind { display: none !important; } }
+.feedback-line a { color: var(--accent); font-weight: 500; }
+
+/* ---- share with your therapist (session mode) ---- */
+.share-th { margin: 24px 0 4px; background: #fff; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px 16px; box-shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06); text-align: left; }
+.share-th .st-h { margin: 0 0 2px; font-family: var(--font-display); font-size: 22px; }
+.share-th .st-h b { font-weight: 400; font-style: italic; color: #0E7C72; }
+.share-th .st-sub { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.share-th .st-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-th .st-tip { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+#print-summary { display: none; }
+@media print {
+  .share-th { display: none !important; }
+  body.printing-summary > *:not(#print-summary) { display: none !important; }
+  body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
+}
+</style>
+<style>
+/* ---- Grief, Gently: a calm dusk palette ---- */
+:root { --dusk: #4A5A7C; --dusk-soft: #EEF0F6; --dusk-ink: #34405C; --glow: #E9B85C; --glow-soft: #FBF3E2; --sea: #8FB3C4; }
+h1 em, .q em { color: var(--dusk); }
+.gg-hero { margin: 0 0 26px; border-radius: 16px; overflow: hidden; background: linear-gradient(#F3EEF4, #EAF0F5 60%, #E3ECF1); }
+.gg-hero svg { display: block; width: 100%; height: auto; }
+.gg-moon-glow { transform-box: fill-box; transform-origin: center; animation: gg-breathe 9s ease-in-out infinite; }
+.gg-wave1 { animation: gg-drift 14s ease-in-out infinite alternate; }
+.gg-wave2 { animation: gg-drift 18s ease-in-out infinite alternate-reverse; }
+.gg-star { animation: gg-twinkle 5s ease-in-out infinite; }
+@keyframes gg-breathe { 0%,100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.14); opacity: .85; } }
+@keyframes gg-drift { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+@keyframes gg-twinkle { 0%,100% { opacity: .25; } 50% { opacity: .9; } }
+
+.gg-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; }
+.gg-how div { background: var(--dusk-soft); border-radius: 10px; padding: 14px 16px; }
+.gg-how b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.25; margin-bottom: 4px; color: var(--dusk-ink); }
+.gg-how span { font-size: 14px; color: var(--muted); }
+@media (max-width: 600px) { .gg-how { grid-template-columns: 1fr; } }
+.gg-gentle { font-family: var(--font-display); font-style: italic; color: var(--dusk); font-size: 18px; line-height: 1.5; margin: 0 0 4px; }
+
+.step-label { color: var(--dusk); }
+.toolbar .progress li.on { background: var(--dusk); }
+.chip[aria-pressed="true"] { background: var(--dusk); border-color: var(--dusk); }
+.opt[aria-pressed="true"] { border-color: var(--dusk); background: var(--dusk-soft); }
+.btn-primary { background: var(--dusk-ink); border-color: var(--dusk-ink); }
+.skip-note { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+
+.echo-soft { margin: 18px 0 0; padding: 16px 18px; border-radius: 10px; background: var(--glow-soft); color: #6B5320; font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.5; animation: fadeUp .6s ease both; }
+.echo-soft:empty { display: none; }
+
+/* weather */
+.weather { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 600px) { .weather { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wx { appearance: none; font: inherit; color: inherit; cursor: pointer; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px 12px; transition: border-color .2s, background .2s, transform .2s; }
+.wx:hover { border-color: var(--dusk); }
+.wx[aria-pressed="true"] { border-color: var(--dusk); background: var(--dusk-soft); }
+.wx svg { width: 64px; height: 52px; display: block; margin: 0 auto 6px; overflow: visible; }
+.wx b { display: block; font-weight: 600; font-size: 15px; }
+.wx small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.wx .rain line { animation: gg-rain 1.3s linear infinite; }
+.wx .rain line:nth-child(2) { animation-delay: .45s; } .wx .rain line:nth-child(3) { animation-delay: .9s; }
+.wx .fogline { animation: gg-drift 6s ease-in-out infinite alternate; }
+.wx .gust { animation: gg-drift 3s ease-in-out infinite alternate; }
+.wx .rays { transform-box: fill-box; transform-origin: center; animation: gg-breathe 6s ease-in-out infinite; }
+@keyframes gg-rain { 0% { opacity: 0; transform: translateY(-3px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(7px); } }
+.wx-notes { margin-top: 16px; display: grid; gap: 8px; }
+.wx-notes p { margin: 0; padding: 12px 16px; border-radius: 10px; background: var(--dusk-soft); font-size: 15px; animation: fadeUp .5s ease both; }
+.wx-notes b { color: var(--dusk-ink); }
+
+/* wave breath */
+.sea { position: relative; margin: 0 0 14px; border-radius: 16px; overflow: hidden; background: linear-gradient(#F5F1F4, #E8EFF4); }
+.sea svg { display: block; width: 100%; height: auto; }
+.sea .tide { transition: transform 4s ease-in-out; }
+.sea.in .tide { transform: translateY(-46px); transition-duration: 4s; }
+.sea.out .tide { transform: translateY(0); transition-duration: 6s; }
+.sea .cue { position: absolute; left: 0; right: 0; top: 20px; text-align: center; font-family: var(--font-display); font-size: clamp(22px, 4.6vw, 28px); color: var(--dusk-ink); transition: opacity .6s; }
+.sea .count { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 13px; color: #fff; text-shadow: 0 1px 2px rgba(52,64,92,.4); }
+.breath-dots { display: flex; gap: 8px; justify-content: center; margin: 0 0 6px; }
+.breath-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background .6s; }
+.breath-dots i.on { background: var(--sea); }
+.after-wave { margin-top: 16px; padding: 16px 18px; border-radius: 10px; background: var(--dusk-soft); animation: fadeUp .7s ease both; }
+.after-wave p { margin: 0; }
+.after-wave p + p { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
+
+/* dual process: a boat between two shores */
+.shores { margin: 0 0 8px; border-radius: 16px; overflow: hidden; background: linear-gradient(#F6F2EE, #EEF2F6); }
+.shores svg { display: block; width: 100%; height: auto; }
+.shores .boat { transition: transform .8s cubic-bezier(.3,1.2,.5,1); }
+.shores .bob { animation: gg-bob 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes gg-bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+.lean { margin: 6px 0 4px; }
+.lean input[type=range] { width: 100%; accent-color: var(--dusk); }
+.lean .ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.side-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+@media (max-width: 600px) { .side-grid { grid-template-columns: 1fr; } }
+.side { border-radius: 12px; padding: 14px 16px; }
+.side.loss { background: #F4EEF3; } .side.life { background: #EAF3F0; }
+.side h3 { margin: 0 0 2px; font-size: 15.5px; font-weight: 600; }
+.side.loss h3 { color: #6E4F6B; } .side.life h3 { color: #2F6B5E; }
+.side > p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.side .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.side .chip { font-size: 14px; min-height: 36px; padding: 6px 12px; background: rgba(255,255,255,.8); }
+.side .chip[aria-pressed="true"] { background: var(--dusk); border-color: var(--dusk); color: #fff; }
+.erase-row { margin-top: 14px; font-size: 14px; }
+.erase-box { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-erase { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: #8E2F2F; border: 1px solid #E5C9C9; border-radius: 6px; padding: 8px 14px; }
+.btn-erase:hover { border-color: #8E2F2F; }
+
+/* growing around grief */
+.grow { display: flex; gap: 20px; align-items: center; margin: 0 0 16px; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, #F7F3EE, #EEF3F1); }
+.grow svg { width: 180px; height: 180px; flex: none; overflow: visible; }
+.grow .life-ring { transition: r 1s cubic-bezier(.3,1.2,.5,1); }
+.grow .leaf { transform-box: fill-box; transform-origin: center; animation: gg-pop .7s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes gg-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.grow .grow-txt p { margin: 0 0 8px; font-size: 15px; }
+.grow .grow-txt p:last-child { margin: 0; }
+.grow .grow-txt b { color: var(--dusk-ink); }
+@media (max-width: 560px) { .grow { flex-direction: column; text-align: center; } .grow svg { width: 160px; height: 160px; } }
+.stage-tabs { display: flex; gap: 6px; justify-content: center; margin: 8px 0 0; }
+.stage-tabs button { white-space: nowrap; appearance: none; font: inherit; font-size: 12.5px; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; color: var(--muted); }
+.stage-tabs button[aria-pressed="true"] { border-color: var(--dusk); color: var(--dusk-ink); background: var(--dusk-soft); }
+.helps { margin-top: 6px; }
+.helps .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.add-row { display: flex; gap: 8px; margin-top: 10px; }
+.add-row input { flex: 1; min-width: 0; }
+.add-row .btn { padding: 10px 16px; min-height: 46px; }
+
+/* candle */
+.candle-wrap { display: flex; gap: 22px; align-items: center; margin: 0 0 18px; padding: 18px 20px; border-radius: 16px; background: radial-gradient(120% 120% at 20% 30%, #FFF5E0, #F6F1F5 55%, #EEF0F6); }
+.candle { width: 96px; height: 150px; flex: none; overflow: visible; }
+.candle .flame, .candle .halo { opacity: 0; transition: opacity 1.2s ease; }
+.candle.lit .flame, .candle.lit .halo { opacity: 1; }
+.candle.lit .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: gg-flicker 2.6s ease-in-out infinite; }
+.candle.lit .halo { transform-box: fill-box; transform-origin: center; animation: gg-breathe 4s ease-in-out infinite; }
+@keyframes gg-flicker { 0%,100% { transform: scale(1, 1) rotate(0); } 25% { transform: scale(.96, 1.05) rotate(-2deg); } 50% { transform: scale(1.03, .97) rotate(1deg); } 75% { transform: scale(.98, 1.03) rotate(2deg); } }
+.candle-wrap p { margin: 0 0 10px; }
+.candle-wrap .btn { background: #B8862F; border-color: #B8862F; color: #fff; }
+.candle-wrap .btn:hover { background: #9E7224; border-color: #9E7224; }
+.prompts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+@media (max-width: 560px) { .candle-wrap { flex-direction: column; text-align: center; } }
+
+/* keepsake */
+.keep { position: relative; margin: 0 0 18px; padding: 28px 26px 24px; border-radius: 18px; background: linear-gradient(170deg, #FFF8EA, #F7F2F6 45%, #EEF1F7); border: 1px solid #EADFCB; box-shadow: 0 12px 40px rgba(74,90,124,.12); text-align: center; overflow: hidden; }
+.keep .candle { width: 74px; height: 116px; margin: 0 auto 6px; display: block; }
+.keep .k-for { margin: 0; font-size: 13px; color: var(--muted); }
+.keep .k-name { margin: 2px 0 14px; font-family: var(--font-display); font-size: clamp(26px, 5vw, 34px); color: var(--dusk-ink); line-height: 1.2; }
+.keep .k-words { margin: 0 auto 16px; max-width: 46ch; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.5; color: #5C4A2A; }
+.keep .k-words small { display: block; font-style: normal; font-family: var(--font-body); font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.keep .k-sec { text-align: left; margin: 12px auto 0; max-width: 52ch; padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,.7); }
+.keep .k-sec h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--dusk); }
+.keep .k-sec p, .keep .k-sec ul { margin: 0; font-size: 15px; }
+.keep .k-sec ul { padding-left: 18px; }
+.keep .k-close { margin: 18px auto 0; max-width: 44ch; font-family: var(--font-display); font-size: 18px; line-height: 1.5; color: var(--dusk-ink); }
+.keep .mote { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #F2CF86; opacity: 0; animation: gg-rise 7s ease-in infinite; }
+@keyframes gg-rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .8; } 100% { opacity: 0; transform: translateY(-160px); } }
+.care-box { margin: 18px 0 0; padding: 16px 18px; border-radius: 10px; background: var(--dusk-soft); font-size: 14.5px; }
+.care-box p { margin: 0 0 6px; } .care-box p:last-child { margin: 0; }
+.care-box a { color: var(--dusk-ink); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-moon-glow, .gg-wave1, .gg-wave2, .gg-star, .wx .rain line, .wx .fogline, .wx .gust, .wx .rays, .shores .bob, .grow .leaf, .candle.lit .flame, .candle.lit .halo, .keep .mote, .echo-soft, .wx-notes p, .after-wave { animation: none !important; }
+  .sea .tide, .shores .boat { transition: none !important; }
+  .keep .mote { display: none; }
+}
+@media print {
+  .gg-hero, .keep .mote, .care-box { display: none !important; }
+  .keep { box-shadow: none; border: 1px solid #ccc; background: #fff; }
+}
+</style>
+<link rel="stylesheet" href="../assets/btr-theme.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Beyond the Room">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script src="/assets/install.js" defer></script>
+<link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
+<script src="../assets/mobile-shell.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Site">
+    <a class="brand" href="../">Beyond the Room</a>
+    <a href="./">← All tools</a>
+  </nav>
+  <main id="main">
+    <header>
+      <p class="eyebrow">Beyond the Room · Grief &amp; Loss</p>
+      <h1>Grief, <em>Gently</em></h1>
+      <p class="lede">A quiet place to be with a loss that wasn't your choice: someone you love, a pet, a relationship, your health, a home, or a future you imagined. Notice how the grief feels today, let a wave pass through, and keep a small light for what you carry. Go at your own pace. About 10 minutes, or as long as you need.</p>
+      <p class="privacy-line">Your progress saves on this device. Nothing is sent anywhere unless you choose to share it.</p>
+    </header>
+    <div class="session-banner" id="session-banner" role="note" hidden>
+      <div><b>Shared by your therapist, <span class="th-name"></span></b><p>Use this between sessions, whenever grief feels heavy. At the end, you can email what you wrote to <span class="th-name"></span> or save it as a PDF. Nothing is sent anywhere unless you choose to share it.</p></div></div>
+    <div class="toolbar" id="toolbar" hidden>
+      <ol class="progress" id="progress" aria-hidden="true"></ol>
+      <button type="button" class="ground-btn" id="ground-btn" aria-expanded="false" aria-controls="grounding">Need a moment?</button>
+    </div>
+    <div class="grounding" id="grounding" hidden>
+      <div><strong>Pause here for a moment</strong><p>Put a hand on your chest or your belly. Breathe out slowly, a little longer than you breathe in. You don't have to finish anything today. Your answers will wait. If you're in crisis or thinking about ending your life, call or text <b>988</b> (U.S.).</p></div>
+      <button type="button" class="x" id="ground-x" aria-label="Close">×</button>
+    </div>
+    <section id="stage" aria-live="polite"></section>
+    <div class="print-head"><b>Grief, Gently</b><span id="ph-line"></span></div>
+  </main>
+  <footer class="disclaimer">
+    <p>Draws on the Dual Process Model of grief (Stroebe &amp; Schut), the idea of “growing around grief” (Tonkin), continuing bonds, and self-compassion. A self-guided practice for ordinary grief, not therapy, a diagnosis, or crisis support. If grief feels unbearable or stuck for a long time, a therapist or grief support group can help.</p>
+    <p>If you're having thoughts of ending your life, in the U.S. call or text 988, or call 911.</p>
+    <p>Your progress saves only in this browser, on this device. Nothing is sent anywhere. Use “Erase my answers” to clear it.</p>
+    <p class="feedback-line">These tools are evolving, and your feedback helps shape them. <a href="mailto:hello@beyondtheroomtherapy.com?subject=Feedback%20on%20Grief%2C%20Gently&amp;body=What%20helped%3A%0A%0AWhat%20was%20confusing%20or%20could%20be%20better%3A%0A%0A%28Please%20leave%20out%20anything%20personal.%29">Send feedback</a></p>
+  </footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const SESSION_KEY = "wk-grief-session";
+  const STORE_KEY = "btr-grief-gently";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* session mode (?from=Name&reply=email), as in the other tools */
+  let therapist = null;
+  (function () {
+    const q = new URLSearchParams(location.search), from = (q.get("from") || "").trim().slice(0, 60);
+    try {
+      if (from) {
+        const t = { name: from.toLowerCase() === "elise" ? "Elise Kwak" : from, reply: "" };
+        const r = (q.get("reply") || "").trim().slice(0, 120);
+        if (r && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(r)) t.reply = r; else if (from.toLowerCase() === "elise") t.reply = "elise@selfspaceseattle.com";
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(t)); therapist = t;
+      } else { const raw = sessionStorage.getItem(SESSION_KEY); if (raw) therapist = JSON.parse(raw); }
+    } catch (_) { if (from) therapist = { name: from, reply: "" }; }
+    if (therapist && therapist.name) { $("session-banner").hidden = false; document.querySelectorAll(".th-name").forEach((el) => { el.textContent = therapist.name; }); }
+    else therapist = null;
+  })();
+
+  /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
+  const blank = () => ({ step: 0, done: false, kind: "", kindOwn: "", name: "", when: "", weather: [], lean: 5, loss: [], life: [], helps: [], lit: false, prompt: "", words: "" });
+  let d = blank();
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) d = Object.assign(blank(), JSON.parse(raw)); } catch (_) {}
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (_) {} };
+  const hasSaved = () => !!(d.kind || d.name || d.weather.length || d.words || d.helps.length);
+
+  /* ================== CONTENT (clinical review: Elise) ================== */
+  const KINDS = [
+    ["person", "Someone I love", "them", "🕊️"], ["pet", "A pet", "them", "🐾"], ["baby", "A pregnancy or baby", "them", "🤍"],
+    ["relationship", "A relationship that ended", "it", "💔"], ["health", "My health or body", "it", "🌿"], ["place", "A home or place", "it", "🏡"],
+    ["role", "A job, role, or identity", "it", "🧭"], ["future", "A future I imagined", "it", "🌅"], ["other", "Something else", "it", "✏️"]
+  ];
+  const WHEN = ["It hasn't happened yet, but I know it's coming", "Days ago", "Weeks ago", "Months ago", "A year or more", "It comes back on certain days"];
+  const WEATHER = [
+    ["storm", "Storm", "overwhelming, hard to breathe", "Grief storms can feel endless while you're in them. They do pass, even if another comes later. You only need to get through this one, a few minutes at a time."],
+    ["rain", "Heavy rain", "sad, tearful, aching", "Tears are one of the ways the body moves grief through. There's nothing here to fix."],
+    ["fog", "Fog", "numb, far away, unreal", "Numbness is common, especially early on. It can be the mind's way of protecting you from feeling everything at once."],
+    ["still", "Grey stillness", "tired, heavy, flat", "Grief is exhausting. Heavy, flat days are part of it, not a sign you're doing it wrong."],
+    ["wind", "Restless wind", "angry, guilty, asking why", "Anger, guilt, and “why” are part of grief, too. They don't make your love any smaller."],
+    ["light", "Breaks of light", "a little lighter today", "Lighter moments aren't forgetting, and they aren't a betrayal. They belong to grieving, too."]
+  ];
+  const LOSS_SIDE = ["Let myself cry", "Look at photos or keepsakes", "Write to them or about it", "Visit a place that matters", "Talk about them with someone", "Sit quietly with the feeling"];
+  const LIFE_SIDE = ["Take a short walk", "See or call a friend", "Do one small task", "Watch or read something light", "Rest without guilt", "Try one new small thing"];
+  const HELPS = ["People who check on me", "Time outside", "Sleep and rest", "Talking about it", "Faith or spirituality", "Music", "A simple routine", "Animals", "Making something", "Moving my body"];
+  const PROMPTS_THEM = ["Something I carry from you", "What I wish I could tell you", "What I'm grateful for", "What I miss most"];
+  const PROMPTS_IT = ["What it gave me", "What I miss most", "What I want to keep", "What I'm letting myself feel"];
+  const STEPS = 6;
+
+  const kindRow = () => KINDS.find((k) => k[0] === d.kind);
+  const isThem = () => { const k = kindRow(); return k ? k[2] === "them" : false; };
+  const named = () => d.name.trim();
+  /* how we refer to what was lost: the name they gave, or a gentle default */
+  const who = () => named() || (isThem() ? (d.kind === "pet" ? "your pet" : d.kind === "baby" ? "your baby" : "the person you love") : "what you lost");
+  const lossLabel = () => { const k = kindRow(); if (!k) return ""; return k[0] === "other" ? (d.kindOwn.trim() || "Something else") : k[1]; };
+
+  function kindEcho() {
+    if (!d.kind) return "";
+    const w = esc(who());
+    let t = isThem() ? `The ache you feel is a measure of how much ${w} matters to you. Grief is love that has nowhere to go for a while.`
+                     : `This loss wasn't your choice. It's real grief, even when others don't name it that way. It hurts because ${w === "what you lost" ? "it" : w} mattered.`;
+    if (d.when === WHEN[0]) t += " Grieving before a loss arrives is real grief, too.";
+    if (d.when === WHEN[5]) t += " Grief often returns on anniversaries, holidays, and ordinary days that remember. That's normal.";
+    return t;
+  }
+
+  const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">Back</button>' : ""}</div>`;
+  const label = (n, t) => `<p class="step-label">Step ${n} of ${STEPS} · ${t}</p>`;
+  const chip = (attr, val, on) => `<button type="button" class="chip" ${attr}="${esc(val)}" aria-pressed="${on ? "true" : "false"}">${esc(val)}</button>`;
+
+  /* ================== VISUALS (decorative, drawn on this device) ================== */
+  const heroSVG = `<svg viewBox="0 0 720 220" aria-hidden="true">
+    <circle class="gg-star" cx="110" cy="40" r="1.8" fill="#9AA6C2"/><circle class="gg-star" cx="230" cy="70" r="1.4" fill="#9AA6C2" style="animation-delay:1.5s"/><circle class="gg-star" cx="600" cy="36" r="1.6" fill="#9AA6C2" style="animation-delay:3s"/><circle class="gg-star" cx="660" cy="88" r="1.3" fill="#9AA6C2" style="animation-delay:2s"/>
+    <circle class="gg-moon-glow" cx="520" cy="78" r="56" fill="#FBE7BE"/>
+    <circle cx="520" cy="78" r="26" fill="#FFF6E2"/>
+    <path class="gg-wave2" d="M-40 150 Q 60 132 160 150 T 360 150 T 560 150 T 760 150 V240 H-40z" fill="#C9D8E3"/>
+    <path d="M440 150 L 600 150" stroke="#FFF3D6" stroke-width="2" opacity=".6"/><path d="M470 162 L 570 162" stroke="#FFF3D6" stroke-width="2" opacity=".4"/>
+    <path class="gg-wave1" d="M-40 172 Q 70 156 180 172 T 400 172 T 620 172 T 840 172 V240 H-40z" fill="#A9C2D2"/>
+    <g transform="translate(150 150)"><path d="M0 0 h34 l-5 9 h-24z" fill="#4A5A7C"/><path d="M17 0 V-28 L33 -4z" fill="#F6EEDF" stroke="#4A5A7C" stroke-width="1.4"/><circle cx="17" cy="-32" r="3" fill="#E9B85C"/></g>
+  </svg>`;
+
+  function wxIcon(id) {
+    const cloud = (fill) => `<path d="M14 36h34a10 10 0 0 0 1-20 14 14 0 0 0-27-4 10 10 0 0 0-8 24z" fill="${fill}" stroke="#4A5A7C" stroke-width="1.8" stroke-linejoin="round"/>`;
+    if (id === "storm") return `<svg viewBox="0 0 64 52" aria-hidden="true">${cloud("#9AA6BE")}<path d="M33 37l-5 8h6l-4 7" fill="none" stroke="#E9B85C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g class="rain" stroke="#6C7FA3" stroke-width="2" stroke-linecap="round"><line x1="20" y1="40" x2="18" y2="45"/><line x1="44" y1="40" x2="42" y2="45"/><line x1="26" y1="42" x2="24" y2="47"/></g></svg>`;
+    if (id === "rain") return `<svg viewBox="0 0 64 52" aria-hidden="true">${cloud("#C3CEDD")}<g class="rain" stroke="#7E9BBF" stroke-width="2" stroke-linecap="round"><line x1="22" y1="40" x2="20" y2="46"/><line x1="32" y1="40" x2="30" y2="46"/><line x1="42" y1="40" x2="40" y2="46"/></g></svg>`;
+    if (id === "fog") return `<svg viewBox="0 0 64 52" aria-hidden="true"><g stroke="#9AA6BE" stroke-width="3" stroke-linecap="round"><line class="fogline" x1="10" y1="18" x2="48" y2="18"/><line class="fogline" x1="16" y1="28" x2="56" y2="28" style="animation-delay:1s"/><line class="fogline" x1="8" y1="38" x2="44" y2="38" style="animation-delay:2s"/></g></svg>`;
+    if (id === "still") return `<svg viewBox="0 0 64 52" aria-hidden="true">${cloud("#D9DEE6")}<line x1="10" y1="44" x2="54" y2="44" stroke="#B6BFCD" stroke-width="2" stroke-linecap="round"/></svg>`;
+    if (id === "wind") return `<svg viewBox="0 0 64 52" aria-hidden="true"><g fill="none" stroke="#6C7FA3" stroke-width="2.4" stroke-linecap="round"><path class="gust" d="M8 18h30a6 6 0 1 0-6-6"/><path class="gust" d="M6 28h44a6 6 0 1 1-6 6" style="animation-delay:.6s"/><path class="gust" d="M12 40h20" style="animation-delay:1.2s"/></g></svg>`;
+    return `<svg viewBox="0 0 64 52" aria-hidden="true"><g class="rays" stroke="#E9B85C" stroke-width="2" stroke-linecap="round"><line x1="24" y1="2" x2="24" y2="7"/><line x1="10" y1="8" x2="13" y2="11"/><line x1="38" y1="8" x2="35" y2="11"/><line x1="5" y1="21" x2="10" y2="21"/></g><circle cx="24" cy="21" r="10" fill="#F6D48E"/><g transform="translate(16 14) scale(.75)">${cloud("#F4F5F9")}</g></svg>`;
+  }
+
+  const seaSVG = `<svg viewBox="0 0 640 240" aria-hidden="true">
+    <circle cx="500" cy="64" r="34" fill="#FBE7BE" opacity=".7"/><circle cx="500" cy="64" r="16" fill="#FFF6E2"/>
+    <g class="tide">
+      <path d="M-20 170 Q 80 140 180 170 T 380 170 T 580 170 T 780 170 V300 H-20z" fill="#BFD3E0"/>
+      <path d="M-20 186 Q 100 166 220 186 T 460 186 T 700 186 V300 H-20z" fill="#9DBCCF"/>
+      <path d="M-20 204 Q 120 190 260 204 T 540 204 T 820 204 V300 H-20z" fill="#86A9BF"/>
+    </g>
+  </svg>`;
+
+  function shoresSVG(lean) {
+    const x = 120 + lean * 40;
+    return `<svg viewBox="0 0 640 170" role="img" aria-label="A small boat between two shores: feeling the loss, and tending to life">
+      <path d="M0 108 Q 60 70 130 96 L 130 170 H0z" fill="#E6D7E2"/><text x="56" y="138" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#6E4F6B">Feeling</text><text x="56" y="154" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#6E4F6B">the loss</text>
+      <path d="M640 108 Q 580 70 510 96 L 510 170 H640z" fill="#D3E7DF"/><text x="584" y="138" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#2F6B5E">Tending</text><text x="584" y="154" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#2F6B5E">to life</text>
+      <circle cx="560" cy="80" r="10" fill="#8CC3AE"/><path d="M560 90v14" stroke="#5E9C86" stroke-width="2"/><circle cx="76" cy="84" r="5" fill="#C9A8C4"/><path d="M76 89v10" stroke="#A98AA4" stroke-width="2"/>
+      <path d="M130 120 Q 220 110 320 120 T 510 120 V170 H130z" fill="#CFDDE7"/>
+      <path d="M150 112 C 250 90, 390 90, 490 112" fill="none" stroke="#9AA6C2" stroke-width="1.6" stroke-dasharray="4 6"/>
+      <g class="boat" style="transform: translateX(${x - 320}px)"><g class="bob"><path d="M296 112 h48 l-8 12 h-32z" fill="#4A5A7C"/><path d="M320 112 V78 L342 108z" fill="#F6EEDF" stroke="#4A5A7C" stroke-width="1.4"/></g></g>
+    </svg>`;
+  }
+
+  function growSVG(stage, helps) {
+    const outer = [50, 70, 86][stage];
+    const leaves = helps.slice(0, 14).map((h, i) => {
+      const a = i * 137.5 * Math.PI / 180, r = 50 + 6 + ((i * 7) % Math.max(4, outer - 58));
+      const rr = Math.min(r, outer - 6), x = 100 + Math.cos(a) * rr, y = 100 + Math.sin(a) * rr;
+      return `<g class="leaf" style="animation-delay:${i * 70}ms"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${["#8CC3AE", "#F2CF86", "#B9C8E4", "#E7B8C8"][i % 4]}"/></g>`;
+    }).join("");
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="Grief as a circle that stays the same size while life grows around it">
+      <circle class="life-ring" cx="100" cy="100" r="${outer}" fill="#EAF3EE" stroke="#8CC3AE" stroke-width="2"/>
+      ${stage ? leaves : ""}
+      <circle cx="100" cy="100" r="46" fill="#C9D0E2"/>
+      <text x="100" y="98" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#34405C">grief</text>
+      <text x="100" y="113" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#4A5A7C">and love</text>
+      ${stage ? `<text x="100" y="${100 - outer + 14}" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#2F6B5E">life</text>` : ""}
+    </svg>`;
+  }
+
+  const candleSVG = (lit) => `<svg class="candle${lit ? " lit" : ""}" viewBox="0 0 96 150" aria-hidden="true">
+    <circle class="halo" cx="48" cy="30" r="30" fill="#FBE3A8" opacity=".5"/>
+    <path class="flame" d="M48 10 C 56 22, 58 30, 48 40 C 38 30, 40 22, 48 10z" fill="#F2B544"/>
+    <path class="flame" d="M48 20 C 52 27, 52 32, 48 37 C 44 32, 44 27, 48 20z" fill="#FFF1C9"/>
+    <line x1="48" y1="40" x2="48" y2="48" stroke="#4A4036" stroke-width="2"/>
+    <rect x="30" y="48" width="36" height="86" rx="6" fill="#F7F1E6" stroke="#D9CDB8" stroke-width="1.5"/>
+    <path d="M30 60 q 6 6 12 0 q 6 8 12 0 q 6 5 12 0" fill="none" stroke="#E6DCC8" stroke-width="1.5"/>
+    <ellipse cx="48" cy="140" rx="34" ry="6" fill="#4A5A7C" opacity=".12"/>
+  </svg>`;
+
+  /* ================== VIEWS ================== */
+  function vWelcome() {
+    return `<figure class="gg-hero">${heroSVG}</figure>
+      <div class="gg-how">
+        <div><b>Notice</b><span>how your grief feels today, without judging it</span></div>
+        <div><b>Let it move</b><span>breathe with a wave, and see how grief comes and goes</span></div>
+        <div><b>Carry the love</b><span>light a candle and keep a few words for what you lost</span></div>
+      </div>
+      <p class="gg-gentle">There's no right way to grieve, and no timeline. You can skip anything, and stop anytime.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-act="begin">${d.step > 1 ? "Continue where I left off" : "Begin gently"}</button>
+        <button type="button" class="btn btn-ghost" data-act="quick">I just need a minute to breathe</button>
+      </div>
+      ${hasSaved() ? `<p class="erase-row"><button type="button" class="btn-text" data-act="restart">Start fresh</button></p>` : ""}
+      ${eraseBox()}`;
+  }
+
+  function v1() {
+    const own = d.kind === "other";
+    return `${label(1, "What you're grieving")}
+      <h2 class="q" tabindex="-1">What are you <em>grieving</em>?</h2>
+      <p class="hint">Losses that weren't your choice all count: a death, an ending, a change in your body or your life.</p>
+      <div class="options two">${KINDS.map(([id, lbl, , ic]) => `<button type="button" class="opt" data-kind="${id}" aria-pressed="${d.kind === id}"><span class="icon" aria-hidden="true">${ic}</span><span><b>${esc(lbl)}</b></span></button>`).join("")}</div>
+      <div class="field" id="own-wrap" ${own ? "" : "hidden"}><label for="kind-own">In your own words</label><input type="text" id="kind-own" maxlength="80" value="${esc(d.kindOwn)}" placeholder="e.g. The life I had before the move"></div>
+      <div class="field"><label for="name">${isThem() ? "Their name, if you'd like" : "A name for it, if you'd like"} <span style="color:var(--muted);font-weight:400">(optional)</span></label><input type="text" id="name" maxlength="60" value="${esc(d.name)}" placeholder="${isThem() ? "e.g. Mom, Grandpa, Biscuit" : "e.g. Our old house, My running days"}"></div>
+      <div class="field"><label>When did it happen? <span style="color:var(--muted);font-weight:400">(optional)</span></label><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px">${WHEN.map((w) => chip("data-when", w, d.when === w)).join("")}</div></div>
+      <p class="echo-soft" id="echo">${esc(kindEcho())}</p>
+      ${nav("Continue", !!d.kind)}`;
+  }
+
+  function weatherNotes() {
+    return d.weather.map((id) => { const w = WEATHER.find((x) => x[0] === id); return w ? `<p><b>${esc(w[1])}.</b> ${esc(w[3])}</p>` : ""; }).join("");
+  }
+  function v2() {
+    return `${label(2, "Today's weather")}
+      <h2 class="q" tabindex="-1">How does your grief <em>feel today</em>?</h2>
+      <p class="hint">Grief changes like weather, sometimes within an hour. Tap any that fit right now. Grief often mixes.</p>
+      <div class="weather" role="group" aria-label="How your grief feels today">${WEATHER.map(([id, n, s]) => `<button type="button" class="wx" data-wx="${id}" aria-pressed="${d.weather.includes(id)}">${wxIcon(id)}<b>${esc(n)}</b><small>${esc(s)}</small></button>`).join("")}</div>
+      <div class="wx-notes" id="wx-notes" aria-live="polite">${weatherNotes()}</div>
+      <p class="skip-note">Whatever you chose, it's allowed. Nothing here is the wrong way to feel.</p>
+      ${nav("Continue")}`;
+  }
+
+  let waveTimer = null, waveN = 0, waveDone = false;
+  const BREATHS = 5;
+  function v3(quick = false) {
+    return `${quick ? `<p class="step-label">A minute to breathe</p>` : label(3, "Let a wave pass")}
+      <h2 class="q" tabindex="-1">Breathe with the <em>wave</em></h2>
+      <p class="hint">Grief often comes in waves. You don't have to stop a wave or push it away. Breathe in as it rises, and let it out slowly as it falls. Five breaths.</p>
+      <div class="sea" id="sea">${seaSVG}<p class="cue" id="cue">${waveDone ? "Rest here" : "When you're ready"}</p><p class="count" id="wcount"></p></div>
+      <div class="breath-dots" aria-hidden="true">${Array.from({ length: BREATHS }, (_, i) => `<i class="${waveDone || i < waveN ? "on" : ""}"></i>`).join("")}</div>
+      <div class="actions" style="margin-top:12px;justify-content:center"><button type="button" class="btn btn-ghost" data-act="wave" id="wave-btn">${waveDone ? "Breathe again" : "Start breathing"}</button></div>
+      <div id="after-wave" aria-live="polite">${waveDone ? afterWave() : ""}</div>
+      ${quick ? `<div class="actions"><button type="button" class="btn btn-primary" data-act="begin">Continue to the full practice</button><button type="button" class="btn btn-text" data-act="home">Back</button></div>` : nav("Continue")}`;
+  }
+  function afterWave() {
+    return `<div class="after-wave"><p>That wave rose, and it passed. Others will come, and they will pass, too. Over time, they usually come with more space in between.</p><p>If tears came, or nothing did, both are okay.</p></div>`;
+  }
+  function stopWave() { if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; } }
+  function runWave() {
+    stopWave(); waveN = 0; waveDone = false;
+    const sea = $("sea"), cue = $("cue"), cnt = $("wcount"), btn = $("wave-btn"), dots = () => $("stage").querySelectorAll(".breath-dots i");
+    if (!sea) return;
+    btn.disabled = true; btn.textContent = "Breathing…"; $("after-wave").innerHTML = "";
+    dots().forEach((i) => i.classList.remove("on"));
+    const inMs = reduceMotion ? 4000 : 4000, outMs = 6000;
+    const breathe = () => {
+      if (!$("sea")) return;
+      if (waveN >= BREATHS) {
+        sea.classList.remove("in", "out"); cue.textContent = "Rest here"; cnt.textContent = ""; waveDone = true;
+        btn.disabled = false; btn.textContent = "Breathe again"; $("after-wave").innerHTML = afterWave(); return;
+      }
+      sea.classList.remove("out"); sea.classList.add("in"); cue.textContent = "Breathe in…"; cnt.textContent = `${waveN + 1} of ${BREATHS}`;
+      waveTimer = setTimeout(() => {
+        if (!$("sea")) return;
+        sea.classList.remove("in"); sea.classList.add("out"); cue.textContent = "and let it go…";
+        waveTimer = setTimeout(() => { waveN++; const di = dots()[waveN - 1]; if (di) di.classList.add("on"); breathe(); }, outMs);
+      }, inMs);
+    };
+    breathe();
+  }
+
+  function leanText(v) {
+    if (v <= 3) return "You've been close to the loss lately. That's natural, especially early on. When you're ready, a short visit to the other shore can give you some rest.";
+    if (v >= 7) return "You've been busy tending to life. That isn't avoiding or forgetting. A little gentle time with the loss can help the grief keep moving.";
+    return "You've been moving back and forth. That rhythm is what healthy grieving often looks like.";
+  }
+  function v4() {
+    return `${label(4, "Moving between")}
+      <h2 class="q" tabindex="-1">Grief moves <em>back and forth</em></h2>
+      <p class="hint">People tend to move between feeling the loss and tending to life: rest, tasks, small new things. Both are part of grieving. Moving between them is how many people find their way.</p>
+      <figure class="shores" id="shores">${shoresSVG(d.lean)}</figure>
+      <div class="lean"><label for="lean" class="field-label" style="font-weight:500">Lately, where has your boat been?</label>
+        <input type="range" id="lean" min="0" max="10" step="1" value="${d.lean}" aria-valuetext="${d.lean <= 3 ? "closer to feeling the loss" : d.lean >= 7 ? "closer to tending to life" : "in between"}">
+        <div class="ends"><span>Feeling the loss</span><span>Tending to life</span></div></div>
+      <p class="echo-soft" id="lean-txt">${esc(leanText(d.lean))}</p>
+      <p class="pick-hint" style="margin:20px 0 0">Choose one or two gentle things from either shore for this week, if you'd like.</p>
+      <div class="side-grid">
+        <div class="side loss"><h3>Time with the loss</h3><p>Letting the grief be felt</p><div class="chips">${LOSS_SIDE.map((x) => chip("data-loss", x, d.loss.includes(x))).join("")}</div></div>
+        <div class="side life"><h3>Time with life</h3><p>Resting, and rebuilding a little</p><div class="chips">${LIFE_SIDE.map((x) => chip("data-life", x, d.life.includes(x))).join("")}</div></div>
+      </div>
+      ${nav("Continue")}`;
+  }
+
+  let growStage = 2;
+  function v5() {
+    const txt = [
+      "<p><b>At first,</b> grief can feel like it fills everything. There's no room for anything else.</p>",
+      "<p><b>Slowly,</b> life starts to grow around it: a walk, a laugh, a good night's sleep, someone who checks on you.</p>",
+      "<p><b>Over time,</b> the grief may not shrink, but your life grows larger around it. The sharpest pain softens. The love stays.</p>"
+    ][growStage];
+    return `${label(5, "Growing around grief")}
+      <h2 class="q" tabindex="-1">Your life can <em>grow around it</em></h2>
+      <p class="hint">Many people find grief doesn't so much disappear as become something they carry, with more and more life around it.</p>
+      <div class="grow"><div style="text-align:center">${growSVG(growStage, d.helps).replace("<svg", '<svg id="grow-svg"')}
+        <div class="stage-tabs" role="group" aria-label="Show over time">${["At first", "Slowly", "Over time"].map((t, i) => `<button type="button" data-gs="${i}" aria-pressed="${growStage === i}">${t}</button>`).join("")}</div></div>
+        <div class="grow-txt" id="grow-txt">${txt}</div></div>
+      <p class="pick-hint" style="margin:0 0 8px">What helps you get through, even a little? Each one grows your circle.</p>
+      <div class="helps"><div class="chips">${HELPS.concat(d.helps.filter((h) => !HELPS.includes(h))).map((h) => chip("data-help", h, d.helps.includes(h))).join("")}</div>
+        <div class="add-row"><input type="text" id="help-in" maxlength="60" placeholder="Add your own" aria-label="Add something that helps"><button type="button" class="btn btn-ghost" data-act="add-help">Add</button></div></div>
+      ${nav("Continue")}`;
+  }
+
+  function v6() {
+    const prompts = isThem() ? PROMPTS_THEM : PROMPTS_IT;
+    const w = who();
+    return `${label(6, "A light for what you carry")}
+      <h2 class="q" tabindex="-1">Keep a light for <em>${esc(w)}</em></h2>
+      <div class="candle-wrap">${candleSVG(d.lit).replace("<svg", '<svg id="candle"')}
+        <div><p>${isThem() ? "Love doesn't end when someone is gone. Many people keep a bond with the ones they've lost: in memories, rituals, and the ways they carry them forward." : "What you lost shaped you. Some of what it gave you can come with you, even as life changes."}</p>
+        <button type="button" class="btn" data-act="light" id="light-btn" ${d.lit ? "hidden" : ""}>Light a candle</button>
+        <p id="lit-note" ${d.lit ? "" : "hidden"} style="margin:0;color:#7A5A1E">The candle is lit. Take a breath here, for as long as you like.</p></div></div>
+      <p class="pick-hint" style="margin:0 0 8px">If you'd like, choose a prompt and write a few words. This is just for you.</p>
+      <div class="prompts">${prompts.map((p) => chip("data-prompt", p, d.prompt === p)).join("")}</div>
+      <textarea id="words" rows="4" maxlength="800" aria-label="Your words" placeholder="${d.prompt ? esc(d.prompt) + "…" : "Write anything, or nothing at all."}">${esc(d.words)}</textarea>
+      ${nav("See my keepsake")}`;
+  }
+
+  function vDone() {
+    const w = who(), weather = d.weather.map((id) => (WEATHER.find((x) => x[0] === id) || [])[1]).filter(Boolean);
+    const gentle = d.loss.concat(d.life);
+    const motes = reduceMotion ? "" : [12, 28, 70, 86, 50].map((l, i) => `<span class="mote" style="left:${l}%;bottom:${10 + (i * 13) % 30}%;animation-delay:${i * 1.3}s"></span>`).join("");
+    return `<p class="step-label">Your keepsake</p>
+      <h2 class="q" tabindex="-1">Something to <em>keep</em></h2>
+      <p class="hint">You can come back to this whenever grief rises. It's saved only on this device.</p>
+      <div class="keep">${motes}
+        ${candleSVG(true)}
+        <p class="k-for">${isThem() ? "In loving memory of" : "Honoring"}</p>
+        <p class="k-name">${esc(named() || lossLabel() || "what I lost")}</p>
+        ${d.words.trim() ? `<p class="k-words">${d.prompt ? `<small>${esc(d.prompt)}</small>` : ""}${esc(d.words.trim())}</p>` : ""}
+        ${weather.length ? `<div class="k-sec"><h3>How my grief felt today</h3><p>${esc(weather.join(", "))}. All of it is allowed.</p></div>` : ""}
+        ${gentle.length ? `<div class="k-sec"><h3>Gentle things for this week</h3><ul>${gentle.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></div>` : ""}
+        ${d.helps.length ? `<div class="k-sec"><h3>What helps me get through</h3><p>${esc(d.helps.join(", "))}</p></div>` : ""}
+        <p class="k-close">Grief comes in waves. This one will soften, and the love stays.</p>
+      </div>
+      <div class="care-box no-print">
+        <p>When a wave comes, you can come back here and <button type="button" class="btn-text" data-act="quick" style="padding:0;font-weight:600;color:var(--dusk-ink)">breathe with the wave</button>.</p>
+        <p>Want to understand grief a little more? Read <a href="../resources/resource.html?id=grief-loss-restoration">Grief: Loss &amp; Restoration</a>.</p>
+        <p>If grief feels unbearable, or stays this heavy for a long time, you don't have to carry it alone. A therapist or grief support group can help. If you're thinking about ending your life, call or text <b>988</b>.</p>
+      </div>
+      ${shareBox()}
+      <div class="actions no-print">
+        <button type="button" class="btn btn-ghost" data-act="copy">Copy</button>
+        <button type="button" class="btn btn-ghost" data-act="print">Print or Save as PDF</button>
+        <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="erase-row no-print"><button type="button" class="btn-text" data-act="edit">Go back and change something</button></p>
+      ${eraseBox()}`;
+  }
+
+  function eraseBox() {
+    return `<div class="erase-box no-print"><span>${hasSaved() ? "Your answers are saved in this browser only." : "Nothing is saved yet."}</span><button type="button" class="btn-erase" data-act="erase">Erase my answers</button><span id="erase-status" role="status" aria-live="polite"></span></div>`;
+  }
+
+  /* ---------- share: leaves this device only through the person's own email app or printer ---------- */
+  function shareBox() {
+    if (!therapist) return `<div class="share-th no-print">
+      <p class="st-h">Bring this to your <b>therapy session</b></p>
+      <p class="st-sub">If you're seeing a therapist, this can help you talk about your grief together.</p>
+      <div class="st-row"><button type="button" class="btn btn-primary" data-share="email">Email It</button><button type="button" class="btn btn-ghost" data-share="print">Print or Save as PDF</button></div>
+      <p class="st-tip"><b>Email It</b> opens your own email app with your keepsake written in, so you can send it to your therapist or anyone you choose. You can read or change anything before you send it. Email isn't fully private, so only share what you're comfortable sending that way.</p>
+    </div>`;
+    const first = therapist.name.split(" ")[0];
+    return `<div class="share-th no-print">
+      <p class="st-h">Share this with <b>${esc(therapist.name)}</b></p>
+      <p class="st-sub">What you noticed and wrote, ready to talk about together in your next session.</p>
+      <div class="st-row"><button type="button" class="btn btn-primary" data-share="email">Email It to ${esc(first)}</button><button type="button" class="btn btn-ghost" data-share="print">Print or Save as PDF</button></div>
+      <p class="st-tip"><b>Email It</b> opens your own email app with your keepsake written in${therapist.reply ? `, addressed to ${esc(therapist.reply)}` : `; add ${esc(first)}'s email address`}. You can read or change anything before you send it. Email isn't fully private, so only share what you're comfortable sending that way.</p>
+    </div>`;
+  }
+  function textSummary() {
+    const L = ["GRIEF, GENTLY · " + new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }), ""];
+    if (therapist) L.push(`For a session with ${therapist.name}`, "");
+    L.push(`${isThem() ? "In loving memory of" : "Honoring"}: ${named() || lossLabel() || "what I lost"}`);
+    if (d.when) L.push(`When: ${d.when}`);
+    L.push("");
+    const weather = d.weather.map((id) => (WEATHER.find((x) => x[0] === id) || [])[1]).filter(Boolean);
+    if (weather.length) L.push(`How my grief felt today: ${weather.join(", ")}`, "");
+    if (d.words.trim()) L.push(d.prompt ? `${d.prompt}:` : "My words:", d.words.trim(), "");
+    const gentle = d.loss.concat(d.life);
+    if (gentle.length) L.push("Gentle things for this week:", ...gentle.map((x) => "- " + x), "");
+    if (d.helps.length) L.push(`What helps me get through: ${d.helps.join(", ")}`, "");
+    L.push("Grief comes in waves. This one will soften, and the love stays.", "", "Grief, Gently · beyondtheroomtherapy.com/tools/grief-gently.html");
+    return L.join("\n");
+  }
+  function copyText(text) {
+    const done = (m) => { const s = $("copy-status"); if (s) s.textContent = m; };
+    const fb = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done("Copied."); } catch (_) { done("Couldn't copy."); } ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done("Copied."), fb); else fb();
+  }
+  function printNow() { const ph = $("ph-line"); if (ph) ph.textContent = (therapist ? `For a session with ${therapist.name} · ` : "") + new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); window.print(); }
+
+  /* ================== RENDER ================== */
+  let view = d.done ? "done" : "welcome";
+  function render(focus = true) {
+    stopWave();
+    const html = view === "welcome" ? vWelcome() : view === "quick" ? v3(true) : view === "done" ? vDone() : [null, v1, v2, () => v3(false), v4, v5, v6][d.step]();
+    $("stage").innerHTML = html;
+    const inFlow = view === "flow";
+    $("toolbar").hidden = !(inFlow || view === "quick");
+    $("progress").innerHTML = inFlow ? Array.from({ length: STEPS }, (_, i) => `<li class="${i < d.step ? "on" : ""}"></li>`).join("") : "";
+    if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
+  }
+  const nextBtn = () => $("stage").querySelector('[data-act="next"]');
+  const go = (step) => { d.step = step; view = "flow"; waveDone = false; waveN = 0; save(); render(); };
+
+  /* ================== EVENTS ================== */
+  $("ground-btn").addEventListener("click", () => { const g = $("grounding"), open = g.hidden; g.hidden = !open; $("ground-btn").setAttribute("aria-expanded", String(open)); });
+  $("ground-x").addEventListener("click", () => { $("grounding").hidden = true; $("ground-btn").setAttribute("aria-expanded", "false"); });
+
+  $("stage").addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.id === "kind-own") { d.kindOwn = t.value; }
+    else if (t.id === "name") { d.name = t.value; $("echo").textContent = kindEcho(); }
+    else if (t.id === "lean") {
+      d.lean = +t.value; $("lean-txt").textContent = leanText(d.lean);
+      const b = $("shores").querySelector(".boat"); if (b) b.style.transform = `translateX(${120 + d.lean * 40 - 320}px)`;
+      t.setAttribute("aria-valuetext", d.lean <= 3 ? "closer to feeling the loss" : d.lean >= 7 ? "closer to tending to life" : "in between");
+    }
+    else if (t.id === "words") { d.words = t.value; }
+    else return;
+    save();
+  });
+  $("stage").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.id === "help-in") { e.preventDefault(); addHelp(e.target.value); }
+  });
+  function addHelp(v) {
+    v = String(v || "").trim(); if (!v) return;
+    if (!d.helps.includes(v)) d.helps.push(v);
+    save(); render(false); const i = $("help-in"); if (i) i.focus();
+  }
+  const toggle = (list, v) => { const i = list.indexOf(v); i >= 0 ? list.splice(i, 1) : list.push(v); return i < 0; };
+
+  $("stage").addEventListener("click", (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    const a = t.dataset.act;
+    if (t.dataset.share) { if (t.dataset.share === "email") window.location.href = `mailto:${therapist && therapist.reply ? encodeURIComponent(therapist.reply) : ""}?subject=${encodeURIComponent("My grief keepsake" + (therapist ? " · for our session" : " · for my therapy session"))}&body=${encodeURIComponent(textSummary())}`; else printNow(); return; }
+    if (t.dataset.kind) {
+      d.kind = t.dataset.kind; save();
+      $("stage").querySelectorAll("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
+      $("own-wrap").hidden = d.kind !== "other";
+      const lab = $("stage").querySelector('label[for="name"]'); if (lab) lab.firstChild.textContent = (isThem() ? "Their name, if you'd like" : "A name for it, if you'd like") + " ";
+      const nm = $("name"); if (nm) nm.placeholder = isThem() ? "e.g. Mom, Grandpa, Biscuit" : "e.g. Our old house, My running days";
+      $("echo").textContent = kindEcho(); nextBtn().disabled = false; return;
+    }
+    if (t.dataset.when) { d.when = d.when === t.dataset.when ? "" : t.dataset.when; $("stage").querySelectorAll("[data-when]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.when === d.when))); $("echo").textContent = kindEcho(); save(); return; }
+    if (t.dataset.wx) { const on = toggle(d.weather, t.dataset.wx); t.setAttribute("aria-pressed", String(on)); $("wx-notes").innerHTML = weatherNotes(); save(); return; }
+    if (t.dataset.loss) { t.setAttribute("aria-pressed", String(toggle(d.loss, t.dataset.loss))); save(); return; }
+    if (t.dataset.life) { t.setAttribute("aria-pressed", String(toggle(d.life, t.dataset.life))); save(); return; }
+    if (t.dataset.help) { toggle(d.helps, t.dataset.help); if (growStage === 0) growStage = 2; save(); render(false); return; }
+    if (t.dataset.gs !== undefined) { growStage = +t.dataset.gs; render(false); const b = $("stage").querySelector(`[data-gs="${growStage}"]`); if (b) b.focus(); return; }
+    if (t.dataset.prompt) { d.prompt = d.prompt === t.dataset.prompt ? "" : t.dataset.prompt; $("stage").querySelectorAll("[data-prompt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.prompt === d.prompt))); const w = $("words"); w.placeholder = d.prompt ? d.prompt + "…" : "Write anything, or nothing at all."; w.focus(); save(); return; }
+    if (a === "add-help") { addHelp($("help-in").value); return; }
+    if (a === "light") { d.lit = true; save(); $("candle").classList.add("lit"); t.hidden = true; $("lit-note").hidden = false; return; }
+    if (a === "wave") { runWave(); return; }
+    if (a === "quick") { view = "quick"; waveDone = false; waveN = 0; render(); return; }
+    if (a === "home") { view = "welcome"; render(); return; }
+    if (a === "begin") { d.done = false; go(d.step || 1); return; }
+    if (a === "restart") { d = blank(); save(); go(1); return; }
+    if (a === "edit") { d.done = false; go(1); return; }
+    if (a === "back") { if (d.step <= 1) { view = "welcome"; render(); } else go(d.step - 1); return; }
+    if (a === "next") {
+      if (d.step < STEPS) { go(d.step + 1); return; }
+      d.done = true; save(); view = "done"; render(); return;
+    }
+    if (a === "copy") { copyText(textSummary()); return; }
+    if (a === "print") { printNow(); return; }
+    if (a === "erase") {
+      try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+      d = blank(); view = "welcome"; render(false);
+      const s = $("erase-status"); if (s) s.textContent = "Erased from this device.";
+      return;
+    }
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
