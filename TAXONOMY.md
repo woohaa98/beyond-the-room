@@ -38,6 +38,7 @@ How Beyond the Room tools are grouped so therapists can find one to send. The da
 | Drop the Rope | Acceptance & mindfulness | ACT willingness | avoidance, emotions | 6 | yes | one |
 | Self-Compassion Break | Parts work & self-compassion | Self-compassion (Neff), compassion-focused | inner critic, emotions | 4 | yes | one |
 | Worry Time | CBT & behavioral; Acceptance & mindfulness | Worry postponement, defusion | anxiety, thinking | 15 | yes | one |
+| Daily Mantra | Acceptance & mindfulness; Parts work & self-compassion | Self-affirmation, self-compassion, paced breathing | self-care, hope, anxiety | 5 | no | one |
 | What If → Even If | CBT & behavioral; Acceptance & mindfulness; Parts work & self-compassion | Rumination-focused CBT, defusion, self-compassion, self-efficacy | inner critic, anxiety, thinking | 10 | yes | one |
 | The Road Not Taken | Acceptance & mindfulness; Narrative, meaning & strengths | Logotherapy (Frankl), ACT values, self-compassion, dual process model of grief | grief, values | 8 | yes | one |
 | My Staying-Well Plan | Psychoeducation & rhythms | Bipolar psychoeducation, early warning signs, IPSRT | mood swings & bipolar | 15 | yes | one |
