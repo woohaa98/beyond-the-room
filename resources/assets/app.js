@@ -302,7 +302,7 @@
       var link = "https://beyondtheroomtherapy.com/resources/resource.html?id=" + encodeURIComponent(r.id);
       var body = "Hi,\n\nHere's a guide I thought might be helpful to read before our next session:\n\n" +
         r.title + "\n" + r.description + "\n\n" + link + "\n\n" +
-        "You can read it online, download a PDF, or print it. It's free, and nothing you read is tracked. We can talk about anything that stood out when we meet.\n";
+        "You can read it online, download a PDF, or print it. It's free, and you don't need to sign up or share any information. We can talk about anything that stood out when we meet.\n";
       mail.href = "mailto:?subject=" + encodeURIComponent("A guide for you: " + r.title) + "&body=" + encodeURIComponent(body);
     }
     var pdf = document.getElementById("pdf-link");

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy · Beyond the Room</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta name="description" content="This site doesn't collect, store, or send anything you type. How the free tools save on your device, and how you choose what to share.">
+<meta name="description" content="This site doesn't collect, store, or send anything you type, and only counts anonymous page visits. How the free tools save on your device, and how you choose what to share.">
 <link rel="preload" href="../resources/assets/fonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../resources/assets/style.css">
-<!-- Privacy: no analytics, cookies, tracking, or third-party requests on this page. -->
+<!-- Privacy: no cookies; the only third-party request is the anonymous visit counter (assets/count.js, page path only). -->
 <style>
   .privacy-body { padding: clamp(32px, 6vw, 56px) 0 0; max-width: 68ch; }
   .privacy-body h2 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin: 36px 0 10px; }
@@ -27,6 +27,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
+<script src="/assets/count.js" defer></script>
 </head>
 <body class="clinician">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +59,7 @@
     <h2>The short version</h2>
     <ul>
       <li>No accounts, sign-ups, or logins.</li>
-      <li>No analytics, tracking, ads, or cookies.</li>
+      <li>No ads, cookies, or personal tracking. We count anonymous page visits, and nothing more (see below).</li>
       <li>No third-party scripts, embeds, or fonts. Everything on the page is served from this site.</li>
       <li>Nothing you type in a tool is sent to us or anyone else.</li>
     </ul>
@@ -77,6 +78,10 @@
     <h2>Contacting us and sharing tools</h2>
     <p>Contact links and the "Share a Tool with a Client" form don't send anything through this site. They open your own email app with a message ready for you to review and send. Please keep personal health details out of email; we can talk about those in session.</p>
 
+    <h2>Counting visits</h2>
+    <p>To learn which tools are useful and how people find this site, we count page visits with <a href="https://www.goatcounter.com/" style="color:inherit">GoatCounter</a>, a small, privacy-focused counter. When you open a page, your browser tells it which page you opened (for example, the Worry Time tool), the page title, and the name of the website that linked you here, if any. It uses no cookies, stores nothing on your device, and doesn't build a profile of you. GoatCounter doesn't keep your IP address.</p>
+    <p>It never receives anything you type, choose, or save in a tool, and it never receives the part of a link after the question mark, where a therapist's name or email can appear. If your browser is set to ask sites not to track you (Do Not Track or Global Privacy Control), we don't count your visit at all.</p>
+
     <h2>Hosting</h2>
     <p>This site is hosted on GitHub Pages. Like any web host, GitHub keeps basic technical logs, such as IP addresses, for security and operations. These logs aren't shared with us, and we don't use them.</p>
 
@@ -90,7 +95,7 @@
 
   <footer class="disclaimer">
     <p>Questions about privacy? Email <a href="mailto:hello@beyondtheroomtherapy.com">hello@beyondtheroomtherapy.com</a>.</p>
-    <p>Last updated November 2026.</p>
+    <p>Last updated December 2026.</p>
   </footer>
 </main>
 </body>

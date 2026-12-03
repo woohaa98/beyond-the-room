@@ -1,5 +1,5 @@
 /* Beyond the Room: lets the site be added to a home screen and opened offline.
-   Registers the offline copy (sw.js) and shows install help. Nothing is tracked or sent anywhere. */
+   Registers the offline copy (sw.js) and shows install help. Nothing you type is tracked or sent anywhere. */
 (function () {
   try {
     var secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
