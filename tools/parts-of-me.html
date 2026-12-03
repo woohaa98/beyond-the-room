@@ -238,6 +238,17 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   body.printing-summary > *:not(#print-summary) { display: none !important; }
   body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
 }
+.part-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.part-cell { align-self: start; }
+.part-more { margin: 0 4px 4px; font-size: 14px; }
+.part-more summary { cursor: pointer; color: var(--accent, #0E7C72); font-weight: 500; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; min-height: 32px; }
+.part-more summary::-webkit-details-marker { display: none; }
+.part-more summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.4px solid currentColor; font-size: 13px; line-height: 1; }
+.part-more[open] summary::before { content: "−"; }
+.part-more dl { margin: 6px 0 2px; padding: 12px 14px; border-radius: 10px; background: var(--sand, #F6F1EA); }
+.part-more dt { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #657083); margin-top: 8px; }
+.part-more dt:first-child { margin-top: 0; }
+.part-more dd { margin: 2px 0 0; line-height: 1.5; color: var(--ink, #0F1B2D); }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -369,6 +380,34 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     ]
   };
 
+
+  /* Fuller descriptions people can open before choosing: [how it shows up, what it may be protecting, what it might need].
+     Written in an IFS-informed, non-pathologizing voice. (Clinical review: Elise) */
+  const openMore = new Set();
+  document.addEventListener("toggle", e => { const el = e.target; if (el.matches && el.matches(".part-more")) { el.open ? openMore.add(el.dataset.more) : openMore.delete(el.dataset.more); } }, true);
+  const MORE = {
+    perfectionist: ["Rewrites the email five times, notices the one flaw, finds it hard to call something done.", "Often protects you from criticism, shame, or feeling not good enough.", "To hear that good enough is safe, and that your worth isn't on the line each time."],
+    achiever: ["Keeps raising the bar, feels restless after a win, measures days by what got done.", "Often protects you from feeling ordinary, overlooked, or unworthy without accomplishments.", "Permission to rest, and to be valued for who you are, not only what you produce."],
+    critic: ["A harsh inner voice that points out mistakes, compares, and says you should have known better.", "Often tries to keep you from failing, being rejected, or being embarrassed, by getting there first.", "Recognition for how hard it works, and trust that you can learn without being shamed."],
+    pleaser: ["Says yes before checking in with yourself, smooths over conflict, reads every mood in the room.", "Often protects you from rejection, anger, or being left out.", "To know you can be loved and still have needs, limits, and a no."],
+    responsible: ["Notices what needs doing and does it, often before anyone asks, and feels guilty resting.", "Often protects against chaos, letting people down, or things falling apart.", "Help carrying the load, and permission to put some of it down."],
+    planner: ["Makes lists, runs through scenarios, feels uneasy when plans change.", "Often protects you from the anxiety of not knowing and being caught off guard.", "Reassurance that you can handle some uncertainty, and that not everything needs a plan."],
+    strong: ["Holds it together, says \"I'm fine,\" handles it alone, rarely lets others see struggle.", "Often protects you from feeling weak, being a burden, or being hurt by depending on others.", "Safe people and moments where it can let others in."],
+    caretaker: ["Tends to everyone else first, notices others' needs instantly, puts your own needs last.", "Often protects you from guilt, from being unneeded, or from losing connection.", "To be cared for, too, and to know your needs count."],
+    procrastinator: ["Puts off the task, finds other things to do, waits until the last minute.", "Often protects you from the discomfort the task stirs up: fear of failing, feeling overwhelmed, or not knowing where to start.", "A smaller first step, and kindness instead of pressure."],
+    numbing: ["Reaches for the phone, food, a show, or more work when feelings get big.", "Often protects you from pain or overwhelm that feels like too much right now.", "Other ways to soothe, and to know that the feeling can be met a little at a time."],
+    defender: ["Flares up quickly, snaps, or argues when something feels unfair or threatening.", "Often protects a more tender part that feels hurt, disrespected, or unsafe.", "To have its protectiveness recognized, and for the hurt underneath to be cared for."],
+    shutdown: ["Goes quiet, freezes, pulls away, or feels far away when things get intense.", "Often protects you from feeling flooded, or from conflict that once felt dangerous.", "Safety and time, and gentle ways to come back at your own pace."],
+    rebel: ["Pushes back on rules, deadlines, or advice, even good advice, and resists being told what to do.", "Often protects your freedom and sense of self from being controlled or lost.", "Choices that feel like yours, and respect for your autonomy."],
+    saboteur: ["Pulls back just as something good gets close: a relationship, a goal, an opportunity.", "Often protects you from the risk of hoping, being seen, or losing something you care about.", "To feel safe with good things, and to know you can handle what comes."],
+    doubter: ["Asks \"Who am I to do this?\" and questions your skills, choices, or direction.", "Often protects you from disappointment or from trying and being found lacking.", "Evidence of what you've already done, and room to be learning."],
+    burnedout: ["Feels heavy, flat, or empty, and running on fumes even after rest.", "Often signals that you've given more than you had for a long time.", "Real rest, lighter loads, and care without having to earn it."],
+    ambitious: ["Wants more growth, impact, or challenge, and feels restless when things stay the same.", "Often protects your sense of purpose and what you hope your life will mean.", "Direction and pacing, so it can move forward without burning you out."],
+    visionary: ["Imagines a different future and sees possibilities others may not.", "Often protects hope, creativity, and the part of you that believes change is possible.", "Small, real steps that let the vision touch everyday life."],
+    riskaverse: ["Pumps the brakes on change, lists everything that could go wrong, prefers what's known.", "Often protects your safety, stability, and the people who depend on you.", "Information, small experiments, and reassurance that change can be gradual."],
+    oldself: ["Misses who you used to be, or holds on to old roles, routines, or identities.", "Often protects what was meaningful about that time, and fears losing it.", "To be honored and grieved, and to know some of it can come with you."],
+    emerging: ["Senses something new: an interest, a direction, a way of being that isn't fully formed yet.", "Often protects your growth and the parts of you that haven't had room yet.", "Patience, curiosity, and space to explore without having it all figured out."]
+  };
   const ICONS = { perfectionist: "📐", achiever: "🏆", critic: "🔍", pleaser: "🤗", responsible: "🎒", planner: "🗓️", strong: "🪨", caretaker: "🫶",
     procrastinator: "⏳", numbing: "📱", defender: "🦁", shutdown: "🐢", rebel: "⚡", saboteur: "🌀",
     doubter: "❓", burnedout: "🕯️", ambitious: "🚀", visionary: "🔭", riskaverse: "🧱", oldself: "📷", emerging: "🌿", custom: "✏️" };
@@ -711,7 +750,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${groups.map((g) => `
         ${groups.length > 1 ? `<p class="group-name">${esc(GROUP_NAMES[g])}</p>` : ""}
         <div class="options two">
-          ${PARTS[g].map(([id, label, desc]) => opt(`data-set="part" data-val="${id}"`, d.part === id, `<span class="picon" aria-hidden="true" style="background:${FAMILY[g].soft}">${ICONS[id]}</span><span><b>${esc(label)}</b><small>${esc(desc)}</small></span>`)).join("")}
+          ${PARTS[g].map(([id, label, desc]) => `<div class="part-cell">${opt(`data-set="part" data-val="${id}"`, d.part === id, `<span class="picon" aria-hidden="true" style="background:${FAMILY[g].soft}">${ICONS[id]}</span><span><b>${esc(label)}</b><small>${esc(desc)}</small></span>`)}
+            ${MORE[id] ? `<details class="part-more" data-more="${id}"${openMore.has(id) ? " open" : ""}><summary aria-label="Learn more about ${esc(label)}">Learn more</summary><dl><dt>How it can show up</dt><dd>${esc(MORE[id][0])}</dd><dt>What it may be protecting</dt><dd>${esc(MORE[id][1])}</dd><dt>What it might need</dt><dd>${esc(MORE[id][2])}</dd></dl></details>` : ""}</div>`).join("")}
         </div>`).join("")}
       <div class="options" style="margin-top:10px">
         ${opt('data-set="part" data-val="custom"', d.part === "custom", `<span class="picon" aria-hidden="true">✏️</span><span><b>I'll name my own</b><small>in my own words</small></span>`, "dashed")}
