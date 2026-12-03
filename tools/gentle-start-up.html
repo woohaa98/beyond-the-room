@@ -235,6 +235,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   body.printing-summary > *:not(#print-summary) { display: none !important; }
   body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
 }
+.echo-line { margin: 0 0 10px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft, #E3F2F0); font-size: 15.5px; }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -245,6 +246,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
 <body>
@@ -406,6 +408,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
   const formula = (on) => `<div class="formula" aria-hidden="true"><span class="${on === 0 ? "on" : ""}">I feel…</span><span class="${on === 1 ? "on" : ""}">about…</span><span class="${on === 2 ? "on" : ""}">I need…</span></div>`;
 
+  /* reflect the person's own words (assets/personalize.js, on this device only) */
+  const Q = (t, n) => (window.BTRP ? BTRP.quote(t, n) : String(t || "").trim()), YOU = (t) => (window.BTRP ? BTRP.you(t) : String(t || "").trim());
   const views = {
     0: () => `
       ${label("Step 1 of 5 · The topic")}
@@ -434,6 +438,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${label("Step 3 of 5 · I need…")}
       ${formula(2)}
       <h2 class="q" tabindex="-1">What do you <em>need</em>?</h2>
+      ${d.feel.length && about() ? `<p class="echo-line">You feel <b>${esc(d.feel.join(" and ").toLowerCase())}</b> about ${esc(YOU(about()))}.</p>` : ""}
       <p class="hint">Ask for what you want, not what you don't want. Something specific and doable works best.</p>
       ${topic() && topic().need.length ? `<div class="options">${topic().need.map((n) => `<button type="button" class="opt bal" data-need="${esc(n)}" aria-pressed="${d.needPick === n && !d.needOwn.trim()}"><span><b style="font-weight:500">I need ${esc(n)}</b></span></button>`).join("")}</div>` : ""}
       <details class="own-words"${d.needOwn.trim() || !(topic() && topic().need.length) ? " open" : ""}><summary>In my own words</summary>
