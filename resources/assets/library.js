@@ -270,7 +270,7 @@ window.RESOURCE_LIBRARY = {
       id: "rumination",
       tools: ["even-if", "worry-time", "small-steps"],
       category: "growth",
-      status: "review",
+      status: "published",
       lastReviewed: "2026-12-02",
       title: "Understanding Rumination",
       description: "Why the mind replays the same thoughts, why it feels like problem-solving but keeps you stuck, and how to loosen the loop.",
