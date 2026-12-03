@@ -466,7 +466,11 @@ h1 em, .q em { color: var(--dusk); }
   .gg-hero, .keep .mote, .care-box { display: none !important; }
   .keep { box-shadow: none; border: 1px solid #ccc; background: #fff; }
 }
-.sound-btn[aria-pressed="true"] { border-color: var(--sea); background: #EEF5F8; color: var(--dusk-ink); }
+.sound-pick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
+.sound-pick span { margin-right: 4px; }
+@media (max-width: 420px) { .sound-pick span { display: none; } .sound-pick button { padding: 6px 11px; font-size: 13.5px; } }
+.sound-pick button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 38px; color: var(--ink); }
+.sound-pick button[aria-pressed="true"] { border-color: var(--sea); background: #EEF5F8; color: var(--dusk-ink); font-weight: 600; }
 .sound-hint { text-align: center; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
@@ -540,7 +544,7 @@ h1 em, .q em { color: var(--dusk); }
   })();
 
   /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
-  const blank = () => ({ step: 0, done: false, kind: "", kindOwn: "", name: "", when: "", weather: [], lean: 5, loss: [], life: [], helps: [], lit: false, prompt: "", words: "", sound: false });
+  const blank = () => ({ step: 0, done: false, kind: "", kindOwn: "", name: "", when: "", weather: [], lean: 5, loss: [], life: [], helps: [], lit: false, prompt: "", words: "", sound: "" });
   let d = blank();
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) d = Object.assign(blank(), JSON.parse(raw)); } catch (_) {}
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (_) {} };
@@ -709,8 +713,9 @@ h1 em, .q em { color: var(--dusk); }
       <p class="hint">Grief often comes in waves. You don't have to stop a wave or push it away. Breathe in as it rises, and let it out slowly as it falls. Five breaths.</p>
       <div class="sea" id="sea">${seaSVG}<p class="cue" id="cue">${waveDone ? "Rest here" : "When you're ready"}</p><p class="count" id="wcount"></p></div>
       <div class="breath-dots" aria-hidden="true">${Array.from({ length: BREATHS }, (_, i) => `<i class="${waveDone || i < waveN ? "on" : ""}"></i>`).join("")}</div>
-      <div class="actions" style="margin-top:12px;justify-content:center"><button type="button" class="btn btn-ghost sound-btn" data-act="sound" aria-pressed="${d.sound}">${soundLabel()}</button><button type="button" class="btn btn-ghost" data-act="wave" id="wave-btn">${waveDone ? "Breathe again" : "Start breathing"}</button></div>
-      <p class="sound-hint" id="sound-hint" ${d.sound ? "" : "hidden"}>Ocean sound is on, made right here on your device. Turn your volume up, or use headphones.</p>
+      <div class="sound-pick" role="group" aria-label="Sound while you breathe"><span>Sound</span>${SOUNDS.map(([k, lbl]) => `<button type="button" data-sound="${k}" aria-pressed="${soundMode() === k}">${lbl}</button>`).join("")}</div>
+      <div class="actions" style="margin-top:12px;justify-content:center"><button type="button" class="btn btn-ghost" data-act="wave" id="wave-btn">${waveDone ? "Breathe again" : "Start breathing"}</button></div>
+      <p class="sound-hint" id="sound-hint" ${soundMode() ? "" : "hidden"}>${soundHint()}</p>
       <div id="after-wave" aria-live="polite">${waveDone ? afterWave() : ""}</div>
       ${quick ? `<div class="actions"><button type="button" class="btn btn-primary" data-act="begin">Continue to the full practice</button><button type="button" class="btn btn-text" data-act="home">Back</button></div>` : nav("Continue")}`;
   }
@@ -719,44 +724,90 @@ h1 em, .q em { color: var(--dusk); }
   }
   function stopWave() { if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; } }
 
-  /* ---------- ocean sound: synthesized on this device with Web Audio (no files, nothing downloaded or sent) ---------- */
-  const soundLabel = () => d.sound ? "🔊 Wave sound on" : "🔇 Wave sound off";
-  let AC = null, sea = null;
-  function ensureAudio() {
-    if (sea) { if (AC.state === "suspended") AC.resume(); return true; }
+  /* ---------- gentle sound: made on this device with Web Audio (no audio files, nothing downloaded or sent) ---------- */
+  const SOUNDS = [["", "Off"], ["waves", "🌊 Soft waves"], ["music", "🎵 Gentle music"]];
+  const soundMode = () => (d.sound === true ? "waves" : d.sound || "");
+  const soundHint = () => soundMode() === "music" ? "Soft chords that rise and settle with your breath, made right here on your device." : "Quiet surf that swells as you breathe in and recedes as you breathe out, made right here on your device.";
+  let AC = null, bus = null, waves = null, music = null;
+  function ensureCtx() {
+    if (AC) { if (AC.state === "suspended") AC.resume(); return true; }
     const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return false;
     try {
       try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
       AC = new Ctx();
-      /* brown noise, which sounds like surf */
-      const len = AC.sampleRate * 6, buf = AC.createBuffer(2, len, AC.sampleRate);
-      for (let ch = 0; ch < 2; ch++) { const data = buf.getChannelData(ch); let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; data[i] = last * 3.2; } }
-      /* fade the loop seam */
-      for (let ch = 0; ch < 2; ch++) { const data = buf.getChannelData(ch), f = AC.sampleRate * 0.5; for (let i = 0; i < f; i++) { const k = i / f; data[i] = data[i] * k + data[len - f + i] * (1 - k); } }
-      const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; src.loopEnd = (len - AC.sampleRate * 0.5) / AC.sampleRate;
-      const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 380; lp.Q.value = 0.4;
-      const swell = AC.createGain(); swell.gain.value = 0.0001;
-      const master = AC.createGain(); master.gain.value = 0.9;
-      src.connect(lp); lp.connect(swell); swell.connect(master); master.connect(AC.destination);
-      src.start();
-      sea = { lp, swell };
+      bus = AC.createGain(); bus.gain.value = 0.7; bus.connect(AC.destination);
       return true;
-    } catch (_) { sea = null; return false; }
+    } catch (_) { AC = null; return false; }
   }
   const ramp = (param, v, secs) => { const t = AC.currentTime; param.cancelScheduledValues(t); param.setValueAtTime(Math.max(param.value, 0.0001), t); param.exponentialRampToValueAtTime(Math.max(v, 0.0001), t + secs); };
-  function seaTo(level, secs) {
-    if (!d.sound || !sea) return;
-    const L = { rise: [0.55, 1500], fall: [0.07, 320], idle: [0.14, 500], off: [0.0001, 300] }[level];
-    ramp(sea.swell.gain, L[0], secs); ramp(sea.lp.frequency, L[1], secs);
+  function ensureWaves() {
+    if (waves) return;
+    /* brown noise, softened: low cutoff and a gentle swell, like surf heard from a little way off */
+    const len = AC.sampleRate * 6, buf = AC.createBuffer(2, len, AC.sampleRate), fade = AC.sampleRate * 0.5;
+    for (let ch = 0; ch < 2; ch++) { const x = buf.getChannelData(ch); let last = 0; for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 3.2; } for (let i = 0; i < fade; i++) { const k = i / fade; x[i] = x[i] * k + x[len - fade + i] * (1 - k); } }
+    const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; src.loopEnd = (len - fade) / AC.sampleRate;
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 300; lp.Q.value = 0.3;
+    const g = AC.createGain(); g.gain.value = 0.0001;
+    src.connect(lp); lp.connect(g); g.connect(bus); src.start();
+    waves = { lp, g };
   }
-  function seaOff(secs = 1.2) { if (sea) { ramp(sea.swell.gain, 0.0001, secs); ramp(sea.lp.frequency, 300, secs); } }
-  document.addEventListener("visibilitychange", () => { if (!AC) return; document.hidden ? AC.suspend() : (d.sound && $("sea") && AC.resume()); });
+  /* a soft reverb made from decaying noise */
+  function reverb(secs) {
+    const len = AC.sampleRate * secs, ir = AC.createBuffer(2, len, AC.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const x = ir.getChannelData(ch); for (let i = 0; i < len; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    const c = AC.createConvolver(); c.buffer = ir; return c;
+  }
+  /* four warm chords in C major, slow and open */
+  const CHORDS = [[130.81, 196.00, 329.63, 493.88], [110.00, 164.81, 261.63, 392.00], [87.31, 130.81, 220.00, 329.63], [98.00, 146.83, 220.00, 293.66]];
+  const CHIMES = [659.25, 523.25, 587.33, 493.88];
+  function ensureMusic() {
+    if (music) return;
+    const g = AC.createGain(); g.gain.value = 0.0001;
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1600;
+    const dry = AC.createGain(); dry.gain.value = 0.7; const wet = AC.createGain(); wet.gain.value = 0.45; const rv = reverb(3.5);
+    g.connect(lp); lp.connect(dry); dry.connect(bus); lp.connect(rv); rv.connect(wet); wet.connect(bus);
+    music = { g, next: 0, i: 0, timer: null };
+  }
+  function note(f, t, dur, peak, type = "sine") {
+    const o = AC.createOscillator(), e = AC.createGain(); o.type = type; o.frequency.value = f;
+    e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(peak, t + 2.4); e.gain.setValueAtTime(peak, t + dur - 3); e.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(e); e.connect(music.g); o.start(t); o.stop(t + dur + 0.1);
+  }
+  function chime(f, t) {
+    if (!music) return;
+    const o = AC.createOscillator(), e = AC.createGain(); o.type = "sine"; o.frequency.value = f;
+    e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(0.035, t + 0.04); e.gain.exponentialRampToValueAtTime(0.0001, t + 4);
+    o.connect(e); e.connect(music.g); o.start(t); o.stop(t + 4.1);
+  }
+  function musicTick() {
+    while (music.next < AC.currentTime + 1.5) {
+      const ch = CHORDS[music.i % CHORDS.length];
+      ch.forEach((f, k) => { note(f, music.next, 11, k === 0 ? 0.05 : 0.032); note(f * 1.003, music.next, 11, 0.012); });
+      music.i++; music.next += 8;
+    }
+  }
+  function startMusic() { ensureMusic(); if (music.timer) return; music.next = AC.currentTime + 0.1; musicTick(); music.timer = setInterval(musicTick, 400); }
+  function stopMusic() { if (music && music.timer) { clearInterval(music.timer); music.timer = null; } }
+  function soundStart() {
+    const m = soundMode(); if (!m || !ensureCtx()) return false;
+    if (m === "waves") { stopMusic(); if (music) ramp(music.g.gain, 0.0001, 0.6); ensureWaves(); }
+    else { if (waves) ramp(waves.g.gain, 0.0001, 0.6); startMusic(); }
+    return true;
+  }
+  /* level follows the breath: rise on the inhale, settle on the exhale */
+  function seaTo(level, secs) {
+    const m = soundMode(); if (!m || !AC) return;
+    if (m === "waves" && waves) { const L = { rise: [0.2, 650], fall: [0.05, 260], idle: [0.07, 320] }[level]; ramp(waves.g.gain, L[0], secs); ramp(waves.lp.frequency, L[1], secs); }
+    if (m === "music" && music) { ramp(music.g.gain, { rise: 1, fall: 0.6, idle: 0.65 }[level], secs); if (level === "rise") chime(CHIMES[waveN % CHIMES.length], AC.currentTime + 0.2); }
+  }
+  function seaOff(secs = 1.2) { if (!AC) return; if (waves) { ramp(waves.g.gain, 0.0001, secs); } if (music) { ramp(music.g.gain, 0.0001, secs); setTimeout(() => { if (!soundMode() || !$("sea")) stopMusic(); }, secs * 1000 + 100); } }
+  document.addEventListener("visibilitychange", () => { if (!AC) return; document.hidden ? AC.suspend() : (soundMode() && $("sea") && AC.resume()); });
   function runWave() {
     stopWave(); waveN = 0; waveDone = false;
     const seaEl = $("sea"), cue = $("cue"), cnt = $("wcount"), btn = $("wave-btn"), dots = () => $("stage").querySelectorAll(".breath-dots i");
     if (!seaEl) return;
     btn.disabled = true; btn.textContent = "Breathing…"; $("after-wave").innerHTML = "";
-    if (d.sound) ensureAudio();
+    soundStart();
     dots().forEach((i) => i.classList.remove("on"));
     const inMs = reduceMotion ? 4000 : 4000, outMs = 6000;
     const breathe = () => {
@@ -908,7 +959,7 @@ h1 em, .q em { color: var(--dusk); }
   /* ================== RENDER ================== */
   let view = d.done ? "done" : "welcome";
   function render(focus = true) {
-    stopWave(); seaOff();
+    stopWave(); seaOff(0.8); stopMusic();
     const html = view === "welcome" ? vWelcome() : view === "quick" ? v3(true) : view === "done" ? vDone() : [null, v1, v2, () => v3(false), v4, v5, v6][d.step]();
     $("stage").innerHTML = html;
     const inFlow = view === "flow";
@@ -968,14 +1019,14 @@ h1 em, .q em { color: var(--dusk); }
     if (a === "add-help") { addHelp($("help-in").value); return; }
     if (a === "light") { d.lit = true; save(); $("candle").classList.add("lit"); t.hidden = true; $("lit-note").hidden = false; return; }
     if (a === "wave") { runWave(); return; }
-    if (a === "sound") {
-      d.sound = !d.sound; save();
-      t.setAttribute("aria-pressed", String(d.sound)); t.textContent = soundLabel();
+    if (t.dataset.sound !== undefined) {
+      d.sound = t.dataset.sound; save();
+      $("stage").querySelectorAll("[data-sound]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.sound === d.sound)));
       const h = $("sound-hint");
       if (d.sound) {
-        if (!ensureAudio()) { d.sound = false; save(); t.setAttribute("aria-pressed", "false"); t.textContent = soundLabel(); if (h) { h.hidden = false; h.textContent = "Sound isn't available in this browser."; } return; }
-        if (h) h.hidden = false;
-        if (!waveTimer) seaTo("idle", 1.5);
+        if (!soundStart()) { d.sound = ""; save(); if (h) { h.hidden = false; h.textContent = "Sound isn't available in this browser."; } return; }
+        if (h) { h.hidden = false; h.textContent = soundHint(); }
+        seaTo(waveTimer ? "rise" : "idle", 1.5);
       } else { seaOff(0.8); if (h) h.hidden = true; }
       return;
     }
