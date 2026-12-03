@@ -391,6 +391,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
 <body>
@@ -864,7 +865,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       </div>
       <p class="note" id="emo-note" ${d.evFor.includes("It just feels really true") ? "" : "hidden"}><strong>Worth noticing:</strong> a thought feeling true isn't the same as it being true. That's called emotional reasoning, and anxiety is very good at it.</p>
       ${ownLine("evOwn", "Something else you know (optional)", "e.g. My last essay got a B even though I panicked")}
-      <p class="mini" style="font-size:14px;color:var(--muted);margin:16px 0 0">Ask yourself: what would I say to a friend who had this thought?</p>
+      <p class="mini" style="font-size:14px;color:var(--muted);margin:16px 0 0">If a friend told you “${esc(short(thoughtMain(), 90))}”, what would you say to them?</p>
       <p class="mini" style="font-size:13.5px;color:var(--muted);margin:8px 0 0">If you notice yourself going over the evidence again and again to feel certain, that may be reassurance-seeking. Pause here, and consider <a href="ride-the-wave.html" style="color:var(--accent)">Ride the Wave</a> instead.</p>
       ${nav("Continue", d.evFor.length || d.evAgainst.length || d.evOwn.trim())}`,
 
@@ -881,7 +882,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${scale("intensityAfter", `And how strong is the feeling (${esc(d.feelings.join(", ").toLowerCase() || "the feeling")}) now?`, "0 · barely", "10 · overwhelming")}
 
       <p class="group-name" style="margin-top:28px">One small step to test it</p>
-      <p class="hint" style="margin-bottom:12px">Change happens when you act a little differently and see what really happens. Choose a step that feels a bit uncomfortable but doable.</p>
+      <p class="hint" style="margin-bottom:12px">Change happens when you act a little differently and see what really happens. Choose a step${d.situationText.trim() ? ` for ${esc(window.BTRP ? BTRP.you(d.situationText) : d.situationText)}` : ""} that feels a bit uncomfortable but doable.</p>
       <div class="options">${STEPS_LIB[theme()].map((b) => `<button type="button" class="opt" data-set="smallStep" data-val="${esc(b)}" aria-pressed="${d.smallStep === b && !d.smallStepOwn.trim()}"><span><b style="font-weight:500">${esc(b)}</b></span></button>`).join("")}</div>
       ${ownLine("smallStepOwn", "My own small step", "e.g. Write the intro paragraph tonight")}
       <p class="group-name" style="margin-top:20px">When will you try it?</p>

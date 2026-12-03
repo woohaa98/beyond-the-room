@@ -610,7 +610,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
     1: () => `
       ${label("Step 2 of 5 · The feeling underneath")}
-      <h2 class="q" tabindex="-1">When you think about it, what <em>shows up</em>?</h2>
+      <h2 class="q" tabindex="-1">When you think about ${avoidText() ? `<em>${esc(lcFirst(avoidText()))}</em>` : "it"}, what <em>shows up</em>?</h2>
       <p class="hint">Often we're not avoiding the task itself. We're avoiding how it makes us feel.</p>
       ${chips("feel", FEELS, true)}
       <p class="group-name" style="margin-top:18px">What do you usually do instead?</p>
@@ -649,7 +649,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
     4: () => `
       ${label("Step 5 of 5 · A willing step")}
-      <h2 class="q" tabindex="-1">Why does this <em>matter</em> to you?</h2>
+      <h2 class="q" tabindex="-1">Why does ${avoidText() ? `<em>${esc(lcFirst(avoidText()))}</em>` : "this"} <em>matter</em> to you?</h2>
       <p class="hint">Willingness is easier when you know what it's for.</p>
       <div class="why-grid">${WHY.map((t) => `<button type="button" class="why-tile" data-k="why" data-v="${esc(t)}" data-multi="0" aria-pressed="${d.why === t}"><span class="wi" aria-hidden="true">${ICON[t] || ""}</span><span>${esc(t)}</span></button>`).join("")}</div>
       <input type="text" data-field="whyOwn" maxlength="80" style="margin-top:10px" aria-label="In your own words" placeholder="Or in your own words" value="${esc(d.whyOwn)}">
