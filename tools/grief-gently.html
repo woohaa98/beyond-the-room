@@ -725,8 +725,8 @@ h1 em, .q em { color: var(--dusk); }
   function stopWave() { if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; } }
 
   /* ---------- gentle sound: made on this device with Web Audio (no audio files, nothing downloaded or sent) ---------- */
-  const SOUNDS = [["", "Off"], ["waves", "🌊 Soft waves"], ["music", "🎵 Gentle music"]];
-  const soundMode = () => (d.sound === true ? "waves" : d.sound || "");
+  const SOUNDS = [["", "Off"], ["waves", "🌊 Soft waves"]];
+  const soundMode = () => (d.sound ? "waves" : "");
   const soundHint = () => soundMode() === "music" ? "Soft chords that rise and settle with your breath, made right here on your device." : "Quiet surf that swells as you breathe in and recedes as you breathe out, made right here on your device.";
   let AC = null, bus = null, waves = null, music = null;
   function ensureCtx() {
