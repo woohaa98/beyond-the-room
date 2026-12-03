@@ -44,6 +44,7 @@ window.RESOURCE_LIBRARY = {
     "best-possible-self":   { title: "Best Possible Self", href: "../tools/best-possible-self.html", blurb: "Imagine your future going well, and get a letter from your future self." },
     "drop-the-rope":        { title: "Drop the Rope", href: "../tools/drop-the-rope.html", blurb: "What you resist persists: make room for discomfort and take one willing step." },
     "roots-and-messages":   { title: "Roots & Messages", href: "../tools/roots-and-messages.html", blurb: "Map your family and choose which messages to carry, rewrite, or leave." },
+    "grief-gently":         { title: "Grief, Gently", href: "../tools/grief-gently.html", blurb: "A calm place to be with a loss: notice today's grief, breathe with a wave, and keep a light for what you carry." },
     "even-if":              { title: "What If → Even If", href: "../tools/even-if.html", blurb: "Catch a what-if, sort what you can do from what you can't know yet, and build a steadier even if." },
     "worry-time":           { title: "Worry Time", href: "../tools/worry-time.html", blurb: "Postpone worries to a short daily window, then sort what you can act on from what you can let be." },
     "self-compassion-break":{ title: "Self-Compassion Break", href: "../tools/self-compassion-break.html", blurb: "Three short steps to meet a hard moment with kindness instead of criticism." },
@@ -268,7 +269,7 @@ window.RESOURCE_LIBRARY = {
     /* ---------------------------------------------------------- grief */
     {
       id: "grief-loss-restoration",
-      tools: ["self-compassion-break", "meet-the-feeling", "road-not-taken"],
+      tools: ["grief-gently", "self-compassion-break", "road-not-taken"],
       category: "identity",
       status: "published",
       lastReviewed: "2026-12-03",
