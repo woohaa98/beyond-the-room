@@ -44,6 +44,7 @@ window.RESOURCE_LIBRARY = {
     "best-possible-self":   { title: "Best Possible Self", href: "../tools/best-possible-self.html", blurb: "Imagine your future going well, and get a letter from your future self." },
     "drop-the-rope":        { title: "Drop the Rope", href: "../tools/drop-the-rope.html", blurb: "What you resist persists: make room for discomfort and take one willing step." },
     "roots-and-messages":   { title: "Roots & Messages", href: "../tools/roots-and-messages.html", blurb: "Map your family and choose which messages to carry, rewrite, or leave." },
+    "even-if":              { title: "What If → Even If", href: "../tools/even-if.html", blurb: "Catch a what-if, sort what you can do from what you can't know yet, and build a steadier even if." },
     "worry-time":           { title: "Worry Time", href: "../tools/worry-time.html", blurb: "Postpone worries to a short daily window, then sort what you can act on from what you can let be." },
     "self-compassion-break":{ title: "Self-Compassion Break", href: "../tools/self-compassion-break.html", blurb: "Three short steps to meet a hard moment with kindness instead of criticism." },
     "staying-well-plan":    { title: "Staying-Well Plan", href: "../tools/staying-well-plan.html", blurb: "For bipolar disorder: map your early warning signs and what you and your supporters will do." },
@@ -264,6 +265,42 @@ window.RESOURCE_LIBRARY = {
         "Wilson, K. G., & Murrell, A. R. (2004). Values work in acceptance and commitment therapy. In S. C. Hayes, V. M. Follette, & M. M. Linehan (Eds.), <em>Mindfulness and acceptance</em> (pp. 120–151). Guilford Press."
       ]
     },
+    /* ---------------------------------------------------------- rumination */
+    {
+      id: "rumination",
+      tools: ["even-if", "worry-time", "small-steps"],
+      category: "growth",
+      status: "review",
+      lastReviewed: "2026-12-02",
+      title: "Understanding Rumination",
+      description: "Why the mind replays the same thoughts, why it feels like problem-solving but keeps you stuck, and how to loosen the loop.",
+      framework: "Draws on the response styles theory of rumination and rumination-focused cognitive behavioral therapy",
+      tags: ["rumination", "overthinking", "replaying", "dwelling", "brooding", "worry", "self-doubt", "what if", "depression", "anxiety", "CBT", "RFCBT", "mindfulness"],
+      what: "Rumination is going over the same thoughts again and again, usually about what's wrong, why it happened, or what it says about you, without getting anywhere new. It often feels like problem-solving. In practice, it tends to deepen low mood and anxiety and makes it harder to act.",
+      diagram: "diagrams/rumination.svg",
+      diagramAlt: "A loop of six steps: something stings, why and what-if questions, replaying, mood sinks, harder to act, more to dwell on, then back to the start. A separate path breaks out of the loop: notice and shift, ask how not why, take one small step, leading back to life as attention moves outward.",
+      diagramCaption: "An original illustration of how rumination keeps itself going, based on research on repetitive thinking. Real life is messier than any diagram.",
+      why: [
+        "Rumination usually starts with a good intention: understanding a problem so it won't happen again. But the questions it asks are big and abstract (“Why does this always happen to me?” “What's wrong with me?” “What if I never get it right?”). Questions like these have no clear answer, so the mind keeps circling.",
+        "While you circle, mood tends to drop, and a low mood makes painful memories and harsh conclusions easier to reach. Research also finds that rumination makes problem-solving harder and makes it harder to act on solutions, so problems stay unsolved, which gives the mind even more to dwell on."
+      ],
+      note: { label: "Normal or a concern?", text: "Everyone replays things sometimes, and reflecting on a hard moment can help. It's worth attention when the same thoughts loop for long stretches most days, leave you feeling worse rather than clearer, or keep you from sleeping, working, or connecting. Rumination is common in depression and anxiety, and therapy can help loosen it." },
+      help: [
+        { title: "Notice and name it", text: "Catching it is half the work: “I'm looping again.” A simple test: after ten minutes of thinking, do I have a next step, or just a worse mood?" },
+        { title: "Switch from why to how", text: "Move from abstract to concrete. Instead of “Why did I mess that up?” ask “What exactly happened, and what's one thing I can do next?” This shift is at the heart of rumination-focused CBT." },
+        { title: "Shift attention outward", text: "An absorbing activity, movement, or time with someone pulls attention out of the loop. Mindfulness practice can also help you watch thoughts pass without following each one." }
+      ],
+      reflection: "When you notice yourself looping, what's one “how” question you could ask instead of “why”?",
+      takeaway: "Rumination feels like thinking. Getting unstuck usually starts with doing.",
+      references: [
+        "Lyubomirsky, S., & Nolen-Hoeksema, S. (1995). Effects of self-focused rumination on negative thinking and interpersonal problem solving. <em>Journal of Personality and Social Psychology, 69</em>(1), 176–190.",
+        "Nolen-Hoeksema, S. (1991). Responses to depression and their effects on the duration of depressive episodes. <em>Journal of Abnormal Psychology, 100</em>(4), 569–582.",
+        "Nolen-Hoeksema, S., Wisco, B. E., & Lyubomirsky, S. (2008). Rethinking rumination. <em>Perspectives on Psychological Science, 3</em>(5), 400–424.",
+        "Watkins, E. R. (2008). Constructive and unconstructive repetitive thought. <em>Psychological Bulletin, 134</em>(2), 163–206.",
+        "Watkins, E. R. (2016). <em>Rumination-focused cognitive-behavioral therapy for depression</em>. Guilford Press."
+      ]
+    },
+
     /* ---------------------------------------------------------- 7 */
     {
       id: "perfectionism",
