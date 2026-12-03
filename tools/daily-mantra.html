@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Mantra · Beyond the Room</title>
+<meta name="description" content="Shape a mantra to hold onto, morning or night: set the tone, choose a theme and an image, add your own words, then hear it, breathe with it, and keep it as a beautiful card.">
+<!-- Privacy: no analytics, tracking, or data requests. Progress saves only in this browser (localStorage). Nothing is sent. -->
+<link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
+  --font-body: "DM Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #0F1B2D; --muted: #657083; --line: #DFE3E9;
+  --accent: #0E7C72; --accent-ink: #FFFFFF; --accent-soft: #E3F2F0;
+  --warm: #1F3A5F; --warm-ink: #0B6158; --warm-soft: #E9EDF3; --sand: #F3F5F8; --focus: #0F1B2D;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 48px; font-size: 14px; }
+.topbar a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.topbar a:hover { color: var(--ink); }
+.brand { font-family: var(--font-display); font-size: 20px; color: var(--ink) !important; font-weight: 500; }
+
+.eyebrow { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 14px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em; }
+h1 em, .q em { color: var(--warm); font-style: italic; }
+.lede { color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 22px; }
+.progress { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.progress li { height: 4px; flex: 1; border-radius: 4px; background: var(--line); transition: background .3s; }
+.progress li.on { background: var(--accent); }
+.ground-btn { appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; color: var(--accent); white-space: nowrap; transition: border-color .2s; }
+.ground-btn:hover { border-color: var(--accent); }
+.grounding { display: flex; gap: 14px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: 0 0 22px; }
+.grounding strong { display: block; color: var(--accent); font-weight: 600; }
+.grounding p { margin: 0; font-size: 14.5px; }
+.grounding .x { appearance: none; background: none; border: 0; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; margin-left: auto; padding: 0 4px; }
+
+.step-label { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 10px; }
+.q { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.5vw, 32px); line-height: 1.2; margin: 0 0 6px; outline: none; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; max-width: 58ch; }
+
+.options { display: grid; gap: 10px; }
+.options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .options.two { grid-template-columns: 1fr; } }
+.opt {
+  appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%;
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 15px 18px;
+  transition: border-color .2s, background-color .2s;
+}
+.opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt .icon { font-size: 20px; line-height: 1.2; }
+.opt b { display: block; font-weight: 600; font-size: 15.5px; }
+.opt small { display: block; color: var(--muted); font-size: 14px; margin-top: 1px; }
+.opt.dashed { border-style: dashed; }
+.group-name { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 18px 0 8px; }
+.group-name:first-child { margin-top: 0; }
+
+.field { margin-top: 16px; }
+.field > label { display: block; font-weight: 500; margin-bottom: 8px; }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; line-height: 1.6; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+textarea:focus, input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,124,114,.15); }
+::placeholder { color: #8A95A5; }
+
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.chip { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px; color: var(--ink); transition: all .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* mood gauge */
+.mood { margin-top: 26px; padding: 20px 20px 18px; background: var(--sand); border-radius: 8px; }
+.mood-top { display: flex; align-items: center; gap: 14px; }
+.mood-face { font-size: 44px; line-height: 1; width: 56px; height: 56px; display: grid; place-items: center; background: #fff; border-radius: 50%; flex: none; transition: transform .25s; }
+.mood-k { margin: 0; font-weight: 500; }
+.mood-num { margin: 0; font-size: 15px; color: var(--muted); }
+.mood-num output { font-family: var(--font-display); font-size: 26px; color: var(--ink); }
+.mood-num b { color: var(--ink); font-weight: 600; }
+.mood-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 999px; margin: 20px 0 6px; background: linear-gradient(90deg, #8E5B49 0%, #1F3A5F 22%, #D9B98F 45%, #9DB8A4 70%, #0E7C72 100%); cursor: pointer; }
+.mood-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mood-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.mood-scale button { appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 6px 2px; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.25; }
+.mood-scale button span { font-size: 22px; }
+.mood-scale button:hover { background: rgba(255,255,255,.6); }
+.mood-scale button[aria-pressed="true"] { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 600; }
+.mood-desc { margin: 14px 0 0; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.mood-say { margin: 10px 0 0; display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--accent); }
+.mood-say::before { content: ""; flex: none; width: 4px; align-self: stretch; border-radius: 4px; background: var(--accent); opacity: .5; }
+.mood-tip { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.mood-crisis { margin: 10px 0 0; font-size: 14px; background: var(--warm-soft); border-radius: 12px; padding: 10px 14px; }
+.mood-crisis a { color: var(--warm-ink); font-weight: 600; }
+.note { margin: 22px 0 0; background: linear-gradient(160deg, #F3F7F4 0%, #F8FAFC 100%); border: 1px solid #DCE8DF; border-radius: 8px; padding: 20px 22px 16px; }
+.note-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.note h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 22px; color: var(--accent); }
+.note p { margin: 0 0 10px; font-family: var(--font-display); font-size: 18px; line-height: 1.6; color: var(--ink); }
+.note .note-tip { font-family: var(--font-body); font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.vbtn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.moods { display: grid; gap: 10px; margin-top: 6px; }
+.mood-btn { appearance: none; font: inherit; text-align: left; cursor: pointer; display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; color: var(--ink); transition: border-color .2s, background .2s; }
+.mood-btn:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.mood-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mood-btn .mi { font-size: 30px; line-height: 1; width: 44px; text-align: center; flex: none; }
+.mood-btn b { display: block; font-weight: 600; }
+.mood-btn small { display: block; color: var(--muted); font-size: 14px; }
+#mood-say .mood-say { margin-top: 16px; }
+.pull-chips .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.more-ideas { margin-top: 18px; }
+.more-ideas > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.own-words { margin-top: 16px; }
+.own-words input { width: 100%; margin-top: 6px; }
+/* notice the pull */
+.pull { margin-top: 26px; border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: #fff; }
+.pull h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0 0 4px; }
+.pull > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.pull .chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.pull .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.loops { display: grid; gap: 10px; margin-top: 18px; }
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.loop b { flex-basis: 100%; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.loop span.n { background: #fff; border-radius: 8px; padding: 4px 10px; }
+.loop i { font-style: normal; opacity: .7; }
+.loop.down { background: var(--warm-soft); } .loop.down b { color: var(--warm-ink); }
+.loop.up { background: var(--accent-soft); } .loop.up b { color: var(--accent); }
+.loop.down .you { outline: 2px solid var(--warm); }
+.loop.up .you { outline: 2px solid var(--accent); font-weight: 600; }
+.pairs { margin-top: 12px; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
+.pairs-k { margin: 0 0 8px; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.pairs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pairs li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); gap: 10px; align-items: center; font-size: 14px; }
+.pairs .from { color: var(--muted); }
+.pairs .to { background: #fff; border-radius: 8px; padding: 4px 10px; color: var(--ink); font-weight: 500; }
+.pairs i { font-style: normal; color: var(--accent); }
+@media (max-width: 520px) { .pairs li { grid-template-columns: 1fr; gap: 2px; } .pairs i { display: none; } .pairs .to { justify-self: start; } }
+.pull-feedback { margin: 14px 0 0; font-size: 15px; }
+.cat .sugg { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+.scale { margin-top: 26px; padding: 18px 20px; background: var(--sand); border-radius: 8px; }
+.scale label { font-weight: 500; display: block; margin-bottom: 8px; }
+.scale input[type=range] { width: 100%; accent-color: var(--accent); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.scale output { font-family: var(--font-display); font-size: 20px; color: var(--accent); }
+.note { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0 0; }
+.note strong { color: var(--warm-ink); }
+
+.prompt-card { background: var(--sand); border-radius: 8px; padding: 18px 20px; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 14px; }
+.subcount { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+.reflection { display: flex; gap: 14px; align-items: flex-start; border-left: 3px solid var(--warm); background: var(--surface); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 16px 0 0; box-shadow: var(--shadow); }
+.reflection .mark { color: var(--warm); font-size: 18px; line-height: 1.5; }
+.reflection p { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.55; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.btn { appearance: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer; font: 500 15px/1 var(--font-body); padding: 15px 26px; min-height: 48px; transition: background-color .2s, color .2s, border-color .2s, opacity .2s, transform .2s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-text { background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 15px 6px; }
+.btn-text:hover { color: var(--ink); }
+.status { font-size: 14px; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); padding: clamp(24px, 6vw, 44px); }
+.welcome-list { margin: 0 0 18px; padding-left: 20px; }
+.welcome-list li { margin-bottom: 6px; }
+.safety { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 0 0 20px; }
+.safety strong { color: var(--warm-ink); }
+.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-weight: 500; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+
+.part-pill { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; margin: 0 0 16px; }
+.summary { display: grid; gap: 12px; margin: 6px 0 0; }
+.summary div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.summary div:last-child { border-bottom: 0; }
+.summary dt { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted); padding-top: 2px; }
+.summary dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 520px) { .summary div { grid-template-columns: 1fr; gap: 2px; } }
+.pick-hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.answers { margin-bottom: 6px; }
+.own-words { margin: 8px 0 0; }
+.own-words summary { cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; list-style: none; }
+.own-words summary::-webkit-details-marker { display: none; }
+.own-words[open] summary { margin-bottom: 8px; }
+.message-card { margin: 22px 0 0; background: var(--accent-soft); border-radius: 8px; padding: 18px 20px; }
+.message-card .mc-label { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.message-card .mc-text { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.5; }
+.closing-line { font-family: var(--font-display); font-style: italic; font-size: 20px; text-align: center; color: var(--muted); margin: 28px 0 0; }
+
+.disclaimer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.disclaimer p { margin: 0 0 6px; }
+
+.fade-in { animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}
+@media print {
+  body { background: #fff; }
+  .topbar, header, .toolbar, .grounding, .actions, .disclaimer, .no-print { display: none !important; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+}
+
+
+
+/* ---- shared by Small Steps, Kind Boundaries, Gentle Start-Up ---- */
+.privacy-line { font-size: 13.5px; color: var(--muted); margin: -20px 0 28px; }
+.session-banner { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: -12px 0 28px; font-size: 14.5px; }
+.session-banner b { display: block; color: var(--accent); font-weight: 600; }
+.session-banner p { margin: 0; }
+.explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.explain div { background: var(--sand); border-radius: 8px; padding: 14px 16px; }
+.explain b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 17px; margin-bottom: 2px; }
+.explain span { font-size: 14px; color: var(--muted); }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 14px 18px; margin: 16px 0 0; font-size: 15px; }
+.callout strong { color: var(--accent); }
+.callout.warm { background: var(--warm-soft); }
+.callout.warm strong { color: var(--warm-ink); }
+.script { background: #EEF7F6; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px; margin: 6px 0 0; }
+.script .k { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+.script p.say { font-family: var(--font-display); font-size: 20px; line-height: 1.5; margin: 0; }
+.script textarea { width: 100%; font: inherit; font-family: var(--font-display); font-size: 19px; line-height: 1.5; padding: 12px 14px; border: 1px solid #BFE0DC; border-radius: 12px; background: #fff; color: var(--ink); resize: vertical; min-height: 120px; }
+.tone { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.card-sec { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.card-sec h3 { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 600; }
+.card-sec p { margin: 0; }
+.card-sec ul { margin: 0; padding-left: 20px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-row span { font-size: 13px; background: var(--sand); border-radius: 999px; padding: 4px 12px; }
+.print-head { display: none; }
+.erase-row { margin-top: 14px; font-size: 14px; }
+.vbtn { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #BFE0DC; color: var(--accent); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
+.vbtn:disabled { opacity: .45; cursor: not-allowed; }
+@media print {
+  .print-head { display: block !important; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 14px; font-size: 10pt; color: #444; }
+  .print-head b { display: block; font-size: 13pt; color: #000; }
+  .session-banner, .erase-row, .rel, .privacy-line, .no-print { display: none !important; }
+}
+
+/* ---- Small Steps ---- */
+.cycle2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 6px; }
+@media (max-width: 600px) { .cycle2 { grid-template-columns: 1fr; } }
+.cycle2 > div { border-radius: 8px; padding: 16px 18px; }
+.cycle2 .down { background: var(--warm-soft); }
+.cycle2 .up { background: var(--accent-soft); }
+.cycle2 h3 { margin: 0 0 8px; font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.cycle2 .down h3 { color: var(--warm-ink); } .cycle2 .up h3 { color: var(--accent); }
+.cycle2 ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.cycle2 li { background: rgba(255,255,255,.75); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; position: relative; }
+.cycle2 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); font-size: 12px; z-index: 1; }
+.cycle2 .down li:not(:last-child)::after { color: var(--warm-ink); } .cycle2 .up li:not(:last-child)::after { color: var(--accent); }
+.cat { margin: 0 0 18px; }
+.cat h3 { display: flex; gap: 8px; align-items: baseline; margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.cat h3 small { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.acts { display: grid; gap: 8px; }
+.act { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; transition: border-color .2s, background-color .2s; }
+.act:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.act .plus { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 14px; color: var(--accent); line-height: 1; }
+.act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.act[aria-pressed="true"] .plus { background: var(--accent); border-color: var(--accent); color: #fff; }
+.act .eff { font-size: 12px; color: var(--muted); background: var(--sand); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.count-note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.act[disabled] { opacity: .45; cursor: not-allowed; }
+.energy { display: grid; gap: 8px; }
+.plan-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+.plan-item h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.plan-item .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 8px; }
+@media (max-width: 480px) { .plan-item .row { grid-template-columns: 1fr; gap: 4px; } }
+.plan-item .row > span { font-size: 13px; color: var(--muted); }
+.plan-item .chipset { gap: 6px; }
+.plan-item .chip { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+.today { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.today li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.today .box { width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 6px; margin-top: 2px; }
+.today b { font-weight: 600; display: block; }
+.today small { color: var(--muted); font-size: 13.5px; }
+.encourage { margin: 18px 0 0; font-family: var(--font-display); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--ink); }
+.notice { margin-top: 16px; background: var(--accent-soft); border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+.notice b { color: var(--accent); }
+.photo-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; box-shadow: var(--shadow); }
+.photo-tip { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+.photo-box img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 0 auto; -webkit-touch-callout: default; }
+.remind { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14.5px; }
+.remind input[type="time"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+@media print { .photo-box, .remind { display: none !important; } }
+.feedback-line a { color: var(--accent); font-weight: 500; }
+
+/* ---- share with your therapist (session mode) ---- */
+.share-th { margin: 24px 0 4px; background: #fff; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px 16px; box-shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06); text-align: left; }
+.share-th .st-h { margin: 0 0 2px; font-family: var(--font-display); font-size: 22px; }
+.share-th .st-h b { font-weight: 400; font-style: italic; color: #0E7C72; }
+.share-th .st-sub { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.share-th .st-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-th .st-tip { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+#print-summary { display: none; }
+@media print {
+  .share-th { display: none !important; }
+  body.printing-summary > *:not(#print-summary) { display: none !important; }
+  body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
+}
+</style>
+<style>
+/* Daily Mantra */
+.erase-box { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-erase { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: #8E2F2F; border: 1px solid #E5C9C9; border-radius: 6px; padding: 8px 14px; }
+.btn-erase:hover { border-color: #8E2F2F; }
+.step-label { font-weight: 600; color: var(--accent); }
+.when-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+.when-btn { appearance: none; font: inherit; cursor: pointer; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #fff; display: flex; gap: 12px; align-items: center; transition: border-color .2s, background .2s; }
+.when-btn svg { width: 34px; height: 34px; flex: none; }
+.when-btn b { display: block; font-size: 16px; }
+.when-btn small { color: var(--muted); font-size: 13px; }
+.when-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.tones { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tone-c { appearance: none; font: inherit; cursor: pointer; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; padding: 0; background: #fff; overflow: hidden; transition: border-color .2s, transform .2s; }
+.tone-c:hover { transform: translateY(-2px); }
+.tone-c .sw { display: block; height: 46px; }
+.tone-c span.t { display: block; padding: 10px 12px 12px; }
+.tone-c b { display: block; font-size: 15px; }
+.tone-c small { color: var(--muted); font-size: 12.5px; }
+.tone-c[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.pickc { appearance: none; font: inherit; cursor: pointer; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 12px 12px; background: #fff; display: flex; flex-direction: column; gap: 6px; min-height: 92px; transition: border-color .2s, background .2s, transform .2s; }
+.pickc:hover { transform: translateY(-2px); }
+.pickc svg { width: 30px; height: 30px; color: var(--accent); }
+.pickc b { font-size: 15px; }
+.pickc small { color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.pickc[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pickc[disabled] { opacity: .45; cursor: default; transform: none; }
+.count-note { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; min-height: 1.2em; }
+.mic-tip { display: flex; gap: 10px; align-items: flex-start; background: var(--sand); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; margin: 0 0 12px; }
+.mic-tip svg { width: 22px; height: 22px; flex: none; color: var(--accent); margin-top: 1px; }
+.starters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.starters button { appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; background: #fff; border: 1px dashed #AFC4CF; border-radius: 999px; padding: 5px 12px; color: var(--ink); }
+.starters button:hover { border-style: solid; }
+.heard { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.heard b { color: var(--accent); font-weight: 600; }
+.moptions { display: grid; gap: 10px; margin: 0 0 12px; }
+.mopt { appearance: none; font: inherit; cursor: pointer; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 18px 14px; background: #fff; transition: border-color .2s, background .2s; }
+.mopt p { margin: 0; font-family: "Lora", Georgia, serif; font-size: 19px; line-height: 1.5; color: var(--ink); }
+.mopt small { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mopt small.mine { color: var(--accent); }
+.mopt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 22px; }
+.edit-box textarea { font-family: "Lora", Georgia, serif !important; font-size: 19px !important; line-height: 1.5 !important; }
+.anchors { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; }
+.anchors input { width: calc((100% - 40px) / 3) !important; min-width: 0; max-width: 150px; text-align: center; font-weight: 500; padding: 9px 10px !important; }
+.anchors span { color: var(--muted); }
+/* the mantra card */
+.mcard { position: relative; aspect-ratio: 4 / 5; max-width: 460px; margin: 0 auto; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 50px rgba(15,27,45,.18), 0 2px 6px rgba(15,27,45,.08); isolation: isolate; }
+.mcard .bg { position: absolute; inset: 0; z-index: -2; }
+.mcard .motif { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.mcard .inner { position: absolute; inset: 0; padding: 9% 10% 10%; display: flex; flex-direction: column; }
+.mcard .lbl { font-family: "DM Sans", sans-serif; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; opacity: .8; margin: 0; }
+.mcard .mid { margin: auto 0; }
+.mcard .orn { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 13px; opacity: .85; }
+.mcard .orn span { width: 34px; height: 1px; background: currentColor; opacity: .6; }
+.mcard .frame { position: absolute; inset: 12px; border: 1px solid; border-radius: 14px; pointer-events: none; }
+.mcard .motes { position: absolute; inset: 0; pointer-events: none; }
+.mcard .motes span { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 10px 3px rgba(255,255,255,.55); animation: mote 7s ease-in-out infinite; }
+@keyframes mote { 0% { opacity: 0; transform: translateY(0) scale(.6); } 25% { opacity: .85; } 100% { opacity: 0; transform: translateY(-70px) scale(1); } }
+.mcard .shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); animation: shine 2.2s ease .5s both; mix-blend-mode: soft-light; }
+@keyframes shine { to { transform: translateX(120%); } }
+.mcard.reveal-in .orn { animation: mt-in 1.2s ease both .1s; }
+.mcard .mt { margin: 0; font-family: "Lora", Georgia, serif; font-weight: 400; line-height: 1.42; text-wrap: balance; }
+.mcard .anc { margin: 0; font-family: "DM Sans", sans-serif; font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; display: flex; gap: 10px; flex-wrap: wrap; }
+.mcard .anc i { font-style: normal; opacity: .55; }
+.mcard .foot { margin: 14px 0 0; font-family: "DM Sans", sans-serif; font-size: 10.5px; letter-spacing: .08em; opacity: .55; }
+.mcard.reveal-in .mt { animation: mt-in 1.4s ease both .2s; }
+.mcard.reveal-in .anc { animation: mt-in 1.2s ease both .9s; }
+@keyframes mt-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.mcard .motif .drift { animation: drift 14s ease-in-out infinite alternate; }
+.mcard .motif .glow { animation: glow 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes drift { to { transform: translateX(-14px); } }
+@keyframes glow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.practice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 460px; margin: 18px auto 0; }
+.practice .btn { width: 100%; justify-content: center; }
+.voice-note { max-width: 460px; margin: 8px auto 0; font-size: 13px; color: var(--muted); text-align: center; }
+.breathe { max-width: 460px; margin: 18px auto 0; text-align: center; padding: 26px 18px 22px; border-radius: 18px; background: var(--sand); }
+.breathe .orb { width: 140px; height: 140px; margin: 0 auto 16px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, var(--orb, #9FD8D0) 70%); transform: scale(.6); transition: transform 4s ease-in-out; box-shadow: 0 0 40px var(--orb, #9FD8D0); }
+.breathe .orb.in { transform: scale(1); }
+.breathe .orb.out { transform: scale(.6); transition-duration: 6s; }
+.breathe .cue { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.breathe .half { font-family: "Lora", Georgia, serif; font-size: 19px; line-height: 1.45; margin: 0; min-height: 2.9em; }
+.keep { max-width: 460px; margin: 22px auto 0; }
+.keep .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.keep .row .btn { flex: 1 1 140px; justify-content: center; }
+.remind { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14.5px; }
+.remind input[type=time] { width: auto !important; padding: 8px 10px !important; }
+.photo-box { max-width: 460px; margin: 16px auto 0; text-align: center; }
+.photo-box img { width: 100%; border-radius: 16px; box-shadow: 0 6px 20px rgba(15,27,45,.12); }
+.collection { margin-top: 30px; }
+.collection h3 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+.coll-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.coll-item { appearance: none; font: inherit; cursor: pointer; text-align: left; border: 0; border-radius: 14px; padding: 14px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(15,27,45,.08); }
+.coll-item p { margin: 0; font-family: "Lora", Georgia, serif; font-size: 14.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.coll-item small { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-top: 8px; }
+.today-card { margin: 0 0 24px; }
+.ws-hero { display: block; width: 100%; height: auto; margin: 0 0 22px; border-radius: 16px; }
+@media (max-width: 520px) { .when-row { grid-template-columns: 1fr; } .practice { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .mcard .motes, .mcard .shine { display: none !important; } .mcard.reveal-in .orn, .mcard.reveal-in .mt, .mcard.reveal-in .anc, .mcard .motif .drift, .mcard .motif .glow { animation: none !important; } .breathe .orb { transition: none; } }
+@media print { .practice, .voice-note, .breathe, .keep, .photo-box, .collection, .ws-hero { display: none !important; } .mcard { box-shadow: none; border: 1px solid #ccc; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+<link rel="stylesheet" href="../assets/btr-theme.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Beyond the Room">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script src="/assets/install.js" defer></script>
+<link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/mobile-shell.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Site">
+    <a class="brand" href="../">Beyond the Room</a>
+    <a href="./">← All tools</a>
+  </nav>
+  <main id="main">
+    <header>
+      <p class="eyebrow">Beyond the Room · Daily Practice</p>
+      <h1>Daily <em>Mantra</em></h1>
+      <p class="lede">A few quiet minutes, morning or night, to shape a mantra you can hold onto. Choose a tone, a theme, and an image that speaks to you, add your own rough words, and this tool helps you shape them into a mantra. Then hear it, breathe with it, and keep it. About 5 minutes.</p>
+      <p class="privacy-line">Your progress saves on this device. Nothing is sent anywhere unless you choose to share it. Your words are shaped right here on your device; no AI or server ever reads them.</p>
+    </header>
+    <section id="stage" aria-live="polite"></section>
+    <div class="print-head"><b>Daily Mantra</b><span id="ph-line"></span></div>
+  </main>
+  <footer class="disclaimer">
+    <p>Draws on self-affirmation and self-compassion research, acceptance-based practice, and paced breathing. A self-guided practice, not a substitute for care.</p>
+    <p>If you're having thoughts of harming yourself, in the U.S. call or text 988, or call 911.</p>
+    <p>Your mantras save only in this browser, on this device. Nothing is sent anywhere. The read-aloud voice runs on your device, and speaking your words uses your own keyboard's microphone. Use “Erase my answers” to clear everything.</p>
+    <p class="feedback-line">These tools are evolving, and your feedback helps shape them. <a href="mailto:hello@beyondtheroomtherapy.com?subject=Feedback%20on%20Daily%20Mantra&amp;body=What%20helped%3A%0A%0AWhat%20was%20confusing%20or%20could%20be%20better%3A%0A%0A%28Please%20leave%20out%20personal%20or%20health%20details.%29%0A">Share feedback</a> (please leave out personal or health details).</p>
+  </footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const STORE_KEY = "btr-daily-mantra";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hourNow = () => new Date().getHours();
+
+  /* ================== CONTENT (review: Elise) ================== */
+  const TONES = [
+    { id: "gentle",   name: "Gentle",   desc: "soft and kind",        word: "Gentle",   a: "#F7E6E4", b: "#E3D3EC", ink: "#3D2C3F", acc: "#A85A73", rate: 0.80 },
+    { id: "steady",   name: "Steady",   desc: "calm and grounded",    word: "Steady",   a: "#E4EFF0", b: "#C6DBE2", ink: "#14293A", acc: "#0E7C72", rate: 0.84 },
+    { id: "brave",    name: "Brave",    desc: "bold and warm",        word: "Brave",    a: "#FCE8D4", b: "#F1B48A", ink: "#3A1F12", acc: "#B9532A", rate: 0.90 },
+    { id: "joyful",   name: "Joyful",   desc: "bright and light",     word: "Joyful",   a: "#FFF6DA", b: "#FBD3A0", ink: "#3B2A10", acc: "#C97B12", rate: 0.92 },
+    { id: "grounded", name: "Grounded", desc: "earthy and rooted",    word: "Grounded", a: "#EAEEDF", b: "#C4D1B0", ink: "#22301C", acc: "#55743A", rate: 0.82 },
+    { id: "hopeful",  name: "Hopeful",  desc: "open, like dawn",      word: "Hopeful",  a: "#E6F1F7", b: "#F8DEC2", ink: "#1F3A5F", acc: "#D9823F", rate: 0.86 },
+    { id: "peaceful", name: "Peaceful", desc: "quiet, like night",    word: "Peaceful", a: "#26365A", b: "#122038", ink: "#F4F1E8", acc: "#C9D3F0", rate: 0.78, dark: true }
+  ];
+  const THEMES = [
+    { id: "worth",    name: "Self-worth",      hint: "Enough as I am",          words: ["Enough", "Worthy", "Whole"],
+      cores: ["I am already enough.", "I don't have to earn my place here.", "I can be a work in progress and still be whole.", "My worth was never up for debate."],
+      kw: ["enough", "worth", "worthy", "compare", "comparing", "failure", "fail", "prove", "not good", "imposter", "impostor", "deserve"] },
+    { id: "calm",     name: "Calm",            hint: "Slowing down",            words: ["Calm", "Unhurried", "Still"],
+      cores: ["I can slow down. There is time.", "I meet this moment with a soft breath.", "I don't have to rush to be okay.", "Peace is a place I can return to."],
+      kw: ["anxious", "anxiety", "stress", "stressed", "busy", "rush", "overwhelm", "overwhelmed", "panic", "worry", "worried", "calm", "peace", "racing"] },
+    { id: "courage",  name: "Courage",         hint: "Facing something hard",   words: ["Brave", "Capable", "Ready"],
+      cores: ["I can be afraid and still begin.", "I trust myself to handle what comes.", "I can do hard things, one step at a time.", "Brave doesn't mean fearless. It means I show up anyway."],
+      kw: ["afraid", "scared", "fear", "nervous", "brave", "courage", "interview", "presentation", "session", "sessions", "handle", "can't", "cannot", "hard", "difficult", "test", "exam"] },
+    { id: "rest",     name: "Rest",            hint: "Permission to pause",     words: ["Rested", "Soft", "Restored"],
+      cores: ["I am allowed to rest without earning it.", "Rest is part of the work, not a break from it.", "I can set it all down for now.", "Slowing down is how I come back to myself."],
+      kw: ["tired", "exhausted", "burnout", "burned out", "sleep", "rest", "drained", "fatigue", "worn"] },
+    { id: "trust",    name: "Trust",           hint: "Not knowing yet",         words: ["Trusting", "Open", "Patient"],
+      cores: ["I don't need every answer to take the next step.", "I trust the timing of my life.", "I can let things unfold.", "I trust myself to find my way."],
+      kw: ["uncertain", "unknown", "future", "control", "trust", "waiting", "timing", "what if", "decide", "decision"] },
+    { id: "growth",   name: "Growth",          hint: "Becoming",                words: ["Growing", "Curious", "Becoming"],
+      cores: ["I am becoming, little by little.", "Every small step still counts.", "I am learning, and learning takes time.", "I grow at my own pace."],
+      kw: ["learn", "learning", "grow", "growth", "progress", "better", "improve", "student", "intern", "new", "practice", "skill"] },
+    { id: "release",  name: "Letting go",      hint: "Loosening the grip",      words: ["Free", "Light", "Released"],
+      cores: ["I release what isn't mine to carry.", "I can let this be what it is.", "What's done is done. I can begin again.", "I loosen my grip and breathe."],
+      kw: ["let go", "letting go", "past", "regret", "angry", "anger", "resent", "mistake", "replay", "ruminat*", "holding on", "perfect"] },
+    { id: "gratitude", name: "Gratitude",      hint: "Noticing the good",       words: ["Grateful", "Present", "Full"],
+      cores: ["There is good here, even now.", "I notice what is already enough.", "Ordinary moments can be gifts.", "I let myself receive what is good."],
+      kw: ["grateful", "thank", "thankful", "blessed", "appreciate", "gratitude", "lucky"] },
+    { id: "love",     name: "Love & connection", hint: "Kindness, in and out",  words: ["Loved", "Kind", "Connected"],
+      cores: ["I meet myself with the kindness I give others.", "I give and receive love freely.", "I am held, even when I can't feel it.", "I can be close to others and still be myself."],
+      kw: ["love", "lonely", "alone", "relationship", "partner", "husband", "wife", "family", "friend", "kids", "children", "kind", "kindness", "connect"] },
+    { id: "presence", name: "Presence",        hint: "Right here, right now",   words: ["Present", "Here", "Awake"],
+      cores: ["I am here, in this breath.", "I come back to now.", "This moment is enough to begin.", "Right here, right now, I am okay."],
+      kw: ["present", "mindful", "distracted", "scattered", "focus", "now", "moment", "here"] },
+    { id: "boundaries", name: "Boundaries",    hint: "Protecting my energy",    words: ["Clear", "Protected", "Kind"],
+      cores: ["My no can be as kind as my yes.", "I can care for others without losing myself.", "I protect my energy with love.", "I am allowed to take up space."],
+      kw: ["boundary", "boundaries", "people pleas*", "guilt", "guilty", "energy", "say no", "too much"] },
+    { id: "purpose",  name: "Purpose",         hint: "What matters most",       words: ["Purposeful", "Aligned", "Wholehearted"],
+      cores: ["I return to what matters most.", "I let my values lead the way.", "I show up with my whole heart.", "My work matters, and so do I."],
+      kw: ["purpose", "meaning", "values", "mission", "work", "career", "calling", "clients", "matter", "impact"] }
+  ];
+  const INSP = [
+    { id: "ocean",    name: "Ocean",    hint: "ebb and flow",   word: "Flowing",   line: "Like the tide, I return to myself." },
+    { id: "mountain", name: "Mountain", hint: "steady ground",  word: "Steady",    line: "Like the mountain, I stay steady through the weather." },
+    { id: "tree",     name: "Tree",     hint: "roots and reach", word: "Rooted",   line: "Like a tree, I root down and reach up." },
+    { id: "river",    name: "River",    hint: "finding a way",  word: "Moving",    line: "Like a river, I find my way around what's in the path." },
+    { id: "sunrise",  name: "Sunrise",  hint: "new beginnings", word: "Renewed",   line: "Like the morning, I can always begin again." },
+    { id: "moon",     name: "Moon",     hint: "rest and glow",  word: "Luminous",  line: "Like the moon, I can rest in the dark and still shine." },
+    { id: "breath",   name: "Breath",   hint: "always here",    word: "Breathing", line: "With every breath, I come home to myself." },
+    { id: "light",    name: "Candle",   hint: "small, steady light", word: "Glowing", line: "Like a candle, my light is small and steady, and it is enough." },
+    { id: "seed",     name: "Seed",     hint: "quiet growth",   word: "Growing",   line: "Like a seed, I am growing even when I can't see it." },
+    { id: "bird",     name: "Bird",     hint: "freedom, trust", word: "Free",      line: "Like a bird, I trust the air to hold me." },
+    { id: "path",     name: "Path",     hint: "one step at a time", word: "Moving", line: "One step, then the next. The path appears as I walk." },
+    { id: "home",     name: "Home",     hint: "a safe place",   word: "Home",      line: "Wherever I go, I can be a safe place for myself." }
+  ];
+  const STARTERS = ["I want to feel…", "I'm worried about…", "I hope I can…", "Today I need…", "I'm grateful for…", "I keep forgetting that…"];
+
+  /* ================== ICONS ================== */
+  const IC = {
+    ocean: '<path d="M3 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2M3 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2M14 4c-4 1-6 4-6 7 2-2 6-2 7 0 0-3-1-5-1-7z"/>',
+    mountain: '<path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M7.5 11l1.5 1.5L10.5 11"/>',
+    tree: '<path d="M12 21v-7M12 14l-3-3M12 15l3-2"/><path d="M12 3a6 6 0 00-6 6 4 4 0 003 5h6a4 4 0 003-5 6 6 0 00-6-6z"/><path d="M9 21h6"/>',
+    river: '<path d="M8 3c4 3-4 6 0 9s-4 6 0 9M14 3c4 3-4 6 0 9s-4 6 0 9"/>',
+    sunrise: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0111 0"/><path d="M12 6v3M5 10.5l2 1.5M19 10.5l-2 1.5"/>',
+    moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/>',
+    breath: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5" opacity=".7"/><circle cx="12" cy="12" r="9.5" opacity=".4"/>',
+    light: '<path d="M12 3c2 3 3 4.5 3 6.5a3 3 0 01-6 0C9 7.5 10 6 12 3z"/><rect x="9" y="13" width="6" height="8" rx="1"/>',
+    seed: '<path d="M12 21v-7"/><path d="M12 14c0-4-3-6-7-6 0 4 3 6 7 6zM12 12c0-3.6 2.6-5.5 6.2-5.5 0 3.6-2.6 5.5-6.2 5.5z"/><path d="M8 21h8"/>',
+    bird: '<path d="M3 11c3-3 6-3 9 0 3-3 6-3 9 0M7 17c2-2 4-2 5 0 1-2 3-2 5 0"/>',
+    path: '<path d="M10 21c0-4 6-5 6-9s-5-4-5-7"/><circle cx="11" cy="3.5" r="1"/><path d="M4 21h3M17 21h3"/>',
+    home: '<path d="M4 11l8-7 8 7v9H4z"/><rect x="10" y="14" width="4" height="6"/>',
+    sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+    night: '<path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>'
+  };
+  const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k] || IC.breath}</svg>`;
+
+  /* ================== STATE (saved on this device only) ================== */
+  const blank = () => ({ step: 0, when: hourNow() >= 16 || hourNow() < 4 ? "evening" : "morning", tone: "", themes: [], insp: [], words: "", options: [], optPage: 0, pick: -1, text: "", anchors: ["", "", ""] });
+  const fresh = () => ({ d: blank(), saved: [] });
+  let S = fresh();
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const v = JSON.parse(raw); S = Object.assign(fresh(), v); S.d = Object.assign(blank(), v.d || {}); } } catch (_) {}
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (_) {} };
+  const D = () => S.d;
+  const tone = (id) => TONES.find((t) => t.id === id) || TONES[1];
+  const theme = (id) => THEMES.find((t) => t.id === id);
+  const insp = (id) => INSP.find((t) => t.id === id);
+
+  /* ================== THE MANTRA SHAPER (runs on this device; no AI, no server) ================== */
+  const FILLERS = /\b(um+|uh+|you know|kind of|sort of|i guess|basically|honestly|literally|actually|like,)\s*/gi;
+  function tidy(t) { return String(t || "").replace(FILLERS, "").replace(/\bjust\s+/gi, "").replace(/\breally\s+/gi, "").replace(/\s{2,}/g, " ").replace(/\s+([,.!?])/g, "$1").trim(); }
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const end = (s) => { s = s.trim().replace(/[,;:\s]+$/, ""); return /[.!?]$/.test(s) ? s : s + "."; };
+  /* turn a rough wish into a present-tense, first-person line */
+  function shapeSentence(s, asked) {
+    let t = tidy(s).replace(/^(and|but|so|also)\s+/i, "");
+    if (!t) return "";
+    const R = [
+      [/^i (?:really )?want to be (.+)/i, "I am becoming $1"],
+      [/^i (?:really )?want to feel (.+)/i, "I let myself feel $1"],
+      [/^i (?:really )?want to (.+)/i, "I choose to $1"],
+      [/^i would like to (.+)/i, "I choose to $1"],
+      [/^i hope (?:that )?i (?:can|will) (.+)/i, "I can $1"],
+      [/^i hope to (.+)/i, "I can $1"],
+      [/^i wish i could (.+)/i, "I am learning to $1"],
+      [/^i wish i (?:was|were) (.+)/i, "I am becoming $1"],
+      [/^i need to (.+)/i, "I choose to $1"],
+      [/^i should (.+)/i, "I can $1"],
+      [/^i(?:'m| am) trying to (.+)/i, "I am learning to $1"],
+      [/^i(?:'ll| will) try to (.+)/i, "I will $1"],
+      [/^i(?:'m| am) worried (?:about|that) (.+)/i, "I can hold my worry about $1, and still move forward"],
+      [/^i(?:'m| am) (?:so )?(?:afraid|scared) (?:of|that) (.+)/i, "I can feel afraid of $1, and still begin"],
+      [/^i(?:'m| am) grateful (?:for|that) (.+)/i, "I am grateful for $1"],
+      [/^today i need (.+)/i, "Today I give myself $1"],
+      [/^i need (.+)/i, "I give myself $1"],
+      [/^i keep forgetting (?:that )?(.+)/i, "I remember: $1"],
+      [/^i don'?t want to (.+?) anymore/i, "I am ready to stop $1"],
+      [/^i(?:'m| am) (?:so |very |a little |a bit )?(tired|exhausted|drained|worn out)\b.*/i, "I can be $1 and still be kind to myself"],
+      [/^i(?:'m| am) (?:so |very |a little |a bit )?(nervous|anxious|scared|afraid|worried|overwhelmed|stressed|unsure|uncertain)\b.*/i, "I can feel $1 and still show up"],
+      [/^(?:so )?grateful (?:for|that) (.+)/i, "I am grateful for $1"],
+      [/^may i (.+)/i, "May I $1"]
+    ];
+    let hit = false;
+    for (const [re, rep] of R) if (re.test(t)) { t = t.replace(re, rep); hit = true; break; }
+    if (asked && !hit) return "";
+    t = t.replace(/\bmyself\b/gi, "myself").replace(/\bi\b/g, "I").replace(/\s{2,}/g, " ");
+    return end(cap(t));
+  }
+  function fromWords(words) {
+    /* split into sentences, then clauses ("…, and I'm nervous"), and keep the ones that turn into a mantra-like line */
+    const sents = tidy(words).split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim()).filter((x) => x.length > 2);
+    const clauses = [];
+    sents.forEach((x) => x.replace(/[.!?]+$/, "").split(/,?\s+(?:and|but|so)\s+(?=i\b|i'm\b|i'll\b|today\b)|;\s*/i).forEach((c) => { if (c.trim().length > 2) clauses.push(c.trim()); }));
+    let use = clauses.map((c) => shapeSentence(c, true)).filter(Boolean);
+    if (!use.length) use = sents.slice(0, 1).map((c) => shapeSentence(c, false)).filter(Boolean);
+    const out = [];
+    for (const u of use) { if ((out.join(" ") + " " + u).length > 200) break; if (!out.includes(u)) out.push(u); if (out.length >= 3) break; }
+    return out.join(" ");
+  }
+  const kwRe = (k) => new RegExp("\\b" + k.replace(/\*$/, "").replace(/[.?+()[\]]/g, "\\$&").replace(/'/g, "['’]?") + (k.endsWith("*") ? "" : "\\b"), "i");
+  function detectThemes(words) {
+    const w = tidy(words).toLowerCase();
+    return THEMES.map((t) => ({ id: t.id, n: t.kw.reduce((n, k) => n + (kwRe(k).test(w) ? 1 : 0), 0) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).map((x) => x.id);
+  }
+  /* build a varied set of options from the choices */
+  function buildOptions(d) {
+    const chosen = d.themes.length ? d.themes : detectThemes(d.words).slice(0, 2);
+    const themes = (chosen.length ? chosen : ["presence"]).map(theme).filter(Boolean);
+    const insps = d.insp.map(insp).filter(Boolean);
+    const evening = d.when === "evening";
+    const opts = [], seen = new Set();
+    const add = (text, from) => { const k = text.toLowerCase(); if (!seen.has(k) && text.length > 3) { seen.add(k); opts.push({ text, from }); } };
+    const mine = d.words.trim() ? fromWords(d.words) : "";
+    if (mine) add(mine, "From your words");
+    themes.forEach((t, ti) => {
+      t.cores.forEach((c, ci) => {
+        const im = insps.length ? insps[(ci + ti) % insps.length] : null;
+        if (im && ci % 2 === 0) add(`${c} ${im.line}`, `${t.name} · ${im.name}`);
+        else add(c, t.name);
+      });
+    });
+    if (mine && themes[0]) add(`${mine} ${themes[0].cores[0]}`, "Your words + " + themes[0].name);
+    if (themes.length > 1) add(`${themes[0].cores[0]} ${themes[1].cores[0]}`, `${themes[0].name} + ${themes[1].name}`);
+    insps.forEach((im) => add(im.line, im.name));
+    if (evening) add(`Tonight, I can set the day down. ${themes[0].cores[0]}`, "For tonight");
+    else { const c0 = themes[0].cores[0]; add(`Today, ${/^I\b/.test(c0) ? c0 : c0.charAt(0).toLowerCase() + c0.slice(1)}`, "For today"); }
+    /* order: your words first, then interleave themes and images */
+    const head = opts.filter((o) => o.from === "From your words"), rest = opts.filter((o) => o.from !== "From your words");
+    for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(((i * 7919 + d.themes.length * 31 + d.insp.length * 17) % 1000) / 1000 * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+    return head.concat(rest);
+  }
+  function defaultAnchors(d) {
+    const t = theme(d.themes[0] || detectThemes(d.words)[0] || "presence"), im = insp(d.insp[0]);
+    const a = [t ? t.words[0] : "Here", im ? im.word : (t ? t.words[1] : "Steady"), tone(d.tone).word];
+    return a.filter((x, i) => a.indexOf(x) === i).concat(t ? t.words.slice(1) : []).slice(0, 3);
+  }
+
+  /* ================== VISUALS ================== */
+  /* soft motif drawn behind the mantra, chosen by the first inspiration */
+  function motif(id, T, forCanvas) {
+    const c1 = T.acc, c2 = T.dark ? "#ffffff" : T.ink, o = T.dark ? 0.16 : 0.12;
+    const g = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" class="motif" aria-hidden="true">${inner}</svg>`;
+    const orb = (x, y, r, col, op) => `<circle class="glow" cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="${op}"/>`;
+    switch (id) {
+      case "ocean": return g(`${orb(310, 110, 70, "#fff", .35)}<g class="drift"><path d="M-20 380c40-18 80-18 120 0s80 18 120 0 80-18 120 0 80 18 120 0V520H-20z" fill="${c1}" opacity="${o + .06}"/><path d="M-20 420c40-16 80-16 120 0s80 16 120 0 80-16 120 0 80 16 120 0V520H-20z" fill="${c1}" opacity="${o + .1}"/></g><path d="M-20 460c50-14 100-14 150 0s100 14 150 0 100-14 150 0V520H-20z" fill="${c2}" opacity="${o}"/>`);
+      case "mountain": return g(`${orb(300, 120, 54, "#fff", .4)}<path d="M-10 500L120 360l60 60 70-90 160 170z" fill="${c1}" opacity="${o + .08}"/><path d="M-10 500l90-90 70 50 90-70 160 110z" fill="${c2}" opacity="${o}"/><path d="M250 330l-18 26 12-5 6 9 8-11 10 6z" fill="#fff" opacity=".55"/>`);
+      case "tree": return g(`${orb(110, 120, 60, "#fff", .35)}<g opacity="${o + .1}" fill="${c1}"><path d="M310 470V372" stroke="${c1}" stroke-width="9"/><circle cx="310" cy="352" r="44"/><circle cx="280" cy="374" r="30"/><circle cx="340" cy="376" r="31"/></g><path d="M310 470c-20 12-50 14-70 26M310 470c18 12 46 16 66 26M310 470v26" stroke="${c2}" stroke-width="4" fill="none" opacity="${o + .04}"/><path d="M-10 480h420v40H-10z" fill="${c2}" opacity="${o * .6}"/>`);
+      case "river": return g(`${orb(320, 90, 50, "#fff", .35)}<path class="drift" d="M200 -10c-80 90 120 150 20 250s100 170 30 270" stroke="${c1}" stroke-width="54" fill="none" opacity="${o + .06}" stroke-linecap="round"/><path d="M200 -10c-80 90 120 150 20 250s100 170 30 270" stroke="#fff" stroke-width="6" fill="none" opacity=".35" stroke-dasharray="18 22"/>`);
+      case "sunrise": return g(`<circle class="glow" cx="200" cy="470" r="150" fill="${c1}" opacity="${o + .12}"/><circle cx="200" cy="470" r="92" fill="${c1}" opacity="${o + .2}"/>${[-60, -30, 0, 30, 60].map((a) => `<path d="M200 470L200 290" transform="rotate(${a} 200 470)" stroke="${c1}" stroke-width="3" opacity="${o + .08}"/>`).join("")}<path d="M-10 470h420v40H-10z" fill="${c2}" opacity="${o}"/>`);
+      case "moon": return g(`<circle class="glow" cx="300" cy="110" r="90" fill="#fff" opacity="${T.dark ? .08 : .25}"/><path d="M330 70a56 56 0 1 0 24 96 46 46 0 1 1-24-96z" fill="${T.dark ? "#F4E9C8" : c1}" opacity="${T.dark ? .9 : o + .2}"/>${[[70, 96, 2.2], [150, 84, 1.6], [60, 230, 1.4], [200, 120, 1.8], [250, 96, 1.4], [90, 330, 1.2], [340, 290, 1.6], [300, 420, 1.3]].map(([x, y, r]) => `<circle class="glow" cx="${x}" cy="${y}" r="${r}" fill="${T.dark ? "#fff" : c1}" opacity="${T.dark ? .8 : .45}"/>`).join("")}`);
+      case "breath": return g(`${[150, 115, 80, 45].map((r, i) => `<circle class="glow" cx="200" cy="250" r="${r}" fill="none" stroke="${c1}" stroke-width="${2 + i}" opacity="${o + i * .05}"/>`).join("")}`);
+      case "light": return g(`<circle class="glow" cx="200" cy="360" r="120" fill="#FFE3B0" opacity="${T.dark ? .22 : .45}"/><path d="M200 300c14 22 20 32 20 44a20 20 0 0 1-40 0c0-12 6-22 20-44z" fill="#F4B860" opacity=".85"/><rect x="186" y="370" width="28" height="80" rx="4" fill="${c2}" opacity="${o + .06}"/>`);
+      case "seed": return g(`${orb(310, 100, 52, "#fff", .35)}<path d="M-10 440c120-30 300-30 420 0V520H-10z" fill="${c2}" opacity="${o}"/><path d="M200 440v-70" stroke="${c1}" stroke-width="5" opacity="${o + .2}"/><path d="M200 380c0-26-20-40-46-40 0 26 20 40 46 40zM200 392c0-24 18-36 42-36 0 24-18 36-42 36z" fill="${c1}" opacity="${o + .2}"/>`);
+      case "bird": return g(`${orb(300, 120, 60, "#fff", .35)}<g class="drift" fill="none" stroke="${c2}" stroke-width="4" stroke-linecap="round" opacity="${o + .1}"><path d="M80 140c14-14 28-14 40 0 12-14 26-14 40 0"/><path d="M150 90c10-10 20-10 28 0 8-10 18-10 28 0"/><path d="M230 170c8-8 16-8 22 0 6-8 14-8 22 0"/></g>`);
+      case "path": return g(`${orb(310, 90, 46, "#fff", .4)}<path d="M120 520c40-80 160-90 120-170s-20-120 20-160" stroke="${c1}" stroke-width="30" fill="none" opacity="${o + .06}" stroke-linecap="round"/><path d="M120 520c40-80 160-90 120-170s-20-120 20-160" stroke="#fff" stroke-width="4" fill="none" opacity=".45" stroke-dasharray="4 14" stroke-linecap="round"/><path d="M-10 470c100-20 320-20 420 0V520H-10z" fill="${c2}" opacity="${o * .7}"/>`);
+      case "home": return g(`${orb(200, 300, 110, "#FFE3B0", T.dark ? .2 : .35)}<path d="M150 450V370l50-44 50 44v80z" fill="${c1}" opacity="${o + .14}"/><rect x="188" y="394" width="24" height="56" fill="#FFE3B0" opacity=".85"/><path d="M-10 450h420v70H-10z" fill="${c2}" opacity="${o * .8}"/>`);
+      default: return g(`<circle class="glow" cx="310" cy="120" r="110" fill="${c1}" opacity="${o + .05}"/><circle class="glow" cx="80" cy="420" r="140" fill="${c1}" opacity="${o}"/>`);
+    }
+  }
+  const prettyDate = (t) => new Date(t).toLocaleDateString(undefined, { month: "long", day: "numeric" });
+  function cardHtml(m, animate) {
+    const T = tone(m.tone), len = m.text.length, fs = len < 50 ? 30 : len < 90 ? 26 : len < 140 ? 22 : 19;
+    return `<div class="mcard${animate ? " reveal-in" : ""}" style="color:${T.ink}">
+      <div class="bg" style="background: radial-gradient(120% 90% at 20% 0%, ${T.a} 0%, ${T.b} 100%)"></div>
+      ${motif(m.insp && m.insp[0], T)}
+      <div class="motes" aria-hidden="true">${[[14, 72, 0], [28, 58, 2.4], [52, 80, 1.2], [70, 64, 3.4], [84, 76, .6], [40, 88, 4.2]].map(([x, y, d]) => `<span style="left:${x}%;top:${y}%;animation-delay:${d}s"></span>`).join("")}</div>
+      <div class="frame" aria-hidden="true" style="border-color:${T.dark ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.7)"}"></div>
+      ${animate ? '<div class="shine" aria-hidden="true"></div>' : ""}
+      <div class="inner">
+        <p class="lbl">${m.when === "evening" ? "Evening" : "Morning"} mantra · ${esc(prettyDate(m.at || Date.now()))}</p>
+        <div class="mid"><p class="orn" aria-hidden="true" style="color:${T.acc}"><span></span>✦<span></span></p>
+        <p class="mt" style="font-size:${fs}px">${esc(m.text)}</p></div>
+        <p class="anc">${(m.anchors || []).filter(Boolean).map((a, i) => (i ? "<i>·</i>" : "") + `<span>${esc(a)}</span>`).join("")}</p>
+        <p class="foot">Daily Mantra · Beyond the Room</p>
+      </div>
+    </div>`;
+  }
+  const heroArt = () => {
+    const m = { tone: D().when === "evening" ? "peaceful" : "hopeful", insp: [D().when === "evening" ? "moon" : "sunrise"] };
+    const T = tone(m.tone);
+    return `<svg class="ws-hero" viewBox="0 0 640 200" aria-hidden="true"><defs><linearGradient id="wh" x1="0" x2="1"><stop offset="0" stop-color="${T.a}"/><stop offset="1" stop-color="${T.b}"/></linearGradient></defs><rect width="640" height="200" rx="16" fill="url(#wh)"/>
+      <g transform="translate(400 -60) scale(.6)">${motif(m.insp[0], T).replace(/<svg[^>]*>/, "").replace("</svg>", "")}</g>
+      <text x="40" y="92" font-family="Lora, Georgia, serif" font-size="30" fill="${T.ink}">Breathe in what you need.</text>
+      <text x="40" y="134" font-family="Lora, Georgia, serif" font-style="italic" font-size="22" fill="${T.ink}" opacity=".8">Breathe out what you don't.</text></svg>`;
+  };
+
+  /* ================== VOICE (on-device voices only; nothing leaves the device) ================== */
+  const synth = window.speechSynthesis; let vTok = 0;
+  function localVoice() {
+    if (!synth) return null;
+    const score = (v) => (/premium/i.test(v.name) ? 100 : 0) + (/enhanced|natural|neural/i.test(v.name) ? 60 : 0) + (/^(Ava|Zoe|Samantha|Allison|Susan|Serena|Kate|Karen|Moira|Tessa|Evan|Nathan|Daniel|Jenny|Aria|Libby|Sonia)/i.test(v.name) ? 20 : 0) + (/en[-_]US/i.test(v.lang) ? 5 : 0)
+      - (/compact|eloquence|grandma|grandpa|bad news|bells|bubbles|zarvox|whisper|trinoids|organ|cellos|jester|albert|fred|junior|ralph|kathy|superstar|boing|wobble|rocko|shelley|reed|sandy|flo|eddy/i.test(v.name) ? 200 : 0);
+    return synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang) && score(v) > -100).sort((a, b) => score(b) - score(a))[0] || null;
+  }
+  function hush() { vTok++; if (synth) synth.cancel(); const b = $("hear"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "▶ Hear it, 3 times"; } }
+  function speak(text, rate) {
+    const v = localVoice(), b = $("hear"); if (!v) return;
+    if (b && b.getAttribute("aria-pressed") === "true") { hush(); return; }
+    synth.cancel(); const tok = ++vTok; if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "■ Stop"; }
+    let round = 0;
+    const next = () => {
+      if (tok !== vTok) return; if (round >= 3) { hush(); return; }
+      round++;
+      const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = rate; u.pitch = 0.95; u.volume = 0.95;
+      u.onend = () => setTimeout(next, 1800); u.onerror = () => hush();
+      synth.speak(u);
+    };
+    next();
+  }
+  function voiceReady() { const b = $("hear"); if (!b) return; const ok = !!localVoice(); b.hidden = !ok; const n = $("voice-note"); if (n) n.textContent = ok ? "Spoken by a voice built into your device, slowly, three times. Nothing is sent anywhere." : "Your device doesn't have a built-in voice available here, so read-aloud is off. Try reading it aloud yourself, slowly, three times."; }
+  if (synth) synth.addEventListener?.("voiceschanged", voiceReady);
+
+  /* ================== BREATHE WITH IT ================== */
+  let bTimer = null;
+  function halves(text) {
+    const s = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+    if (s.length >= 2) { const mid = Math.ceil(s.length / 2); return [s.slice(0, mid).join(" "), s.slice(mid).join(" ")]; }
+    const w = text.split(/\s+/), cut = text.indexOf(","); if (cut > 8 && cut < text.length - 8) return [text.slice(0, cut + 1), text.slice(cut + 1).trim()];
+    const m = Math.ceil(w.length / 2); return [w.slice(0, m).join(" "), w.slice(m).join(" ")];
+  }
+  function stopBreathe() { clearTimeout(bTimer); bTimer = null; const box = $("breathe"); if (box) box.hidden = true; const b = $("breathe-btn"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Breathe with it"; } }
+  function breathe(m) {
+    const box = $("breathe"), b = $("breathe-btn");
+    if (bTimer) { stopBreathe(); return; }
+    const [h1, h2] = halves(m.text), orb = box.querySelector(".orb"), cue = box.querySelector(".cue"), half = box.querySelector(".half");
+    box.style.setProperty("--orb", tone(m.tone).acc + "66"); box.hidden = false; b.setAttribute("aria-pressed", "true"); b.textContent = "■ Stop breathing";
+    let n = 0;
+    const inhale = () => { if (n >= 5) { cue.textContent = "Rest here"; half.textContent = m.text; orb.className = "orb"; bTimer = setTimeout(stopBreathe, 3500); return; } n++; cue.textContent = `Breathe in · ${n} of 5`; half.textContent = h1; orb.className = "orb in"; bTimer = setTimeout(exhale, reduceMotion ? 4000 : 4000); };
+    const exhale = () => { cue.textContent = "Breathe out"; half.textContent = h2; orb.className = "orb out"; bTimer = setTimeout(inhale, 6000); };
+    inhale(); box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }
+
+  /* ================== SAVE AS PHOTO (drawn on this device; nothing is uploaded) ================== */
+  function wrap(ctx, text, maxW) { const out = []; let line = ""; String(text).split(/\s+/).forEach((w) => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }); if (line) out.push(line); return out; }
+  async function makePhoto(m) {
+    try { await Promise.all(['400 60px "Lora"', '500 30px "DM Sans"', '400 30px "DM Sans"'].map((f) => document.fonts.load(f))); } catch (_) {}
+    const W = 1080, H = 1350, T = tone(m.tone);
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
+    const gr = ctx.createRadialGradient(W * 0.2, 0, 0, W * 0.2, 0, H * 1.1); gr.addColorStop(0, T.a); gr.addColorStop(1, T.b); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    /* the motif (shapes only) as an image */
+    await new Promise((res) => { const img = new Image(); const svg = motif(m.insp && m.insp[0], T).replace(' class="motif"', ` width="${W}" height="${H}"`); img.onload = () => { try { ctx.drawImage(img, 0, 0, W, H); } catch (_) {} res(); }; img.onerror = res; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+    /* soft light motes */
+    [[0.14, 0.7, 9], [0.3, 0.56, 6], [0.55, 0.8, 8], [0.72, 0.62, 5], [0.86, 0.74, 7], [0.42, 0.9, 6]].forEach(([x, y, r]) => { const g2 = ctx.createRadialGradient(W * x, H * y, 0, W * x, H * y, r * 4); g2.addColorStop(0, "rgba(255,255,255,.85)"); g2.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(W * x, H * y, r * 4, 0, Math.PI * 2); ctx.fill(); });
+    /* thin inset frame */
+    ctx.strokeStyle = T.dark ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.7)"; ctx.lineWidth = 2.5;
+    const fr = (x, yy, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, yy); ctx.arcTo(x + w, yy, x + w, yy + h, r); ctx.arcTo(x + w, yy + h, x, yy + h, r); ctx.arcTo(x, yy + h, x, yy, r); ctx.arcTo(x, yy, x + w, yy, r); ctx.closePath(); ctx.stroke(); };
+    fr(30, 30, W - 60, H - 60, 36);
+    const P = 108; ctx.fillStyle = T.ink; ctx.textBaseline = "top";
+    ctx.font = '500 28px "DM Sans"'; if ("letterSpacing" in ctx) ctx.letterSpacing = "6px"; ctx.globalAlpha = 0.8;
+    ctx.fillText(`${m.when === "evening" ? "EVENING" : "MORNING"} MANTRA · ${prettyDate(m.at).toUpperCase()}`, P, P);
+    ctx.globalAlpha = 1; if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    const len = m.text.length, fs = len < 50 ? 80 : len < 90 ? 68 : len < 140 ? 58 : 50, lh = fs * 1.42;
+    ctx.font = `400 ${fs}px "Lora"`; const lines = wrap(ctx, m.text, W - P * 2);
+    let y = (H - lines.length * lh) / 2 - 20;
+    /* ornament above the mantra */
+    ctx.save(); ctx.strokeStyle = T.acc; ctx.fillStyle = T.acc; ctx.globalAlpha = 0.8; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(P, y - 40); ctx.lineTo(P + 78, y - 40); ctx.moveTo(P + 130, y - 40); ctx.lineTo(P + 208, y - 40); ctx.stroke();
+    ctx.font = '400 30px "DM Sans"'; ctx.textBaseline = "middle"; ctx.fillText("✦", P + 92, y - 40); ctx.restore();
+    ctx.fillStyle = T.ink; ctx.font = `400 ${fs}px "Lora"`; ctx.textBaseline = "top";
+    lines.forEach((ln) => { ctx.fillText(ln, P, y); y += lh; });
+    ctx.font = '500 30px "DM Sans"'; if ("letterSpacing" in ctx) ctx.letterSpacing = "7px";
+    ctx.fillText((m.anchors || []).filter(Boolean).map((a) => a.toUpperCase()).join("  ·  "), P, H - P - 86);
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "1px"; ctx.globalAlpha = 0.55; ctx.font = '400 24px "DM Sans"';
+    ctx.fillText("Daily Mantra · Beyond the Room", P, H - P - 24); ctx.globalAlpha = 1;
+    return new Promise((res) => cv.toBlob(res, "image/png"));
+  }
+  let photoUrl = null;
+  async function showPhoto(m, btn) {
+    btn.disabled = true; btn.textContent = "Making your card…";
+    let blob = null; try { blob = await makePhoto(m); } catch (_) {}
+    btn.disabled = false; btn.textContent = "Save as photo";
+    const box = $("photo-box");
+    if (!blob) { box.hidden = false; box.innerHTML = '<p class="hint">Couldn\'t make the photo on this device. Try Print or Save as PDF instead.</p>'; return; }
+    if (photoUrl) URL.revokeObjectURL(photoUrl); photoUrl = URL.createObjectURL(blob);
+    let file = null, canShare = false;
+    try { file = new File([blob], "my-mantra.png", { type: "image/png" }); canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+    box.hidden = false;
+    box.innerHTML = `<img src="${photoUrl}" alt="Your mantra card"><div class="row" style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap">${canShare ? '<button type="button" class="btn btn-primary" id="photo-share">Save or share</button>' : ""}<a class="btn btn-ghost" href="${photoUrl}" download="my-mantra.png">Download</a></div><p class="hint" style="margin-top:8px">${canShare ? "Tap “Save or share,” then Save Image to keep it in Photos, or set it as your lock screen." : "Download it, or press and hold (or right-click) the picture to save it."}</p>`;
+    const sb = $("photo-share"); if (sb) sb.onclick = async () => { try { await navigator.share({ files: [file] }); } catch (_) {} };
+    box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }
+
+  /* ================== DAILY REMINDER (.ics opened by the person's own calendar) ================== */
+  function icsEscape(t) { return t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  function fold(line) { const out = []; while (line.length > 74) { out.push(line.slice(0, 74)); line = " " + line.slice(74); } out.push(line); return out.join("\r\n"); }
+  function saveIcs(m) {
+    const [hh, mm] = ($("remind-time").value || (m.when === "evening" ? "21:30" : "07:30")).split(":").map(Number);
+    const start = new Date(); start.setHours(hh, mm, 0, 0); if (start < new Date()) start.setDate(start.getDate() + 1);
+    const p2 = (n) => String(n).padStart(2, "0");
+    const local = `${start.getFullYear()}${p2(start.getMonth() + 1)}${p2(start.getDate())}T${p2(hh)}${p2(mm)}00`;
+    const now = new Date(), stamp = `${now.getUTCFullYear()}${p2(now.getUTCMonth() + 1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
+    const body = `My mantra:\n${m.text}\n\nHold onto: ${(m.anchors || []).filter(Boolean).join(" · ")}\n\nMake a new one: https://beyondtheroomtherapy.com/tools/daily-mantra.html`;
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//beyondtheroomtherapy.com//Daily Mantra//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+      `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@beyondtheroomtherapy.com`, `DTSTAMP:${stamp}`, `DTSTART:${local}`, "DURATION:PT5M", "RRULE:FREQ=DAILY;COUNT=30",
+      `SUMMARY:${icsEscape("My mantra: " + (m.anchors || []).filter(Boolean).join(" · "))}`, `DESCRIPTION:${icsEscape(body)}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT0M", `DESCRIPTION:${icsEscape(m.text)}`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n");
+    const url = URL.createObjectURL(new Blob([lines], { type: "text/calendar" }));
+    const a = document.createElement("a"); a.href = url; a.download = "daily-mantra-reminder.ics"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    $("remind-tip").textContent = "A daily reminder with your mantra was created for the next 30 days. Open the file to add it to your calendar. Your calendar keeps it, not this site.";
+  }
+
+  /* ================== VIEWS ================== */
+  const STEPS = 5;
+  const label = (n, t) => `<p class="step-label">Step ${n} of ${STEPS} · ${t}</p>`;
+  const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">Back</button>' : ""}</div>`;
+  const latest = () => S.saved[S.saved.length - 1];
+  const isToday = (t) => new Date(t).toDateString() === new Date().toDateString();
+
+  function vWelcome() {
+    const d = D(), today = S.saved.filter((m) => isToday(m.at)).slice(-1)[0], coll = S.saved.slice().reverse().slice(0, 12);
+    return `
+      ${today ? `<div class="today-card"><p class="step-label" style="text-align:center">Your mantra for today</p>${cardHtml(today, false)}<div class="practice"><button type="button" class="btn btn-ghost" id="hear" data-act="hear-today" aria-pressed="false" hidden>▶ Hear it, 3 times</button><button type="button" class="btn btn-ghost" id="breathe-btn" data-act="breathe-today" aria-pressed="false">Breathe with it</button></div><p class="voice-note" id="voice-note"></p><div class="breathe" id="breathe" hidden><div class="orb"></div><p class="cue"></p><p class="half"></p></div></div>` : heroArt()}
+      <div class="actions"><button type="button" class="btn btn-primary" data-act="begin">${today ? "Make a new mantra" : d.step ? "Continue where I left off" : "Begin"}</button>${d.step && !today ? '<button type="button" class="btn btn-ghost" data-act="restart">Start fresh</button>' : ""}</div>
+      ${coll.length ? `<div class="collection"><h3>Your mantra collection</h3><div class="coll-grid">${coll.map((m) => { const T = tone(m.tone); return `<button type="button" class="coll-item" data-open="${m.at}" style="background:linear-gradient(160deg, ${T.a}, ${T.b});color:${T.ink}"><p>${esc(m.text)}</p><small>${esc(prettyDate(m.at))} · ${m.when === "evening" ? "evening" : "morning"}</small></button>`; }).join("")}</div></div>` : ""}
+      ${eraseBox()}`;
+  }
+
+  function v1() {
+    const d = D();
+    return `${label(1, "Set the tone")}
+      <h2 class="q" tabindex="-1">When is this mantra for?</h2>
+      <div class="when-row">
+        <button type="button" class="when-btn" data-when="morning" aria-pressed="${d.when === "morning"}">${icon("sun")}<span><b>This morning</b><small>to carry into the day</small></span></button>
+        <button type="button" class="when-btn" data-when="evening" aria-pressed="${d.when === "evening"}">${icon("night")}<span><b>Tonight</b><small>to settle and rest</small></span></button>
+      </div>
+      <h2 class="q" style="font-size:22px">What tone do you want it to have?</h2>
+      <p class="hint">This sets the feeling and colors of your mantra.</p>
+      <div class="tones">${TONES.map((t) => `<button type="button" class="tone-c" data-tone="${t.id}" aria-pressed="${d.tone === t.id}"><span class="sw" style="background:linear-gradient(120deg, ${t.a}, ${t.b})"></span><span class="t"><b>${t.name}</b><small>${t.desc}</small></span></button>`).join("")}</div>
+      ${nav("Continue", !!d.tone, true)}`;
+  }
+
+  function v2() {
+    const d = D(), full = d.themes.length >= 2;
+    return `${label(2, "Choose a theme")}
+      <h2 class="q" tabindex="-1">What are you drawn to ${d.when === "evening" ? "tonight" : "today"}?</h2>
+      <p class="hint">Pick one or two themes.</p>
+      <div class="picks">${THEMES.map((t) => { const on = d.themes.includes(t.id); return `<button type="button" class="pickc" data-theme="${t.id}" aria-pressed="${on}" ${!on && full ? "disabled" : ""}><b>${t.name}</b><small>${t.hint}</small></button>`; }).join("")}</div>
+      <p class="count-note">${full ? "Two is plenty. Tap one to swap it." : ""}</p>
+      ${nav("Continue", d.themes.length > 0)}`;
+  }
+
+  function v3() {
+    const d = D(), full = d.insp.length >= 2;
+    return `${label(3, "Find an inspiration")}
+      <h2 class="q" tabindex="-1">Which image speaks to you?</h2>
+      <p class="hint">Optional. Pick up to two. Images help a mantra stick, and your first pick becomes the art on your card.</p>
+      <div class="picks">${INSP.map((t) => { const on = d.insp.includes(t.id); return `<button type="button" class="pickc" data-insp="${t.id}" aria-pressed="${on}" ${!on && full ? "disabled" : ""}>${icon(t.id)}<b>${t.name}</b><small>${t.hint}</small></button>`; }).join("")}</div>
+      <p class="count-note">${full ? "Two is plenty. Tap one to swap it." : ""}</p>
+      ${nav(d.insp.length ? "Continue" : "Skip for now")}`;
+  }
+
+  function v4() {
+    const d = D(), det = detectThemes(d.words).map(theme).filter((t) => t && !d.themes.includes(t.id)).slice(0, 2);
+    return `${label(4, "In your own words")}
+      <h2 class="q" tabindex="-1">What do you want to hold onto?</h2>
+      <p class="hint">Say it however it comes out: a feeling, a worry, a hope, a few rough words. It doesn't need to be pretty. That's the next step's job.</p>
+      <p class="mic-tip">${icon("mic")}<span><b>Rather speak than type?</b> Tap the box, then tap the microphone on your keyboard and talk. Your phone turns it into words; this site never hears you.</span></p>
+      <label for="words" style="position:absolute;left:-9999px">Your words</label>
+      <textarea id="words" rows="5" maxlength="600" placeholder="For example: I'm nervous about today and I want to feel steady and trust myself…">${esc(d.words)}</textarea>
+      <div class="starters">${STARTERS.map((s) => `<button type="button" data-start="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+      <p class="heard" id="heard">${det.length ? `I'm also hearing: <b>${det.map((t) => esc(t.name)).join(", ")}</b>. That will shape your options.` : ""}</p>
+      ${nav(d.words.trim() ? "Shape my mantra" : "Skip, show me options")}`;
+  }
+
+  function v5() {
+    const d = D();
+    if (!d.options.length) { d.options = buildOptions(d); d.optPage = 0; d.pick = -1; }
+    const per = 3, pages = Math.max(1, Math.ceil(d.options.length / per)), page = d.optPage % pages;
+    const shown = d.options.slice(page * per, page * per + per);
+    if (!d.anchors.some(Boolean)) d.anchors = defaultAnchors(d);
+    return `${label(5, "Shape it")}
+      <h2 class="q" tabindex="-1">Choose a mantra, then make it yours</h2>
+      <p class="hint">Shaped from your tone, theme${d.insp.length ? ", images" : ""}${d.words.trim() ? ", and your own words" : ""}, right here on your device.</p>
+      <div class="moptions" role="group" aria-label="Mantra options">${shown.map((o, i) => { const k = page * per + i; return `<button type="button" class="mopt" data-opt="${k}" aria-pressed="${d.pick === k}"><p>${esc(o.text)}</p><small class="${o.from === "From your words" ? "mine" : ""}">${esc(o.from)}</small></button>`; }).join("")}</div>
+      <div class="opt-row">${pages > 1 ? `<button type="button" class="btn btn-ghost" data-act="more">Show me others (${page + 1} of ${pages})</button>` : ""}</div>
+      <div class="field edit-box"><label for="mtext">Your mantra <span style="color:var(--muted);font-weight:400">· edit anything</span></label>
+        <textarea id="mtext" rows="3" maxlength="240" placeholder="Tap an option above, or write your own">${esc(d.text)}</textarea></div>
+      <div class="field"><label>Three words to hold onto <span style="color:var(--muted);font-weight:400">· the short version for busy moments</span></label>
+        <div class="anchors">${[0, 1, 2].map((i) => `${i ? "<span>·</span>" : ""}<input type="text" maxlength="18" data-anchor="${i}" value="${esc(d.anchors[i] || "")}" aria-label="Word ${i + 1}">`).join("")}</div></div>
+      ${nav("Make my mantra card", !!d.text.trim())}`;
+  }
+
+  function vCard(m = latest()) {
+    if (!m) return vWelcome();
+    return `<p class="step-label" style="text-align:center">Your ${m.when === "evening" ? "evening" : "morning"} mantra</p>
+      ${cardHtml(m, true)}
+      <div class="practice">
+        <button type="button" class="btn btn-primary" id="hear" data-act="hear" aria-pressed="false" hidden>▶ Hear it, 3 times</button>
+        <button type="button" class="btn btn-ghost" id="breathe-btn" data-act="breathe" aria-pressed="false">Breathe with it</button>
+      </div>
+      <p class="voice-note" id="voice-note"></p>
+      <div class="breathe" id="breathe" hidden><div class="orb"></div><p class="cue"></p><p class="half"></p></div>
+      <div class="keep">
+        <p class="hint" style="text-align:center;margin-bottom:12px">Saved to your collection on this device. Come back to it whenever you need it.</p>
+        <div class="row">
+          <button type="button" class="btn btn-ghost" data-act="photo">Save as photo</button>
+          <button type="button" class="btn btn-ghost" data-act="copy">Copy</button>
+          <button type="button" class="btn btn-ghost" data-act="email">Email it</button>
+          <button type="button" class="btn btn-ghost" data-act="print">Print</button>
+        </div>
+        <p class="status" id="copy-status" role="status" aria-live="polite" style="text-align:center"></p>
+        <div class="remind"><span>Remind me with this mantra each ${m.when === "evening" ? "evening" : "morning"} at</span><input type="time" id="remind-time" value="${m.when === "evening" ? "21:30" : "07:30"}" aria-label="Reminder time"><button type="button" class="btn btn-ghost" data-act="remind">Add to my calendar</button></div>
+        <p class="hint" id="remind-tip" role="status" aria-live="polite"></p>
+      </div>
+      <div class="photo-box" id="photo-box" hidden></div>
+      <div class="actions" style="justify-content:center"><button type="button" class="btn btn-ghost" data-act="home">Done</button><button type="button" class="btn btn-text" data-act="again">Shape another</button></div>
+      ${eraseBox()}`;
+  }
+
+  function eraseBox() {
+    return `<div class="erase-box no-print"><span>${S.saved.length || D().step ? "Your mantras and answers are saved in this browser only." : "Nothing is saved yet."}</span><button type="button" class="btn-erase" data-act="erase">Erase my answers</button><span id="erase-status" role="status" aria-live="polite"></span></div>`;
+  }
+
+  /* ================== RENDER ================== */
+  let view = "welcome", openAt = null;
+  function current() { return view === "open" ? S.saved.find((m) => m.at === openAt) : view === "card" ? latest() : S.saved.filter((m) => isToday(m.at)).slice(-1)[0]; }
+  function render(focus = true) {
+    hush(); stopBreathe();
+    const d = D();
+    let html;
+    if (view === "welcome") html = vWelcome();
+    else if (view === "card") html = vCard();
+    else if (view === "open") { const m = S.saved.find((x) => x.at === openAt); html = m ? vCard(m) : vWelcome(); }
+    else html = [null, v1, v2, v3, v4, v5][d.step]();
+    $("stage").innerHTML = html;
+    voiceReady();
+    if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
+  }
+  const go = (n) => { D().step = n; view = "flow"; save(); render(); };
+  const nextBtn = () => $("stage").querySelector('[data-act="next"]');
+  function textOut(m) { return `${m.when === "evening" ? "My evening mantra" : "My morning mantra"} · ${prettyDate(m.at)}\n\n${m.text}\n\nHold onto: ${(m.anchors || []).filter(Boolean).join(" · ")}\n\nDaily Mantra · beyondtheroomtherapy.com/tools/daily-mantra.html`; }
+  function copyText(text) {
+    const done = (msg) => { const s = $("copy-status"); if (s) s.textContent = msg; };
+    const fb = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done("Copied."); } catch (_) { done("Couldn't copy."); } ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done("Copied."), fb); else fb();
+  }
+
+  /* ================== EVENTS ================== */
+  $("stage").addEventListener("input", (e) => {
+    const t = e.target, d = D();
+    if (t.id === "words") { d.words = t.value; d.options = []; d.anchors = ["", "", ""]; nextBtn().textContent = t.value.trim() ? "Shape my mantra" : "Skip, show me options"; const det = detectThemes(t.value).map(theme).filter((x) => x && !d.themes.includes(x.id)).slice(0, 2); $("heard").innerHTML = det.length ? `I'm also hearing: <b>${det.map((x) => esc(x.name)).join(", ")}</b>. That will shape your options.` : ""; }
+    else if (t.id === "mtext") { d.text = t.value; nextBtn().disabled = !t.value.trim(); $("stage").querySelectorAll("[data-opt]").forEach((b) => b.setAttribute("aria-pressed", String(d.options[+b.dataset.opt] && d.options[+b.dataset.opt].text === t.value))); }
+    else if (t.dataset.anchor !== undefined) d.anchors[+t.dataset.anchor] = t.value.trim();
+    else return;
+    save();
+  });
+  $("stage").addEventListener("click", (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    const d = D(), a = t.dataset.act;
+    if (t.dataset.when) { d.when = t.dataset.when; d.options = []; $("stage").querySelectorAll("[data-when]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.when === d.when))); save(); return; }
+    if (t.dataset.tone) { d.tone = t.dataset.tone; d.anchors = ["", "", ""]; $("stage").querySelectorAll("[data-tone]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tone === d.tone))); nextBtn().disabled = false; save(); return; }
+    if (t.dataset.theme) { const id = t.dataset.theme; d.themes = d.themes.includes(id) ? d.themes.filter((x) => x !== id) : d.themes.concat(id).slice(-2); d.options = []; d.anchors = ["", "", ""]; save(); render(false); return; }
+    if (t.dataset.insp) { const id = t.dataset.insp; d.insp = d.insp.includes(id) ? d.insp.filter((x) => x !== id) : d.insp.concat(id).slice(-2); d.options = []; d.anchors = ["", "", ""]; save(); render(false); return; }
+    if (t.dataset.start) { const ta = $("words"); ta.value = (ta.value.trim() ? ta.value.trim() + " " : "") + t.dataset.start.replace(/…$/, " "); ta.dispatchEvent(new Event("input", { bubbles: true })); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); return; }
+    if (t.dataset.opt !== undefined) { d.pick = +t.dataset.opt; d.text = d.options[d.pick].text; $("mtext").value = d.text; $("stage").querySelectorAll("[data-opt]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.opt === d.pick))); nextBtn().disabled = false; save(); return; }
+    if (t.dataset.open) { openAt = +t.dataset.open; view = "open"; render(); return; }
+    if (a === "more") { d.optPage++; save(); render(false); return; }
+    if (a === "begin") { if (S.saved.some((m) => isToday(m.at)) && !d.step) { S.d = blank(); } go(D().step || 1); return; }
+    if (a === "restart" || a === "again") { S.d = blank(); save(); go(1); return; }
+    if (a === "back") { if (d.step <= 1) { view = "welcome"; save(); render(); } else go(d.step - 1); return; }
+    if (a === "home") { view = "welcome"; render(); return; }
+    if (a === "next") {
+      if (d.step === 4) d.options = [];
+      if (d.step < 5) { go(d.step + 1); return; }
+      const m = { at: Date.now(), when: d.when, tone: d.tone || "steady", themes: d.themes.slice(), insp: d.insp.slice(), text: d.text.trim(), anchors: d.anchors.filter(Boolean).slice(0, 3) };
+      S.saved.push(m); S.saved = S.saved.slice(-60); S.d = blank(); save(); view = "card"; render(); return;
+    }
+    const m = current();
+    if (a === "hear" || a === "hear-today") { if (m) speak(m.text, tone(m.tone).rate); return; }
+    if (a === "breathe" || a === "breathe-today") { if (m) breathe(m); return; }
+    if (a === "photo") { if (m) showPhoto(m, t); return; }
+    if (a === "copy") { if (m) copyText(textOut(m)); return; }
+    if (a === "email") { if (m) window.location.href = `mailto:?subject=${encodeURIComponent("My mantra")}&body=${encodeURIComponent(textOut(m))}`; return; }
+    if (a === "print") { const ph = $("ph-line"); if (ph) ph.textContent = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); window.print(); return; }
+    if (a === "remind") { if (m) saveIcs(m); return; }
+    if (a === "erase") { try { localStorage.removeItem(STORE_KEY); } catch (_) {} S = fresh(); view = "welcome"; render(false); const s = $("erase-status"); if (s) s.textContent = "Erased from this device."; return; }
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>
