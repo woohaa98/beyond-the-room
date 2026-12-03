@@ -320,6 +320,41 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <style>
 /* Self-Compassion Break */
 .map { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
+/* ---- warmth: illustrations ---- */
+.scb-hero { display: block; width: 100%; height: auto; margin: 0 0 22px; }
+.step-head { display: flex; align-items: center; gap: 16px; margin: 0 0 8px; }
+.step-head .q { margin-bottom: 0; }
+.step-art { width: 92px; height: 84px; flex: none; overflow: visible; }
+.step-art.big { width: 120px; height: 110px; }
+.card-hero { display: flex; align-items: center; gap: 14px; margin: 6px 0 4px; padding: 14px 16px; border-radius: 14px; background: linear-gradient(120deg, #FBE7D9, #F8F1EC 55%, #EAF4F2); }
+.card-hero .q { margin: 0; }
+.sh-lights circle { animation: scb-twinkle 3.6s ease-in-out infinite; }
+.sh-cloud, .sa-cloud { animation: scb-drift 8s ease-in-out infinite alternate; }
+.sa-rain path { animation: scb-rain 1.5s linear infinite; } .sa-rain path:nth-child(2) { animation-delay: .5s; } .sa-rain path:nth-child(3) { animation-delay: 1s; }
+.sh-glow, .sa-warm { transform-box: fill-box; transform-origin: center; animation: scb-glow 5s ease-in-out infinite; }
+.sa-beat, .hh { transform-box: fill-box; transform-origin: center; animation: scb-beat 2.4s ease-in-out infinite; }
+.sh-hearts path { opacity: 0; transform-box: fill-box; animation: scb-float 4.5s ease-in-out infinite; }
+.sa-sun { animation: scb-rise 2.4s ease-out both; }
+@keyframes scb-twinkle { 0%,100% { opacity: .9; } 50% { opacity: .3; } }
+@keyframes scb-drift { to { transform: translateX(16px); } }
+@keyframes scb-rain { 0% { opacity: 0; transform: translateY(-3px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(6px); } }
+@keyframes scb-glow { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes scb-beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+@keyframes scb-float { 0% { opacity: 0; transform: translateY(6px) scale(.7); } 25% { opacity: .95; } 100% { opacity: 0; transform: translateY(-22px) scale(1); } }
+@keyframes scb-rise { from { transform: translateY(18px); opacity: .4; } }
+.say-big { position: relative; border-top: 0 !important; padding: 20px 22px 20px 56px !important; border-radius: 14px; background: linear-gradient(120deg, #FBE7D9, #FDF6F1); color: #3A2A2A; animation: scb-in .5s ease both; }
+.say-big::before { position: absolute; left: 18px; top: 22px; width: 24px !important; height: 22px !important; margin: 0 !important; background: none !important; content: "" !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21S1 14.5 1 7.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 3.5C23 14.5 12 21 12 21z' fill='%23E58E73'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; }
+@keyframes scb-in { from { opacity: 0; transform: translateY(6px); } }
+.three { border-top: 0 !important; gap: 10px !important; }
+.three div { border-bottom: 0 !important; border-radius: 12px; padding: 14px 16px !important; grid-template-columns: 130px 1fr !important; align-items: center !important; }
+.three .t1 { background: #FDF6F1; } .three .t2 { background: #EEF6F4; } .three .t3 { background: #FBE7D9; }
+.three dt { display: flex; align-items: center; gap: 8px; }
+.tb { width: 40px; height: 38px; flex: none; display: inline-block; }
+.tb-art { width: 40px; height: 38px; display: block; }
+@media (max-width: 520px) { .three div { grid-template-columns: 1fr !important; } .step-art { width: 70px; height: 64px; } .step-head { gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .sh-lights circle, .sh-cloud, .sa-cloud, .sa-rain path, .sh-glow, .sa-warm, .sa-beat, .hh, .sh-hearts path, .sa-sun, .say-big { animation: none !important; } .sh-hearts path { opacity: .8; } }
+@media print { .scb-hero, .step-art, .card-hero .step-art { display: none !important; } .card-hero { background: none; padding: 0; } .three div { background: none !important; padding: 8px 0 !important; } .tb { display: none; } }
+
 .map svg { width: 150px; height: 130px; flex: none; overflow: visible; }
 .map circle { fill: #fff; stroke: #BFCAD8; stroke-width: 1.5; transition: fill .6s, stroke .6s, fill-opacity .6s; }
 .map circle.on { fill: #0E7C72; fill-opacity: .16; stroke: #0E7C72; }
@@ -543,6 +578,28 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
   const phraseSet = (field, list, aria) => `<div class="phrases" role="group" aria-label="${aria}">${list.map((p) => `<button type="button" class="phrase" data-phrase="${field}" data-v="${esc(p)}" aria-pressed="${d[field] === p}">${esc(p)}</button>`).join("")}</div>
       <div class="field"><label for="own-${field}">Or in my own words</label><input id="own-${field}" type="text" maxlength="90" data-own="${field}" value="${list.includes(d[field]) ? "" : esc(d[field])}" placeholder="Words that feel true for you"></div>`;
+
+  /* ================== ILLUSTRATIONS (decorative) ================== */
+  const FIG = (x, y, c, extra = "") => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-34" r="11" fill="${c}"/><path d="M-20 20c0-24 8-40 20-40s20 16 20 40z" fill="${c}"/>${extra}</g>`;
+  const handOnHeart = (c) => `<path d="M-11 -6c6 4 12 6 16 4" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/><path class="hh" d="M4 -9c-2-3-6-2-6 1 0 3 6 6 6 6s6-3 6-6c0-3-4-4-6-1z" fill="#F6B39A"/>`;
+  const ART = {
+    hero: `<svg class="scb-hero" viewBox="0 0 640 220" aria-hidden="true">
+      <defs><radialGradient id="sh-glow"><stop offset="0" stop-color="#FFE3C7" stop-opacity=".95"/><stop offset=".6" stop-color="#FBE7D9" stop-opacity=".5"/><stop offset="1" stop-color="#FBE7D9" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sh-sky" x1="0" x2="1"><stop offset="0" stop-color="#EEF2F7"/><stop offset=".5" stop-color="#F8F1EC"/><stop offset="1" stop-color="#EAF4F2"/></linearGradient></defs>
+      <rect width="640" height="220" rx="16" fill="url(#sh-sky)"/>
+      <g class="sh-lights" fill="#F4C47F">${[[70, 60, 3], [120, 150, 2.4], [520, 52, 2.6], [580, 140, 3.2], [460, 170, 2], [160, 40, 2], [600, 80, 2]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" style="animation-delay:${i * .5}s"/>`).join("")}</g>
+      <g transform="translate(-150 -20) scale(1.5)"><g class="sh-cloud"><path d="M206 74h52a14 14 0 0 0 2-27.8A19 19 0 0 0 225 40a14 14 0 0 0-19 34z" fill="#C9D3DE"/><g stroke="#9FB3CC" stroke-width="2.2" stroke-linecap="round"><path d="M220 84l-3 7M236 86l-3 7M250 84l-3 7"/></g></g></g>
+      <circle class="sh-glow" cx="320" cy="128" r="118" fill="url(#sh-glow)"/>
+      <g transform="translate(320 182) scale(1.75) translate(-320 -176)">${FIG(320, 168, "#1F3A5F", handOnHeart())}<path d="M290 190h60" stroke="#D8C3A8" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="sh-hearts" fill="#E58E73">${[[392, 96], [414, 70], [384, 54]].map(([x, y], i) => `<path style="animation-delay:${i * .9}s" d="M${x} ${y}c-2-3-6-2-6 1 0 3 6 6 6 6s6-3 6-6c0-3-4-4-6-1z"/>`).join("")}</g>
+    </svg>`,
+    hard: `<svg class="step-art" viewBox="0 0 120 110" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="#EEF2F7"/><g class="sa-cloud"><path d="M36 42h44a12 12 0 0 0 1.5-23.9A16 16 0 0 0 52 14a12 12 0 0 0-16 28z" fill="#B4C0D0"/><g stroke="#9FB3CC" stroke-width="2" stroke-linecap="round" class="sa-rain"><path d="M46 50l-2 6M58 52l-2 6M70 50l-2 6"/></g></g>${FIG(60, 96, "#1F3A5F")}</svg>`,
+    notice: `<svg class="step-art" viewBox="0 0 120 110" aria-hidden="true"><circle cx="60" cy="58" r="50" fill="#F6EFE6"/><path d="M28 78c10 10 54 10 64 0" stroke="#D8A27E" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 80c-4-8-2-16 4-18M90 80c4-8 2-16-4-18" stroke="#D8A27E" stroke-width="7" fill="none" stroke-linecap="round"/><path class="sa-beat" d="M60 70c-9-6-16-12-16-20a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 8-7 14-16 20z" fill="#E58E73"/><path d="M50 50c3 2 6 2 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+    alone: `<svg class="step-art" viewBox="0 0 120 110" aria-hidden="true"><circle cx="60" cy="58" r="50" fill="#EAF4F2"/>${FIG(36, 96, "#4FA89E")}${FIG(84, 96, "#9FB3CC")}${FIG(60, 100, "#1F3A5F")}<g fill="#F4C47F" class="sh-lights"><circle cx="24" cy="30" r="2.4"/><circle cx="96" cy="28" r="2"/><circle cx="60" cy="18" r="2.6"/></g></svg>`,
+    kind: `<svg class="step-art" viewBox="0 0 120 110" aria-hidden="true"><circle class="sa-warm" cx="60" cy="58" r="50" fill="#FBE3D6"/>${FIG(60, 96, "#1F3A5F", handOnHeart())}<g fill="#E58E73" class="sh-hearts"><path style="animation-delay:.3s" d="M92 40c-2-3-6-2-6 1 0 3 6 6 6 6s6-3 6-6c0-3-4-4-6-1z"/><path style="animation-delay:1.3s" d="M28 46c-2-3-6-2-6 1 0 3 6 6 6 6s6-3 6-6c0-3-4-4-6-1z"/></g></svg>`,
+    check: `<svg class="step-art" viewBox="0 0 120 110" aria-hidden="true"><circle cx="60" cy="58" r="50" fill="#FBF0E3"/><circle class="sa-sun" cx="60" cy="74" r="22" fill="#F4C47F"/><g stroke="#F4C47F" stroke-width="3" stroke-linecap="round">${[-60, -30, 0, 30, 60].map((a) => `<path d="M60 74l${(Math.sin(a * Math.PI / 180) * 36).toFixed(1)} ${(-Math.cos(a * Math.PI / 180) * 36).toFixed(1)}" stroke-dasharray="0 26 10"/>`).join("")}</g><path d="M10 80h100v30H10z" fill="#FBF0E3"/><path d="M14 82c30-8 62-8 92 0" stroke="#4FA89E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
+  };
+  const head = (art, lbl, q) => `<div class="step-head">${ART[art]}<div>${label(lbl)}<h2 class="q" tabindex="-1">${q}</h2></div></div>`;
   const lightsSvg = () => {
     let s = 7, r = () => (s = (s * 9301 + 49297) % 233280) / 233280, out = "";
     for (let i = 0; i < 64; i++) { const x = 8 + r() * 584, y = 8 + r() * 114, rad = 1.6 + r() * 2.4; out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" style="transition-delay:${(r() * 1.6).toFixed(2)}s"/>`; }
@@ -551,8 +608,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   const views = {
     0: () => `
-      ${label("Step 1 of 5 · What's hard")}
-      <h2 class="q" tabindex="-1">What's hard right now?</h2>
+      ${ART.hero}
+      ${head("hard", "Step 1 of 5 · What's hard", "What's hard right now?")}
       <p class="hint">Choose what's closest. If you can, start with something mild or moderate rather than the hardest thing in your life. It's easier to learn this way.</p>
       <div class="chipset" role="group" aria-label="What's hard">${HARD.map((h) => `<button type="button" class="chip" data-hard="${h.id}" aria-pressed="${d.hard === h.id}">${esc(h.label)}</button>`).join("")}</div>
       <div class="field"><label for="line">In a few words, if you like</label><input id="line" type="text" maxlength="120" data-field="line" value="${esc(d.line)}" placeholder="e.g. I snapped at my partner this morning"></div>
@@ -562,8 +619,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Begin", !!d.hard && !!d.weight, false)}`,
 
     1: () => `
-      ${label("Step 2 of 5 · Notice")}
-      <h2 class="q" tabindex="-1">First, notice it, kindly</h2>
+      ${head("notice", "Step 2 of 5 · Notice", "First, notice it, kindly")}
       <p class="hint">Not fixing it, not pushing it away. Just acknowledging that this is hard. Take a few breaths with the circle if you'd like.</p>
       <div class="breath" id="breath"><div class="orb"></div><p class="cue" id="cue" aria-live="polite">Ready when you are</p>
         <button type="button" class="btn btn-ghost" data-act="breathe" style="min-height:40px;padding:10px 18px">${reduceMotion ? "Take three slow breaths" : "Breathe with the circle"}</button></div>
@@ -573,8 +629,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Continue", !!d.notice)}`,
 
     2: () => `
-      ${label("Step 3 of 5 · Not alone")}
-      <h2 class="q" tabindex="-1">You're not the only one</h2>
+      ${head("alone", "Step 3 of 5 · Not alone", "You're not the only one")}
       <p class="hint">Pain can make us feel isolated, as if we're the only one. But struggling is part of the shared human experience.</p>
       <div class="lights${d.human ? " lit" : ""}" id="lights">${lightsSvg()}
         <p>Right now, many people are feeling something like this.</p><small>${d.human ? "You're one light among many." : "Choose the words below."}</small></div>
@@ -585,8 +640,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Continue", !!d.human)}`,
 
     3: () => `
-      ${label("Step 4 of 5 · Kindness")}
-      <h2 class="q" tabindex="-1">Offer yourself some kindness</h2>
+      ${head("kind", "Step 4 of 5 · Kindness", "Offer yourself some kindness")}
       <p class="hint">Soothing touch can help your body feel cared for. It's optional, and it may feel unusual at first.</p>
       <div class="touches" role="group" aria-label="Soothing touch">${TOUCH.map((t) => `<button type="button" class="touch" data-touch="${t.id}" aria-pressed="${d.touch === t.id}">${ico[t.id]}<span>${t.label}</span></button>`).join("")}</div>
       <p class="touch-cue" id="touch-cue" aria-live="polite">${touchOf() ? esc(touchOf().cue) : ""}</p>
@@ -601,8 +655,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Continue", !!d.kind)}`,
 
     4: () => `
-      ${label("Step 5 of 5 · Check in")}
-      <h2 class="q" tabindex="-1">How does it feel now?</h2>
+      ${head("check", "Step 5 of 5 · Check in", "How does it feel now?")}
       <p class="hint">Any answer is okay. There's nothing to get right.</p>
       <div class="phrases" role="group" aria-label="How it feels now">${AFTER.map((a) => `<button type="button" class="phrase" data-after="${a.id}" aria-pressed="${d.after === a.id}">${a.label}</button>`).join("")}</div>
       <div id="after-say" aria-live="polite">${afterSay()}</div>
@@ -612,9 +665,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <article class="card fade-in">
         <div class="print-head"><b>Self-Compassion Break</b><span id="ph-line"></span></div>
         ${label(new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }))}
-        <h2 class="q" tabindex="-1">Words for hard moments</h2>
+        <div class="card-hero">${ART.kind.replace('class="step-art"', 'class="step-art big"')}<h2 class="q" tabindex="-1">Words for hard moments</h2></div>
         <p class="hint" style="margin-bottom:0">Your own three phrases. Come back to them any time something hurts.</p>
-        <dl class="three"><div><dt>Notice</dt><dd>${esc(d.notice)}</dd></div><div><dt>Not alone</dt><dd>${esc(d.human)}</dd></div><div><dt>Kindness</dt><dd>${esc(d.kind)}</dd></div></dl>
+        <dl class="three"><div class="t1"><dt><span class="tb">${ART.notice.replace('class="step-art"', 'class="tb-art"')}</span>Notice</dt><dd>${esc(d.notice)}</dd></div><div class="t2"><dt><span class="tb">${ART.alone.replace('class="step-art"', 'class="tb-art"')}</span>Not alone</dt><dd>${esc(d.human)}</dd></div><div class="t3"><dt><span class="tb">${ART.kind.replace('class="step-art"', 'class="tb-art"')}</span>Kindness</dt><dd>${esc(d.kind)}</dd></div></dl>
         ${d.friend.trim() ? `<div class="letter"><p class="to">From you, to you</p><p class="body">${esc(d.friend.trim())}</p></div>` : ""}
         ${touchOf() && d.touch !== "skip" ? `<div class="card-sec"><h3>Soothing touch</h3><p>${esc(touchOf().label)}</p></div>` : ""}
         <div class="card-sec"><h3>What was hard</h3><p>${esc(hardOf() ? hardOf().label : "")}${d.line.trim() ? `: ${esc(d.line.trim())}` : ""}</p></div>
