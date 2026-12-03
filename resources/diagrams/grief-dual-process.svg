@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 362" width="600" height="362" id="dg-grief">
+  <title>Grief as a back-and-forth between loss and restoration</title>
+  <style>
+    #dg-grief text { font-family: "DM Sans", Helvetica, Arial, sans-serif; fill: #0F1B2D; }
+    #dg-grief .hd { font-size: 17px; font-weight: 600; }
+    #dg-grief .sub { font-size: 12.5px; fill: #657083; }
+    #dg-grief .it { font-size: 13.5px; }
+    #dg-grief .top { font-family: Bricolage Grotesque, DM Sans, sans-serif; font-style: italic; font-size: 17px; }
+    #dg-grief .lab { font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; fill: #0E7C72; }
+    #dg-grief .note { font-size: 13px; fill: #0B4F49; font-weight: 600; }
+  </style>
+  <text x="300" y="26" text-anchor="middle" class="top">Everyday life after a loss</text>
+
+  <!-- loss side -->
+  <rect x="10" y="44" width="240" height="214" rx="18" fill="#EEF2F7" stroke="#9FB3CC" stroke-width="1.6"/>
+  <text x="130" y="74" text-anchor="middle" class="hd">Facing the loss</text>
+  <text x="130" y="93" text-anchor="middle" class="sub">loss-oriented</text>
+  <g class="it">
+    <text x="34" y="126">· Missing them, longing</text>
+    <text x="34" y="152">· Letting the pain be felt</text>
+    <text x="34" y="178">· Remembering and honoring</text>
+    <text x="34" y="204">· Finding a continuing bond</text>
+    <text x="34" y="230">· Crying, writing, sharing stories</text>
+  </g>
+
+  <!-- restoration side -->
+  <rect x="350" y="44" width="240" height="214" rx="18" fill="#E3F2F0" stroke="#4FA89E" stroke-width="1.6"/>
+  <text x="470" y="74" text-anchor="middle" class="hd">Rebuilding life</text>
+  <text x="470" y="93" text-anchor="middle" class="sub">restoration-oriented</text>
+  <g class="it">
+    <text x="374" y="126">· Handling changes and tasks</text>
+    <text x="374" y="152">· Learning new roles</text>
+    <text x="374" y="178">· Building new routines</text>
+    <text x="374" y="204">· Taking breaks from grief</text>
+    <text x="374" y="230">· New connections and purpose</text>
+  </g>
+
+  <!-- oscillation between -->
+  <path d="M252 110C272 110 278 140 300 140S328 170 348 170" fill="none" stroke="#1F3A5F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M348 206C328 206 322 176 300 176S272 146 252 146" fill="none" stroke="#0E7C72" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M341 164l8 6-9 3" fill="none" stroke="#1F3A5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M259 152l-8-6 9-3" fill="none" stroke="#0E7C72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- the wave of everyday life -->
+  <text x="300" y="290" text-anchor="middle" class="lab">MOVING BETWEEN THEM IS HEALTHY</text>
+  <path d="M40 322C90 300 140 344 190 322S290 300 340 322S440 344 490 322S560 304 580 316" fill="none" stroke="#C9D3DE" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 322C90 300 140 344 190 322S290 300 340 322S440 344 490 322S560 304 580 316" fill="none" stroke="#0E7C72" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 7"/>
+  <circle cx="130" cy="326" r="6" fill="#1F3A5F"/><circle cx="300" cy="316" r="6" fill="#4FA89E"/><circle cx="470" cy="330" r="6" fill="#1F3A5F"/>
+  <text x="300" y="354" text-anchor="middle" class="note">Rest in between is part of grieving, too.</text>
+</svg>

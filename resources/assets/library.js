@@ -265,6 +265,41 @@ window.RESOURCE_LIBRARY = {
         "Wilson, K. G., & Murrell, A. R. (2004). Values work in acceptance and commitment therapy. In S. C. Hayes, V. M. Follette, & M. M. Linehan (Eds.), <em>Mindfulness and acceptance</em> (pp. 120–151). Guilford Press."
       ]
     },
+    /* ---------------------------------------------------------- grief */
+    {
+      id: "grief-loss-restoration",
+      tools: ["self-compassion-break", "meet-the-feeling", "road-not-taken"],
+      category: "identity",
+      status: "published",
+      lastReviewed: "2026-12-03",
+      title: "Grief: Loss & Restoration",
+      description: "Why grieving moves back and forth between facing the loss and rebuilding life, and why both directions, and rest in between, are part of healing.",
+      framework: "Draws on the Dual Process Model of grief and research on continuing bonds",
+      tags: ["grief", "loss", "bereavement", "mourning", "death", "dual process model", "restoration", "continuing bonds", "prolonged grief", "divorce", "breakup", "pet loss", "life transitions"],
+      what: "Grief is the natural response to losing someone or something that mattered: a person, a relationship, a pet, your health, a home, a role, or a future you had imagined. It isn't a problem to fix or a set of stages to finish in order. Researchers describe healthy grieving as a back-and-forth: some time facing the loss, some time rebuilding daily life, and rest in between.",
+      diagram: "diagrams/grief-dual-process.svg",
+      diagramAlt: "Two areas side by side. Facing the loss (loss-oriented): missing them, letting the pain be felt, remembering and honoring, finding a continuing bond, crying, writing, sharing stories. Rebuilding life (restoration-oriented): handling changes and tasks, learning new roles, building new routines, taking breaks from grief, new connections and purpose. Arrows run back and forth between them, over a wave labeled: moving between them is healthy, and rest in between is part of grieving, too.",
+      diagramCaption: "An original illustration based on the Dual Process Model of coping with bereavement (Stroebe & Schut). Grief rarely follows a straight line.",
+      why: [
+        "The Dual Process Model describes two kinds of grief work. Loss-oriented work turns toward the loss: missing them, feeling the pain, remembering. Restoration-oriented work deals with what the loss changed: new tasks, roles, and routines, plus time away from grief. Both are part of grieving.",
+        "What helps most is moving between them, which researchers call oscillation. Staying only with the loss can leave people stuck; only keeping busy can push grief underground. Many people also keep a bond with who they lost, through memories, rituals, or values they carry forward. That bond can be part of healing, not a failure to let go."
+      ],
+      note: { label: "Normal or a concern?", text: "Grief has no set timeline, and waves often return around anniversaries and holidays. It's worth reaching out if, about a year later, intense longing still fills most days and makes life very hard. This is called prolonged grief disorder, and therapy helps. If grief brings thoughts of not wanting to live, call or text 988 (U.S.) right away." },
+      help: [
+        { title: "Let both sides count", text: "Make room for the loss (time to remember, cry, or write to them) and for restoration (one small task, a walk, a meal with a friend). You can move between them in the same day." },
+        { title: "Take breaks without guilt", text: "Laughing or feeling okay for an afternoon isn't disloyal. Rest is how people gather strength to return to the loss." },
+        { title: "Stay connected", text: "Lean on people who listen without trying to fix it. If it fits, stay connected to who you lost, too: a ritual, a story, or a value of theirs you carry forward." }
+      ],
+      reflection: "Are you spending more time with the loss, or with rebuilding? What's one small step toward the other side this week?",
+      takeaway: "Grief isn't a straight line to the finish. It's a back-and-forth, and both directions are part of healing.",
+      references: [
+        "American Psychiatric Association. (2022). <em>Diagnostic and statistical manual of mental disorders</em> (5th ed., text rev.). Prolonged grief disorder.",
+        "Bonanno, G. A. (2004). Loss, trauma, and human resilience: Have we underestimated the human capacity to thrive after extremely aversive events? <em>American Psychologist, 59</em>(1), 20–28.",
+        "Klass, D., Silverman, P. R., & Nickman, S. L. (Eds.). (1996). <em>Continuing bonds: New understandings of grief</em>. Taylor & Francis.",
+        "Stroebe, M., & Schut, H. (1999). The dual process model of coping with bereavement: Rationale and description. <em>Death Studies, 23</em>(3), 197–224."
+      ]
+    },
+
     /* ---------------------------------------------------------- rumination */
     {
       id: "rumination",
