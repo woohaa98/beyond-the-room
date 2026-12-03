@@ -472,6 +472,23 @@ h1 em, .q em { color: var(--dusk); }
 .sound-pick button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 38px; color: var(--ink); }
 .sound-pick button[aria-pressed="true"] { border-color: var(--sea); background: #EEF5F8; color: var(--dusk-ink); font-weight: 600; }
 .sound-hint { text-align: center; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.remember { margin: 26px 0 0; padding: 20px 20px 18px; border-radius: 16px; background: linear-gradient(160deg, #FFF8EC, #F4EFF6 55%, #ECF0F7); border: 1px solid #ECE2D2; text-align: center; }
+.remember h3 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 400; font-size: 22px; color: var(--dusk-ink); }
+.rem-sub { margin: 0 auto; max-width: 48ch; font-size: 14.5px; color: var(--muted); }
+.rem-stage { position: relative; margin: 16px 0 4px; min-height: 170px; display: grid; place-items: center; padding: 24px 16px 30px; border-radius: 14px; background: radial-gradient(70% 80% at 50% 45%, #FFF3D9, rgba(255,243,217,0) 70%), #F7F3F7; overflow: hidden; }
+.rem-glow { position: absolute; left: 50%; top: 45%; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; background: radial-gradient(circle, rgba(242,200,120,.55), rgba(242,200,120,0) 70%); animation: gg-breathe 8s ease-in-out infinite; }
+.rem-line { position: relative; margin: 0; max-width: 30ch; font-family: var(--font-display); font-size: clamp(19px, 4.4vw, 23px); line-height: 1.45; color: #4A3E2A; opacity: 0; }
+.rem-line.in { animation: rem-in 2.4s ease forwards; }
+.rem-stage.ended .rem-line { opacity: 1; }
+@keyframes rem-in { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.rem-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; gap: 6px; justify-content: center; }
+.rem-dots i { width: 6px; height: 6px; border-radius: 50%; background: #E3DCE6; transition: background 1s; }
+.rem-dots i.on { background: #D9B060; }
+.rem-pick { margin-top: 14px; }
+.remember .btn.rem-btn { background: #8A6A2E; border-color: #8A6A2E; color: #fff; }
+.remember .btn.rem-btn:hover { background: #745824; border-color: #745824; }
+@media (prefers-reduced-motion: reduce) { .rem-glow { animation: none; } .rem-line.in { animation: none; opacity: 1; } }
+@media print { .remember { display: none !important; } }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -544,7 +561,7 @@ h1 em, .q em { color: var(--dusk); }
   })();
 
   /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
-  const blank = () => ({ step: 0, done: false, kind: "", kindOwn: "", name: "", when: "", weather: [], lean: 5, loss: [], life: [], helps: [], lit: false, prompt: "", words: "", sound: "" });
+  const blank = () => ({ step: 0, done: false, kind: "", kindOwn: "", name: "", when: "", weather: [], lean: 5, loss: [], life: [], helps: [], lit: false, prompt: "", words: "", sound: "", remSound: "music" });
   let d = blank();
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) d = Object.assign(blank(), JSON.parse(raw)); } catch (_) {}
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (_) {} };
@@ -717,8 +734,60 @@ h1 em, .q em { color: var(--dusk); }
       <div class="actions" style="margin-top:12px;justify-content:center"><button type="button" class="btn btn-ghost" data-act="wave" id="wave-btn">${waveDone ? "Breathe again" : "Start breathing"}</button></div>
       <p class="sound-hint" id="sound-hint" ${soundMode() ? "" : "hidden"}>${soundHint()}</p>
       <div id="after-wave" aria-live="polite">${waveDone ? afterWave() : ""}</div>
+      ${rememberBlock()}
       ${quick ? `<div class="actions"><button type="button" class="btn btn-primary" data-act="begin">Continue to the full practice</button><button type="button" class="btn btn-text" data-act="home">Back</button></div>` : nav("Continue")}`;
   }
+  /* ---------- listen and remember: a slow, guided moment with soothing sound ---------- */
+  const REM_SOUNDS = [["music", "🎵 Gentle music"], ["waves", "🌊 Soft waves"], ["silent", "Silence"]];
+  const remSound = () => d.remSound || "music";
+  function remPrompts() {
+    const w = d.kind ? who() : "";
+    if (!d.kind) return ["Settle in. Let your breath be slow and easy.", "Bring to mind who or what you're missing.", "Let a memory come, whatever comes. There's no right one.", "Notice where you feel it in your body. Maybe your chest, or your hands.", "If there's something you'd like to say, you can say it now, silently.", "The love is still here. It came with you into this moment.", "Rest here for a while longer, as long as you like."];
+    if (isThem()) return ["Settle in. Let your breath be slow and easy.", `Bring ${w} to mind. A face, a voice, the way they moved through a room.`, `Remember a moment with ${w} that felt warm. Let it come, whatever comes.`, `Notice where you feel ${w} in your body. Maybe your chest, or your hands.`, `If there's something you'd like to tell ${w}, you can say it now, silently.`, "The love is still here. It came with you into this moment.", "Rest here for a while longer, as long as you like."];
+    return ["Settle in. Let your breath be slow and easy.", `Bring ${w} to mind: how it looked, how it felt, what it meant to you.`, "Remember a moment with it that felt good, or felt like home.", "Notice where you feel it in your body. Maybe your chest, or your hands.", "If there's something you'd like to say about it, you can say it now, silently.", "What it gave you is still part of you.", "Rest here for a while longer, as long as you like."];
+  }
+  function rememberBlock() {
+    return `<section class="remember" id="remember" aria-labelledby="rem-h">
+      <h3 id="rem-h">Listen and remember</h3>
+      <p class="rem-sub">${d.kind ? `A quiet two minutes to be with ${esc(who())}.` : "A quiet two minutes to be with what you're missing."} Soothing sound plays while a few gentle words guide you. You can stop anytime.</p>
+      <div class="rem-stage" id="rem-stage" hidden><div class="rem-glow" aria-hidden="true"></div><p class="rem-line" id="rem-line" aria-live="polite"></p><div class="rem-dots" id="rem-dots" aria-hidden="true"></div></div>
+      <div class="sound-pick rem-pick" role="group" aria-label="Sound while you remember">${REM_SOUNDS.map(([k, l]) => `<button type="button" data-rem-sound="${k}" aria-pressed="${remSound() === k}">${l}</button>`).join("")}</div>
+      <div class="actions" style="margin-top:12px;justify-content:center"><button type="button" class="btn rem-btn" data-act="remember" id="rem-btn">Begin listening</button></div>
+    </section>`;
+  }
+  let remTimer = null, remOn = false;
+  function remSoundStart() {
+    const m = remSound(); if (m === "silent" || !ensureCtx()) return;
+    if (m === "music") { if (waves) ramp(waves.g.gain, 0.0001, 1); startMusic(); ramp(music.g.gain, 0.7, 4); }
+    else { stopMusic(); if (music) ramp(music.g.gain, 0.0001, 1); ensureWaves(); ramp(waves.g.gain, 0.08, 4); ramp(waves.lp.frequency, 340, 4); }
+  }
+  function remSoundStop(secs = 3) { if (!AC) return; if (music) ramp(music.g.gain, 0.0001, secs); if (waves) ramp(waves.g.gain, 0.0001, secs); setTimeout(() => { if (!remOn) stopMusic(); }, secs * 1000 + 100); }
+  function stopRemember(done) {
+    if (remTimer) { clearTimeout(remTimer); remTimer = null; }
+    const was = remOn; remOn = false;
+    if (was) remSoundStop(done ? 6 : 1.5);
+    const btn = $("rem-btn"), line = $("rem-line"), st = $("rem-stage");
+    if (btn) btn.textContent = done ? "Listen again" : "Begin listening";
+    if (st && line) { if (done) { line.textContent = "Thank you for taking this time. Carry this feeling with you, gently."; st.classList.add("ended"); } else st.hidden = true; }
+  }
+  function startRemember() {
+    stopWave();
+    const lines = remPrompts(), st = $("rem-stage"), line = $("rem-line"), dots = $("rem-dots"), btn = $("rem-btn");
+    remOn = true; st.hidden = false; st.classList.remove("ended"); btn.textContent = "Stop";
+    dots.innerHTML = lines.map(() => "<i></i>").join("");
+    remSoundStart();
+    if (!reduceMotion) st.scrollIntoView({ behavior: "smooth", block: "center" });
+    let i = 0;
+    const show = () => {
+      if (!remOn || !$("rem-line")) return;
+      if (i >= lines.length) { stopRemember(true); return; }
+      line.classList.remove("in"); void line.offsetWidth; line.textContent = lines[i]; line.classList.add("in");
+      dots.querySelectorAll("i").forEach((el, k) => el.classList.toggle("on", k <= i));
+      i++; remTimer = setTimeout(show, i === lines.length ? 22000 : 17000);
+    };
+    remTimer = setTimeout(show, 1200);
+  }
+
   function afterWave() {
     return `<div class="after-wave"><p>That wave rose, and it passed. Others will come, and they will pass, too. Over time, they usually come with more space in between.</p><p>If tears came, or nothing did, both are okay.</p></div>`;
   }
@@ -959,7 +1028,7 @@ h1 em, .q em { color: var(--dusk); }
   /* ================== RENDER ================== */
   let view = d.done ? "done" : "welcome";
   function render(focus = true) {
-    stopWave(); seaOff(0.8); stopMusic();
+    stopWave(); if (remTimer) { clearTimeout(remTimer); remTimer = null; } remOn = false; seaOff(0.8); stopMusic();
     const html = view === "welcome" ? vWelcome() : view === "quick" ? v3(true) : view === "done" ? vDone() : [null, v1, v2, () => v3(false), v4, v5, v6][d.step]();
     $("stage").innerHTML = html;
     const inFlow = view === "flow";
@@ -1018,7 +1087,14 @@ h1 em, .q em { color: var(--dusk); }
     if (t.dataset.prompt) { d.prompt = d.prompt === t.dataset.prompt ? "" : t.dataset.prompt; $("stage").querySelectorAll("[data-prompt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.prompt === d.prompt))); const w = $("words"); w.placeholder = d.prompt ? d.prompt + "…" : "Write anything, or nothing at all."; w.focus(); save(); return; }
     if (a === "add-help") { addHelp($("help-in").value); return; }
     if (a === "light") { d.lit = true; save(); $("candle").classList.add("lit"); t.hidden = true; $("lit-note").hidden = false; return; }
-    if (a === "wave") { runWave(); return; }
+    if (a === "wave") { if (remOn) stopRemember(false); runWave(); return; }
+    if (a === "remember") { remOn ? stopRemember(false) : startRemember(); return; }
+    if (t.dataset.remSound) {
+      d.remSound = t.dataset.remSound; save();
+      $("stage").querySelectorAll("[data-rem-sound]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.remSound === d.remSound)));
+      if (remOn) { remSoundStop(1); setTimeout(() => { if (remOn) remSoundStart(); }, 1100); }
+      return;
+    }
     if (t.dataset.sound !== undefined) {
       d.sound = t.dataset.sound; save();
       $("stage").querySelectorAll("[data-sound]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.sound === d.sound)));
