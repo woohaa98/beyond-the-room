@@ -209,6 +209,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   body.printing-summary > *:not(#print-summary) { display: none !important; }
   body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
 }
+.kb-echo { font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 12px; padding-left: 14px; border-left: 3px solid var(--accent); }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -219,6 +220,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
 <body>
@@ -380,6 +382,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
   const chipsSingle = (key, list) => `<div class="chipset">${list.map((x) => `<button type="button" class="chip" data-one="${key}" data-val="${esc(x)}" aria-pressed="${d[key] === x}">${esc(x)}</button>`).join("")}</div>`;
 
+  /* reflect the person's own words (assets/personalize.js, on this device only) */
+  const Q = (t, n) => (window.BTRP ? BTRP.quote(t, n) : String(t || "").trim()), YOU = (t) => (window.BTRP ? BTRP.you(t) : String(t || "").trim());
   const views = {
     0: () => `
       ${label("Step 1 of 4 · The situation")}
@@ -394,6 +398,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     1: () => `
       ${label("Step 2 of 4 · What makes it hard")}
       <h2 class="q" tabindex="-1">What gets in the <em>way</em>?</h2>
+      ${d.what.trim() ? `<p class="kb-echo">“${esc(d.what.trim().replace(/[.!]+$/, ""))}”</p>` : ""}
       <p class="hint">Tap any that sound familiar. Most people who find boundaries hard are caring, responsible people.</p>
       <div class="chipset">${HARD.map(([h]) => `<button type="button" class="chip" data-hard="${esc(h)}" aria-pressed="${d.hard.includes(h)}">${esc(h)}</button>`).join("")}</div>
       <div class="belief" id="beliefs">${beliefs()}</div>

@@ -425,6 +425,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
 <body>
@@ -600,6 +601,31 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     check: `<svg class="step-art" viewBox="0 0 120 110" aria-hidden="true"><circle cx="60" cy="58" r="50" fill="#FBF0E3"/><circle class="sa-sun" cx="60" cy="74" r="22" fill="#F4C47F"/><g stroke="#F4C47F" stroke-width="3" stroke-linecap="round">${[-60, -30, 0, 30, 60].map((a) => `<path d="M60 74l${(Math.sin(a * Math.PI / 180) * 36).toFixed(1)} ${(-Math.cos(a * Math.PI / 180) * 36).toFixed(1)}" stroke-dasharray="0 26 10"/>`).join("")}</g><path d="M10 80h100v30H10z" fill="#FBF0E3"/><path d="M14 82c30-8 62-8 92 0" stroke="#4FA89E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
   };
   const head = (art, lbl, q) => `<div class="step-head">${ART[art]}<div>${label(lbl)}<h2 class="q" tabindex="-1">${q}</h2></div></div>`;
+
+  /* ---------- personalizing "not alone" from the person's own words (assets/personalize.js, on this device only) ---------- */
+  const P = window.BTRP || null;
+  const TOPIC_LINE = {
+    partner: "Almost everyone who loves someone has said or done something they wish they hadn't. Caring this much shows how much the relationship matters to you.",
+    kids: "Every parent has moments they aren't proud of. Wanting to do better for your child is part of loving them.",
+    family: "Family can stir up feelings like nothing else. For many people, these are the hardest and most tender relationships.",
+    work: "Wanting to do well at work, and feeling the pressure of it, is something millions of people carry every day.",
+    school: "Learning means getting things wrong sometimes. Nearly every student knows this sting.",
+    friends: "Friendships matter deeply, so hurts within them do too. Most people have felt something like this with a friend.",
+    body: "So many people struggle with how they see their bodies. You're far from alone in this.",
+    lonely: "Feeling left out or unwanted is one of the most universal human pains.",
+    tired: "Feeling stretched thin is something countless people are living with right now.",
+    money: "Money worries weigh on so many people. Struggling with them says nothing about your worth.",
+    health: "Living with pain or health worries is something many people carry quietly. It makes sense that it's hard.",
+    mistake: "Everyone makes mistakes, including ones that sting. It's one of the most human things there is."
+  };
+  const topicLine = (t) => { const k = P && P.topic(t); return k ? TOPIC_LINE[k] : null; };
+  function aloneLine() {
+    const line = (d.line || "").trim();
+    if (!line || !P) return "Right now, many people are feeling something like this.";
+    const o = P.others(line);
+    if (o) return `Right now, somewhere, ${o}, too.`;
+    return `Right now, many people are also carrying something like “${P.quote(line)}.”`;
+  }
   const lightsSvg = () => {
     let s = 7, r = () => (s = (s * 9301 + 49297) % 233280) / 233280, out = "";
     for (let i = 0; i < 64; i++) { const x = 8 + r() * 584, y = 8 + r() * 114, rad = 1.6 + r() * 2.4; out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" style="transition-delay:${(r() * 1.6).toFixed(2)}s"/>`; }
@@ -632,8 +658,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${head("alone", "Step 3 of 5 · Not alone", "You're not the only one")}
       <p class="hint">Pain can make us feel isolated, as if we're the only one. But struggling is part of the shared human experience.</p>
       <div class="lights${d.human ? " lit" : ""}" id="lights">${lightsSvg()}
-        <p>Right now, many people are feeling something like this.</p><small>${d.human ? "You're one light among many." : "Choose the words below."}</small></div>
-      ${hardOf() ? `<p class="for-this">${esc(hardOf().human)}</p>` : ""}
+        <p>${esc(aloneLine())}</p><small>${d.human ? "You're one light among many." : "Choose the words below."}</small></div>
+      ${(() => { const t = topicLine(d.line), h = hardOf(); const txt = t || (h ? h.human : ""); return txt ? `<p class="for-this">${esc(txt)}</p>` : ""; })()}
       <p class="group-name">Which words fit for you?</p>
       ${phraseSet("human", HUMAN, "Words for common humanity")}
       <p class="say-big" id="say-human" aria-live="polite">${esc(d.human)}</p>

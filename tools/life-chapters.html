@@ -609,6 +609,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       return `
       ${label("Step 4 of 4 · The next chapter")}
       <h2 class="q" tabindex="-1">What will you call the chapter you're <em>beginning</em>?</h2>
+      ${newStory() ? `<p class="hint">You're carrying a new story into it: “${esc(newStory().replace(/[.!]+$/, ""))}.”</p>` : ""}
       <div class="chipset">${NEXT_TITLES.map((t) => `<button type="button" class="chip" data-next="${esc(t)}" aria-pressed="${d.nextTitle === t && !d.nextOwn.trim()}">${esc(t)}</button>`).join("")}</div>
       <input type="text" data-field="nextOwn" maxlength="50" aria-label="Your own title" placeholder="Or your own title" value="${esc(d.nextOwn)}">
       ${bringOpts.length ? `<p class="group-name" style="margin-top:22px">What will you bring with you?</p>

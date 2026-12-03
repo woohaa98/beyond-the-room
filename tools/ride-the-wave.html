@@ -546,7 +546,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
           <p class="clock-sub" id="clock-sub">of ${d.mins}:00 · ${planLine()}</p>
           <p class="cue" id="cue" aria-live="polite"></p>
           <p class="cue-note" id="cue-note"></p>
-          <p class="anchor">This feeling is uncomfortable, but it isn't dangerous. Like every wave, it will rise, crest, and ease in its own time. You don't have to fix it or make it go away. All you need to do is stay.</p>
+          <p class="anchor">${listOf(d.thoughts, d.thoughtOwn).length ? `Anxiety is saying “${esc(mainThought().replace(/[.!?]+$/, ""))}.” ` : ""}This feeling is uncomfortable, but it isn't dangerous. ${listOf(d.urges, d.urgeOwn).length ? `The urge to ${esc(mainUrge().replace(/[.!?]+$/, "").replace(/^./, (c) => c.toLowerCase()))} will rise, crest, and ease in its own time.` : "Like every wave, it will rise, crest, and ease in its own time."} You don't have to fix it or make it go away. All you need to do is stay.</p>
         </div>
         ${scale("now", "How strong is the anxiety now?", "0 · calm", "10 · the most intense")}
         <p class="mini">Move the slider whenever it changes. It draws your wave at the end.</p>

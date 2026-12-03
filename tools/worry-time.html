@@ -345,6 +345,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .appt .btn-text { margin-left: auto; white-space: nowrap; }
 .start-here { margin-top: 22px; padding: 18px 20px; border-radius: 8px; background: var(--accent-soft); }
 .start-here p { margin: 0 0 12px; }
+.parked-echo { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.4; color: var(--ink); margin: 2px 0 8px; }
 .slip-big { position: relative; background: #FFFBEF; border: 1px solid #E8DFC3; border-radius: 6px; padding: 22px 24px; margin: 8px 0 18px; box-shadow: 0 1px 0 #E8DFC3, 0 8px 22px rgba(15,27,45,.06); font-family: var(--font-display); font-size: 22px; line-height: 1.4; transform: rotate(-.6deg); }
 .slip-big small { display: block; font-family: var(--font-body); font-size: 12.5px; color: var(--muted); margin-top: 10px; }
 .slip-big.gone { animation: floatAway .7s ease forwards; }
@@ -401,6 +402,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
 <body>
@@ -583,6 +585,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <div>
           ${label("Parked")}
           <h2 class="q" tabindex="-1">It's in the jar</h2>
+          ${S.jar.length ? `<p class="parked-echo">“${esc(S.jar[S.jar.length - 1].text)}”</p>` : ""}
           <p class="hint">${S.setup ? `It'll keep until your worry time at ${esc(fmtTime(S.setup.time))}.` : "It'll keep until your worry time."} If it comes back before then, notice it, and remind yourself: "I've parked this. I'll come back to it later."</p>
         </div>
       </div>
@@ -634,13 +637,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <button type="button" class="opt dashed" data-out="keep"><span><b>Keep it for next worry time</b><small>Not ready to sort this one yet.</small></span></button>
       </div>` : x.outcome === "act" ? `
       <h2 class="q" tabindex="-1" style="font-size:24px">What's one next step?</h2>
-      <p class="hint">Small and specific beats big and vague. "Email Sam to ask about the deadline" rather than "fix work."</p>
+      <p class="hint">Small and specific beats big and vague. ${stepExample(x.text)}</p>
       <div class="field" style="margin-top:0"><label for="w-step" style="position:absolute;left:-9999px">Next step</label><input id="w-step" type="text" maxlength="100" value="${esc(x.step || "")}" placeholder="One small, doable step"></div>
       <p class="group-name" style="margin-top:14px">When?</p>
       <div class="chipset" role="group" aria-label="When">${WHEN.map((w) => `<button type="button" class="chip" data-when="${w}" aria-pressed="${x.when === w}">${w}</button>`).join("")}</div>
       <div class="actions"><button type="button" class="btn btn-primary" data-act="sort-next" ${x.step ? "" : "disabled"}>${sortNextLabel()}</button><button type="button" class="btn btn-text" data-act="sort-undo">← Back</button></div>` : `
       <h2 class="q" tabindex="-1" style="font-size:24px">Let it float by</h2>
-      <p class="hint">You can't solve a "what if" ahead of time. Instead of arguing with the thought, notice it as a thought, and let it move on its own.</p>
+      <p class="hint">${/^\s*what if\b/i.test(x.text) ? `You can't solve “${esc(lowFirst(x.text))}” ahead of time.` : "You can't solve a \"what if\" ahead of time."} Instead of arguing with the thought, notice it as a thought, and let it move on its own.</p>
       <p class="noticing">"I'm noticing the thought that ${esc(lowFirst(x.text))}."</p>
       <div class="stream" aria-hidden="true">
         <svg class="water" viewBox="0 0 800 150" preserveAspectRatio="none"><path d="M0 40 Q50 30 100 40 T200 40 T300 40 T400 40 T500 40 T600 40 T700 40 T800 40"/><path d="M0 95 Q50 85 100 95 T200 95 T300 95 T400 95 T500 95 T600 95 T700 95 T800 95"/><path d="M0 125 Q50 118 100 125 T200 125 T300 125 T400 125 T500 125 T600 125 T700 125 T800 125"/></svg>
@@ -657,6 +660,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     return vDone();
   }
   function sortNextLabel() { const r = remaining(), k = r.indexOf(cur()); return k < r.length - 1 ? "Next Worry" : "Close the Jar"; }
+  /* a next-step example that fits what the worry is about (assets/personalize.js, on this device only) */
+  const STEP_EX = { work: ["Email your manager to ask about the deadline", "fix work"], partner: ["Ask your partner for 15 minutes tonight to talk it through", "fix our relationship"], kids: ["Send one quick question to your child's teacher", "be a better parent"], family: ["Call your mom this weekend for ten minutes", "sort out my family"], school: ["Email your professor one question", "do better in school"], friends: ["Send your friend a short, honest message", "fix the friendship"], money: ["List this month's bills and due dates", "sort out money"], health: ["Call to book the appointment", "get healthy"], tired: ["Cross one thing off this week's list", "get on top of everything"], body: ["Go for a ten-minute walk today", "change my body"] };
+  const stepExample = (t) => { const k = window.BTRP && BTRP.topic(t), ex = (k && STEP_EX[k]) || ["Email Sam to ask about the deadline", "fix work"]; return `"${esc(ex[0])}" rather than "${esc(ex[1])}."`; };
   const lowFirst = (t) => { t = String(t).trim().replace(/[.?!]+$/, ""); return /^I[ ']/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
   function vDone() {
     const it = sess.items, f = it.filter((x) => x.fade === "faded").length;

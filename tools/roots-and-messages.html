@@ -736,7 +736,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${d.msgs.map((m, i) => `<div class="msg on"><div class="msg-top" style="cursor:default"><span class="q">"${esc(m)}"</span></div>
         ${fromText(m) ? `<p class="msg-from" style="margin-top:4px">from ${esc(fromText(m))}</p>` : ""}
         <div class="crl" role="group" aria-label="Carry, rewrite, or leave">${[["carry", "🌱 Carry forward"], ["rewrite", "✏️ Rewrite it"], ["leave", "🍂 Leave behind"]].map(([k, t]) => `<button type="button" data-crl="${i}" data-c="${k}" aria-pressed="${d.crl[m] === k}">${t}</button>`).join("")}</div>
-        ${d.crl[m] === "rewrite" ? `<input type="text" class="mv" data-mine="${i}" maxlength="100" aria-label="Your version" placeholder="My version: e.g. Work hard, and rest without guilt." value="${esc(d.mine[m] || "")}">` : ""}
+        ${d.crl[m] === "rewrite" ? `<input type="text" class="mv" data-mine="${i}" maxlength="100" aria-label="Your version" placeholder="My version of “${esc(m.replace(/[.!]+$/, ""))}”…" value="${esc(d.mine[m] || "")}">` : ""}
       </div>`).join("")}
       <p class="group-name" style="margin-top:22px">Strengths in your family line</p>
       <div class="chipset">${STRENGTHS.map((t) => `<button type="button" class="chip" data-str="${esc(t)}" aria-pressed="${d.strengths.includes(t)}">${esc(t)}</button>`).join("")}</div>

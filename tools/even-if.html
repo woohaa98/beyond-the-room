@@ -474,6 +474,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
 <body>
@@ -555,6 +556,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const FEAR_SUGG = ["it doesn't go perfectly", "I feel nervous the whole time", "I make a mistake", "it takes longer than I hoped"];
   const COPE_SUGG = ["take it one step at a time", "ask for help", "learn from it and keep going", "be kind to myself while I figure it out"];
   const BECAUSE_SUGG = ["I've gotten through hard things before", "I'm still learning, and that's allowed", "one hard moment doesn't decide everything"];
+
+  /* suggestions that fit what the what-if is about (assets/personalize.js, on this device only) */
+  const BTRP = window.BTRP || null;
+  const T_CAN = { work: ["Prepare for one meeting or task", "Talk with a colleague or supervisor"], school: ["Study one small section", "Ask for help in class"], partner: ["Have an honest talk with my partner"], kids: ["Plan one calm moment with my child"], family: ["Reach out to someone in my family"], friends: ["Send my friend a message"], money: ["Look at the actual numbers"], health: ["Book the appointment", "Write down my questions for the doctor"], tired: ["Drop one thing from my list"], body: ["Do one kind thing for my body"], lonely: ["Reach out to one person"] };
+  const T_PROOF = { work: ["A hard day at work I got through", "A time I was new at a job and learned it"], school: ["A test I was nervous about and got through"], partner: ["A hard conversation with my partner that went okay"], kids: ["A tough parenting moment I handled"], family: ["A family situation I got through"], friends: ["A time I reached out and it helped"], money: ["A tight time I made it through"], health: ["A health scare I got through"], tired: ["A busy stretch I survived"], lonely: ["A time I found my people"] };
+  const topicCan = (t) => { const k = BTRP && BTRP.topic(t); return (k && T_CAN[k]) || []; };
+  const topicProof = (t) => { const k = BTRP && BTRP.topic(t); return (k && T_PROOF[k]) || []; };
 
   const STEPS = 7;
   const fearFrom = (w) => {
@@ -714,7 +722,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <h2 class="q" tabindex="-1">Sort what you can do from what you can't know yet</h2>
       <p class="hint">Worry mixes the two together. Pulling them apart turns a fog into a shorter list.</p>
       <div class="sort">
-        ${bin("can", "I can do something about", "Within your reach this week.", d.can, CAN_SUGG)}
+        ${bin("can", "I can do something about", "Within your reach this week.", d.can, topicCan(d.whatif).concat(CAN_SUGG))}
         ${bin("cant", "I can't know yet", "Only time will answer these.", d.cant, CANT_SUGG)}
       </div>
       <p class="callout">For the <strong>“can't know yet”</strong> side, the work isn't solving it. It's making a little room for not knowing. For the <strong>“can do”</strong> side, you'll pick one thing next.</p>
@@ -740,7 +748,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <ul class="proof-list">${S.proofs.map((p, i) => `<li><span class="star" aria-hidden="true">★</span><span>${esc(p.text)}<small>${esc(new Date(p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }))}</small></span><button type="button" data-delproof="${i}" aria-label="Remove">×</button></li>`).join("")}</ul>
       <div class="add-row"><input type="text" id="proof-in" maxlength="160" placeholder="A time I doubted myself and did it anyway…" aria-label="Add to your proof file"><button type="button" class="btn btn-ghost" data-act="add-proof">Add</button></div>
       <p class="ex-k">Need a nudge? Tap one to start, then make it yours:</p>
-      ${sugg("data-pp", PROOF_PROMPTS)}
+      ${sugg("data-pp", topicProof(D().whatif).concat(PROOF_PROMPTS).slice(0, 6))}
       ${nav("Continue")}`;
   }
 
@@ -752,7 +760,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="echo">“${esc(d.whatif)}”</p>
       <textarea id="kind" rows="4" maxlength="500" placeholder="They might say…">${esc(d.kind)}</textarea>
       <p class="ex-k">Starters you can tap and edit:</p>
-      ${sugg("data-kind", KIND)}
+      ${sugg("data-kind", [`It makes sense to wonder “${BTRP ? BTRP.quote(D().whatif, 90) : D().whatif}” when something matters this much.`].concat(KIND))}
       ${nav("Continue")}`;
   }
 

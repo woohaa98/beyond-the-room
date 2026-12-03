@@ -261,6 +261,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
 <body>
@@ -661,6 +662,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     </div>`;
   }
 
+  /* reflect the person's own words (assets/personalize.js, on this device only) */
+  const Q = (t, n) => (window.BTRP ? BTRP.quote(t, n) : String(t || "").trim()), YOU = (t) => (window.BTRP ? BTRP.you(t) : String(t || "").trim());
   const views = {
     0: () => `
       <article class="card fade-in">
@@ -689,7 +692,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
     2: () => `
       <p class="step-label">Step 2 of 7 · Name the energy</p>
-      <h2 class="q" tabindex="-1">When you think about this, what kind of <em>energy</em> shows up?</h2>
+      <h2 class="q" tabindex="-1">When you think about ${topicText() && topicText() !== "Something else" ? `“${esc(Q(YOU(topicText()), 70))}”` : "this"}, what kind of <em>energy</em> shows up?</h2>
       <p class="hint">Go with your first instinct. There's no wrong answer.</p>
       ${mapBlock()}
       <div class="options">

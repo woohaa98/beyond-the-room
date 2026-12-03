@@ -316,6 +316,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   body.printing-summary > *:not(#print-summary) { display: none !important; }
   body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
 }
+.road-echo { font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--accent); }
 </style>
 <style>
 /* The Road Not Taken */
@@ -411,6 +412,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <meta name="mobile-web-app-capable" content="yes">
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
 </head>
 <body>
@@ -609,6 +611,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   };
   const CAPTIONS = ["Two roads: the one you took, and the one you didn't.", "Wherever you are on this road, you can pause here.", "Standing at the fork, you couldn't see around the bend.", "What made the other road matter?", "", "You can't choose what happened. You can choose how you stand.", "One step on the road you're on."];
 
+  /* reflect the person's own words (assets/personalize.js, on this device only) */
+  const Q = (t, n) => (window.BTRP ? BTRP.quote(t, n) : String(t || "").trim()), YOU = (t) => (window.BTRP ? BTRP.you(t) : String(t || "").trim());
   const views = {
     0: () => `
       ${label("Step 1 of 7 · Name it")}
@@ -626,6 +630,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     1: () => `
       ${label("Step 2 of 7 · Feel it first")}
       <h2 class="q" tabindex="-1">Before anything else, let it be felt</h2>
+      ${d.what.trim() ? `<p class="road-echo">“${esc(d.what.trim().replace(/[.!]+$/, ""))}.”</p>` : ""}
       <div class="validate">${d.kind === "grief" ? "Grief is the cost of caring." : "Regret hurts because it mattered."}<small>If it didn't matter to you, it wouldn't sting. Nothing here needs fixing or arguing with yet.</small></div>
       <p class="group-name">What are you feeling? <span class="optional">(choose any)</span></p>
       ${chipsMulti("feel", FEEL, "Feelings")}
@@ -651,7 +656,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     3: () => `
       ${label("Step 4 of 7 · What it points to")}
       <h2 class="q" tabindex="-1">What is this regret pointing to?</h2>
-      <p class="hint">Underneath most regret is something we care about. Choose up to two. The regret can become a compass instead of a verdict.</p>
+      <p class="hint">${d.what.trim() ? `Underneath “${esc(Q(d.what, 80))}” is probably something you care about.` : "Underneath most regret is something we care about."} Choose up to two. The regret can become a compass instead of a verdict.</p>
       <div class="compass-wrap">${compassSvg()}<p class="compass-say" id="compass-say">${compassSay()}</p></div>
       ${chipsMulti("values", VALUES, "Values", 2)}
       ${nav("Continue", d.values.length > 0)}`,

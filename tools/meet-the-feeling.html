@@ -771,7 +771,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     3: () => `
       ${pill()}
       ${label("I · Investigate, with kindness")}
-      <h2 class="q" tabindex="-1">What might this feeling <em>need</em>?</h2>
+      <h2 class="q" tabindex="-1">What might this <em>${esc(word() || "")}</em> feeling need?</h2>
       <p class="need-insight">${esc(fam() ? fam().insight : "")}</p>
       <p class="hint" style="margin-bottom:10px">Tap any that fit. It's okay not to know.</p>
       <div class="chipset">${(fam() ? fam().needs : []).map((n) => `<button type="button" class="chip" data-need="${esc(n)}" aria-pressed="${d.needs.includes(n)}">${esc(n)}</button>`).join("")}</div>
