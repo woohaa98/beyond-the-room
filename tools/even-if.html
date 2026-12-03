@@ -319,6 +319,59 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 </style>
 <style>
 /* What If → Even If */
+
+/* ---- playful visuals ---- */
+.ei-hero { display: block; width: 100%; height: auto; margin: 0 0 22px; }
+.eh-cloud { animation: eh-bob 5s ease-in-out infinite; }
+.eh-rain path { animation: eh-rain 1.4s linear infinite; }
+.eh-rain path:nth-child(2) { animation-delay: .35s; } .eh-rain path:nth-child(3) { animation-delay: .7s; } .eh-rain path:nth-child(4) { animation-delay: 1.05s; }
+.eh-path { animation: eh-march 1.6s linear infinite; }
+.eh-sunglow { animation: eh-glow 4s ease-in-out infinite; transform-origin: 604px 40px; }
+@keyframes eh-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes eh-rain { 0% { opacity: 0; transform: translateY(-4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(8px); } }
+@keyframes eh-march { to { stroke-dashoffset: -22; } }
+@keyframes eh-glow { 0%,100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.12); opacity: .8; } }
+.step-head { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 12px; }
+.step-head .step-label { margin: 0 0 4px; font-weight: 600; color: var(--accent); }
+.step-head .step-label span { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.sprout { flex: none; overflow: visible; }
+.sp-leaf { transform-box: fill-box; transform-origin: bottom center; animation: sp-pop .6s cubic-bezier(.3,1.5,.5,1) both; }
+.sp-bloom { transform-box: fill-box; transform-origin: center; animation: sp-pop .8s cubic-bezier(.3,1.5,.5,1) .15s both; }
+@keyframes sp-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.cloud-slot { flex: none; width: 74px; height: 60px; display: grid; place-items: center; }
+.loud-cloud { width: 74px; height: 60px; overflow: visible; }
+.cl-rain path { animation: eh-rain 1.2s linear infinite; }
+.cl-rain path:nth-child(2) { animation-delay: .4s; } .cl-rain path:nth-child(3) { animation-delay: .8s; }
+.buddy-fig { margin: 0; flex: none; text-align: center; width: 112px; }
+.voice .buddy { width: 104px; height: 104px; display: block; margin: 0 auto; }
+.buddy-fig figcaption { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+.buddy .eye { animation: buddy-look 5s ease-in-out infinite; }
+.buddy .lantern { transform-origin: 78px 40px; animation: buddy-swing 3s ease-in-out infinite; }
+@keyframes buddy-look { 0%,40%,100% { transform: translateX(0); } 50%,70% { transform: translateX(2.5px); } 80% { transform: translateX(-2px); } }
+@keyframes buddy-swing { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.voice { align-items: center; }
+.bin h3 { display: flex; align-items: center; gap: 8px; }
+.bin-ic svg { width: 28px; height: 28px; display: block; }
+.bin-n { margin-left: auto; min-width: 26px; height: 26px; border-radius: 999px; background: #fff; display: inline-grid; place-items: center; font-size: 13px; }
+.bin li { animation: fadeUp .35s ease both; }
+.jar-row { display: flex; gap: 16px; align-items: center; margin: 0 0 14px; }
+.proof-jar { width: 96px; height: auto; flex: none; }
+.jar-star { transform-box: fill-box; animation: star-in .5s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes star-in { from { opacity: 0; transform: translateY(-30px) scale(.3); } }
+.jar-row .proof-n { margin: 0 0 4px; }
+.jar-note { margin: 0; font-size: 14px; color: var(--muted); }
+.done-head { display: flex; align-items: flex-end; gap: 12px; margin: 0 0 16px; }
+.done-head .q { margin: 0 0 2px; }
+.celebrate .spark { position: absolute; width: 13px; height: 13px; border-radius: 2px; transform: rotate(45deg); opacity: 0; animation: spark 1.6s ease-out .2s both; z-index: 1; }
+.celebrate .s1 { left: 12%; top: 18%; background: #F4C47F; --dx: -18px; --dy: -26px; }
+.celebrate .s2 { left: 48%; top: 10%; background: #9FD8D0; --dx: 6px; --dy: -30px; animation-delay: .35s; }
+.celebrate .s3 { left: 84%; top: 24%; background: #F7D9A8; --dx: 20px; --dy: -22px; animation-delay: .5s; }
+.celebrate .s4 { left: 26%; top: 80%; background: #9FD8D0; --dx: -16px; --dy: 18px; animation-delay: .6s; }
+.celebrate .s5 { left: 72%; top: 86%; background: #F4C47F; --dx: 16px; --dy: 20px; animation-delay: .4s; }
+@keyframes spark { 0% { opacity: 0; transform: translate(0,0) rotate(45deg) scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(225deg) scale(1); } }
+@media (max-width: 520px) { .cloud-slot, .loud-cloud { width: 58px; height: 48px; } .buddy-fig { width: 84px; } .voice .buddy { width: 76px; height: 76px; } .proof-jar { width: 80px; } }
+@media (prefers-reduced-motion: reduce) { .eh-cloud, .eh-rain path, .eh-path, .eh-sunglow, .cl-rain path, .buddy .eye, .buddy .lantern, .sp-leaf, .sp-bloom, .jar-star, .celebrate .spark, .bin li { animation: none !important; } .celebrate .spark { display: none; } }
+@media print { .ei-hero, .step-head, .celebrate .spark, .done-head .sprout { display: none !important; } }
 .erase-box { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .btn-erase { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: #8E2F2F; border: 1px solid #E5C9C9; border-radius: 6px; padding: 8px 14px; }
 .btn-erase:hover { border-color: #8E2F2F; }
@@ -393,7 +446,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .meter .bar { flex: 1; height: 10px; border-radius: 999px; background: var(--line); position: relative; overflow: hidden; }
 .meter .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; }
 .meter .bar.b i { background: var(--warm); } .meter .bar.a i { background: var(--accent); }
-.meter span { width: 74px; color: var(--muted); }
+.meter > span:not(.m-cloud) { width: 60px; color: var(--muted); }
+.m-cloud { width: 58px; height: 46px; flex: none; display: grid; place-items: center; }
+.m-cloud .loud-cloud { width: 58px; height: 46px; }
 .meter output { width: 40px; text-align: right; font-family: var(--font-display); font-size: 18px; }
 .saved-cards { margin-top: 26px; }
 .saved-cards h3 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
@@ -509,7 +564,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     if (/^I(\s+can'?t|\s+cannot|'m not|\s+am not|'ll never|\s+will never|\s+won'?t)\b/i.test(t)) t = "it feels like " + t;
     return t;
   };
-  const label = (n) => `<p class="step-label">Step ${n} of ${STEPS}</p>`;
+  const label = (n) => `<div class="step-head">${sprout(n, 40)}<p class="step-label">Step ${n} of ${STEPS}<span>${n < STEPS ? "Your sprout grows with each step." : "Almost in bloom."}</span></p></div>`;
   const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">Back</button>' : ""}</div>`;
   const arrow = '<svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h36M30 4l8 8-8 8" fill="none" stroke="#0E7C72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const chip = (attr, val, on) => `<button type="button" class="chip" ${attr}="${esc(val)}" aria-pressed="${on ? "true" : "false"}">${esc(val)}</button>`;
@@ -523,11 +578,77 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     return `Even if ${esc(f || "…")}, <b>I can ${esc(c || "…")}</b>${b ? `, because ${esc(b)}` : ""}.`;
   };
 
+
+  /* ================== VISUALS (drawn on this device, decorative) ================== */
+  /* a sprout that grows one stage per step: 0 = seed, 7 = in bloom */
+  function sprout(stage, size = 64) {
+    const h = 6 + stage * 5.2, top = 64 - h;
+    const leaf = (y, dir, s) => `<path class="sp-leaf" d="M32 ${y}c${dir * 4}-${7 * s} ${dir * 12}-${9 * s} ${dir * 16}-${7 * s}-${dir * 2} ${6 * s}-${dir * 9} ${9 * s}-${dir * 16} ${7 * s}z" fill="#4FA89E"/>`;
+    let leaves = "";
+    if (stage >= 2) leaves += leaf(64 - 10, -1, .8);
+    if (stage >= 3) leaves += leaf(64 - 16, 1, .9);
+    if (stage >= 5) leaves += leaf(64 - 25, -1, 1);
+    if (stage >= 6) leaves += leaf(64 - 31, 1, 1);
+    const bloom = stage >= 7 ? `<g class="sp-bloom"><circle cx="32" cy="${top}" r="7" fill="#F4C47F"/>${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="32" cy="${top - 8}" rx="3.6" ry="5.5" fill="#F7D9A8" transform="rotate(${a} 32 ${top})"/>`).join("")}<circle cx="32" cy="${top}" r="3.6" fill="#E8A55A"/></g>` : stage >= 1 ? `<circle cx="32" cy="${top}" r="2.6" fill="#0E7C72"/>` : "";
+    return `<svg class="sprout" viewBox="0 0 64 82" width="${size}" height="${size * 82 / 64}" aria-hidden="true">
+      <ellipse cx="32" cy="80" rx="20" ry="2.5" fill="#0F1B2D" opacity=".08"/>
+      ${stage ? `<path d="M32 64V${top}" stroke="#0E7C72" stroke-width="2.6" stroke-linecap="round"/>` : `<ellipse cx="32" cy="62" rx="4" ry="2.6" fill="#B9A48A"/>`}
+      ${leaves}${bloom}
+      <path d="M17 64h30l-3.5 15h-23z" fill="#D9A47E"/><rect x="15" y="61" width="34" height="6" rx="2" fill="#C98E66"/>
+    </svg>`;
+  }
+  /* the "what if" cloud: grows and darkens with loudness */
+  function cloud(v) {
+    const sc = (0.55 + v * 0.045).toFixed(3), shade = ["#E9EDF3", "#DDE3EB", "#CBD4E0", "#B4C0D0", "#97A6BB", "#7A8BA3"][Math.min(5, Math.floor(v / 2))];
+    const drops = v >= 7 ? `<g class="cl-rain" stroke="#7A8BA3" stroke-width="2" stroke-linecap="round"><path d="M38 70l-3 7M52 72l-3 7M66 70l-3 7"/></g>` : "";
+    return `<svg class="loud-cloud" viewBox="0 0 104 84" aria-hidden="true"><g style="transform: scale(${sc}); transform-origin: 52px 46px; transition: transform .35s cubic-bezier(.3,1.4,.5,1)">
+      <path d="M26 64h52a16 16 0 0 0 2-31.9A22 22 0 0 0 38 24a16 16 0 0 0-12 40z" fill="${shade}" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/>
+      <text x="52" y="52" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="600" fill="#1F3A5F">what if?</text>${drops}</g></svg>`;
+  }
+  /* the what-if voice: a small, anxious, well-meaning lookout */
+  const voiceBuddy = `<svg class="buddy" viewBox="0 0 96 96" aria-hidden="true">
+      <ellipse cx="48" cy="90" rx="26" ry="3.5" fill="#0F1B2D" opacity=".08"/>
+      <path d="M20 58c0-20 12-34 28-34s28 14 28 34-12 30-28 30-28-10-28-30z" fill="#C9D3DE" stroke="#1F3A5F" stroke-width="2.2"/>
+      <path d="M38 22c2-6 6-9 10-9" fill="none" stroke="#1F3A5F" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="39" cy="54" r="7" fill="#fff"/><circle cx="57" cy="54" r="7" fill="#fff"/>
+      <circle class="eye" cx="40.5" cy="54" r="3.4" fill="#0F1B2D"/><circle class="eye" cx="58.5" cy="54" r="3.4" fill="#0F1B2D"/>
+      <path d="M32 47l9-4M64 47l-9-4" stroke="#1F3A5F" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M42 70q6-4 12 0" fill="none" stroke="#1F3A5F" stroke-width="2.2" stroke-linecap="round"/>
+      <g class="lantern"><path d="M78 40v8" stroke="#1F3A5F" stroke-width="2"/><rect x="72" y="48" width="12" height="15" rx="3" fill="#F4C47F" stroke="#1F3A5F" stroke-width="2"/><circle cx="78" cy="55.5" r="9" fill="#FBE3B8" opacity=".5"/></g>
+      <path d="M70 62q6-2 8-8" fill="none" stroke="#1F3A5F" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`;
+  /* a jar that holds a star for every proof */
+  function proofJar(n) {
+    const stars = [];
+    for (let i = 0; i < Math.min(n, 20); i++) {
+      const row = Math.floor(i / 4), col = i % 4, x = 30 + col * 16 + (row % 2 ? 7 : 0), y = 104 - row * 15, r = ((i * 47) % 30) - 15;
+      stars.push(`<path class="jar-star" style="animation-delay:${Math.min(i, 8) * 60}ms" transform="translate(${x} ${y}) rotate(${r}) scale(1.25)" d="M0-7l2 4.6 5 .5-3.8 3.3 1.1 4.9L0 2.8l-4.3 2.5 1.1-4.9L-7-2.9l5-.5z" fill="${i % 3 ? "#F4C47F" : "#9FD8D0"}" stroke="#C98E2E" stroke-width=".8"/>`);
+    }
+    return `<svg class="proof-jar" viewBox="0 0 110 124" role="img" aria-label="${n} ${n === 1 ? "proof" : "proofs"} in your jar">
+      <rect x="30" y="6" width="50" height="10" rx="3" fill="#0F1B2D"/>
+      <path d="M34 16h42v6c0 4 14 9 14 22v62c0 8-6 14-14 14H34c-8 0-14-6-14-14V44c0-13 14-18 14-22z" fill="#F3F7FA" stroke="#0F1B2D" stroke-width="2.2"/>
+      ${stars.join("")}
+      ${n ? "" : `<text x="55" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#657083">empty, for now</text>`}
+    </svg>`;
+  }
+  const heroArt = `<svg class="ei-hero" viewBox="0 0 640 210" aria-hidden="true">
+      <defs><linearGradient id="eh-sky" x1="0" x2="1"><stop offset="0" stop-color="#E4E9F1"/><stop offset=".55" stop-color="#EEF3F2"/><stop offset="1" stop-color="#FBF0E3"/></linearGradient></defs>
+      <rect width="640" height="210" rx="14" fill="url(#eh-sky)"/>
+      <g class="eh-cloud"><path d="M74 118h120a30 30 0 0 0 4-59.8A40 40 0 0 0 120 46a30 30 0 0 0-46 72z" fill="#B4C0D0" stroke="#1F3A5F" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="132" y="96" text-anchor="middle" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-size="24" font-style="italic" fill="#1F3A5F">what if?</text>
+        <g class="eh-rain" stroke="#7A8BA3" stroke-width="2.4" stroke-linecap="round"><path d="M96 132l-5 11M126 136l-5 11M156 132l-5 11M182 136l-5 11"/></g></g>
+      <path class="eh-path" d="M222 104C268 70 300 140 352 112S430 80 456 112" fill="none" stroke="#0E7C72" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <path d="M448 102l10 10-12 6" fill="none" stroke="#0E7C72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="eh-sunglow" cx="604" cy="40" r="30" fill="#F9DDB4" opacity=".6"/><circle cx="604" cy="40" r="15" fill="#F4C47F"/>
+      <g transform="translate(482 38) scale(1.5)">${sprout(7, 64).replace('<svg class="sprout" viewBox="0 0 64 82" width="64" height="82" aria-hidden="true">', "").replace("</svg>", "")}</g>
+      <text x="530" y="200" text-anchor="middle" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-size="24" fill="#0E7C72">even if.</text>
+    </svg>`;
+
   /* ================== VIEWS ================== */
   function vWelcome() {
     const d = D(), cards = S.cards.slice(-4).reverse();
     return `
-      <div class="turn" aria-hidden="true"><span class="from">What if…</span>${arrow}<span class="to">Even if…</span></div>
+      ${heroArt}
       <div class="wi-how" aria-label="How it works">
         <div><b>Catch the <em>what if</em></b><span>Write it down and notice the voice behind it.</span></div>
         <div><b>Sort and steady</b><span>Separate what you can do from what you can't know yet. Find one small step.</span></div>
@@ -554,7 +675,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <div class="ex-chips">${EXAMPLES.map((x) => `<button type="button" class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join("")}</div>
       <div class="loud">
         <label for="before">How loud is it right now?</label>
-        <div class="loud-row"><input type="range" id="before" min="0" max="10" step="1" value="${d.before}"><output id="before-out">${d.before}</output></div>
+        <div class="loud-row"><span class="cloud-slot" id="before-cloud">${cloud(d.before)}</span><input type="range" id="before" min="0" max="10" step="1" value="${d.before}"><output id="before-out">${d.before}</output></div>
         <div class="ends"><span>A whisper</span><span>All I can hear</span></div>
       </div>
       ${nav("Continue", !!d.whatif.trim(), true)}`;
@@ -566,7 +687,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <h2 class="q" tabindex="-1">Meet the “what if” voice</h2>
       <p class="echo">“${esc(d.whatif)}”</p>
       <div class="voice">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M24 11l11 4.6v8c0 6.8-4.7 12.2-11 14.4-6.3-2.2-11-7.6-11-14.4v-8z" fill="none" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><path d="M19.5 24.5l3.2 3.2 6-6.4" fill="none" stroke="#0E7C72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure class="buddy-fig">${voiceBuddy}<figcaption>the what-if voice</figcaption></figure>
         <div><p>This voice is trying to protect you. It scans ahead for anything that could go wrong so you won't be caught off guard. But it confuses <i>possible</i> with <i>likely</i>, and it rarely mentions what you'd do if it happened.</p>
         <p>You don't have to argue with it or obey it. Try simply noticing: <b>“There's the what-if voice again.”</b></p></div>
       </div>
@@ -579,7 +700,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   }
 
   function bin(kind, title, sub, items, sug) {
-    return `<div class="bin ${kind}"><h3>${title}</h3><p>${sub}</p>
+    const icon = kind === "can"
+      ? '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 17V9.5a2 2 0 014 0V15M13 14V7.5a2 2 0 014 0V14M17 14V8.5a2 2 0 014 0V16M21 15.5V12a2 2 0 014 0v7c0 5-3.6 9-9 9-3.5 0-5.6-1.8-7.5-4.6L5.8 19.6a2 2 0 013.2-2.2z" fill="#fff" stroke="#0E7C72" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+      : '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 23h16a5.5 5.5 0 00.7-11A7.5 7.5 0 0011 10.5 5.5 5.5 0 008 23z" fill="#fff" stroke="#1F3A5F" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 14.5a2 2 0 113 1.7c-.8.4-1.2.9-1.2 1.6" fill="none" stroke="#1F3A5F" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.3" cy="20" r=".9" fill="#1F3A5F"/></svg>';
+    return `<div class="bin ${kind}"><h3><span class="bin-ic">${icon}</span>${title}<span class="bin-n">${items.length}</span></h3><p>${sub}</p>
       <ul>${items.map((x, i) => `<li><span>${esc(x)}</span><button type="button" data-del="${kind}" data-i="${i}" aria-label="Remove ${esc(x)}">×</button></li>`).join("")}</ul>
       <div class="add-row"><input type="text" id="add-${kind}" maxlength="120" placeholder="Add your own…" aria-label="${title}: add your own"><button type="button" class="btn btn-ghost" data-add="${kind}">Add</button></div>
       ${sugg(`data-sug-${kind}`, sug.filter((x) => !items.includes(x)))}</div>`;
@@ -612,7 +736,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     return `${label(5)}
       <h2 class="q" tabindex="-1">Your proof file</h2>
       <p class="hint">Self-doubt has a short memory. List times you doubted yourself and did it anyway, or got through something you weren't sure you could. Small counts. These stay saved here and grow every time you use this tool.</p>
-      ${S.proofs.length ? `<p class="proof-n">${S.proofs.length} ${S.proofs.length === 1 ? "entry" : "entries"} so far</p>` : ""}
+      <div class="jar-row">${proofJar(S.proofs.length)}<div><p class="proof-n">${S.proofs.length ? `${S.proofs.length} ${S.proofs.length === 1 ? "star" : "stars"} in your jar` : "Add your first star"}</p><p class="jar-note">Every entry adds a star. Next time self-doubt says “you can't,” this jar says “you have.”</p></div></div>
       <ul class="proof-list">${S.proofs.map((p, i) => `<li><span class="star" aria-hidden="true">★</span><span>${esc(p.text)}<small>${esc(new Date(p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }))}</small></span><button type="button" data-delproof="${i}" aria-label="Remove">×</button></li>`).join("")}</ul>
       <div class="add-row"><input type="text" id="proof-in" maxlength="160" placeholder="A time I doubted myself and did it anyway…" aria-label="Add to your proof file"><button type="button" class="btn btn-ghost" data-act="add-proof">Add</button></div>
       <p class="ex-k">Need a nudge? Tap one to start, then make it yours:</p>
@@ -649,7 +773,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <div class="field"><label>Your even if</label><div class="evenif-card"><p class="ei" id="preview">${evenIfHtml(d)}</p></div></div>
       <div class="loud">
         <label for="after">Say it to yourself once or twice. How loud is the what if now?</label>
-        <div class="loud-row"><input type="range" id="after" min="0" max="10" step="1" value="${after}"><output id="after-out">${after}</output></div>
+        <div class="loud-row"><span class="cloud-slot" id="after-cloud">${cloud(after)}</span><input type="range" id="after" min="0" max="10" step="1" value="${after}"><output id="after-out">${after}</output></div>
         <div class="ends"><span>A whisper</span><span>All I can hear</span></div>
       </div>
       ${nav("Save my Even If", !!(d.fear.trim() && d.cope.trim()))}`;
@@ -659,15 +783,16 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const c = S.cards[S.cards.length - 1]; if (!c) return vWelcome();
     const down = c.after < c.before;
     return `
-      <h2 class="q" tabindex="-1">Your Even If</h2>
-      <div class="evenif-card">
+      <div class="done-head">${sprout(7, 56)}<div><h2 class="q" tabindex="-1">Your Even If</h2><p class="hint" style="margin:0">In full bloom. Come back to it whenever the what if does.</p></div></div>
+      <div class="evenif-card celebrate">
+        <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span><span class="spark s4" aria-hidden="true"></span><span class="spark s5" aria-hidden="true"></span>
         <p class="k">What if → Even if</p>
         <p class="wi">${esc(c.whatif)}</p>
         <p class="ei">${evenIfHtml(c)}</p>
         ${c.next ? `<p class="step"><b>My next step:</b> ${esc(c.next)}${c.when ? ` (${esc(c.when.toLowerCase())})` : ""}</p>` : ""}
       </div>
-      <div class="meter"><span>Before</span><div class="bar b"><i style="width:${c.before * 10}%"></i></div><output>${c.before}</output></div>
-      <div class="meter"><span>Now</span><div class="bar a"><i style="width:${c.after * 10}%"></i></div><output>${c.after}</output></div>
+      <div class="meter"><span class="m-cloud">${cloud(c.before)}</span><span>Before</span><div class="bar b"><i style="width:${c.before * 10}%"></i></div><output>${c.before}</output></div>
+      <div class="meter"><span class="m-cloud">${cloud(c.after)}</span><span>Now</span><div class="bar a"><i style="width:${c.after * 10}%"></i></div><output>${c.after}</output></div>
       <p class="callout ${down ? "" : "warm"}">${down ? `<strong>It got a little quieter (${c.before} → ${c.after}).</strong> That's the practice working. The what if may come back. When it does, you have an answer ready.` : `<strong>It's still loud, and that's okay.</strong> Worry doesn't always quiet on cue. Saying your even if again later, and taking your small step, often helps more than any one moment here.`}</p>
       ${c.kind ? `<div class="card-sec"><h3>A kinder voice</h3><p>${esc(c.kind)}</p></div>` : ""}
       ${c.stories && c.stories.length ? `<div class="card-sec"><h3>The story underneath</h3><div class="tag-row">${c.stories.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>` : ""}
@@ -744,8 +869,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   $("stage").addEventListener("input", (e) => {
     const t = e.target, d = D();
     if (t.id === "wi-text") { d.whatif = t.value; d.fear = ""; nextBtn().disabled = !t.value.trim(); }
-    else if (t.id === "before") { d.before = +t.value; $("before-out").textContent = t.value; }
-    else if (t.id === "after") { d.after = +t.value; $("after-out").textContent = t.value; }
+    else if (t.id === "before" || t.id === "after") { d[t.id] = +t.value; $(t.id + "-out").textContent = t.value; const g = $(t.id + "-cloud").querySelector("g"), v = +t.value; g.style.transform = `scale(${(0.55 + v * 0.045).toFixed(3)})`; if ((v >= 7) !== !!g.querySelector(".cl-rain") || Math.floor(v / 2) !== +($(t.id + "-cloud").dataset.b || -1)) { $(t.id + "-cloud").innerHTML = cloud(v); $(t.id + "-cloud").dataset.b = Math.floor(v / 2); } }
     else if (t.id === "story-own") { d.storyOwn = t.value; $("story-note").hidden = !(d.stories.length || d.storyOwn.trim()); }
     else if (t.id === "next") { d.next = t.value; nextBtn().disabled = !t.value.trim(); }
     else if (t.id === "kind") d.kind = t.value;
