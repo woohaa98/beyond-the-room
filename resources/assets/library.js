@@ -270,7 +270,7 @@ window.RESOURCE_LIBRARY = {
       id: "grief-loss-restoration",
       tools: ["self-compassion-break", "meet-the-feeling", "road-not-taken"],
       category: "identity",
-      status: "review",
+      status: "published",
       lastReviewed: "2026-12-03",
       title: "Grief: Loss & Restoration",
       description: "Why grieving moves back and forth between facing the loss and rebuilding life, and why both directions, and rest in between, are part of healing.",
