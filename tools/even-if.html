@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What If → Even If · Beyond the Room</title>
+<meta name="description" content="For chronic self-doubt and “what if I can't?” worry: catch the what if, sort what you can do from what you can't know yet, gather proof of what you've handled, and build a steadier “even if.”">
+<!-- Privacy: no analytics, tracking, or data requests. Progress saves only in this browser (localStorage). Nothing is sent. -->
+<link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../resources/assets/fonts/lora-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../resources/assets/fonts/dm-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
+  --font-body: "DM Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #0F1B2D; --muted: #657083; --line: #DFE3E9;
+  --accent: #0E7C72; --accent-ink: #FFFFFF; --accent-soft: #E3F2F0;
+  --warm: #1F3A5F; --warm-ink: #0B6158; --warm-soft: #E9EDF3; --sand: #F3F5F8; --focus: #0F1B2D;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 48px; font-size: 14px; }
+.topbar a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.topbar a:hover { color: var(--ink); }
+.brand { font-family: var(--font-display); font-size: 20px; color: var(--ink) !important; font-weight: 500; }
+
+.eyebrow { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 14px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em; }
+h1 em, .q em { color: var(--warm); font-style: italic; }
+.lede { color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 22px; }
+.progress { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.progress li { height: 4px; flex: 1; border-radius: 4px; background: var(--line); transition: background .3s; }
+.progress li.on { background: var(--accent); }
+.ground-btn { appearance: none; font: inherit; font-size: 13.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; color: var(--accent); white-space: nowrap; transition: border-color .2s; }
+.ground-btn:hover { border-color: var(--accent); }
+.grounding { display: flex; gap: 14px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: 0 0 22px; }
+.grounding strong { display: block; color: var(--accent); font-weight: 600; }
+.grounding p { margin: 0; font-size: 14.5px; }
+.grounding .x { appearance: none; background: none; border: 0; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; margin-left: auto; padding: 0 4px; }
+
+.step-label { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 10px; }
+.q { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4.5vw, 32px); line-height: 1.2; margin: 0 0 6px; outline: none; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; max-width: 58ch; }
+
+.options { display: grid; gap: 10px; }
+.options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .options.two { grid-template-columns: 1fr; } }
+.opt {
+  appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%;
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 15px 18px;
+  transition: border-color .2s, background-color .2s;
+}
+.opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt .icon { font-size: 20px; line-height: 1.2; }
+.opt b { display: block; font-weight: 600; font-size: 15.5px; }
+.opt small { display: block; color: var(--muted); font-size: 14px; margin-top: 1px; }
+.opt.dashed { border-style: dashed; }
+.group-name { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 18px 0 8px; }
+.group-name:first-child { margin-top: 0; }
+
+.field { margin-top: 16px; }
+.field > label { display: block; font-weight: 500; margin-bottom: 8px; }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; line-height: 1.6; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+textarea:focus, input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,124,114,.15); }
+::placeholder { color: #8A95A5; }
+
+.chipset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.chip { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px; color: var(--ink); transition: all .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* mood gauge */
+.mood { margin-top: 26px; padding: 20px 20px 18px; background: var(--sand); border-radius: 8px; }
+.mood-top { display: flex; align-items: center; gap: 14px; }
+.mood-face { font-size: 44px; line-height: 1; width: 56px; height: 56px; display: grid; place-items: center; background: #fff; border-radius: 50%; flex: none; transition: transform .25s; }
+.mood-k { margin: 0; font-weight: 500; }
+.mood-num { margin: 0; font-size: 15px; color: var(--muted); }
+.mood-num output { font-family: var(--font-display); font-size: 26px; color: var(--ink); }
+.mood-num b { color: var(--ink); font-weight: 600; }
+.mood-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 999px; margin: 20px 0 6px; background: linear-gradient(90deg, #8E5B49 0%, #1F3A5F 22%, #D9B98F 45%, #9DB8A4 70%, #0E7C72 100%); cursor: pointer; }
+.mood-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.mood-range:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mood-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.mood-scale button { appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 6px 2px; display: grid; justify-items: center; gap: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.25; }
+.mood-scale button span { font-size: 22px; }
+.mood-scale button:hover { background: rgba(255,255,255,.6); }
+.mood-scale button[aria-pressed="true"] { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 600; }
+.mood-desc { margin: 14px 0 0; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.mood-say { margin: 10px 0 0; display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--accent); }
+.mood-say::before { content: ""; flex: none; width: 4px; align-self: stretch; border-radius: 4px; background: var(--accent); opacity: .5; }
+.mood-tip { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.mood-crisis { margin: 10px 0 0; font-size: 14px; background: var(--warm-soft); border-radius: 12px; padding: 10px 14px; }
+.mood-crisis a { color: var(--warm-ink); font-weight: 600; }
+.note { margin: 22px 0 0; background: linear-gradient(160deg, #F3F7F4 0%, #F8FAFC 100%); border: 1px solid #DCE8DF; border-radius: 8px; padding: 20px 22px 16px; }
+.note-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.note h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 22px; color: var(--accent); }
+.note p { margin: 0 0 10px; font-family: var(--font-display); font-size: 18px; line-height: 1.6; color: var(--ink); }
+.note .note-tip { font-family: var(--font-body); font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.vbtn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.moods { display: grid; gap: 10px; margin-top: 6px; }
+.mood-btn { appearance: none; font: inherit; text-align: left; cursor: pointer; display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; color: var(--ink); transition: border-color .2s, background .2s; }
+.mood-btn:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.mood-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mood-btn .mi { font-size: 30px; line-height: 1; width: 44px; text-align: center; flex: none; }
+.mood-btn b { display: block; font-weight: 600; }
+.mood-btn small { display: block; color: var(--muted); font-size: 14px; }
+#mood-say .mood-say { margin-top: 16px; }
+.pull-chips .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.more-ideas { margin-top: 18px; }
+.more-ideas > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+.own-words { margin-top: 16px; }
+.own-words input { width: 100%; margin-top: 6px; }
+/* notice the pull */
+.pull { margin-top: 26px; border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: #fff; }
+.pull h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0 0 4px; }
+.pull > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.pull .chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+.pull .chip { display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.loops { display: grid; gap: 10px; margin-top: 18px; }
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.loop b { flex-basis: 100%; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.loop span.n { background: #fff; border-radius: 8px; padding: 4px 10px; }
+.loop i { font-style: normal; opacity: .7; }
+.loop.down { background: var(--warm-soft); } .loop.down b { color: var(--warm-ink); }
+.loop.up { background: var(--accent-soft); } .loop.up b { color: var(--accent); }
+.loop.down .you { outline: 2px solid var(--warm); }
+.loop.up .you { outline: 2px solid var(--accent); font-weight: 600; }
+.pairs { margin-top: 12px; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
+.pairs-k { margin: 0 0 8px; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.pairs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pairs li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); gap: 10px; align-items: center; font-size: 14px; }
+.pairs .from { color: var(--muted); }
+.pairs .to { background: #fff; border-radius: 8px; padding: 4px 10px; color: var(--ink); font-weight: 500; }
+.pairs i { font-style: normal; color: var(--accent); }
+@media (max-width: 520px) { .pairs li { grid-template-columns: 1fr; gap: 2px; } .pairs i { display: none; } .pairs .to { justify-self: start; } }
+.pull-feedback { margin: 14px 0 0; font-size: 15px; }
+.cat .sugg { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+.scale { margin-top: 26px; padding: 18px 20px; background: var(--sand); border-radius: 8px; }
+.scale label { font-weight: 500; display: block; margin-bottom: 8px; }
+.scale input[type=range] { width: 100%; accent-color: var(--accent); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.scale output { font-family: var(--font-display); font-size: 20px; color: var(--accent); }
+.note { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0 0; }
+.note strong { color: var(--warm-ink); }
+
+.prompt-card { background: var(--sand); border-radius: 8px; padding: 18px 20px; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 14px; }
+.subcount { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+.reflection { display: flex; gap: 14px; align-items: flex-start; border-left: 3px solid var(--warm); background: var(--surface); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 16px 0 0; box-shadow: var(--shadow); }
+.reflection .mark { color: var(--warm); font-size: 18px; line-height: 1.5; }
+.reflection p { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.55; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.btn { appearance: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer; font: 500 15px/1 var(--font-body); padding: 15px 26px; min-height: 48px; transition: background-color .2s, color .2s, border-color .2s, opacity .2s, transform .2s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-text { background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 15px 6px; }
+.btn-text:hover { color: var(--ink); }
+.status { font-size: 14px; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); padding: clamp(24px, 6vw, 44px); }
+.welcome-list { margin: 0 0 18px; padding-left: 20px; }
+.welcome-list li { margin-bottom: 6px; }
+.safety { background: var(--warm-soft); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; margin: 0 0 20px; }
+.safety strong { color: var(--warm-ink); }
+.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-weight: 500; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+
+.part-pill { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; margin: 0 0 16px; }
+.summary { display: grid; gap: 12px; margin: 6px 0 0; }
+.summary div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.summary div:last-child { border-bottom: 0; }
+.summary dt { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted); padding-top: 2px; }
+.summary dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 520px) { .summary div { grid-template-columns: 1fr; gap: 2px; } }
+.pick-hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.answers { margin-bottom: 6px; }
+.own-words { margin: 8px 0 0; }
+.own-words summary { cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; list-style: none; }
+.own-words summary::-webkit-details-marker { display: none; }
+.own-words[open] summary { margin-bottom: 8px; }
+.message-card { margin: 22px 0 0; background: var(--accent-soft); border-radius: 8px; padding: 18px 20px; }
+.message-card .mc-label { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; }
+.message-card .mc-text { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.5; }
+.closing-line { font-family: var(--font-display); font-style: italic; font-size: 20px; text-align: center; color: var(--muted); margin: 28px 0 0; }
+
+.disclaimer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.disclaimer p { margin: 0 0 6px; }
+
+.fade-in { animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}
+@media print {
+  body { background: #fff; }
+  .topbar, header, .toolbar, .grounding, .actions, .disclaimer, .no-print { display: none !important; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+}
+
+
+
+/* ---- shared by Small Steps, Kind Boundaries, Gentle Start-Up ---- */
+.privacy-line { font-size: 13.5px; color: var(--muted); margin: -20px 0 28px; }
+.session-banner { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-soft); border: 1px solid #BFE0DC; border-radius: 8px; padding: 14px 16px; margin: -12px 0 28px; font-size: 14.5px; }
+.session-banner b { display: block; color: var(--accent); font-weight: 600; }
+.session-banner p { margin: 0; }
+.explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.explain div { background: var(--sand); border-radius: 8px; padding: 14px 16px; }
+.explain b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 17px; margin-bottom: 2px; }
+.explain span { font-size: 14px; color: var(--muted); }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 14px 18px; margin: 16px 0 0; font-size: 15px; }
+.callout strong { color: var(--accent); }
+.callout.warm { background: var(--warm-soft); }
+.callout.warm strong { color: var(--warm-ink); }
+.script { background: #EEF7F6; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px; margin: 6px 0 0; }
+.script .k { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+.script p.say { font-family: var(--font-display); font-size: 20px; line-height: 1.5; margin: 0; }
+.script textarea { width: 100%; font: inherit; font-family: var(--font-display); font-size: 19px; line-height: 1.5; padding: 12px 14px; border: 1px solid #BFE0DC; border-radius: 12px; background: #fff; color: var(--ink); resize: vertical; min-height: 120px; }
+.tone { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.card-sec { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.card-sec h3 { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 600; }
+.card-sec p { margin: 0; }
+.card-sec ul { margin: 0; padding-left: 20px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-row span { font-size: 13px; background: var(--sand); border-radius: 999px; padding: 4px 12px; }
+.print-head { display: none; }
+.erase-row { margin-top: 14px; font-size: 14px; }
+.vbtn { appearance: none; font: inherit; font-size: 14.5px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #BFE0DC; color: var(--accent); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
+.vbtn:disabled { opacity: .45; cursor: not-allowed; }
+@media print {
+  .print-head { display: block !important; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 14px; font-size: 10pt; color: #444; }
+  .print-head b { display: block; font-size: 13pt; color: #000; }
+  .session-banner, .erase-row, .rel, .privacy-line, .no-print { display: none !important; }
+}
+
+/* ---- Small Steps ---- */
+.cycle2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 6px; }
+@media (max-width: 600px) { .cycle2 { grid-template-columns: 1fr; } }
+.cycle2 > div { border-radius: 8px; padding: 16px 18px; }
+.cycle2 .down { background: var(--warm-soft); }
+.cycle2 .up { background: var(--accent-soft); }
+.cycle2 h3 { margin: 0 0 8px; font-size: 12.5px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.cycle2 .down h3 { color: var(--warm-ink); } .cycle2 .up h3 { color: var(--accent); }
+.cycle2 ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.cycle2 li { background: rgba(255,255,255,.75); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; position: relative; }
+.cycle2 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); font-size: 12px; z-index: 1; }
+.cycle2 .down li:not(:last-child)::after { color: var(--warm-ink); } .cycle2 .up li:not(:last-child)::after { color: var(--accent); }
+.cat { margin: 0 0 18px; }
+.cat h3 { display: flex; gap: 8px; align-items: baseline; margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.cat h3 small { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.acts { display: grid; gap: 8px; }
+.act { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; transition: border-color .2s, background-color .2s; }
+.act:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.act .plus { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 14px; color: var(--accent); line-height: 1; }
+.act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.act[aria-pressed="true"] .plus { background: var(--accent); border-color: var(--accent); color: #fff; }
+.act .eff { font-size: 12px; color: var(--muted); background: var(--sand); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.count-note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.act[disabled] { opacity: .45; cursor: not-allowed; }
+.energy { display: grid; gap: 8px; }
+.plan-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+.plan-item h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.plan-item .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 8px; }
+@media (max-width: 480px) { .plan-item .row { grid-template-columns: 1fr; gap: 4px; } }
+.plan-item .row > span { font-size: 13px; color: var(--muted); }
+.plan-item .chipset { gap: 6px; }
+.plan-item .chip { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+.today { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.today li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.today .box { width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 6px; margin-top: 2px; }
+.today b { font-weight: 600; display: block; }
+.today small { color: var(--muted); font-size: 13.5px; }
+.encourage { margin: 18px 0 0; font-family: var(--font-display); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--ink); }
+.notice { margin-top: 16px; background: var(--accent-soft); border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+.notice b { color: var(--accent); }
+.photo-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; box-shadow: var(--shadow); }
+.photo-tip { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+.photo-box img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 0 auto; -webkit-touch-callout: default; }
+.remind { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14.5px; }
+.remind input[type="time"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+@media print { .photo-box, .remind { display: none !important; } }
+.feedback-line a { color: var(--accent); font-weight: 500; }
+
+/* ---- share with your therapist (session mode) ---- */
+.share-th { margin: 24px 0 4px; background: #fff; border: 1px solid #BFE0DC; border-radius: 8px; padding: 20px 22px 16px; box-shadow: 0 1px 2px rgba(15,27,45,.04), 0 10px 30px rgba(15,27,45,.06); text-align: left; }
+.share-th .st-h { margin: 0 0 2px; font-family: var(--font-display); font-size: 22px; }
+.share-th .st-h b { font-weight: 400; font-style: italic; color: #0E7C72; }
+.share-th .st-sub { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.share-th .st-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-th .st-tip { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+#print-summary { display: none; }
+@media print {
+  .share-th { display: none !important; }
+  body.printing-summary > *:not(#print-summary) { display: none !important; }
+  body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
+}
+</style>
+<style>
+/* What If → Even If */
+.erase-box { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-erase { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; color: #8E2F2F; border: 1px solid #E5C9C9; border-radius: 6px; padding: 8px 14px; }
+.btn-erase:hover { border-color: #8E2F2F; }
+.wi-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+.wi-how div { background: var(--sand); border-radius: 8px; padding: 14px 16px; }
+.wi-how b { display: block; font-family: var(--font-display); font-size: 19px; line-height: 1.25; margin-bottom: 4px; }
+.wi-how b em { font-style: italic; color: var(--warm); }
+.wi-how b strong { font-weight: 500; color: var(--accent); }
+.wi-how span { font-size: 14px; color: var(--muted); }
+@media (max-width: 600px) { .wi-how { grid-template-columns: 1fr; } }
+.turn { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; padding: 18px 20px; border-radius: 8px; background: linear-gradient(90deg, var(--warm-soft), var(--accent-soft)); }
+.turn .from, .turn .to { font-family: var(--font-display); font-size: clamp(20px, 4vw, 26px); line-height: 1.2; }
+.turn .from { color: var(--warm); font-style: italic; }
+.turn .to { color: var(--accent); }
+.turn svg { width: 44px; height: 24px; flex: none; }
+.ex-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.ex-chips .chip { font-size: 14px; min-height: 36px; padding: 6px 12px; }
+.ex-k { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+.loud { margin-top: 22px; padding: 18px 20px; background: var(--sand); border-radius: 8px; }
+.loud label { display: block; font-weight: 500; margin-bottom: 6px; }
+.loud-row { display: flex; align-items: center; gap: 14px; }
+.loud input[type=range] { flex: 1; accent-color: var(--warm); }
+.loud output { font-family: var(--font-display); font-size: 26px; min-width: 2ch; text-align: right; color: var(--warm); }
+.loud .ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+.voice { display: flex; gap: 16px; align-items: flex-start; margin: 0 0 20px; padding: 18px 20px; border-radius: 8px; background: var(--warm-soft); }
+.voice svg { width: 48px; height: 48px; flex: none; }
+.voice p { margin: 0; font-size: 15.5px; }
+.voice p + p { margin-top: 8px; }
+.echo { font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--warm); margin: 0 0 16px; padding-left: 14px; border-left: 3px solid var(--warm); }
+.sort { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .sort { grid-template-columns: 1fr; } }
+.bin { border-radius: 8px; padding: 16px 16px 14px; }
+.bin.can { background: var(--accent-soft); }
+.bin.cant { background: var(--warm-soft); }
+.bin h3 { margin: 0 0 2px; font-size: 15.5px; font-weight: 600; }
+.bin.can h3 { color: var(--accent); } .bin.cant h3 { color: var(--warm-ink); }
+.bin > p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.bin ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.bin li { display: flex; gap: 8px; align-items: flex-start; background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 14.5px; }
+.bin li span { flex: 1; }
+.bin li button, .proof-list li button { appearance: none; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; }
+.add-row { display: flex; gap: 8px; }
+.add-row input { flex: 1; min-width: 0; padding: 10px 12px !important; font-size: 15px !important; }
+.add-row .btn { padding: 10px 16px; min-height: 42px; }
+.sugg-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sugg-row button { appearance: none; font: inherit; font-size: 13px; cursor: pointer; background: rgba(255,255,255,.7); border: 1px dashed #AFC4CF; border-radius: 999px; padding: 4px 10px; color: var(--ink); }
+.sugg-row button:hover { border-style: solid; }
+.proof-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.proof-list li { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+.proof-list li .star { color: var(--accent); flex: none; }
+.proof-list li span { flex: 1; }
+.proof-list li small { display: block; color: var(--muted); font-size: 12.5px; }
+.proof-n { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; font-weight: 600; margin: 0 0 12px; }
+.builder { display: grid; gap: 12px; margin: 0 0 6px; }
+.builder .part { border-radius: 8px; padding: 14px 16px; }
+.builder .part.p1 { background: var(--warm-soft); }
+.builder .part.p2 { background: var(--accent-soft); }
+.builder .part.p3 { background: var(--sand); }
+.builder .part > b { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+.builder .part.p1 > b { color: var(--warm); } .builder .part.p2 > b { color: var(--accent); }
+.builder input { background: #fff; }
+.builder .sugg-row { margin-top: 6px; }
+.evenif-card { position: relative; margin: 6px 0 0; border-radius: 12px; padding: clamp(22px, 5vw, 34px); background: linear-gradient(150deg, #0F1B2D 0%, #17324A 55%, #0E5C56 100%); color: #fff; overflow: hidden; }
+.evenif-card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(159,216,208,.35), rgba(159,216,208,0) 70%); }
+.evenif-card .k { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: #9FD8D0; margin: 0 0 12px; position: relative; }
+.evenif-card .wi { font-family: var(--font-display); font-style: italic; font-size: 17px; color: #C9D3DE; margin: 0 0 14px; text-decoration: line-through; text-decoration-color: rgba(201,211,222,.5); position: relative; }
+.evenif-card .ei { font-family: var(--font-display); font-size: clamp(22px, 4.6vw, 28px); line-height: 1.4; margin: 0; position: relative; }
+.evenif-card .ei b { color: #9FD8D0; font-weight: 500; }
+.evenif-card .step { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); font-size: 15px; color: #E6EBF1; position: relative; }
+.evenif-card .step b { color: #fff; }
+.meter { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; font-size: 14.5px; }
+.meter .bar { flex: 1; height: 10px; border-radius: 999px; background: var(--line); position: relative; overflow: hidden; }
+.meter .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; }
+.meter .bar.b i { background: var(--warm); } .meter .bar.a i { background: var(--accent); }
+.meter span { width: 74px; color: var(--muted); }
+.meter output { width: 40px; text-align: right; font-family: var(--font-display); font-size: 18px; }
+.saved-cards { margin-top: 26px; }
+.saved-cards h3 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+.saved-cards ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.saved-cards li { background: var(--sand); border-radius: 8px; padding: 12px 14px; }
+.saved-cards li p { margin: 0; font-family: var(--font-display); font-size: 16.5px; line-height: 1.45; }
+.saved-cards li small { color: var(--muted); font-size: 12.5px; }
+@media print {
+  .evenif-card { background: #fff !important; color: #000 !important; border: 1.5px solid #0F1B2D; }
+  .evenif-card .k, .evenif-card .ei b { color: #0E7C72 !important; }
+  .evenif-card .wi { color: #555 !important; }
+  .evenif-card .step { color: #222 !important; border-top-color: #ccc; }
+  .evenif-card .step b { color: #000 !important; }
+  .evenif-card::after { display: none; }
+}
+</style>
+<link rel="stylesheet" href="../assets/btr-theme.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Beyond the Room">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script src="/assets/install.js" defer></script>
+<link rel="stylesheet" href="../assets/mobile-shell.css">
+<script src="../assets/mobile-shell.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Site">
+    <a class="brand" href="../">Beyond the Room</a>
+    <a href="./">← All tools</a>
+  </nav>
+  <main id="main">
+    <header>
+      <p class="eyebrow">Beyond the Room · Self-Doubt &amp; Worry</p>
+      <h1>What If <em>→ Even If</em></h1>
+      <p class="lede">For the self-doubt that keeps asking “what if I can't do it?” or “what if I never get there?” Catch the what if, sort what you can do from what you can't know yet, gather proof of what you've already handled, and build a steadier “even if.” About 10 minutes.</p>
+      <p class="privacy-line">Your progress saves on this device. Nothing is sent anywhere unless you choose to share it.</p>
+    </header>
+    <div class="session-banner" id="session-banner" role="note" hidden>
+      <div><b>Shared by your therapist, <span class="th-name"></span></b><p>Use this between sessions. At the end, you can email your Even If to <span class="th-name"></span> or save it as a PDF for your next session. Nothing is sent anywhere unless you choose to share it.</p></div></div>
+    <div class="toolbar" id="toolbar" hidden>
+      <ol class="progress" id="progress" aria-hidden="true"></ol>
+      <button type="button" class="ground-btn" id="ground-btn" aria-expanded="false" aria-controls="grounding">Need a moment?</button>
+    </div>
+    <div class="grounding" id="grounding" hidden>
+      <div><strong>Pause here for a moment</strong><p>Feel your feet on the floor. Breathe out slowly, a little longer than you breathe in. Name three things you can see. Your answers will wait. If you're in crisis or thinking about harming yourself, call or text <b>988</b> (U.S.).</p></div>
+      <button type="button" class="x" id="ground-x" aria-label="Close">×</button>
+    </div>
+    <section id="stage" aria-live="polite"></section>
+    <div class="print-head"><b>What If → Even If</b><span id="ph-line"></span></div>
+  </main>
+  <footer class="disclaimer">
+    <p>Draws on cognitive behavioral approaches to worry, rumination-focused CBT (shifting from abstract “what if” to concrete “how”), defusion from Acceptance and Commitment Therapy, self-compassion, and building self-efficacy from past experience. A self-guided practice, not a substitute for care.</p>
+    <p>If you're having thoughts of harming yourself, in the U.S. call or text 988, or call 911.</p>
+    <p>Your progress saves only in this browser, on this device. Nothing is sent anywhere. Use “Erase my answers” to clear it.</p>
+    <p class="feedback-line">These tools are evolving, and your feedback helps shape them. <a href="mailto:hello@beyondtheroomtherapy.com?subject=Feedback%20on%20What%20If%20%E2%86%92%20Even%20If&amp;body=What%20helped%3A%0A%0AWhat%20was%20confusing%20or%20could%20be%20better%3A%0A%0A%28Please%20leave%20out%20personal%20or%20health%20details.%29%0A">Share feedback</a> (please leave out personal or health details).</p>
+  </footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const SESSION_KEY = "wk-even-if-session";
+  const STORE_KEY = "btr-even-if";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* session mode (?from=Name&reply=email), as in the other tools */
+  let therapist = null;
+  (function () {
+    const q = new URLSearchParams(location.search), from = (q.get("from") || "").trim().slice(0, 60);
+    try {
+      if (from) {
+        const t = { name: from.toLowerCase() === "elise" ? "Elise Kwak" : from, reply: "" };
+        const r = (q.get("reply") || "").trim().slice(0, 120);
+        if (r && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(r)) t.reply = r; else if (from.toLowerCase() === "elise") t.reply = "elise@selfspaceseattle.com";
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(t)); therapist = t;
+      } else { const raw = sessionStorage.getItem(SESSION_KEY); if (raw) therapist = JSON.parse(raw); }
+    } catch (_) { if (from) therapist = { name: from, reply: "" }; }
+    if (therapist && therapist.name) { $("session-banner").hidden = false; document.querySelectorAll(".th-name").forEach((el) => { el.textContent = therapist.name; }); }
+    else therapist = null;
+  })();
+
+  /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
+  const blankDraft = () => ({ step: 0, whatif: "", before: 6, stories: [], storyOwn: "", can: [], cant: [], next: "", when: "", kind: "", fear: "", cope: "", because: "", after: null });
+  const fresh = () => ({ proofs: [], cards: [], d: blankDraft() });
+  let S = fresh();
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const v = JSON.parse(raw); S = Object.assign(fresh(), v); S.d = Object.assign(blankDraft(), v.d || {}); } } catch (_) {}
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (_) {} };
+  const hasSaved = () => !!(S.proofs.length || S.cards.length || S.d.whatif);
+  const D = () => S.d;
+
+  /* ================== CONTENT (clinical review: Elise) ================== */
+  const EXAMPLES = ["What if I can't handle it?", "What if I'm not good enough?", "What if I fail and people see it?", "What if I never get where I want to be?", "What if I let people down?", "What if I'm not cut out for this?"];
+  const STORIES = ["I'm not enough", "I'll be found out", "I'll fall behind", "I'll let people down", "I have to get it perfect", "I'll never get there", "It's all on me"];
+  const CAN_SUGG = ["Prepare a little", "Ask for help or feedback", "Get the facts", "Check where I actually stand", "Rest and look after my body", "Aim for good enough"];
+  const CANT_SUGG = ["How it will turn out", "What others will think", "Whether I'll feel nervous", "The far future", "Every possible problem"];
+  const NEXT_SUGG = ["Spend 10 minutes preparing one thing", "Write down my questions and ask someone", "Do just the first small piece", "Get a good night's sleep", "Check the facts instead of guessing"];
+  const WHEN = ["Today", "Tomorrow", "This week"];
+  const PROOF_PROMPTS = ["A first day somewhere new", "A hard conversation I got through", "Something I learned from scratch", "A time I was nervous and showed up anyway", "A setback I recovered from"];
+  const KIND = ["It makes sense you're nervous. It shows you care.", "You don't have to be perfect to do this well.", "You've handled hard things before.", "One step at a time is enough.", "Being new at something isn't the same as failing at it."];
+  const FEAR_SUGG = ["it doesn't go perfectly", "I feel nervous the whole time", "I make a mistake", "it takes longer than I hoped"];
+  const COPE_SUGG = ["take it one step at a time", "ask for help", "learn from it and keep going", "be kind to myself while I figure it out"];
+  const BECAUSE_SUGG = ["I've gotten through hard things before", "I'm still learning, and that's allowed", "one hard moment doesn't decide everything"];
+
+  const STEPS = 7;
+  const fearFrom = (w) => {
+    let t = String(w || "").trim().replace(/^what\s+if\s*/i, "").replace(/[?!.\s]+$/, "");
+    if (t && !/^I\b/.test(t)) t = t.charAt(0).toLowerCase() + t.slice(1);
+    /* "what if I can't handle it" → "it feels like I can't handle it", so the even if doesn't contradict itself */
+    if (/^I(\s+can'?t|\s+cannot|'m not|\s+am not|'ll never|\s+will never|\s+won'?t)\b/i.test(t)) t = "it feels like " + t;
+    return t;
+  };
+  const label = (n) => `<p class="step-label">Step ${n} of ${STEPS}</p>`;
+  const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">Back</button>' : ""}</div>`;
+  const arrow = '<svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h36M30 4l8 8-8 8" fill="none" stroke="#0E7C72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const chip = (attr, val, on) => `<button type="button" class="chip" ${attr}="${esc(val)}" aria-pressed="${on ? "true" : "false"}">${esc(val)}</button>`;
+  const sugg = (attr, list) => `<div class="sugg-row">${list.map((x) => `<button type="button" ${attr}="${esc(x)}">+ ${esc(x)}</button>`).join("")}</div>`;
+  const evenIfText = (d) => {
+    const f = (d.fear || "").trim(), c = (d.cope || "").trim(), b = (d.because || "").trim();
+    return `Even if ${f || "…"}, I can ${c || "…"}${b ? `, because ${b}` : ""}.`;
+  };
+  const evenIfHtml = (d) => {
+    const f = (d.fear || "").trim(), c = (d.cope || "").trim(), b = (d.because || "").trim();
+    return `Even if ${esc(f || "…")}, <b>I can ${esc(c || "…")}</b>${b ? `, because ${esc(b)}` : ""}.`;
+  };
+
+  /* ================== VIEWS ================== */
+  function vWelcome() {
+    const d = D(), cards = S.cards.slice(-4).reverse();
+    return `
+      <div class="turn" aria-hidden="true"><span class="from">What if…</span>${arrow}<span class="to">Even if…</span></div>
+      <div class="wi-how" aria-label="How it works">
+        <div><b>Catch the <em>what if</em></b><span>Write it down and notice the voice behind it.</span></div>
+        <div><b>Sort and steady</b><span>Separate what you can do from what you can't know yet. Find one small step.</span></div>
+        <div><b>Build your <strong>even if</strong></b><span>Use your own proof and a kinder voice to answer it.</span></div>
+      </div>
+      <p class="callout warm"><strong>A note.</strong> This is for everyday self-doubt and “what if” worry. It won't make the worry disappear, and it doesn't need to. It helps you answer it. If you're in crisis or thinking about harming yourself, call or text 988 (U.S.).</p>
+      ${S.proofs.length ? `<p class="proof-n" style="margin-top:18px">Your proof file: ${S.proofs.length} ${S.proofs.length === 1 ? "entry" : "entries"}</p>` : ""}
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-act="begin">${d.whatif ? "Continue where I left off" : "Start"}</button>
+        ${d.whatif ? '<button type="button" class="btn btn-ghost" data-act="restart">Start fresh</button>' : ""}
+      </div>
+      ${cards.length ? `<div class="saved-cards"><h3>Your saved Even Ifs</h3><ul>${cards.map((c) => `<li><p>${esc(evenIfText(c))}</p><small>${esc(new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}${c.whatif ? " · for “" + esc(c.whatif) + "”" : ""}</small></li>`).join("")}</ul></div>` : ""}
+      ${eraseBox()}`;
+  }
+
+  function v1() {
+    const d = D();
+    return `${label(1)}
+      <h2 class="q" tabindex="-1">What's the “what if” right now?</h2>
+      <p class="hint">Write it the way your mind says it. It doesn't have to be fair or make sense.</p>
+      <label class="sr-only" for="wi-text" style="position:absolute;left:-9999px">Your what if</label>
+      <textarea id="wi-text" rows="3" maxlength="300" placeholder="What if…">${esc(d.whatif)}</textarea>
+      <p class="ex-k">Or start from one of these:</p>
+      <div class="ex-chips">${EXAMPLES.map((x) => `<button type="button" class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      <div class="loud">
+        <label for="before">How loud is it right now?</label>
+        <div class="loud-row"><input type="range" id="before" min="0" max="10" step="1" value="${d.before}"><output id="before-out">${d.before}</output></div>
+        <div class="ends"><span>A whisper</span><span>All I can hear</span></div>
+      </div>
+      ${nav("Continue", !!d.whatif.trim(), true)}`;
+  }
+
+  function v2() {
+    const d = D();
+    return `${label(2)}
+      <h2 class="q" tabindex="-1">Meet the “what if” voice</h2>
+      <p class="echo">“${esc(d.whatif)}”</p>
+      <div class="voice">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M24 11l11 4.6v8c0 6.8-4.7 12.2-11 14.4-6.3-2.2-11-7.6-11-14.4v-8z" fill="none" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><path d="M19.5 24.5l3.2 3.2 6-6.4" fill="none" stroke="#0E7C72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><p>This voice is trying to protect you. It scans ahead for anything that could go wrong so you won't be caught off guard. But it confuses <i>possible</i> with <i>likely</i>, and it rarely mentions what you'd do if it happened.</p>
+        <p>You don't have to argue with it or obey it. Try simply noticing: <b>“There's the what-if voice again.”</b></p></div>
+      </div>
+      <div class="field"><label>What story might be underneath? <span style="color:var(--muted);font-weight:400">Tap any that fit.</span></label>
+        <div class="chipset">${STORIES.map((x) => chip("data-story", x, d.stories.includes(x))).join("")}</div>
+        <input type="text" id="story-own" maxlength="120" placeholder="Or in my own words…" value="${esc(d.storyOwn)}">
+      </div>
+      <p class="callout" id="story-note" ${d.stories.length || d.storyOwn ? "" : "hidden"}><strong>Notice:</strong> this story is probably familiar, which is part of why it feels true. Familiar isn't the same as true.</p>
+      ${nav("Continue")}`;
+  }
+
+  function bin(kind, title, sub, items, sug) {
+    return `<div class="bin ${kind}"><h3>${title}</h3><p>${sub}</p>
+      <ul>${items.map((x, i) => `<li><span>${esc(x)}</span><button type="button" data-del="${kind}" data-i="${i}" aria-label="Remove ${esc(x)}">×</button></li>`).join("")}</ul>
+      <div class="add-row"><input type="text" id="add-${kind}" maxlength="120" placeholder="Add your own…" aria-label="${title}: add your own"><button type="button" class="btn btn-ghost" data-add="${kind}">Add</button></div>
+      ${sugg(`data-sug-${kind}`, sug.filter((x) => !items.includes(x)))}</div>`;
+  }
+  function v3() {
+    const d = D();
+    return `${label(3)}
+      <h2 class="q" tabindex="-1">Sort what you can do from what you can't know yet</h2>
+      <p class="hint">Worry mixes the two together. Pulling them apart turns a fog into a shorter list.</p>
+      <div class="sort">
+        ${bin("can", "I can do something about", "Within your reach this week.", d.can, CAN_SUGG)}
+        ${bin("cant", "I can't know yet", "Only time will answer these.", d.cant, CANT_SUGG)}
+      </div>
+      <p class="callout">For the <strong>“can't know yet”</strong> side, the work isn't solving it. It's making a little room for not knowing. For the <strong>“can do”</strong> side, you'll pick one thing next.</p>
+      ${nav("Continue")}`;
+  }
+
+  function v4() {
+    const d = D(), fromCan = d.can.filter((x) => !NEXT_SUGG.includes(x));
+    return `${label(4)}
+      <h2 class="q" tabindex="-1">Shrink it to one small step</h2>
+      <p class="hint">“What if” questions are big and abstract. “How” questions are small and doable. What's one step you could take in the next day or two?</p>
+      <input type="text" id="next" maxlength="140" placeholder="My next small step…" value="${esc(d.next)}">
+      ${sugg("data-next", fromCan.concat(NEXT_SUGG).slice(0, 8))}
+      <div class="field"><label>When?</label><div class="chipset">${WHEN.map((x) => chip("data-when", x, d.when === x)).join("")}</div></div>
+      ${nav("Continue", !!d.next.trim())}`;
+  }
+
+  function v5() {
+    return `${label(5)}
+      <h2 class="q" tabindex="-1">Your proof file</h2>
+      <p class="hint">Self-doubt has a short memory. List times you doubted yourself and did it anyway, or got through something you weren't sure you could. Small counts. These stay saved here and grow every time you use this tool.</p>
+      ${S.proofs.length ? `<p class="proof-n">${S.proofs.length} ${S.proofs.length === 1 ? "entry" : "entries"} so far</p>` : ""}
+      <ul class="proof-list">${S.proofs.map((p, i) => `<li><span class="star" aria-hidden="true">★</span><span>${esc(p.text)}<small>${esc(new Date(p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }))}</small></span><button type="button" data-delproof="${i}" aria-label="Remove">×</button></li>`).join("")}</ul>
+      <div class="add-row"><input type="text" id="proof-in" maxlength="160" placeholder="A time I doubted myself and did it anyway…" aria-label="Add to your proof file"><button type="button" class="btn btn-ghost" data-act="add-proof">Add</button></div>
+      <p class="ex-k">Need a nudge? Tap one to start, then make it yours:</p>
+      ${sugg("data-pp", PROOF_PROMPTS)}
+      ${nav("Continue")}`;
+  }
+
+  function v6() {
+    const d = D();
+    return `${label(6)}
+      <h2 class="q" tabindex="-1">What would a kinder voice say?</h2>
+      <p class="hint">Imagine a good friend told you this exact what if. Or picture someone who believes in you. What would they say back?</p>
+      <p class="echo">“${esc(d.whatif)}”</p>
+      <textarea id="kind" rows="4" maxlength="500" placeholder="They might say…">${esc(d.kind)}</textarea>
+      <p class="ex-k">Starters you can tap and edit:</p>
+      ${sugg("data-kind", KIND)}
+      ${nav("Continue")}`;
+  }
+
+  function v7() {
+    const d = D();
+    if (!d.fear) d.fear = fearFrom(d.whatif);
+    const proofSugg = S.proofs.slice(-3).map((p) => { const t = (p.text.split(": ").pop() || p.text).replace(/[.!]+$/, ""); return "I've done hard things before, like when I " + t.replace(/^I\s+/i, ""); });
+    const copeSugg = (d.next ? [d.next.charAt(0).toLowerCase() + d.next.slice(1)] : []).concat(COPE_SUGG);
+    const after = d.after == null ? d.before : d.after;
+    return `${label(7)}
+      <h2 class="q" tabindex="-1">Build your “even if”</h2>
+      <p class="hint">You're not promising it'll all go well. You're reminding yourself you can cope if it doesn't.</p>
+      <div class="builder">
+        <div class="part p1"><b>Even if…</b><input type="text" id="fear" maxlength="160" value="${esc(d.fear)}" aria-label="Even if">${sugg("data-fear", FEAR_SUGG)}</div>
+        <div class="part p2"><b>I can…</b><input type="text" id="cope" maxlength="160" value="${esc(d.cope)}" placeholder="what I'd do" aria-label="I can">${sugg("data-cope", copeSugg.slice(0, 5))}</div>
+        <div class="part p3"><b>because…</b><input type="text" id="because" maxlength="200" value="${esc(d.because)}" placeholder="what I know about myself (optional)" aria-label="because">${sugg("data-because", proofSugg.concat(BECAUSE_SUGG).slice(0, 5))}</div>
+      </div>
+      <div class="field"><label>Your even if</label><div class="evenif-card"><p class="ei" id="preview">${evenIfHtml(d)}</p></div></div>
+      <div class="loud">
+        <label for="after">Say it to yourself once or twice. How loud is the what if now?</label>
+        <div class="loud-row"><input type="range" id="after" min="0" max="10" step="1" value="${after}"><output id="after-out">${after}</output></div>
+        <div class="ends"><span>A whisper</span><span>All I can hear</span></div>
+      </div>
+      ${nav("Save my Even If", !!(d.fear.trim() && d.cope.trim()))}`;
+  }
+
+  function vDone() {
+    const c = S.cards[S.cards.length - 1]; if (!c) return vWelcome();
+    const down = c.after < c.before;
+    return `
+      <h2 class="q" tabindex="-1">Your Even If</h2>
+      <div class="evenif-card">
+        <p class="k">What if → Even if</p>
+        <p class="wi">${esc(c.whatif)}</p>
+        <p class="ei">${evenIfHtml(c)}</p>
+        ${c.next ? `<p class="step"><b>My next step:</b> ${esc(c.next)}${c.when ? ` (${esc(c.when.toLowerCase())})` : ""}</p>` : ""}
+      </div>
+      <div class="meter"><span>Before</span><div class="bar b"><i style="width:${c.before * 10}%"></i></div><output>${c.before}</output></div>
+      <div class="meter"><span>Now</span><div class="bar a"><i style="width:${c.after * 10}%"></i></div><output>${c.after}</output></div>
+      <p class="callout ${down ? "" : "warm"}">${down ? `<strong>It got a little quieter (${c.before} → ${c.after}).</strong> That's the practice working. The what if may come back. When it does, you have an answer ready.` : `<strong>It's still loud, and that's okay.</strong> Worry doesn't always quiet on cue. Saying your even if again later, and taking your small step, often helps more than any one moment here.`}</p>
+      ${c.kind ? `<div class="card-sec"><h3>A kinder voice</h3><p>${esc(c.kind)}</p></div>` : ""}
+      ${c.stories && c.stories.length ? `<div class="card-sec"><h3>The story underneath</h3><div class="tag-row">${c.stories.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>` : ""}
+      ${c.can && c.can.length ? `<div class="card-sec"><h3>What I can do</h3><ul>${c.can.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+      ${c.cant && c.cant.length ? `<div class="card-sec"><h3>What I can't know yet</h3><ul>${c.cant.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+      ${shareBox()}
+      <div class="actions no-print">
+        <button type="button" class="btn btn-ghost" data-act="copy">Copy</button>
+        <button type="button" class="btn btn-ghost" data-act="print">Print or Save as PDF</button>
+        <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="erase-row"><button type="button" class="btn-text" data-act="another">Work on another what if</button></p>
+      ${eraseBox()}`;
+  }
+
+  function eraseBox() {
+    return `<div class="erase-box no-print"><span>${hasSaved() ? "Your proof file, saved Even Ifs, and answers are saved in this browser only." : "Nothing is saved yet."}</span><button type="button" class="btn-erase" data-act="erase">Erase my answers</button><span id="erase-status" role="status" aria-live="polite"></span></div>`;
+  }
+
+  /* ---------- share: leaves this device only through the person's own email app or printer ---------- */
+  function shareBox() {
+    if (!therapist) return `<div class="share-th no-print">
+      <p class="st-h">Bring this to your <b>therapy session</b></p>
+      <p class="st-sub">Your what if, your even if, and your next step, ready to explore with your therapist.</p>
+      <div class="st-row"><button type="button" class="btn btn-primary" data-share="email">Email It</button><button type="button" class="btn btn-ghost" data-share="print">Print or Save as PDF</button></div>
+      <p class="st-tip"><b>Email It</b> opens your own email app with your summary written in, so you can send it to your therapist or anyone you choose. You can read or change anything before you send it. Email isn't fully private, so only share what you're comfortable sending that way.</p>
+    </div>`;
+    const first = therapist.name.split(" ")[0];
+    return `<div class="share-th no-print">
+      <p class="st-h">Share this with <b>${esc(therapist.name)}</b></p>
+      <p class="st-sub">Your what if, your even if, and your next step, ready to explore together in your next session.</p>
+      <div class="st-row"><button type="button" class="btn btn-primary" data-share="email">Email It to ${esc(first)}</button><button type="button" class="btn btn-ghost" data-share="print">Print or Save as PDF</button></div>
+      <p class="st-tip"><b>Email It</b> opens your own email app with your summary written in${therapist.reply ? `, addressed to ${esc(therapist.reply)}` : `; add ${esc(first)}'s email address`}. You can read or change anything before you send it. Email isn't fully private, so only share what you're comfortable sending that way.</p>
+    </div>`;
+  }
+  function textSummary() {
+    const c = S.cards[S.cards.length - 1]; if (!c) return "";
+    const L = ["WHAT IF → EVEN IF · " + new Date(c.at).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }), ""];
+    if (therapist) L.push(`For a session with ${therapist.name}`, "");
+    L.push(`What if: ${c.whatif}`, `How loud: ${c.before}/10 before, ${c.after}/10 after`, "");
+    if (c.stories && c.stories.length) L.push(`The story underneath: ${c.stories.join("; ")}`, "");
+    if (c.can && c.can.length) L.push("What I can do:", ...c.can.map((x) => "- " + x), "");
+    if (c.cant && c.cant.length) L.push("What I can't know yet:", ...c.cant.map((x) => "- " + x), "");
+    if (c.next) L.push(`My next step: ${c.next}${c.when ? " (" + c.when.toLowerCase() + ")" : ""}`, "");
+    if (c.kind) L.push(`A kinder voice: ${c.kind}`, "");
+    L.push(`My even if: ${evenIfText(c)}`, "", "What If → Even If · beyondtheroomtherapy.com/tools/even-if.html");
+    return L.join("\n");
+  }
+  function copyText(text) {
+    const done = (m) => { const s = $("copy-status"); if (s) s.textContent = m; };
+    const fb = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done("Copied."); } catch (_) { done("Couldn't copy."); } ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done("Copied."), fb); else fb();
+  }
+  function printNow() { const ph = $("ph-line"); if (ph) ph.textContent = (therapist ? `For a session with ${therapist.name} · ` : "") + new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); window.print(); }
+
+  /* ================== RENDER ================== */
+  let view = "welcome";
+  function render(focus = true) {
+    const d = D();
+    const html = view === "welcome" ? vWelcome() : view === "done" ? vDone() : [null, v1, v2, v3, v4, v5, v6, v7][d.step]();
+    $("stage").innerHTML = html;
+    const inFlow = view === "flow";
+    $("toolbar").hidden = !inFlow;
+    if (inFlow) $("progress").innerHTML = Array.from({ length: STEPS }, (_, i) => `<li class="${i < d.step ? "on" : ""}"></li>`).join("");
+    if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
+  }
+  const nextBtn = () => $("stage").querySelector('[data-act="next"]');
+  const go = (step) => { D().step = step; view = "flow"; save(); render(); };
+
+  /* ================== EVENTS ================== */
+  $("ground-btn").addEventListener("click", () => { const g = $("grounding"), open = g.hidden; g.hidden = !open; $("ground-btn").setAttribute("aria-expanded", String(open)); });
+  $("ground-x").addEventListener("click", () => { $("grounding").hidden = true; $("ground-btn").setAttribute("aria-expanded", "false"); });
+
+  $("stage").addEventListener("input", (e) => {
+    const t = e.target, d = D();
+    if (t.id === "wi-text") { d.whatif = t.value; d.fear = ""; nextBtn().disabled = !t.value.trim(); }
+    else if (t.id === "before") { d.before = +t.value; $("before-out").textContent = t.value; }
+    else if (t.id === "after") { d.after = +t.value; $("after-out").textContent = t.value; }
+    else if (t.id === "story-own") { d.storyOwn = t.value; $("story-note").hidden = !(d.stories.length || d.storyOwn.trim()); }
+    else if (t.id === "next") { d.next = t.value; nextBtn().disabled = !t.value.trim(); }
+    else if (t.id === "kind") d.kind = t.value;
+    else if (t.id === "fear" || t.id === "cope" || t.id === "because") { d[t.id] = t.value; $("preview").innerHTML = evenIfHtml(d); nextBtn().disabled = !(d.fear.trim() && d.cope.trim()); }
+    else return;
+    save();
+  });
+  $("stage").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.shiftKey) return;
+    const t = e.target;
+    if (t.id === "add-can" || t.id === "add-cant") { e.preventDefault(); addTo(t.id.slice(4), t.value); }
+    if (t.id === "proof-in") { e.preventDefault(); addProof(t.value); }
+  });
+  function addTo(kind, val) {
+    const v = String(val || "").trim(); if (!v) return;
+    const list = D()[kind]; if (!list.includes(v)) list.push(v);
+    save(); render(false); const inp = $("add-" + kind); if (inp) inp.focus();
+  }
+  function addProof(val) {
+    const v = String(val || "").trim(); if (!v) return;
+    S.proofs.push({ text: v, at: Date.now() }); S.proofs = S.proofs.slice(-100);
+    save(); render(false); const inp = $("proof-in"); if (inp) inp.focus();
+  }
+  const setInput = (id, v) => { const el = $(id); if (!el) return; el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.focus(); };
+
+  $("stage").addEventListener("click", (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    const d = D(), a = t.dataset.act;
+    if (t.dataset.share) { if (t.dataset.share === "email") window.location.href = `mailto:${therapist && therapist.reply ? encodeURIComponent(therapist.reply) : ""}?subject=${encodeURIComponent("My what if → even if" + (therapist ? " · for our session" : " · for my therapy session"))}&body=${encodeURIComponent(textSummary())}`; else printNow(); return; }
+    if (t.dataset.ex) { setInput("wi-text", t.dataset.ex); return; }
+    if (t.dataset.story) { const s = t.dataset.story; d.stories = d.stories.includes(s) ? d.stories.filter((x) => x !== s) : d.stories.concat(s); t.setAttribute("aria-pressed", String(d.stories.includes(s))); $("story-note").hidden = !(d.stories.length || d.storyOwn.trim()); save(); return; }
+    if (t.dataset.sugCan !== undefined) { addTo("can", t.dataset.sugCan); return; }
+    if (t.dataset.sugCant !== undefined) { addTo("cant", t.dataset.sugCant); return; }
+    if (t.dataset.add) { addTo(t.dataset.add, $("add-" + t.dataset.add).value); return; }
+    if (t.dataset.del) { d[t.dataset.del].splice(+t.dataset.i, 1); save(); render(false); return; }
+    if (t.dataset.next !== undefined) { setInput("next", t.dataset.next); return; }
+    if (t.dataset.when) { d.when = d.when === t.dataset.when ? "" : t.dataset.when; $("stage").querySelectorAll("[data-when]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.when === d.when))); save(); return; }
+    if (t.dataset.pp !== undefined) { setInput("proof-in", t.dataset.pp + ": "); return; }
+    if (t.dataset.delproof !== undefined) { S.proofs.splice(+t.dataset.delproof, 1); save(); render(false); return; }
+    if (t.dataset.kind !== undefined) { const cur = (d.kind || "").trim(); setInput("kind", (cur ? cur + " " : "") + t.dataset.kind); return; }
+    if (t.dataset.fear !== undefined) { setInput("fear", t.dataset.fear); return; }
+    if (t.dataset.cope !== undefined) { setInput("cope", t.dataset.cope); return; }
+    if (t.dataset.because !== undefined) { setInput("because", t.dataset.because); return; }
+    if (a === "add-proof") { addProof($("proof-in").value); return; }
+    if (a === "begin") { go(d.step || 1); return; }
+    if (a === "restart" || a === "another") { S.d = blankDraft(); save(); go(1); return; }
+    if (a === "back") { if (d.step <= 1) { view = "welcome"; render(); } else go(d.step - 1); return; }
+    if (a === "next") {
+      if (d.step === 5) { const p = $("proof-in"); if (p && p.value.trim()) { S.proofs.push({ text: p.value.trim(), at: Date.now() }); } }
+      if (d.step < STEPS) { go(d.step + 1); return; }
+      const card = { at: Date.now(), whatif: d.whatif.trim(), before: d.before, after: d.after == null ? d.before : d.after, stories: d.stories.concat(d.storyOwn.trim() ? [d.storyOwn.trim()] : []), can: d.can.slice(), cant: d.cant.slice(), next: d.next.trim(), when: d.when, kind: d.kind.trim(), fear: d.fear.trim(), cope: d.cope.trim(), because: d.because.trim() };
+      S.cards.push(card); S.cards = S.cards.slice(-50); S.d = blankDraft(); save(); view = "done"; render(); return;
+    }
+    if (a === "copy") { copyText(textSummary()); return; }
+    if (a === "print") { printNow(); return; }
+    if (a === "erase") {
+      try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+      S = fresh(); view = "welcome"; render(false);
+      const s = $("erase-status"); if (s) s.textContent = "Erased from this device.";
+      return;
+    }
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
