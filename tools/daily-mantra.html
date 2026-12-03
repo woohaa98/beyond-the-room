@@ -370,7 +370,17 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .mcard .motif { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .mcard .inner { position: absolute; inset: 0; padding: 9% 10% 10%; display: flex; flex-direction: column; }
 .mcard .lbl { font-family: "DM Sans", sans-serif; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; opacity: .8; margin: 0; }
-.mcard .mt { margin: auto 0; font-family: "Lora", Georgia, serif; font-weight: 400; line-height: 1.42; text-wrap: balance; }
+.mcard .mid { margin: auto 0; }
+.mcard .orn { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 13px; opacity: .85; }
+.mcard .orn span { width: 34px; height: 1px; background: currentColor; opacity: .6; }
+.mcard .frame { position: absolute; inset: 12px; border: 1px solid; border-radius: 14px; pointer-events: none; }
+.mcard .motes { position: absolute; inset: 0; pointer-events: none; }
+.mcard .motes span { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 10px 3px rgba(255,255,255,.55); animation: mote 7s ease-in-out infinite; }
+@keyframes mote { 0% { opacity: 0; transform: translateY(0) scale(.6); } 25% { opacity: .85; } 100% { opacity: 0; transform: translateY(-70px) scale(1); } }
+.mcard .shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); animation: shine 2.2s ease .5s both; mix-blend-mode: soft-light; }
+@keyframes shine { to { transform: translateX(120%); } }
+.mcard.reveal-in .orn { animation: mt-in 1.2s ease both .1s; }
+.mcard .mt { margin: 0; font-family: "Lora", Georgia, serif; font-weight: 400; line-height: 1.42; text-wrap: balance; }
 .mcard .anc { margin: 0; font-family: "DM Sans", sans-serif; font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; display: flex; gap: 10px; flex-wrap: wrap; }
 .mcard .anc i { font-style: normal; opacity: .55; }
 .mcard .foot { margin: 14px 0 0; font-family: "DM Sans", sans-serif; font-size: 10.5px; letter-spacing: .08em; opacity: .55; }
@@ -406,7 +416,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .today-card { margin: 0 0 24px; }
 .ws-hero { display: block; width: 100%; height: auto; margin: 0 0 22px; border-radius: 16px; }
 @media (max-width: 520px) { .when-row { grid-template-columns: 1fr; } .practice { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .mcard.reveal-in .mt, .mcard.reveal-in .anc, .mcard .motif .drift, .mcard .motif .glow { animation: none !important; } .breathe .orb { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mcard .motes, .mcard .shine { display: none !important; } .mcard.reveal-in .orn, .mcard.reveal-in .mt, .mcard.reveal-in .anc, .mcard .motif .drift, .mcard .motif .glow { animation: none !important; } .breathe .orb { transition: none; } }
 @media print { .practice, .voice-note, .breathe, .keep, .photo-box, .collection, .ws-hero { display: none !important; } .mcard { box-shadow: none; border: 1px solid #ccc; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
@@ -664,9 +674,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     return `<div class="mcard${animate ? " reveal-in" : ""}" style="color:${T.ink}">
       <div class="bg" style="background: radial-gradient(120% 90% at 20% 0%, ${T.a} 0%, ${T.b} 100%)"></div>
       ${motif(m.insp && m.insp[0], T)}
+      <div class="motes" aria-hidden="true">${[[14, 72, 0], [28, 58, 2.4], [52, 80, 1.2], [70, 64, 3.4], [84, 76, .6], [40, 88, 4.2]].map(([x, y, d]) => `<span style="left:${x}%;top:${y}%;animation-delay:${d}s"></span>`).join("")}</div>
+      <div class="frame" aria-hidden="true" style="border-color:${T.dark ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.7)"}"></div>
+      ${animate ? '<div class="shine" aria-hidden="true"></div>' : ""}
       <div class="inner">
         <p class="lbl">${m.when === "evening" ? "Evening" : "Morning"} mantra · ${esc(prettyDate(m.at || Date.now()))}</p>
-        <p class="mt" style="font-size:${fs}px">${esc(m.text)}</p>
+        <div class="mid"><p class="orn" aria-hidden="true" style="color:${T.acc}"><span></span>✦<span></span></p>
+        <p class="mt" style="font-size:${fs}px">${esc(m.text)}</p></div>
         <p class="anc">${(m.anchors || []).filter(Boolean).map((a, i) => (i ? "<i>·</i>" : "") + `<span>${esc(a)}</span>`).join("")}</p>
         <p class="foot">Daily Mantra · Beyond the Room</p>
       </div>
@@ -736,13 +750,25 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const gr = ctx.createRadialGradient(W * 0.2, 0, 0, W * 0.2, 0, H * 1.1); gr.addColorStop(0, T.a); gr.addColorStop(1, T.b); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
     /* the motif (shapes only) as an image */
     await new Promise((res) => { const img = new Image(); const svg = motif(m.insp && m.insp[0], T).replace(' class="motif"', ` width="${W}" height="${H}"`); img.onload = () => { try { ctx.drawImage(img, 0, 0, W, H); } catch (_) {} res(); }; img.onerror = res; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+    /* soft light motes */
+    [[0.14, 0.7, 9], [0.3, 0.56, 6], [0.55, 0.8, 8], [0.72, 0.62, 5], [0.86, 0.74, 7], [0.42, 0.9, 6]].forEach(([x, y, r]) => { const g2 = ctx.createRadialGradient(W * x, H * y, 0, W * x, H * y, r * 4); g2.addColorStop(0, "rgba(255,255,255,.85)"); g2.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(W * x, H * y, r * 4, 0, Math.PI * 2); ctx.fill(); });
+    /* thin inset frame */
+    ctx.strokeStyle = T.dark ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.7)"; ctx.lineWidth = 2.5;
+    const fr = (x, yy, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, yy); ctx.arcTo(x + w, yy, x + w, yy + h, r); ctx.arcTo(x + w, yy + h, x, yy + h, r); ctx.arcTo(x, yy + h, x, yy, r); ctx.arcTo(x, yy, x + w, yy, r); ctx.closePath(); ctx.stroke(); };
+    fr(30, 30, W - 60, H - 60, 36);
     const P = 108; ctx.fillStyle = T.ink; ctx.textBaseline = "top";
     ctx.font = '500 28px "DM Sans"'; if ("letterSpacing" in ctx) ctx.letterSpacing = "6px"; ctx.globalAlpha = 0.8;
     ctx.fillText(`${m.when === "evening" ? "EVENING" : "MORNING"} MANTRA · ${prettyDate(m.at).toUpperCase()}`, P, P);
     ctx.globalAlpha = 1; if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
     const len = m.text.length, fs = len < 50 ? 80 : len < 90 ? 68 : len < 140 ? 58 : 50, lh = fs * 1.42;
     ctx.font = `400 ${fs}px "Lora"`; const lines = wrap(ctx, m.text, W - P * 2);
-    let y = (H - lines.length * lh) / 2 - 20; lines.forEach((ln) => { ctx.fillText(ln, P, y); y += lh; });
+    let y = (H - lines.length * lh) / 2 - 20;
+    /* ornament above the mantra */
+    ctx.save(); ctx.strokeStyle = T.acc; ctx.fillStyle = T.acc; ctx.globalAlpha = 0.8; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(P, y - 40); ctx.lineTo(P + 78, y - 40); ctx.moveTo(P + 130, y - 40); ctx.lineTo(P + 208, y - 40); ctx.stroke();
+    ctx.font = '400 30px "DM Sans"'; ctx.textBaseline = "middle"; ctx.fillText("✦", P + 92, y - 40); ctx.restore();
+    ctx.fillStyle = T.ink; ctx.font = `400 ${fs}px "Lora"`; ctx.textBaseline = "top";
+    lines.forEach((ln) => { ctx.fillText(ln, P, y); y += lh; });
     ctx.font = '500 30px "DM Sans"'; if ("letterSpacing" in ctx) ctx.letterSpacing = "7px";
     ctx.fillText((m.anchors || []).filter(Boolean).map((a) => a.toUpperCase()).join("  ·  "), P, H - P - 86);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "1px"; ctx.globalAlpha = 0.55; ctx.font = '400 24px "DM Sans"';
