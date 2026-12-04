@@ -310,6 +310,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/mobile-shell.js" defer></script>
+<script src="../assets/calm-music.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -688,9 +689,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     };
   }
   let audio = null, soundOn = false;
+  /* if the site-wide calm music starts, let this tool's own music step aside */
+  document.addEventListener("btr:calm", (e) => { if (e.detail.playing && soundOn) { soundOn = false; try { if (audio) audio.fadeOut(); } catch (_) {} $("sound-tgl").setAttribute("aria-pressed", "false"); } });
   $("sound-tgl").addEventListener("click", () => {
     soundOn = !soundOn;
-    try { if (soundOn) { if (!audio) audio = createAmbientSound(); audio.fadeIn(); } else if (audio) audio.fadeOut(); } catch (_) { soundOn = false; }
+    try { if (soundOn) { if (window.BTRCalm) window.BTRCalm.stop(0.8); if (!audio) audio = createAmbientSound(); audio.fadeIn(); } else if (audio) audio.fadeOut(); } catch (_) { soundOn = false; }
     $("sound-tgl").setAttribute("aria-pressed", soundOn);
   });
 

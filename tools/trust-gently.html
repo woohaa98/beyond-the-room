@@ -485,6 +485,7 @@ h1 em, .q em { color: var(--tg); }
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
+<script src="../assets/calm-music.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -784,7 +785,7 @@ h1 em, .q em { color: var(--tg); }
         </article>
       </div>
       <div class="listen no-print" role="group" aria-label="Listen">
-        <div class="l-row"><span class="l-lab">Music</span>${[["", "Off"], ["music", "🎵 Gentle"], ["waves", "🌊 Waves"]].map(([k, l]) => `<button type="button" class="pill" data-music="${k}" aria-pressed="${(d.music || "") === k}">${l}</button>`).join("")}</div>
+        <div class="l-row"><span class="l-lab">Music</span><button type="button" class="pill" data-act="calm-open">🎵 Choose calm music</button><button type="button" class="pill" data-act="calm-off" id="calm-off-btn">Turn off</button></div>
         <p class="l-note">Music is made on your device. Nothing is sent anywhere.</p>
       </div>
       <label class="field-label" for="note-add">Add your own words <small>(optional, they join the letter)</small></label>
@@ -793,75 +794,9 @@ h1 em, .q em { color: var(--tg); }
   }
   let letterOpened = false;
 
-  /* sound (same on-device engine as Grief, Gently) */
-  let AC = null, bus = null, waves = null, music = null;
-  function ensureCtx() {
-    if (AC) { if (AC.state === "suspended") AC.resume(); return true; }
-    const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return false;
-    try {
-      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
-      AC = new Ctx();
-      bus = AC.createGain(); bus.gain.value = 0.7; bus.connect(AC.destination);
-      return true;
-    } catch (_) { AC = null; return false; }
-  }
-  const ramp = (param, v, secs) => { const t = AC.currentTime; param.cancelScheduledValues(t); param.setValueAtTime(Math.max(param.value, 0.0001), t); param.exponentialRampToValueAtTime(Math.max(v, 0.0001), t + secs); };
-  function ensureWaves() {
-    if (waves) return;
-    /* brown noise, softened: low cutoff and a gentle swell, like surf heard from a little way off */
-    const len = AC.sampleRate * 6, buf = AC.createBuffer(2, len, AC.sampleRate), fade = AC.sampleRate * 0.5;
-    for (let ch = 0; ch < 2; ch++) { const x = buf.getChannelData(ch); let last = 0; for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 3.2; } for (let i = 0; i < fade; i++) { const k = i / fade; x[i] = x[i] * k + x[len - fade + i] * (1 - k); } }
-    const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; src.loopEnd = (len - fade) / AC.sampleRate;
-    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 300; lp.Q.value = 0.3;
-    const g = AC.createGain(); g.gain.value = 0.0001;
-    src.connect(lp); lp.connect(g); g.connect(bus); src.start();
-    waves = { lp, g };
-  }
-  /* a soft reverb made from decaying noise */
-  function reverb(secs) {
-    const len = AC.sampleRate * secs, ir = AC.createBuffer(2, len, AC.sampleRate);
-    for (let ch = 0; ch < 2; ch++) { const x = ir.getChannelData(ch); for (let i = 0; i < len; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
-    const c = AC.createConvolver(); c.buffer = ir; return c;
-  }
-  /* four warm chords in C major, slow and open */
-  const CHORDS = [[130.81, 196.00, 329.63, 493.88], [110.00, 164.81, 261.63, 392.00], [87.31, 130.81, 220.00, 329.63], [98.00, 146.83, 220.00, 293.66]];
-  const CHIMES = [659.25, 523.25, 587.33, 493.88];
-  function ensureMusic() {
-    if (music) return;
-    const g = AC.createGain(); g.gain.value = 0.0001;
-    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1600;
-    const dry = AC.createGain(); dry.gain.value = 0.7; const wet = AC.createGain(); wet.gain.value = 0.45; const rv = reverb(3.5);
-    g.connect(lp); lp.connect(dry); dry.connect(bus); lp.connect(rv); rv.connect(wet); wet.connect(bus);
-    music = { g, next: 0, i: 0, timer: null };
-  }
-  function note(f, t, dur, peak, type = "sine") {
-    const o = AC.createOscillator(), e = AC.createGain(); o.type = type; o.frequency.value = f;
-    e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(peak, t + 2.4); e.gain.setValueAtTime(peak, t + dur - 3); e.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(e); e.connect(music.g); o.start(t); o.stop(t + dur + 0.1);
-  }
-  function chime(f, t) {
-    if (!music) return;
-    const o = AC.createOscillator(), e = AC.createGain(); o.type = "sine"; o.frequency.value = f;
-    e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(0.035, t + 0.04); e.gain.exponentialRampToValueAtTime(0.0001, t + 4);
-    o.connect(e); e.connect(music.g); o.start(t); o.stop(t + 4.1);
-  }
-  function musicTick() {
-    while (music.next < AC.currentTime + 1.5) {
-      const ch = CHORDS[music.i % CHORDS.length];
-      ch.forEach((f, k) => { note(f, music.next, 11, k === 0 ? 0.05 : 0.032); note(f * 1.003, music.next, 11, 0.012); });
-      music.i++; music.next += 8;
-    }
-  }
-  function startMusic() { ensureMusic(); if (music.timer) return; music.next = AC.currentTime + 0.1; musicTick(); music.timer = setInterval(musicTick, 400); }
-  function stopMusic() { if (music && music.timer) { clearInterval(music.timer); music.timer = null; } }
-
-  function musicOn() {
-    const m = d.music; if (!m || !ensureCtx()) return;
-    if (m === "music") { if (waves) ramp(waves.g.gain, 0.0001, 1); startMusic(); ramp(music.g.gain, 0.7, 4); }
-    else { stopMusic(); if (music) ramp(music.g.gain, 0.0001, 1); ensureWaves(); ramp(waves.g.gain, 0.08, 4); ramp(waves.lp.frequency, 340, 4); }
-  }
-  function musicOff(secs = 1.5) { if (!AC) return; if (music) ramp(music.g.gain, 0.0001, secs); if (waves) ramp(waves.g.gain, 0.0001, secs); setTimeout(() => { if (!d.music || view !== "letter") stopMusic(); }, secs * 1000 + 100); }
-  document.addEventListener("visibilitychange", () => { if (!AC) return; document.hidden ? AC.suspend() : (d.music && view === "letter" && AC.resume()); });
+  /* letter music uses the site-wide calm music player (several sounds to choose from) */
+  document.addEventListener("btr:calm", (e) => { if (e.detail.playing) { d.music = e.detail.track; save(); } });
+  function musicOn() { if (d.music && window.BTRCalm) window.BTRCalm.play(d.music); }
 
 
   const steps = () => d.ladder.slice();
@@ -944,7 +879,6 @@ h1 em, .q em { color: var(--tg); }
   /* ================== RENDER ================== */
   let view = d.done ? "done" : "welcome";
   function render(focus = true) {
-    if (view !== "letter") musicOff(0.8);
     const html = view === "welcome" ? vWelcome() : view === "done" ? vDone() : view === "letter" ? vLetter() : [null, v1, v2, v3, v4, v5][d.step]();
     $("stage").innerHTML = html;
     const inFlow = view === "flow";
@@ -1038,12 +972,8 @@ h1 em, .q em { color: var(--tg); }
     if (a === "edit") { d.done = false; go(1); return; }
     if (a === "back") { if (d.step <= 1) { view = "welcome"; render(); } else go(d.step - 1); return; }
     if (a === "next") { if (d.step < STEPS) { go(d.step + 1); return; } letterOpened = false; view = "letter"; render(); musicOn(); return; }
-    if (t.dataset.music !== undefined) {
-      d.music = t.dataset.music; save();
-      $("stage").querySelectorAll("[data-music]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.music === d.music)));
-      musicOff(0.8); if (d.music) setTimeout(musicOn, 850);
-      return;
-    }
+    if (a === "calm-open") { if (window.BTRCalm) window.BTRCalm.open(); return; }
+    if (a === "calm-off") { if (window.BTRCalm) window.BTRCalm.stop(); d.music = ""; save(); return; }
     if (a === "to-compass") { d.done = true; save(); view = "done"; render(); return; }
     if (a === "back-letter") { go(STEPS); return; }
     if (a === "reopen") { letterOpened = false; view = "letter"; render(); musicOn(); return; }

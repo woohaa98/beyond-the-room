@@ -242,6 +242,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 <script src="/assets/install.js" defer></script>
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/mobile-shell.js" defer></script>
+<script src="../assets/calm-music.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -691,7 +692,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     oceanOn = on;
     const b = $("sound-btn"); if (b) b.setAttribute("aria-pressed", on);
     try {
-      if (on) { if (!ocean) ocean = makeOcean(); if (!ocean) { oceanOn = false; if (b) { b.disabled = true; b.textContent = "Sound not supported"; } return; } ocean.on(); }
+      if (on) { if (!ocean) ocean = makeOcean(); if (!ocean) { oceanOn = false; if (b) { b.disabled = true; b.textContent = "Sound not supported"; } return; } if (window.BTRCalm) window.BTRCalm.stop(0.8); ocean.on(); }
       else if (ocean) ocean.off();
     } catch (_) { oceanOn = false; }
     clearInterval(soundTimer); soundTimer = null;
