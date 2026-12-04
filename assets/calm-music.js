@@ -158,6 +158,8 @@
     ".calm-row .off{white-space:nowrap;appearance:none;font:inherit;font-size:13.5px;padding:7px 12px;border-radius:8px;border:1px solid #E6E1D8;background:#fff;cursor:pointer;color:#0F1B2D}" +
     ".calm-note{margin:8px 0 0;font-size:12.5px;color:#8E2F2F}.calm-note:empty{display:none}" +
     "@media (max-width:760px){.calm-fab{right:12px;bottom:calc(96px + env(safe-area-inset-bottom));padding:10px 13px}.calm-fab .lbl{display:none}.calm-panel{right:12px;bottom:calc(150px + env(safe-area-inset-bottom))}}" +
+    ".m-bar.has-calm{grid-template-columns:auto 1fr auto auto!important}.m-bar .calm-fab.in-bar[aria-expanded=true]{background:#EEF6F4;color:#0F1B2D;border-color:#0E7C72}.calm-fab.in-bar:not(.on) .eq{display:none}.calm-fab.in-bar:not(.on)::before{content:\"🎵\";font-size:16px}.calm-fab.in-bar{position:static;box-shadow:none;padding:0 11px;min-height:34px;height:34px;border-color:#DFE3E9}" +
+    "@media (max-width:760px){.calm-panel.from-bar{top:62px;bottom:auto}}" +
     "@media print{.calm-fab,.calm-panel{display:none!important}}" +
     (reduce ? ".calm-fab.on .eq i{animation:none;height:10px}" : "");
 
@@ -172,7 +174,11 @@
     panel.innerHTML = '<h2>Calm music</h2><p class="sub">Play something soft while you reflect. Made on your device; nothing is sent.</p>' +
       '<div class="calm-list" role="group" aria-label="Choose a sound">' + TRACKS.map(function (t) { return '<button type="button" data-calm="' + t.id + '" aria-pressed="false"><span class="ic" aria-hidden="true">' + t.icon + '</span><span><b>' + t.name + '</b><small>' + t.desc + '</small></span></button>'; }).join("") + '</div>' +
       '<div class="calm-row"><label for="calm-vol">Volume</label><input type="range" id="calm-vol" min="0.1" max="1" step="0.05" value="' + vol + '"><button type="button" class="off" data-calm-off>Turn off</button></div><p class="calm-note" id="calm-note" role="status"></p>';
-    document.body.appendChild(panel); document.body.appendChild(fab);
+    document.body.appendChild(panel);
+    /* on phones, sit in the top bar (next to About) so it never covers the tool's content */
+    var bar = document.querySelector(".m-bar"), narrow = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+    if (bar && narrow) { fab.classList.add("in-bar"); panel.classList.add("from-bar"); bar.classList.add("has-calm"); bar.insertBefore(fab, bar.querySelector("button")); }
+    else document.body.appendChild(fab);
     fab.addEventListener("click", function () { panel.hidden ? open() : close(); });
     panel.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;

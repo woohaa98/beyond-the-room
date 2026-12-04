@@ -271,6 +271,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.35); } 100% { transform: scale(1); } }
 .btn.tm-send:disabled { opacity: 1; background: #D9A84E; border-color: #D9A84E; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .thanks-moment.received::after, .tm-got, .tm-dot { animation: none; } }
+.fam-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.fam-filter button { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 38px; color: var(--ink); }
+.fam-filter button[aria-pressed="true"] { border-color: var(--accent, #0E7C72); background: #EEF6F4; box-shadow: inset 0 0 0 1px var(--accent, #0E7C72); font-weight: 600; }
+.fam-sub { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+.more-ways { margin-top: 14px; border-top: 1px solid rgba(0,0,0,.06); padding-top: 10px; }
+.more-ways > summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent, #0E7C72); padding: 4px 0; }
+.more-ways .voice-help { margin-top: 8px; }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -477,8 +484,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     </svg>`;
   }
   function mapCaption() {
-    if (step === 3 && d.part) return `<b>${esc(partName())}</b> is one part of you, not all of you. Your Self, the calm and curious center, can get to know it.`;
-    if (step === 3) return "Each icon is a part. Tap the one that feels most familiar, and watch it step forward.";
+    if (step === 2 && d.part) return `<b>${esc(partName())}</b> is one part of you, not all of you. Your Self, the calm and curious center, can get to know it.`;
     if (d.category && d.category !== "unsure") return `We all have many parts. Many are protectors, gathered around a calm, wise <b>Self</b>. You're noticing the ones that ${({ manager: "try to stay in control", firefighter: "react when it's all too much", identity: "carry identity or change" })[d.category]}.`;
     return "We all have many parts. Many are protectors, gathered around a calm, wise <b>Self</b> that can listen to each of them.";
   }
@@ -678,7 +684,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const shown = {};          // which reflections have been revealed, by key
   const pickIdx = {};        // which reflection variant was chosen, by key
 
-  $("progress").innerHTML = "<li></li>".repeat(STEPS);
+  $("progress").innerHTML = "<li></li>".repeat(STEPS - 1);
 
   const allParts = () => Object.entries(PARTS).flatMap(([g, list]) => list.map(([id, label, desc]) => ({ g, id, label, desc })));
   const partName = () => d.part === "custom" ? (d.partCustom.trim() || "this part") : (allParts().find((p) => p.id === d.part)?.label || "this part");
@@ -755,17 +761,16 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <h2 class="q" tabindex="-1">A space to <em>meet yourself</em></h2>
         <p class="hint">In Internal Family Systems (IFS), we all have many parts, and none of them are bad. Many are protectors working hard, often in old ways, to keep us safe. Underneath them is a calmer, curious Self that can listen.</p>
         <ul class="welcome-list">
-          <li>About 10 to 15 minutes, eight short steps.</li>
+          <li>About 10 minutes, six short steps.</li>
           <li>You can pause, breathe, or stop at any moment. The 🌿 button is always there.</li>
           <li>This is a self-guided reflection, not therapy. Go only as deep as feels okay.</li>
         </ul>
         <p class="safety"><strong>If you're in crisis or feel unsafe,</strong> please reach out to a mental health professional or a crisis line before continuing. In the U.S., call or text <strong>988</strong>.</p>
-        <label class="check"><input type="checkbox" data-field="agree" ${d.agree ? "checked" : ""}> I understand, and I'd like to continue.</label>
       </article>
-      ${nav("Begin", d.agree, false)}`,
+      ${nav("Begin", true, false)}`,
 
     1: () => `
-      <p class="step-label">Step 1 of 7 · What you're exploring</p>
+      <p class="step-label">Step 1 of 6 · What you're exploring</p>
       <h2 class="q" tabindex="-1">What feels most <em>present</em> right now?</h2>
       <p class="hint">Choose the theme that's asking for attention today.</p>
       <div class="options two">
@@ -774,26 +779,22 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${d.topic === "Something else" ? `<div class="field"><label for="topicCustom">In a few words, what's present for you?</label><input type="text" id="topicCustom" data-field="topicCustom" maxlength="120" value="${esc(d.topicCustom)}"></div>` : ""}
       ${nav("Continue", d.topic && (d.topic !== "Something else" || d.topicCustom.trim()))}`,
 
-    2: () => `
-      <p class="step-label">Step 2 of 7 · Name the energy</p>
-      <h2 class="q" tabindex="-1">When you think about ${topicText() && topicText() !== "Something else" ? `“${esc(Q(YOU(topicText()), 70))}”` : "this"}, what kind of <em>energy</em> shows up?</h2>
-      <p class="hint">Go with your first instinct. There's no wrong answer.</p>
-      ${mapBlock()}
-      <div class="options">
-        ${CATEGORIES.map((c) => opt(`data-set="category" data-val="${c.id}"`, d.category === c.id,
-          `<span class="icon" aria-hidden="true">${c.icon}</span><span><b>${esc(c.label)}</b><small>${esc(c.sub)}</small></span>`, c.id === "unsure" ? "dashed" : "")).join("")}
-      </div>
-      ${nav("Continue", d.category)}`,
-
-    3: () => {
-      const groups = d.category === "unsure" ? Object.keys(PARTS) : [d.category];
+    2: () => {
+      const fam = d.category && d.category !== "unsure" ? d.category : "";
+      const groups = fam ? [fam] : Object.keys(PARTS);
+      const about = topicText() && topicText() !== "Something else" ? `“${esc(Q(YOU(topicText()), 70))}”` : "this";
       return `
-      <p class="step-label">Step 3 of 7 · Meet the part</p>
-      <h2 class="q" tabindex="-1">Which of these feels most <em>familiar</em>?</h2>
-      <p class="hint">Choose the one that resonates, or name your own. Many people give their parts a name, an image, or a nickname.</p>
+      <p class="step-label">Step 2 of 6 · Meet the part</p>
+      <h2 class="q" tabindex="-1">When you think about ${about}, which <em>part</em> shows up?</h2>
+      <p class="hint">Go with your first instinct. Narrow it down by the kind of energy you notice, or browse them all. Tap “Learn more” to read about any part.</p>
       ${mapBlock()}
+      <div class="fam-filter" role="group" aria-label="Kind of energy">
+        <button type="button" data-set="category" data-val="unsure" aria-pressed="${!fam}">All parts</button>
+        ${CATEGORIES.filter((c) => c.id !== "unsure").map((c) => `<button type="button" data-set="category" data-val="${c.id}" aria-pressed="${fam === c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(FAMILY[c.id].name)}</button>`).join("")}
+      </div>
+      <p class="fam-sub">${fam ? esc(CATEGORIES.find((c) => c.id === fam).label) + ": " + esc(CATEGORIES.find((c) => c.id === fam).sub) : "Protectors that stay in control, ones that react when it's too much, and ones about identity or change."}</p>
       ${groups.map((g) => `
-        ${groups.length > 1 ? `<p class="group-name">${esc(GROUP_NAMES[g])}</p>` : ""}
+        ${groups.length > 1 ? `<p class="group-name">${FAMILY[g].icon} ${esc(GROUP_NAMES[g])}</p>` : ""}
         <div class="options two">
           ${PARTS[g].map(([id, label, desc]) => `<div class="part-cell">${opt(`data-set="part" data-val="${id}"`, d.part === id, `<span class="picon" aria-hidden="true" style="background:${FAMILY[g].soft}">${ICONS[id]}</span><span><b>${esc(label)}</b><small>${esc(desc)}</small></span>`)}
             ${MORE[id] ? `<details class="part-more" data-more="${id}"${openMore.has(id) ? " open" : ""}><summary aria-label="Learn more about ${esc(label)}">Learn more</summary><dl><dt>How it can show up</dt><dd>${esc(MORE[id][0])}</dd><dt>What it may be protecting</dt><dd>${esc(MORE[id][1])}</dd><dt>What it might need</dt><dd>${esc(MORE[id][2])}</dd></dl></details>` : ""}</div>`).join("")}
@@ -806,7 +807,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     },
 
     4: () => `
-      <p class="step-label">Step 4 of 7 · Unblending</p>
+      <p class="step-label">Step 3 of 6 · Notice it</p>
       <h2 class="q" tabindex="-1">Getting a little <em>space</em> from ${esc(partName())}</h2>
       <p class="hint">Take one slow breath before you answer. You're the one noticing this part, which means you're more than it.</p>
       <div class="field">
@@ -817,7 +818,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <textarea rows="2" data-field="body" aria-label="Describe the sensation (optional)" placeholder="Optional: what is it like? e.g. a tight knot, heat, heaviness">${esc(d.body)}</textarea>
       </div>
       <div class="scale">
-        <label for="blend">How blended (merged) do you feel with this part right now? <output id="blend-out" for="blend">${d.blend}</output></label>
+        <label for="blend">How much does this part feel like <em>you</em> right now? <output id="blend-out" for="blend">${d.blend}</output></label>
         <div id="blend-vis">${blendSVG(d.blend)}</div>
         <input id="blend" type="range" min="0" max="10" step="1" value="${d.blend}" data-field="blend">
         <div class="ends"><span>0 · I can see it clearly</span><span>10 · it feels like me</span></div>
@@ -830,7 +831,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       const last = sub === QUESTIONS.length - 1;
       const ok = picks.length || d[cur.key].trim();
       return `
-      <p class="step-label">Step 5 of 7 · Getting to know ${esc(partName())}</p>
+      <p class="step-label">Step 4 of 6 · Getting to know ${esc(partName())}</p>
       <h2 class="q" tabindex="-1">Stay <em>curious</em></h2>
       ${relBlock()}
       <p class="subcount">Question ${sub + 1} of ${QUESTIONS.length}</p>
@@ -851,7 +852,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     },
 
     6: () => `
-      <p class="step-label">Step 6 of 7 · Appreciation</p>
+      <p class="step-label">Step 5 of 6 · Appreciation</p>
       <h2 class="q" tabindex="-1">Thank ${esc(partName())} for its <em>care</em></h2>
       ${relBlock()}
       <p class="hint">This part has been working hard for you, maybe for a long time, even if its ways don't always help. Offer it a moment of genuine appreciation, even just for its intention.</p>
@@ -881,21 +882,19 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
     7: () => {
       const exps = experimentsList();
+      /* what it fears, protects, how long and needs are already shown in the picture above, so they aren't repeated here */
       const rows = [
-        ["Part explored", partName()],
         ["Situation", topicText()],
-        ["In my body", [d.bodyPlaces.join(", "), d.body.trim()].filter(Boolean).join(". ")],
-        ["How blended", `${d.blend} of 10`],
-        ...QUESTIONS.map((q) => [q.label, answerText(q)]),
-        ["What I told it", d.sent ? PHRASES[d.phrase] : ""],
-        ["Its response to thanks", thanksList().join("; ")]
+        ["Where I felt it", [d.bodyPlaces.join(", "), d.body.trim()].filter(Boolean).join(". ")],
+        ["How much it felt like me", `${d.blend} of 10`],
+        ["When I thanked it", thanksList().join("; ")]
       ].filter((r) => r[1]);
       return `
       <article class="card fade-in">
-        <p class="step-label">Step 7 of 7 · Your reflection</p>
+        <p class="step-label">Step 6 of 6 · Your card</p>
         <p class="part-pill">${esc(partName())}</p>
         <h2 class="q" tabindex="-1">Your Parts of Me <em>card</em></h2>
-        <p class="hint">A record of today's exploration. You can copy it, print it, or bring it to a session.</p>
+        <p class="hint">What you learned today, and something to say to ${esc(midName())} when it shows up again.</p>
         ${relBlock()}
         <dl class="summary">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
           <div id="exp-row" ${experimentText() ? "" : "hidden"}><dt>A small experiment</dt><dd id="exp-val">${esc(experimentText())}</dd></div>
@@ -918,10 +917,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         ${shareBox()}
       </article>
       <div class="actions">
-        <button type="button" class="btn btn-primary" data-act="copy">Copy My Reflection</button>
-        <button type="button" class="btn btn-ghost" data-act="email">Email to Myself</button>
-        <button type="button" class="btn btn-ghost" data-act="print">Print</button>
-        <button type="button" class="btn btn-ghost" data-act="restart">Start Again</button>
+        <button type="button" class="btn btn-ghost" data-act="copy">Copy</button>
+        <button type="button" class="btn btn-ghost" data-act="restart">Explore another part</button>
         <span class="status" id="copy-status" role="status" aria-live="polite"></span>
       </div>`;
     }
@@ -1030,8 +1027,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <select id="voice-sel"></select>
         <button type="button" class="btn-text" id="voice-try">Try it</button>
       </div>
+      <details class="more-ways">
+        <summary>More ways to keep it with you</summary>
       <details class="voice-help">
-        <summary>Want a more natural voice?</summary>
+        <summary>Want a natural voice to read it?</summary>
         <p><b>iPhone or iPad:</b> Settings › Accessibility › Spoken Content › Voices › English. Download a voice marked <i>Enhanced</i> or <i>Premium</i> (Ava, Zoe, and Evan sound especially natural), then reopen this page.</p>
         <p><b>Mac:</b> System Settings › Accessibility › Spoken Content › System Voice › Manage Voices, and download an Enhanced or Premium voice.</p>
         <p><b>Windows:</b> Settings › Time &amp; Language › Speech › Manage voices › Add voices.</p>
@@ -1056,6 +1055,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
           </div>
         </div>
       </div>
+      </details>
     </div>`;
   }
   const msgHTML = () => sentences(currentMessage()).map((t) => `<span class="s">${esc(t)}</span>`).join(" ");
@@ -1154,7 +1154,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     $("stage").innerHTML = views[step]();
     if (step === 7) updateVoiceUI();
     if (same) $("stage").querySelectorAll(".fade-in").forEach((el) => el.classList.remove("fade-in"));
-    [...$("progress").children].forEach((li, i) => li.classList.toggle("on", i <= step));
+    [...$("progress").children].forEach((li, i) => li.classList.toggle("on", i <= (step >= 3 ? step - 1 : step)));
     if (focus) {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       const h = $("stage").querySelector("[tabindex='-1']");
@@ -1167,10 +1167,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const next = $("stage").querySelector('[data-act="next"]');
     const refl = $("stage").querySelector('[data-act="reflect"]');
     const ok = {
-      0: () => d.agree,
+      0: () => true,
       1: () => d.topic && (d.topic !== "Something else" || d.topicCustom.trim()),
-      2: () => d.category,
-      3: () => d.part && (d.part !== "custom" || d.partCustom.trim()),
+      2: () => d.part && (d.part !== "custom" || d.partCustom.trim()),
       4: () => d.bodyPlaces.length || d.body.trim(),
       5: () => d[akey(QUESTIONS[sub])].length || d[QUESTIONS[sub].key].trim(),
       6: () => thanksList().length
@@ -1200,7 +1199,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       $("blend-vis").innerHTML = blendSVG(d.blend);
     } else {
       d[f] = e.target.value;
-      if (f === "partCustom" && step === 3) { const fig = $("stage").querySelector(".sys"); if (fig) fig.outerHTML = mapBlock(); }
+      if (f === "partCustom" && step === 2) { const fig = $("stage").querySelector(".sys"); if (fig) fig.outerHTML = mapBlock(); }
     }
     syncControls();
   });
@@ -1227,7 +1226,6 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const setBtn = e.target.closest("[data-set]");
     if (setBtn) {
       const k = setBtn.dataset.set, v = setBtn.dataset.val;
-      if (k === "category" && d.category !== v) { d.part = ""; }
       d[k] = v;
       const keep = "keep" in setBtn.dataset;
       render(false);
@@ -1261,11 +1259,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     if (!act) return;
     if (act === "next") {
       if (step === 5 && sub < QUESTIONS.length - 1) { sub++; }
-      else { step = Math.min(step + 1, STEPS - 1); }
+      else { step = Math.min(step + 1, STEPS - 1); if (step === 3) step = 4; }
       render();
     } else if (act === "back") {
       if (step === 5 && sub > 0) { sub--; }
-      else { step = Math.max(step - 1, 0); if (step === 5) sub = QUESTIONS.length - 1; }
+      else { step = Math.max(step - 1, 0); if (step === 3) step = 2; if (step === 5) sub = QUESTIONS.length - 1; }
       render();
     } else if (act === "copy") {
       copyReflection();
