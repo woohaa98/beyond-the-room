@@ -934,16 +934,18 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const shortMessage = () => `I see you, ${partName().replace(/^The /, "")}. Thank you for working so hard to protect me. I'm here, and you're not alone.`;
   const currentMessage = () => (mver === "short" ? shortMessage() : messageToPart());
   const sentences = (t) => t.match(/[^.!?]+[.!?]+/g)?.map((x) => x.trim()) || [t];
+  /* Read-aloud only with a high-quality voice already on this device (Premium or Enhanced, e.g. Ava). Standard voices sound mechanical, so without one the option stays hidden. On-device only: nothing is sent. */
+  const isPremium = (v) => /premium|enhanced/i.test((v.name || "") + " " + (v.voiceURI || ""));
   const synth = window.speechSynthesis;
   let localVoice = null, playToken = 0;
   // Only voices that run on this device. Higher-quality ("Premium", "Enhanced", "Natural") voices rank first.
   let chosenVoice = null; // kept only for this visit, not saved
   function localVoices() {
     if (!synth) return [];
-    const score = (v) => (/premium/i.test(v.name) ? 100 : 0) + (/enhanced|natural|neural/i.test(v.name) ? 60 : 0)
+    const score = (v) => (/premium/i.test(v.name + " " + (v.voiceURI || "")) ? 100 : 0) + (/enhanced|natural|neural/i.test(v.name + " " + (v.voiceURI || "")) ? 60 : 0)
       + (/^(Ava|Zoe|Samantha|Allison|Susan|Nicky|Serena|Kate|Karen|Moira|Tessa|Evan|Nathan|Tom|Daniel|Aaron|Jenny|Aria|Libby|Sonia)/i.test(v.name) ? 20 : 0)
       + (/en[-_]US/i.test(v.lang) ? 5 : 0) - (/compact|eloquence|grandma|grandpa|bad news|bells|bubbles|zarvox|whisper|trinoids|organ|cellos|jester|albert|fred|junior|ralph|kathy|superstar|boing|wobble|rocko|shelley|reed|sandy|flo|eddy/i.test(v.name) ? 200 : 0);
-    return synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a)).filter((v) => score(v) > -100);
+    return synth.getVoices().filter((v) => v.localService && isPremium(v) && /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a)).filter((v) => score(v) > -100);
   }
   function pickVoice() {
     const vs = localVoices();
@@ -986,7 +988,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       for (let i = 0; i < ss.length; i++) {
         markSentence(i);
         if (mode === "echo") {
-          cue("Listen…");
+          cue(localVoice ? "Listen…" : "Read it slowly…");
           if (localVoice) { if (!(await speak(ss[i], tok))) return; } else if (!(await wait(1200, tok))) return;
           cue("Now you say it, slowly, out loud or in your mind.");
           if (!(await wait(1800 + ss[i].split(" ").length * 420, tok))) return;
@@ -1004,8 +1006,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function updateVoiceUI() {
     const note = $("voice-note"); if (!note) return;
     const ok = !!localVoice, vs = localVoices();
-    document.querySelectorAll('[data-voice="listen"],[data-voice="repeat"]').forEach((b) => { b.disabled = !ok; });
-    note.hidden = ok;
+    document.querySelectorAll('[data-voice="listen"],[data-voice="repeat"]').forEach((b) => { b.disabled = !ok; b.hidden = !ok; });
+    note.hidden = true;
     $("voice-pick").hidden = vs.length < 2;
     $("voice-sel").innerHTML = vs.map((v) => `<option value="${esc(v.name)}"${localVoice && v.name === localVoice.name ? " selected" : ""}>${esc(v.name.replace(/\s*\(English.*?\)/, ""))}${/premium|enhanced|natural/i.test(v.name) ? "" : ""}</option>`).join("");
   }
