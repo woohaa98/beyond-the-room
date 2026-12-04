@@ -810,13 +810,6 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="step-label">Step 3 of 6 · Notice it</p>
       <h2 class="q" tabindex="-1">Getting a little <em>space</em> from ${esc(partName())}</h2>
       <p class="hint">Take one slow breath before you answer. You're the one noticing this part, which means you're more than it.</p>
-      <div class="field">
-        <label id="body-l">Where do you feel this part in your body?</label>
-        <div class="chipset" role="group" aria-labelledby="body-l">
-          ${BODY_PLACES.map((b) => `<button type="button" class="chip" data-toggle="bodyPlaces" data-val="${esc(b)}" aria-pressed="${d.bodyPlaces.includes(b)}">${esc(b)}</button>`).join("")}
-        </div>
-        <textarea rows="2" data-field="body" aria-label="Describe the sensation (optional)" placeholder="Optional: what is it like? e.g. a tight knot, heat, heaviness">${esc(d.body)}</textarea>
-      </div>
       <div class="scale">
         <label for="blend">How much does this part feel like <em>you</em> right now? <output id="blend-out" for="blend">${d.blend}</output></label>
         <div id="blend-vis">${blendSVG(d.blend)}</div>
@@ -824,7 +817,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <div class="ends"><span>0 · I can see it clearly</span><span>10 · it feels like me</span></div>
       </div>
       <p class="note" id="blend-note" ${d.blend >= 7 ? "" : "hidden"}><strong>You're quite blended right now, and that's okay.</strong> See if the part would be willing to give you just a little room, even 5 percent. You might imagine it sitting beside you instead of in front of you. If it won't, that's important information too; you can pause here.</p>
-      ${nav("Continue", d.bodyPlaces.length || d.body.trim())}`,
+      <div class="field" style="margin-top:26px">
+        <label id="body-l">Where do you feel this part in your body? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+        <div class="chipset" role="group" aria-labelledby="body-l">
+          ${BODY_PLACES.map((b) => `<button type="button" class="chip" data-toggle="bodyPlaces" data-val="${esc(b)}" aria-pressed="${d.bodyPlaces.includes(b)}">${esc(b)}</button>`).join("")}
+        </div>
+        <textarea rows="2" data-field="body" aria-label="Describe the sensation (optional)" placeholder="What is it like? e.g. a tight knot, heat, heaviness">${esc(d.body)}</textarea>
+      </div>
+      ${nav("Continue", true)}`,
 
     5: () => {
       const cur = QUESTIONS[sub], k = akey(cur), picks = d[k];
@@ -1170,7 +1170,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       0: () => true,
       1: () => d.topic && (d.topic !== "Something else" || d.topicCustom.trim()),
       2: () => d.part && (d.part !== "custom" || d.partCustom.trim()),
-      4: () => d.bodyPlaces.length || d.body.trim(),
+      4: () => true,
       5: () => d[akey(QUESTIONS[sub])].length || d[QUESTIONS[sub].key].trim(),
       6: () => thanksList().length
     }[step];
