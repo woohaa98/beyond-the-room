@@ -493,6 +493,7 @@ h1 em, .q em { color: var(--dusk); }
 <link rel="stylesheet" href="../assets/mobile-shell.css">
 <script src="../assets/personalize.js"></script>
 <script src="../assets/mobile-shell.js" defer></script>
+<script src="../assets/calm-music.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -799,6 +800,7 @@ h1 em, .q em { color: var(--dusk); }
   function stopMusic() { if (music && music.timer) { clearInterval(music.timer); music.timer = null; } }
   function soundStart() {
     const m = soundMode(); if (!m || !ensureCtx()) return false;
+    if (window.BTRCalm) window.BTRCalm.stop(0.8);
     if (m === "waves") { stopMusic(); if (music) ramp(music.g.gain, 0.0001, 0.6); ensureWaves(); }
     else { if (waves) ramp(waves.g.gain, 0.0001, 0.6); startMusic(); }
     return true;
@@ -811,29 +813,19 @@ h1 em, .q em { color: var(--dusk); }
   }
   function seaOff(secs = 1.2) { if (!AC) return; if (waves) { ramp(waves.g.gain, 0.0001, secs); } if (music) { ramp(music.g.gain, 0.0001, secs); setTimeout(() => { if (!soundMode() || !$("sea")) stopMusic(); }, secs * 1000 + 100); } }
   /* gentle sound for sitting with the keepsake: fades in, plays about three minutes, then fades out */
-  let keepTimer = null, keepOn = false;
+  let keepOn = false;
   function keepSoundUI() {
     const b = $("ks-play"); if (!b) return;
     b.setAttribute("aria-pressed", String(keepOn));
     b.querySelector(".ks-ic").textContent = keepOn ? "❚❚" : "▶";
     b.querySelector(".ks-t").textContent = keepOn ? "Pause sound" : "Play gentle sound";
   }
-  function keepStart() {
-    const m = d.keepSound || "music"; if (!ensureCtx()) return;
-    if (m === "music") { if (waves) ramp(waves.g.gain, 0.0001, 1); startMusic(); ramp(music.g.gain, 0.7, 5); }
-    else { stopMusic(); if (music) ramp(music.g.gain, 0.0001, 1); ensureWaves(); ramp(waves.g.gain, 0.08, 5); ramp(waves.lp.frequency, 340, 5); }
-    keepOn = true; keepSoundUI();
-    if (keepTimer) clearTimeout(keepTimer);
-    keepTimer = setTimeout(() => keepStop(10), 180000);
-  }
-  function keepStop(secs = 1.5) {
-    if (keepTimer) { clearTimeout(keepTimer); keepTimer = null; }
-    keepOn = false; keepSoundUI();
-    if (!AC) return;
-    if (music) ramp(music.g.gain, 0.0001, secs); if (waves) ramp(waves.g.gain, 0.0001, secs);
-    setTimeout(() => { if (!keepOn) stopMusic(); }, secs * 1000 + 100);
-  }
-  document.addEventListener("visibilitychange", () => { if (!AC) return; document.hidden ? AC.suspend() : (soundMode() && $("sea") && AC.resume()); });
+  /* keepsake music uses the site-wide calm music player (several sounds to choose from) */
+  const calm = () => window.BTRCalm;
+  function keepStart() { if (!calm()) return; seaOff(0.8); calm().play(d.keepSound === "waves" ? "waves" : undefined); keepOn = true; keepSoundUI(); }
+  function keepStop() { if (calm()) calm().stop(); keepOn = false; keepSoundUI(); }
+  document.addEventListener("btr:calm", (e) => { keepOn = e.detail.playing; keepSoundUI(); });
+
   function runWave() {
     stopWave(); waveN = 0; waveDone = false;
     const seaEl = $("sea"), cue = $("cue"), cnt = $("wcount"), btn = $("wave-btn"), dots = () => $("stage").querySelectorAll(".breath-dots i");
@@ -911,7 +903,7 @@ h1 em, .q em { color: var(--dusk); }
       <p class="pick-hint" style="margin:0 0 8px">If you'd like, choose a prompt and write a few words. This is just for you.</p>
       <div class="prompts">${prompts.map((p) => chip("data-prompt", p, d.prompt === p)).join("")}</div>
       <textarea id="words" rows="4" maxlength="800" aria-label="Your words" placeholder="${d.prompt ? esc(d.prompt) + "…" : "Write anything, or nothing at all."}">${esc(d.words)}</textarea>
-      <label class="keep-opt"><input type="checkbox" id="keep-sound-opt" ${d.keepSound ? "checked" : ""}> Play gentle music while I sit with my keepsake</label>
+      <label class="keep-opt"><input type="checkbox" id="keep-sound-opt" ${d.keepSound ? "checked" : ""}> Play calm music while I sit with my keepsake</label>
       ${nav("See my keepsake")}`;
   }
 
@@ -924,7 +916,7 @@ h1 em, .q em { color: var(--dusk); }
       <p class="hint">You can come back to this whenever grief rises. It's saved only on this device.</p>
       <div class="keep-sound no-print" role="group" aria-label="Gentle sound">
         <button type="button" class="ks-play" data-act="keep-play" id="ks-play" aria-pressed="false"><span class="ks-ic" aria-hidden="true">▶</span><span class="ks-t">Play gentle sound</span></button>
-        <span class="ks-pick">${[["music", "🎵 Music"], ["waves", "🌊 Waves"]].map(([k, l]) => `<button type="button" data-keep-sound="${k}" aria-pressed="${(d.keepSound || "music") === k}">${l}</button>`).join("")}</span>
+        <span class="ks-pick"><button type="button" data-act="keep-choose">🎵 Choose a sound</button></span>
       </div>
       <div class="keep">${motes}
         ${candleSVG(true)}
@@ -996,7 +988,7 @@ h1 em, .q em { color: var(--dusk); }
   /* ================== RENDER ================== */
   let view = d.done ? "done" : "welcome";
   function render(focus = true) {
-    stopWave(); if (keepTimer) { clearTimeout(keepTimer); keepTimer = null; } keepOn = false; seaOff(0.8); stopMusic();
+    stopWave(); seaOff(0.8); stopMusic();
     const html = view === "welcome" ? vWelcome() : view === "quick" ? v3(true) : view === "done" ? vDone() : [null, v1, v2, () => v3(false), v4, v5, v6][d.step]();
     $("stage").innerHTML = html;
     const inFlow = view === "flow";
@@ -1058,12 +1050,7 @@ h1 em, .q em { color: var(--dusk); }
     if (a === "light") { d.lit = true; save(); $("candle").classList.add("lit"); t.hidden = true; $("lit-note").hidden = false; return; }
     if (a === "wave") { runWave(); return; }
     if (a === "keep-play") { keepOn ? keepStop() : keepStart(); return; }
-    if (t.dataset.keepSound) {
-      d.keepSound = t.dataset.keepSound; save();
-      $("stage").querySelectorAll("[data-keep-sound]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.keepSound === d.keepSound)));
-      if (keepOn) { keepStop(1); setTimeout(keepStart, 1100); }
-      return;
-    }
+    if (a === "keep-choose") { if (calm()) calm().open(); return; }
     if (t.dataset.sound !== undefined) {
       d.sound = t.dataset.sound; save();
       $("stage").querySelectorAll("[data-sound]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.sound === d.sound)));
