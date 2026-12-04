@@ -15,7 +15,7 @@ How Beyond the Room tools are grouped so therapists can find one to send. The da
    | `psychoed` | Psychoeducation & rhythms | Psychoeducation for bipolar disorder, early warning signs and relapse prevention, IPSRT |
 | `meaning` | Narrative, meaning & strengths | Narrative Therapy, meaning-centered, positive psychology |
 2. **Modalities**. The specific methods, named as on the tool card (for example "ERP", "DEAR MAN").
-3. **Client concern**. What the client is working on: anxiety, worry & panic; OCD & urges; low mood & burnout; avoidance & procrastination; difficult emotions; unhelpful thinking; inner critic; boundaries & people-pleasing; couples & communication; family & culture; identity & life transitions; values & direction; hope & motivation; self-care; grief, loss & regret; mood swings & bipolar. Only concerns with at least one tool appear in the filter.
+3. **Client concern**. What the client is working on: anxiety, worry & panic; OCD & urges; low mood & burnout; avoidance & procrastination; difficult emotions; unhelpful thinking; inner critic; boundaries & people-pleasing; couples & communication; trust, betrayal & loneliness; family & culture; identity & life transitions; values & direction; hope & motivation; self-care; grief, loss & regret; mood swings & bipolar. Only concerns with at least one tool appear in the filter.
 4. **Time**. Typical minutes (low end): under 5, 5 to 10, more than 10.
 5. **Who it's for**. One person or couples.
 6. **Session summary**. Whether the tool ends with a summary the client can choose to share.
@@ -43,6 +43,8 @@ How Beyond the Room tools are grouped so therapists can find one to send. The da
 | The Road Not Taken | Acceptance & mindfulness; Narrative, meaning & strengths | Logotherapy (Frankl), ACT values, self-compassion, dual process model of grief | grief, values | 8 | yes | one |
 | My Staying-Well Plan | Psychoeducation & rhythms | Bipolar psychoeducation, early warning signs, IPSRT | mood swings & bipolar | 15 | yes | one |
 | Roots & Messages | Couples & family systems | Genogram, family systems | family, identity | 12 | yes | one |
+| Grief, Gently | Narrative, meaning & strengths | Dual process model of grief, growing around grief, continuing bonds, self-compassion, paced breathing | grief, emotions | 10 | yes | one |
+| Trust, Gently | Parts work & self-compassion; Acceptance & mindfulness | IFS-informed protective parts, attachment-informed, trust built in small moments, graded values-guided steps | trust, emotions | 12 | yes | one |
 
 ## Adding a tool
 
