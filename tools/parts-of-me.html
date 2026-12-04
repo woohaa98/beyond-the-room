@@ -307,6 +307,27 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .topic-grid .opt small { text-transform: none; }
 @media (max-width: 520px) { .w-how { grid-template-columns: 1fr; } .w-how div { display: flex; gap: 10px; align-items: center; text-align: left; } .w-how .w-ic { margin: 0; } .w-how small { margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .w-orbit, .w-part, .w-halo, .w-mote, .l-glow, .l-flame { animation: none !important; } }
+.self-edu { margin: 16px 0 18px; border-radius: 14px; background: linear-gradient(160deg, #FFF8EA, #FBF5EC 60%, #F4F2EE); border: 1px solid #F0DFC0; }
+.self-edu > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: 15px; color: #7A5A1E; list-style: none; }
+.self-edu > summary::-webkit-details-marker { display: none; }
+.self-edu > summary::after { content: " +"; color: #B98A3E; }
+.self-edu[open] > summary::after { content: " −"; }
+.self-edu.open { padding: 16px 18px 6px; }
+.self-edu .se-h { margin: 0 0 10px; font-weight: 600; font-size: 16px; color: #7A5A1E; }
+details.self-edu > :not(summary) { margin-left: 16px; margin-right: 16px; }
+details.self-edu[open] { padding-bottom: 6px; }
+.se-top { display: flex; gap: 16px; align-items: center; }
+.se-sun { width: 96px; height: 96px; flex: none; }
+.se-rays { transform-box: fill-box; transform-origin: center; animation: se-turn 40s linear infinite; }
+@keyframes se-turn { to { transform: rotate(360deg); } }
+.se-top p, .se-how p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: #3E3424; }
+.se-lab { margin: 6px 0 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #A07F3E; }
+.se-cs { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.se-cs li { font-size: 13.5px; padding: 4px 11px; border-radius: 999px; background: #fff; border: 1px solid #F0DFC0; color: #6B5320; }
+.se-how { border-top: 1px dashed #EAD7B3; padding-top: 10px; }
+@media (max-width: 520px) { .se-top { flex-direction: column; text-align: center; } .se-sun { width: 84px; height: 84px; } }
+@media (prefers-reduced-motion: reduce) { .se-rays { animation: none; } }
+@media print { .self-edu { display: none !important; } }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -402,6 +423,34 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     "Identity or a life transition",
     "Something else"
   ];
+
+  /* ---------- psychoeducation: what "Self" means (IFS). Clinical review: Elise ---------- */
+  const SELF_CS = ["Calm", "Curiosity", "Compassion", "Clarity", "Confidence", "Courage", "Creativity", "Connectedness"];
+  function selfEdu(open) {
+    const nm = midName();
+    const body = `
+      <div class="se-top">
+        <svg class="se-sun" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><radialGradient id="se-g" cx=".4" cy=".35"><stop offset="0" stop-color="#FFFDF5"/><stop offset=".7" stop-color="#FFF3D6"/><stop offset="1" stop-color="#F8E2AE"/></radialGradient></defs>
+          <g class="se-rays" stroke="#EBC57A" stroke-width="3" stroke-linecap="round">${Array.from({ length: 8 }, (_, i) => { const a = i * 45 * Math.PI / 180; return `<line x1="${(60 + Math.cos(a) * 40).toFixed(1)}" y1="${(60 + Math.sin(a) * 40).toFixed(1)}" x2="${(60 + Math.cos(a) * 52).toFixed(1)}" y2="${(60 + Math.sin(a) * 52).toFixed(1)}"/>`; }).join("")}</g>
+          <circle cx="60" cy="60" r="32" fill="url(#se-g)" stroke="#E0B55E" stroke-width="2"/>
+          <text x="60" y="66" text-anchor="middle" font-size="17" fill="#7A5A1E" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-style="italic">Self</text>
+        </svg>
+        <div>
+          <p><b>Self isn't another part.</b> It's the calm, steady you underneath all your parts: the one who has been noticing ${esc(nm)} this whole time.</p>
+          <p>Everyone has a Self, and it can't be broken. It can get crowded out when parts are working hard, but it's always there.</p>
+        </div>
+      </div>
+      <p class="se-lab">When you're in Self, you might feel</p>
+      <ul class="se-cs">${SELF_CS.map((c) => `<li>${c}</li>`).join("")}</ul>
+      <div class="se-how">
+        <p><b>How Self helps.</b> Parts often work so hard because they feel alone with their job. When a part senses that you, your Self, are here, listening, and not going anywhere, it often doesn't have to try so hard. It can soften, and you may feel lighter, steadier, and more like yourself.</p>
+        <p><b>A quick check.</b> How do you feel toward ${esc(nm)} right now? If you feel curious, kind, or open, that's your Self. If you feel annoyed, scared of it, or want it gone, that's likely another part. You can gently ask that part to step back a little, so you can listen.</p>
+      </div>`;
+    return open
+      ? `<section class="self-edu open" aria-labelledby="se-h"><p class="se-h" id="se-h">🌞 Before you answer: meet your Self</p>${body}</section>`
+      : `<details class="self-edu"><summary>🌞 What do we mean by “Self”?</summary>${body}</details>`;
+  }
 
   /* step 1 visuals */
   const TOPIC_LOOK = {
@@ -908,6 +957,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="step-label">Step 4 of 6 · Getting to know ${esc(partName())}</p>
       <h2 class="q" tabindex="-1">Stay <em>curious</em></h2>
       ${relBlock()}
+      ${selfEdu(last)}
       <p class="subcount">Question ${sub + 1} of ${QUESTIONS.length}</p>
       <p class="prompt-card">${esc(cur.q(midName()))}</p>
       <p class="pick-hint">${cur.single ? "Tap the one that fits best." : "Tap any that fit. Go with your first sense."}</p>
