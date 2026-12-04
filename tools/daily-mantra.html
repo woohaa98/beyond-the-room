@@ -696,12 +696,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   };
 
   /* ================== VOICE (on-device voices only; nothing leaves the device) ================== */
+  /* Read-aloud only with a high-quality voice already on this device (Premium or Enhanced, e.g. Ava). Standard voices sound mechanical, so without one the option stays hidden. On-device only: nothing is sent. */
+  const isPremium = (v) => /premium|enhanced/i.test((v.name || "") + " " + (v.voiceURI || ""));
   const synth = window.speechSynthesis; let vTok = 0;
   function localVoice() {
     if (!synth) return null;
-    const score = (v) => (/premium/i.test(v.name) ? 100 : 0) + (/enhanced|natural|neural/i.test(v.name) ? 60 : 0) + (/^(Ava|Zoe|Samantha|Allison|Susan|Serena|Kate|Karen|Moira|Tessa|Evan|Nathan|Daniel|Jenny|Aria|Libby|Sonia)/i.test(v.name) ? 20 : 0) + (/en[-_]US/i.test(v.lang) ? 5 : 0)
+    const score = (v) => (/premium/i.test(v.name + " " + (v.voiceURI || "")) ? 100 : 0) + (/enhanced|natural|neural/i.test(v.name + " " + (v.voiceURI || "")) ? 60 : 0) + (/^(Ava|Zoe|Samantha|Allison|Susan|Serena|Kate|Karen|Moira|Tessa|Evan|Nathan|Daniel|Jenny|Aria|Libby|Sonia)/i.test(v.name) ? 20 : 0) + (/en[-_]US/i.test(v.lang) ? 5 : 0)
       - (/compact|eloquence|grandma|grandpa|bad news|bells|bubbles|zarvox|whisper|trinoids|organ|cellos|jester|albert|fred|junior|ralph|kathy|superstar|boing|wobble|rocko|shelley|reed|sandy|flo|eddy/i.test(v.name) ? 200 : 0);
-    return synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang) && score(v) > -100).sort((a, b) => score(b) - score(a))[0] || null;
+    return synth.getVoices().filter((v) => v.localService && isPremium(v) && /^en/i.test(v.lang) && score(v) > -100).sort((a, b) => score(b) - score(a))[0] || null;
   }
   function hush() { vTok++; if (synth) synth.cancel(); const b = $("hear"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "▶ Hear it, 3 times"; } }
   function speak(text, rate) {
@@ -718,7 +720,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     };
     next();
   }
-  function voiceReady() { const b = $("hear"); if (!b) return; const ok = !!localVoice(); b.hidden = !ok; const n = $("voice-note"); if (n) n.textContent = ok ? "Spoken by a voice built into your device, slowly, three times. Nothing is sent anywhere." : "Your device doesn't have a built-in voice available here, so read-aloud is off. Try reading it aloud yourself, slowly, three times."; }
+  function voiceReady() { const b = $("hear"); if (!b) return; const ok = !!localVoice(); b.hidden = !ok; const n = $("voice-note"); if (n) { n.hidden = false; n.textContent = ok ? "Spoken by a natural voice built into your device, slowly, three times. Nothing is sent anywhere." : "Try reading it aloud yourself, slowly, three times."; } }
   if (synth) synth.addEventListener?.("voiceschanged", voiceReady);
 
   /* ================== BREATHE WITH IT ================== */
