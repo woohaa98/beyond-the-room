@@ -301,6 +301,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   .cols { break-inside: avoid; }
 }
 .feedback-line a { color: var(--accent); font-weight: 500; }
+.map-read { margin: 4px 8px 4px; text-align: center; font-size: 13px; color: var(--muted); }
+.map-svg .rel-pill { pointer-events: none; }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -330,7 +332,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     <div class="session-banner" id="session-banner" role="note" hidden><span aria-hidden="true">🌿</span>
       <div><b>Shared by your therapist, <span class="th-name"></span></b><p>Work through this at your own pace. At the end, you can email your summary to <span class="th-name"></span> or save it as a PDF for your next session. Nothing is sent anywhere unless you choose to share it.</p></div></div>
     <div class="toolbar"><ol class="progress" id="progress" aria-hidden="true"></ol></div>
-    <div class="map-wrap" id="map-wrap" hidden><div id="map" class="map-scroll"></div><p class="map-hint" aria-hidden="true">Swipe to see the whole map</p><div class="legend" id="legend" aria-hidden="true"></div></div>
+    <div class="map-wrap" id="map-wrap" hidden><div id="map" class="map-scroll"></div><p class="map-hint" aria-hidden="true">Swipe to see the whole map</p><div class="legend" id="legend" aria-hidden="true"></div><p class="map-read">You're in gold. Each line shows how that relationship feels to <em>you</em>, and the word under each name says how.</p></div>
     <section id="stage"></section>
     <section class="rel" aria-labelledby="rel-h">
       <p class="rel-end" aria-hidden="true"><span>Separate from this tool</span></p>
@@ -515,7 +517,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     { id: "ptn", role: "Partner", gen: 2, x: 560 },
     { id: "ch1", role: "Child", gen: 3, x: 280 }, { id: "ch2", role: "Child", gen: 3, x: 360 }, { id: "ch3", role: "Child", gen: 3, x: 440 }
   ];
-  const GEN_Y = [78, 200, 322, 478], GEN_NAMES = ["Grandparents", "Parents & caregivers", "You & siblings", "Next generation", "Others who shaped me"];
+  const GEN_Y = [78, 214, 352, 508], GEN_NAMES = ["Grandparents", "Parents & caregivers", "You & siblings", "Next generation", "Others who shaped me"];
   // People outside the immediate family who shaped the client's upbringing
   const OTHER_ROLES = ["Aunt", "Uncle", "Cousin", "Godparent", "Family friend", "Teacher or mentor", "Neighbor", "Faith leader", "Coach", "Babysitter or nanny"];
   const MAX_EXTRAS = 6;
@@ -564,6 +566,15 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const SAMPLE = { close: "M2 5 L32 5", distant: "M3 5 L32 5", cutoff: "M2 5 L32 5",
     mixed: "M2 5 Q 5.75 1, 9.5 5 T 17 5 T 24.5 5 T 32 5", tense: "M2 5 L6 1.5 L10 8.5 L14 1.5 L18 8.5 L22 1.5 L26 8.5 L30 1.5 L32 5" };
   function relSample(kind) { return `<svg viewBox="0 0 34 10" aria-hidden="true"><path d="${SAMPLE[kind]}" fill="none" ${REL_STYLE[kind].replace(/stroke-width="[\d.]+"/, 'stroke-width="2"')}/>${kind === "cutoff" ? '<path d="M15 1 L15 9 M19 1 L19 9" stroke="#7A8596" stroke-width="1.6"/>' : ""}</svg>`; }
+  /* plain-language labels drawn right on each line, so nobody has to decode a legend */
+  const REL_SHORT = { close: "close", mixed: "loving, complicated", distant: "distant", tense: "tense", cutoff: "cut off" };
+  const REL_INK = { close: "#4F7F61", mixed: "#9A7426", distant: "#6F8296", tense: "#1F3A5F", cutoff: "#5E6878" };
+  function relPill(kind, x, y) {
+    const t = REL_SHORT[kind]; if (!t) return "";
+    const w = Math.round(t.length * 5.9 + 16);
+    return `<g class="rel-pill" aria-hidden="true"><rect x="${(x - w / 2).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="${w}" height="18" rx="9" fill="#FFFFFF" stroke="${REL_INK[kind]}" stroke-opacity=".45"/><text x="${x.toFixed(1)}" y="${(y + 3.8).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="${REL_INK[kind]}" font-weight="500">${t}</text></g>`;
+  }
+  const qMid = (x1, y1, x2, y2) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1; return [mx + (-dy / L) * 9, my + (dx / L) * 9]; };
   const hasKidsOn = () => ["ch1", "ch2", "ch3"].some((id) => d.on.includes(id));
   const otherY = () => hasKidsOn() ? GEN_Y[3] + 140 : (d.on.includes("ptn") ? GEN_Y[2] + 172 : GEN_Y[2] + 150);
   function layout() {
@@ -582,16 +593,18 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   }
   function mapSVG(opts = {}) {
     const pos = layout(), ids = people(), W = 640, hasKids = ids.some((id) => id !== "you" && role(id).gen === 3);
-    const H = d.extras.length ? otherY() + 70 : hasKids ? 540 : (d.on.includes("ptn") ? 420 : 390);
+    const H = d.extras.length ? otherY() + 94 : hasKids ? 592 : (d.on.includes("ptn") ? 454 : 434);
     const usedGens = new Set(ids.map((id) => id === "you" ? 2 : role(id).gen));
-    let s = `<svg viewBox="0 0 ${W} ${H}" class="map-svg" role="img" aria-label="Your family map" font-family="DM Sans, sans-serif">`;
+    const rowYs = [...usedGens].filter((g) => g < 4 && (g !== 3 || hasKids)).map((g) => GEN_Y[g]).concat(d.extras.length ? [otherY()] : []);
+    const top = Math.max(0, Math.min(...rowYs, GEN_Y[2]) - 66);
+    let s = `<svg viewBox="0 ${top} ${W} ${H - top}" class="map-svg" role="img" aria-label="Your family map" font-family="DM Sans, sans-serif">`;
+    const pills = [];
     s += `<defs><radialGradient id="yhalo"><stop offset="0" stop-color="#F9DFA6" stop-opacity=".85"/><stop offset="1" stop-color="#F9DFA6" stop-opacity="0"/></radialGradient></defs>`;
-    // generation bands
-    [0, 1, 2, 3].forEach((g) => { if (!usedGens.has(g) && g !== 2) return; if (g === 3 && !hasKids) return;
-      s += `<text x="14" y="${GEN_Y[g] - 40}" font-size="10" letter-spacing="1.6" fill="#B3A48F">${GEN_NAMES[g].toUpperCase()}</text>`; });
-    if (d.extras.length) { const oy = otherY();
-      s += `<text x="14" y="${oy - 46}" font-size="10" letter-spacing="1.6" fill="#B3A48F">${GEN_NAMES[4].toUpperCase()}</text>`;
-      s += `<path d="M40 ${oy - 34} H600" stroke="#EADFCF" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round"/>`; }
+    // generation rows: soft bands, each with its name
+    const band = (y, name, k) => `<rect x="6" y="${y - 54}" width="${W - 12}" height="${(name === GEN_NAMES[2] && d.on.includes("ptn")) ? 150 : 104}" rx="16" fill="${k % 2 ? "#F7F1E7" : "#FCF8F1"}" opacity=".9"/><text x="112" y="${y - 38}" font-size="10" letter-spacing="1.4" fill="#A8977F" font-weight="600">${name.toUpperCase()}</text>`;
+    let bk = 0;
+    [0, 1, 2, 3].forEach((g) => { if (!usedGens.has(g) && g !== 2) return; if (g === 3 && !hasKids) return; s += band(GEN_Y[g], GEN_NAMES[g], bk++); });
+    if (d.extras.length) s += band(otherY(), GEN_NAMES[4], bk++);
     // family structure (soft tree lines)
     const L = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#E2D6C4" stroke-width="2" fill="none" stroke-linecap="round"/>`;
     const pair = (a, b, childId) => { if (!pos[a] && !pos[b]) return ""; let out = ""; const A = pos[a], B = pos[b];
@@ -601,7 +614,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       return out; };
     s += pair("mgm", "mgf", "mom") + pair("pgm", "pgf", "dad");
     const parents = ["mom", "dad", "cg1"].filter((id) => pos[id]);
-    if (pos.mom && pos.dad) s += `<path d="${d.prel ? relPath(d.prel, pos.mom[0] + 28, pos.mom[1], pos.dad[0] - 28, pos.dad[1]) : `M${pos.mom[0] + 28} ${pos.mom[1]} L${pos.dad[0] - 28} ${pos.dad[1]}`}" fill="none" ${d.prel ? REL_STYLE[d.prel] : 'stroke="#E2D6C4" stroke-width="2"'}/>`;
+    if (pos.mom && pos.dad) { s += `<path d="${d.prel ? relPath(d.prel, pos.mom[0] + 28, pos.mom[1], pos.dad[0] - 28, pos.dad[1]) : `M${pos.mom[0] + 28} ${pos.mom[1]} L${pos.dad[0] - 28} ${pos.dad[1]}`}" fill="none" ${d.prel ? REL_STYLE[d.prel] : 'stroke="#E2D6C4" stroke-width="2"'}/>`;
+      if (d.prel && d.prel !== "unsure") pills.push(relPill(d.prel, (pos.mom[0] + pos.dad[0]) / 2, pos.mom[1] - 22)); }
     const sibs = ids.filter((id) => id === "you" || ["os1", "os2", "ys1", "ys2"].includes(id));
     if (parents.length) { const px = pos.mom && pos.dad ? (pos.mom[0] + pos.dad[0]) / 2 : pos[parents[0]][0], py = GEN_Y[1];
       const xs = sibs.map((id) => pos[id][0]), minx = Math.min(...xs), maxx = Math.max(...xs), by = GEN_Y[2] - 58;
@@ -609,7 +623,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     // partner: a gentle arc beneath the row, styled by how close you feel
     const dip = GEN_Y[2] + 92;
     if (pos.ptn) { const a = pos.you[0], b = pos.ptn[0], y0 = GEN_Y[2], k = d.rel.ptn && d.rel.ptn !== "unsure" ? d.rel.ptn : "";
-      s += `<path d="M${a} ${y0 + 34} C ${a} ${dip}, ${b} ${dip}, ${b} ${y0 + 28}" fill="none" ${k ? REL_STYLE[k] : 'stroke="#D9C9B2" stroke-width="2.4"'} ${k === "close" || !k ? "" : ""}/>`; }
+      s += `<path d="M${a} ${y0 + 34} C ${a} ${dip}, ${b} ${dip}, ${b} ${y0 + 28}" fill="none" ${k ? REL_STYLE[k] : 'stroke="#D9C9B2" stroke-width="2.4"'}/>`;
+      if (k) pills.push(relPill(k, b, y0 + (wordOf("ptn") ? 72 : 58))); }
     const kids = ids.filter((id) => id !== "you" && role(id).gen === 3);
     if (kids.length) { const kx = pos.ptn ? (pos.you[0] + pos.ptn[0]) / 2 : pos.you[0], top = pos.ptn ? GEN_Y[2] + 92 - 23 : GEN_Y[2] + 64, ky = GEN_Y[3] - 50, xs = kids.map((id) => pos[id][0]);
       s += L(kx, top, kx, ky) + (xs.length > 1 ? L(Math.min(...xs), ky, Math.max(...xs), ky) : "") + kids.map((id) => L(pos[id][0], ky, pos[id][0], pos[id][1] - 28)).join(""); }
@@ -620,12 +635,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       const out = left ? -1 : 1, c1x = sx + out * 70, c2x = ex + out * 40;
       if (kind === "close" || kind === "distant" || kind === "cutoff") {
         s += `<path d="M${sx} ${sy} C ${c1x} ${sy + 30}, ${c2x} ${ey - 120}, ${ex} ${ey - 30}" fill="none" ${REL_STYLE[kind]} opacity=".9"/>`;
+        pills.push(relPill(kind, ex, ey + (wordOf(id) ? 72 : 58)));
         if (kind === "cutoff") { const mx = (sx + ex) / 2 + out * 30, my = (sy + ey) / 2; s += `<path d="M${mx - 7} ${my - 5} L${mx + 7} ${my - 5} M${mx - 7} ${my + 3} L${mx + 7} ${my + 3}" stroke="#7A8596" stroke-width="2.2"/>`; }
-      } else s += `<path d="${relPath(kind, sx, sy, ex, ey - 30)}" fill="none" ${REL_STYLE[kind]} opacity=".9"/>`;
+      } else { s += `<path d="${relPath(kind, sx, sy, ex, ey - 30)}" fill="none" ${REL_STYLE[kind]} opacity=".9"/>`; pills.push(relPill(kind, ex, ey + (wordOf(id) ? 72 : 58))); }
     });
     ids.forEach((id) => { if (id === "you" || id === "ptn" || id.startsWith("x") || !d.rel[id] || d.rel[id] === "unsure") return; const [x2, y2] = pos[id], [x1, y1] = pos.you;
       const dx = x2 - x1, dy = y2 - y1, Ln = Math.hypot(dx, dy), sx = x1 + dx / Ln * 36, sy = y1 + dy / Ln * 36, ex = x2 - dx / Ln * 30, ey = y2 - dy / Ln * 30;
       s += `<path d="${relPath(d.rel[id], sx, sy, ex, ey)}" fill="none" ${REL_STYLE[d.rel[id]]} opacity=".9"/>`;
+      pills.push(relPill(d.rel[id], x2, y2 + (wordOf(id) ? 72 : 58)));
       if (d.rel[id] === "cutoff") { const mx = (sx + ex) / 2, my = (sy + ey) / 2, nx = -(ey - sy) / Ln, ny = (ex - sx) / Ln; s += [-5, 5].map((o) => `<path d="M${mx + o * (ex - sx) / Ln - nx * 7} ${my + o * (ey - sy) / Ln - ny * 7} L${mx + o * (ex - sx) / Ln + nx * 7} ${my + o * (ey - sy) / Ln + ny * 7}" stroke="#7A8596" stroke-width="2.4"/>`).join(""); } });
     // people
     ids.forEach((id, i) => {
@@ -641,7 +658,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         ${msgCount ? `<g><circle cx="${x + r * .72}" cy="${y - r * .72}" r="10" fill="#C99A3F"/><text x="${x + r * .72}" y="${y - r * .72 + 4}" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="600">✉${msgCount > 1 ? msgCount : ""}</text></g>` : ""}
       </g>`;
     });
-    return s + `</svg>`;
+    return s + pills.join("") + `</svg>`;
   }
   function paintMap() {
     const w = $("map-wrap"); w.hidden = d.step === 0 || d.step >= 5;
