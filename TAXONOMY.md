@@ -44,7 +44,7 @@ How Beyond the Room tools are grouped so therapists can find one to send. The da
 | My Staying-Well Plan | Psychoeducation & rhythms | Bipolar psychoeducation, early warning signs, IPSRT | mood swings & bipolar | 15 | yes | one |
 | Roots & Messages | Couples & family systems | Genogram, family systems | family, identity | 12 | yes | one |
 | Grief, Gently | Narrative, meaning & strengths | Dual process model of grief, growing around grief, continuing bonds, self-compassion, paced breathing | grief, emotions | 10 | yes | one |
-| Trust, Gently | Parts work & self-compassion; Acceptance & mindfulness | IFS-informed protective parts, attachment-informed, trust built in small moments, graded values-guided steps | trust, emotions | 12 | yes | one |
+| Trust, Gently | Parts work & self-compassion; Acceptance & mindfulness | IFS-informed protective parts, attachment-informed, trust built in small moments, graded values-guided steps | trust, emotions | 10 | yes | one |
 
 ## Adding a tool
 

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trust, Gently · Beyond the Room</title>
-<meta name="description" content="For when you've been hurt or betrayed and part of you has closed the door: thank the protective part, get clear on what safe looks like, notice the people who have shown up, and take one small, safe step toward connection.">
-<!-- Privacy: no analytics, tracking, or data requests. Progress saves only in this browser (localStorage). Nothing is sent. -->
+<meta name="description" content="For when you've been hurt or let down, by people or by the world, and part of you has closed the door: thank the protective part, know what safe looks like, notice the goodness that's there, take one small step, and read a letter written from your own words.">
+<!-- Privacy: no analytics, tracking, or data requests. Progress saves only in this browser (localStorage). Music and voice are made on the device. Nothing is sent. -->
 <link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -441,6 +441,42 @@ h1 em, .q em { color: var(--tg); }
   .tg-hero, .care-box { display: none !important; }
   .keep { box-shadow: none; border: 1px solid #ccc; background: #fff; }
 }
+
+/* the letter */
+.letter-stage { position: relative; margin: 6px 0 18px; padding: 20px 16px 26px; border-radius: 18px; background: radial-gradient(90% 70% at 50% 18%, #FFF1DC, rgba(255,241,220,0) 70%), linear-gradient(180deg, #F7EFE6, #EEF3F0); overflow: hidden; min-height: 260px; }
+.letter-stage .env { display: block; width: 200px; margin: 6px auto 0; transition: opacity .8s ease .9s, transform .9s ease .6s; }
+.letter-stage .env .flap { transform-box: fill-box; transform-origin: 50% 0%; transition: transform .8s cubic-bezier(.5,0,.3,1); }
+.letter-stage .env .seal { transition: opacity .4s; }
+.letter-stage.opened .env .seal { opacity: 0; }
+.letter-stage.opened .env .flap { transform: scaleY(-1); }
+.letter-stage.opened .env { opacity: 0; transform: translateY(30px) scale(.9); position: absolute; left: 50%; margin-left: -100px; top: 10px; }
+.letter { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 28px 30px 24px; border-radius: 6px; background: #FFFCF6; box-shadow: 0 1px 0 #EFE3CF, 0 14px 40px rgba(110,80,40,.14); font-family: var(--font-display); font-size: 18.5px; line-height: 1.65; color: #3E3424; opacity: 0; transform: translateY(40px); transition: opacity .9s ease 1.1s, transform 1.1s cubic-bezier(.2,.8,.3,1) 1.1s; }
+.letter-stage.opened .letter { opacity: 1; transform: none; }
+.letter .ln { margin: 0 0 14px; opacity: 0; transform: translateY(6px); border-radius: 6px; transition: background .5s, box-shadow .5s; }
+.letter-stage.opened .letter .ln { animation: ln-in 1.4s ease forwards; animation-delay: calc(1.8s + var(--i) * 1.1s); }
+.letter .ln.own { opacity: 1; transform: none; animation: none !important; font-style: italic; }
+.letter .ln.salute { font-style: italic; color: #7A5A30; }
+.letter .ln.sign { text-align: right; font-style: italic; color: #7A5A30; margin: 16px 0 0; }
+.letter .ln.speaking { background: rgba(242,200,120,.28); box-shadow: 0 0 0 6px rgba(242,200,120,.28); }
+@keyframes ln-in { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.letter-stage .motes i { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: #F2C98A; opacity: 0; animation: tg-mote 9s ease-in infinite; }
+@keyframes tg-mote { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .75; } 100% { opacity: 0; transform: translateY(-300px) translateX(14px); } }
+@media (max-width: 560px) { .letter { padding: 22px 18px 18px; font-size: 17px; line-height: 1.6; } }
+.listen { margin: 0 0 6px; padding: 14px 16px; border-radius: 12px; background: var(--tg-soft); display: grid; gap: 10px; }
+.l-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.l-row[hidden] { display: none; }
+.l-lab { font-size: 13px; font-weight: 600; color: var(--tg-ink); min-width: 46px; }
+.pill { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 38px; color: var(--ink); }
+.pill[aria-pressed="true"] { border-color: var(--tg); background: #fff; box-shadow: inset 0 0 0 1px var(--tg); color: var(--tg-ink); font-weight: 600; }
+.pill.read { background: #B77A3A; border-color: #B77A3A; color: #fff; font-weight: 600; }
+.pill.read[aria-pressed="true"] { background: #8E5C28; box-shadow: none; color: #fff; }
+.listen select { font: inherit; font-size: 14px; padding: 7px 10px; min-height: 38px; border-radius: 8px; border: 1px solid var(--line); background: #fff; max-width: 170px; }
+.l-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .letter, .letter .ln { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .letter-stage .env { display: none; } .letter-stage .motes { display: none; }
+}
+@media print { .letter-stage .env, .letter-stage .motes { display: none; } .letter, .letter .ln { opacity: 1 !important; transform: none !important; } }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -464,7 +500,7 @@ h1 em, .q em { color: var(--tg); }
     <header>
       <p class="eyebrow">Beyond the Room · Relationships &amp; Trust</p>
       <h1>Trust, <em>Gently</em></h1>
-      <p class="lede">For when you've been hurt, let down, or betrayed, and part of you has closed the door to protect you. Thank that protective part, get clear on what safe looks like to you, notice the people who have shown up, and choose one small, safe step toward connection. Open the door a little, at your own pace. About 10 to 15 minutes.</p>
+      <p class="lede">For when you've been hurt, let down, or betrayed, by someone close or by the world around you, and part of you has closed the door to protect you. Thank that protective part, get clear on what safe looks like, notice the goodness that's there, and choose one small step. It ends with a letter written from your own words. About 10 minutes, at your own pace.</p>
       <p class="privacy-line">Your progress saves on this device. Nothing is sent anywhere unless you choose to share it.</p>
     </header>
     <div class="session-banner" id="session-banner" role="note" hidden>
@@ -525,36 +561,39 @@ h1 em, .q em { color: var(--tg); }
   })();
 
   /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
-  const blank = () => ({ step: 0, done: false, who: "", hurts: [], does: [], fears: [], eases: [], thanked: false,
-    green: [], yellow: [], red: [], moments: [], ladder: [], evenif: [], noteAdd: "" });
+  const blank = () => ({ step: 0, done: false, who: "", hurts: [], does: [], fears: [], thanked: false,
+    green: [], yellow: [], red: [], moments: [], ladder: [], evenif: [], noteAdd: "", music: "music", voice: "", rate: 0.85 });
   let d = blank();
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) d = Object.assign(blank(), JSON.parse(raw)); } catch (_) {}
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (_) {} };
   const hasSaved = () => !!(d.who || d.hurts.length || d.does.length || d.green.length || d.moments.length || d.ladder.length);
 
   /* ================== CONTENT (clinical review: Elise) ================== */
-  const WHO = [["dating", "Dating and romantic relationships", "💞"], ["friends", "Friendships", "🤝"], ["family", "Family", "🏡"], ["people", "People in general", "🌍"]];
-  const HURTS = ["I was cheated on or betrayed", "Promises weren't kept", "People weren't sincere with me", "I opened up and got hurt", "People pulled away once I cared", "I kept meeting people who wouldn't commit", "It's built up over time"];
+  const WHO = [["dating", "Dating and romantic relationships", "💞"], ["friends", "Friendships", "🤝"], ["family", "Family", "🏡"], ["people", "People in general", "👥"], ["community", "My community or society", "🏘️"], ["world", "The world, and life itself", "🌍"]];
+  const wide = () => d.who === "community" || d.who === "world";
+  const HURTS_P = ["I was cheated on or betrayed", "Promises weren't kept", "People weren't sincere with me", "I opened up and got hurt", "People pulled away once I cared", "I kept meeting people who wouldn't commit", "It's built up over time"];
+  const HURTS_W = ["The world feels unsafe or unfair", "People in charge let me down", "I've seen too much cruelty", "Life keeps taking things from me", "I don't feel I belong anywhere", "It's built up over time"];
+  const HURT_PHRASE = { "I was cheated on or betrayed": "being betrayed", "Promises weren't kept": "promises were broken", "People weren't sincere with me": "people weren't sincere with me", "I opened up and got hurt": "I opened up and got hurt", "People pulled away once I cared": "people pulled away once I cared", "I kept meeting people who wouldn't commit": "meeting people who wouldn't commit", "It's built up over time": "everything that built up over time", "The world feels unsafe or unfair": "the world felt so unsafe and unfair", "People in charge let me down": "people in charge let me down", "I've seen too much cruelty": "seeing so much cruelty", "Life keeps taking things from me": "life kept taking things from me", "I don't feel I belong anywhere": "not feeling I belonged" };
   const DOES = ["Keeps people at arm's length", "Watches closely for signs of trouble", "Ends things before I can get hurt", "Expects the worst", "Keeps me busy so I don't have to try", "Holds back what I really feel", "Tests people to see if they'll stay"];
+  const DOES_W = ["Expects the worst", "Keeps me to myself", "Watches closely for signs of trouble", "Stays cynical so I won't be disappointed", "Avoids new places and people", "Holds back what I really feel"];
   const FEARS = ["Being fooled again", "Being left", "Feeling foolish for hoping", "Wasting more time on the wrong person", "Losing myself in someone", "Hurting this much again"];
-  const EASES = ["Knowing I'll go slowly", "Knowing I'll watch for red flags", "Knowing I can walk away", "Knowing I'll be okay either way", "Knowing I have people on my side"];
-  const GREEN = ["Their words and actions match", "They respect my no", "They show up when they said they would", "They're curious about my life", "They're open about their own life", "They handle conflict with care", "They're patient with my pace"];
-  const YELLOW = ["Things move very fast", "They're vague about what this is", "Hot and cold attention", "Only reaches out late at night", "Every ex was “crazy”", "Big promises early on"];
-  const RED = ["Lies, even small ones", "Pressures me", "Ignores my boundaries", "Hides their phone or life", "Makes me doubt my own memory", "Cruel when angry"];
+  const FEARS_W = ["Being hurt again", "Feeling foolish for hoping", "That nowhere is really safe", "That things will fall apart again", "Being on my own when it matters"];
+  const GREEN = ["Their words and actions match", "They respect my no", "They show up when they said they would", "They're curious about my life", "They're patient with my pace", "They handle conflict with care"];
+  const YELLOW = ["Things move very fast", "They're vague about what this is", "Hot and cold attention", "Big promises early on", "Every ex was “crazy”"];
+  const RED = ["Lies, even small ones", "Pressure to go faster than I want", "Ignoring my boundaries", "Hiding their phone or life", "Making me doubt my own memory", "Cruelty when angry"];
+  const GREEN_W = ["People keep their word", "I'm treated with respect", "I can be myself", "Someone has my back", "Kindness comes without strings"];
+  const YELLOW_W = ["I'm not sure who to trust yet", "Promises without action", "It feels closed or cliquey", "Things change suddenly"];
+  const RED_W = ["Being mocked or left out", "Real risk to my safety", "Rules applied unfairly to me", "Pressure to go along"];
   const MOMENT_IDEAS = ["A friend checked on me", "Someone kept a promise", "Someone listened without fixing", "Someone was honest when it was hard", "Someone remembered something that mattered to me", "A stranger was kind"];
-  const LADDER = [
-    ["share", "Share one honest feeling with a friend", "Small"],
-    ["help", "Let someone help me with something small", "Small"],
-    ["reply", "Reply to someone I'd usually leave on read", "Small"],
-    ["ask", "Ask someone a real question about their life", "Medium"],
-    ["coffee", "Say yes to a low-stakes coffee or walk", "Medium"],
-    ["need", "Tell someone one thing I'm looking for", "Bigger"]
-  ];
-  const EVENIF = ["Remember it says more about them than me", "Talk it through with a friend", "Take a yellow-flag pause and watch", "Step back and try again later", "Be as kind to myself as I'd be to a friend"];
-  const STEPS = 6;
+  const MOMENT_IDEAS_W = ["A stranger was kind", "A neighbor helped someone", "People came together after something hard", "Someone stood up for what's right", "A friend checked on me", "I saw someone being gentle"];
+  const LADDER_P = [["Share one honest feeling with a friend", "Small"], ["Let someone help me with something small", "Small"], ["Ask someone a real question about their life", "Medium"], ["Say yes to a low-stakes coffee or walk", "Medium"], ["Tell someone one thing I'm looking for", "Bigger"]];
+  const LADDER_DATE = [["Share one honest feeling with a friend", "Small"], ["Reply to someone I'd usually leave on read", "Small"], ["Say yes to a low-stakes coffee or walk", "Medium"], ["Ask a date a real question about their life", "Medium"], ["Tell someone one thing I'm looking for", "Bigger"]];
+  const LADDER_W = [["Notice one kind thing today", "Small"], ["Say hello to a neighbor", "Small"], ["Let one hopeful story in", "Small"], ["Join a small group, class, or service", "Medium"], ["Volunteer an hour", "Bigger"]];
+  const EVENIF = ["Remember it says more about them than me", "Talk it through with a friend", "Pause, watch, and go slower", "Step back and try again later", "Be as kind to myself as I'd be to a friend"];
+  const pickList = (p, w) => (wide() ? w : p);
+  const ladderList = () => (wide() ? LADDER_W : d.who === "dating" ? LADDER_DATE : LADDER_P);
+  const STEPS = 5;
 
-  const romantic = () => d.who === "dating" || !d.who;
-  const whoWord = () => ({ dating: "dating", friends: "friendships", family: "family", people: "people" }[d.who] || "connection");
 
   const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">Back</button>' : ""}</div>`;
   const label = (n, t) => `<p class="step-label">Step ${n} of ${STEPS} · ${t}</p>`;
@@ -562,12 +601,14 @@ h1 em, .q em { color: var(--tg); }
   const chipsFor = (attr, base, list) => base.concat(list.filter((x) => !base.includes(x))).map((x) => chip(attr, x, list.includes(x))).join("");
   const addRow = (id, ph) => `<div class="add-row"><input type="text" id="${id}" maxlength="80" placeholder="${esc(ph)}" aria-label="${esc(ph)}"><button type="button" class="btn btn-ghost" data-add="${id}">Add</button></div>`;
   const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  const verb = (s) => lower(s).replace(/^(keeps|watches|ends|expects|holds|tests|stays|avoids)\b/, (w) => (w === "watches" ? "watch" : w.slice(0, -1)));
 
   function hurtEcho() {
-    if (!d.hurts.length && !d.who) return "";
+    if (!d.hurts.length) return "";
+    if (wide()) return d.who === "world" ? "When the world has felt unsafe or unfair, it makes sense to brace yourself. That wariness came from what you've seen and lived." : "When a community lets you down, it makes sense to hold back. That caution came from real experiences.";
     return d.hurts.length > 1 || d.hurts.includes("It's built up over time")
       ? "When hurt happens more than once, it makes sense that part of you learned to be careful. That carefulness came from real experiences."
-      : d.hurts.length ? "That was a real hurt. It makes sense that part of you became more careful afterward." : "";
+      : `${d.hurts[0] === "I was cheated on or betrayed" ? "Betrayal cuts deep." : "That was a real hurt."} It makes sense that part of you became more careful afterward.`;
   }
 
   /* ================== VISUALS (decorative, drawn on this device) ================== */
@@ -608,10 +649,10 @@ h1 em, .q em { color: var(--tg); }
   }
 
   function ladderSVG() {
-    const on = (i) => d.ladder.includes(LADDER[i][0]);
+    const L = ladderList(), on = (i) => d.ladder.includes(L[i][0]);
     return `<svg viewBox="0 0 70 300" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
       <line x1="14" y1="6" x2="14" y2="296" stroke="#9FB7B0" stroke-width="4" stroke-linecap="round"/><line x1="56" y1="6" x2="56" y2="296" stroke="#9FB7B0" stroke-width="4" stroke-linecap="round"/>
-      ${LADDER.map((_, i) => `<rect class="rung${on(i) ? " on" : ""}" x="12" y="${270 - i * 48}" width="46" height="9" rx="4" fill="#EEF2F0" stroke="#9FB7B0" stroke-width="2"/>`).join("")}
+      ${L.map((_, i) => `<rect class="rung${on(i) ? " on" : ""}" x="12" y="${250 - i * 54}" width="46" height="9" rx="4" fill="#EEF2F0" stroke="#9FB7B0" stroke-width="2"/>`).join("")}
     </svg>`;
   }
 
@@ -634,9 +675,10 @@ h1 em, .q em { color: var(--tg); }
   function v1() {
     return `${label(1, "What made trust hard")}
       <h2 class="q" tabindex="-1">Where has trust been <em>hard</em> lately?</h2>
+      <p class="hint">Choose the one that feels closest. Trust can be hard with a person, a group, or the world itself.</p>
       <div class="options two">${WHO.map(([id, l, ic]) => `<button type="button" class="opt" data-who="${id}" aria-pressed="${d.who === id}"><span class="icon" aria-hidden="true">${ic}</span><span><b>${esc(l)}</b></span></button>`).join("")}</div>
       <p class="field-label">What happened? <small>Tap any that fit. You don't need to share details.</small></p>
-      <div class="chips">${chipsFor("data-hurt", HURTS, d.hurts)}</div>
+      <div class="chips" id="hurt-chips">${chipsFor("data-hurt", pickList(HURTS_P, HURTS_W), d.hurts)}</div>
       ${addRow("hurt-in", "Something else, in your words")}
       <p class="echo-soft" id="echo">${esc(hurtEcho())}</p>
       ${nav("Continue", !!d.who)}`;
@@ -645,24 +687,22 @@ h1 em, .q em { color: var(--tg); }
   function thanksText() {
     const fear = d.fears.length ? lower(d.fears[0]) : "getting hurt again";
     let t = `Thank you for working so hard to protect me from ${fear}.`;
-    if (d.does.length) t += ` I understand why you ${lower(d.does[0]).replace(/^(keeps|watches|ends|expects|holds|tests)\b/, (w) => w === "watches" ? "watch" : w.slice(0, -1))}.`;
+    if (d.does.length) t += ` I understand why you ${verb(d.does[0])}.`;
     return t;
   }
   function v2() {
     return `${label(2, "Thank the protector")}
       <h2 class="q" tabindex="-1">Meet the part that <em>protects you</em></h2>
-      <div class="guard${d.thanked ? " thanked" : ""}" id="guard">${guardSVG}<p>After being hurt, many of us develop a protective part. It isn't a flaw. It's trying to make sure you never hurt like that again. It may be working overtime.</p></div>
+      <div class="guard${d.thanked ? " thanked" : ""}" id="guard">${guardSVG}<p>${wide() ? "After the world has let us down, many of us develop a protective part that stays on guard. It isn't a flaw." : "After being hurt, many of us develop a protective part. It isn't a flaw."} It's trying to make sure you never hurt like that again. It may be working overtime.</p></div>
       <p class="field-label">What does this part do? <small>Tap any that fit</small></p>
-      <div class="chips">${chipsFor("data-does", DOES, d.does)}</div>
+      <div class="chips">${chipsFor("data-does", pickList(DOES, DOES_W), d.does)}</div>
       <p class="field-label">What is it afraid would happen if it let someone in?</p>
-      <div class="chips">${chipsFor("data-fear", FEARS, d.fears)}</div>
+      <div class="chips">${chipsFor("data-fear", pickList(FEARS, FEARS_W), d.fears)}</div>
       <div class="thanks-card" id="thanks-card" ${d.does.length || d.fears.length ? "" : "hidden"}>
         <p id="thanks-text">${esc(thanksText())}</p>
         <button type="button" class="btn" data-act="thank">${d.thanked ? "Say it again 🤍" : "Say thank you 🤍"}</button>
         ${d.thanked ? `<p class="got">It may relax a little when it feels seen.</p>` : ""}
       </div>
-      <p class="field-label">What might help it ease up, even a little?</p>
-      <div class="chips">${chipsFor("data-ease", EASES, d.eases)}</div>
       ${nav("Continue")}`;
   }
 
@@ -670,11 +710,11 @@ h1 em, .q em { color: var(--tg); }
     const col = (cls, key, title, sub, base) => `<div class="flag ${cls}"><h3><i aria-hidden="true"></i>${title}</h3><p>${sub}</p><div class="chips">${chipsFor(`data-${key}`, base, d[key])}</div>${addRow(`${key}-in`, "Add your own")}</div>`;
     return `${label(3, "What safe looks like")}
       <h2 class="q" tabindex="-1">What does <em>safe</em> look like to you?</h2>
-      <p class="hint">Instead of keeping everyone out, you can let people in slowly and watch how they show up. Choose what matters to you. Knowing your own signs is what lets the protector rest.</p>
+      <p class="hint">${wide() ? "Not every person or place is safe, and not every one is unsafe. Knowing your own signs lets you choose where to lean in." : "Instead of keeping everyone out, you can let people in slowly and watch how they show up."} Choose what matters to you. Knowing your own signs is what lets the protector rest.</p>
       <div class="flags">
-        ${col("g", "green", "Green: lean in", "Signs someone can be trusted a little more", GREEN)}
-        ${col("y", "yellow", "Yellow: slow down", "A cue to pause and watch, not to run", YELLOW)}
-        ${col("r", "red", "Red: step back", "Signs to protect yourself", RED)}
+        ${col("g", "green", "Green: lean in", wide() ? "Signs a person or place is safe enough" : "Signs someone can be trusted a little more", pickList(GREEN, GREEN_W))}
+        ${col("y", "yellow", "Yellow: slow down", "A cue to pause and watch, not to run", pickList(YELLOW, YELLOW_W))}
+        ${col("r", "red", "Red: step back", "Signs to protect yourself", pickList(RED, RED_W))}
       </div>
       ${nav("Continue")}`;
   }
@@ -682,14 +722,15 @@ h1 em, .q em { color: var(--tg); }
   function v4() {
     const n = d.moments.length;
     return `${label(4, "The trust jar")}
-      <h2 class="q" tabindex="-1">Notice who has <em>shown up</em></h2>
-      <p class="hint">Trust is built in small moments, one marble at a time. After being hurt, the mind remembers the hurts and quietly forgets the kindness. Add moments, big or small, from anyone in your life: a friend, family, a coworker, even a stranger.</p>
-      <div class="jar-wrap">${jarSVG(n)}<div><p class="count" id="jar-count">${n ? `${n} moment${n === 1 ? "" : "s"} of trust` : "An empty jar, for now"}</p><p id="jar-msg">${n >= 3 ? "Each one is someone with the capacity to care. They exist, and some of them are already in your life." : "Add a few. They can be small."}</p></div></div>
-      <div class="chips">${MOMENT_IDEAS.map((m) => `<button type="button" class="chip" data-idea="${esc(m)}">+ ${esc(m)}</button>`).join("")}</div>
+      <h2 class="q" tabindex="-1">${wide() ? "Notice the <em>goodness</em> that's there" : "Notice who has <em>shown up</em>"}</h2>
+      <p class="hint">Trust is built in small moments, one marble at a time. After being hurt, the mind remembers the hurts and quietly forgets the kindness. ${wide() ? "Add moments of goodness you've seen or received, big or small: from a friend, a neighbor, a stranger, or the news." : "Add moments, big or small, from anyone in your life: a friend, family, a coworker, even a stranger."}</p>
+      <div class="jar-wrap">${jarSVG(n)}<div><p class="count" id="jar-count">${n ? `${n} moment${n === 1 ? "" : "s"} of trust` : "An empty jar, for now"}</p><p id="jar-msg">${n >= 3 ? jarMsg() : "Add a few. They can be small."}</p></div></div>
+      <div class="chips">${pickList(MOMENT_IDEAS, MOMENT_IDEAS_W).map((m) => `<button type="button" class="chip" data-idea="${esc(m)}">+ ${esc(m)}</button>`).join("")}</div>
       ${addRow("moment-in", "Who, and what they did (e.g. Jess drove me to the airport)")}
       <ul class="moments" id="moments">${momentsList()}</ul>
       ${nav("Continue")}`;
   }
+  const jarMsg = () => wide() ? "Goodness is real, even when the world feels hard. You've seen it with your own eyes." : "Each one is someone with the capacity to care. They exist, and some of them are already in your life.";
   function momentsList() {
     return d.moments.map((m, i) => `<li><i style="background:${MARBLE_COLORS[i % MARBLE_COLORS.length]}" aria-hidden="true"></i><span>${esc(m)}</span><button type="button" data-del="${i}" aria-label="Remove">×</button></li>`).join("");
   }
@@ -699,39 +740,185 @@ h1 em, .q em { color: var(--tg); }
       <h2 class="q" tabindex="-1">Choose one <em>small, safe</em> step</h2>
       <p class="hint">Opening up doesn't have to mean jumping in. Pick one or two steps for this week, starting near the bottom of the ladder. You get to choose the pace.</p>
       <div class="ladder">${ladderSVG().replace("<svg", '<svg id="ladder-svg"')}
-        <div class="steps">${LADDER.map(([id, t, size]) => `<button type="button" class="opt" data-step="${id}" aria-pressed="${d.ladder.includes(id)}"><span><b>${esc(t)}</b><small>${size} step</small></span></button>`).join("")}</div></div>
+        <div class="steps">${ladderList().map(([t, size]) => `<button type="button" class="opt" data-step="${esc(t)}" aria-pressed="${d.ladder.includes(t)}"><span><b>${esc(t)}</b><small>${size} step</small></span></button>`).join("")}</div></div>
       <div class="evenif"><h3>And even if it doesn't go well…</h3><p>Choose what you'll do. Having a plan is what makes a small risk feel safe enough to try.</p>
         <div class="chips">${chipsFor("data-evenif", EVENIF, d.evenif)}</div></div>
-      ${nav("Continue")}`;
+      ${nav("Open my letter ✉️")}`;
   }
 
   function noteText() {
     const L = ["Dear protector,"];
     const fear = d.fears.length ? lower(d.fears[0]) : "getting hurt again";
-    L.push(`Thank you for keeping me safe from ${fear}. You've worked so hard.`);
-    const goSlow = d.eases.includes("Knowing I'll go slowly") ? "I'm going to go slowly. " : "";
-    const red = d.red.length ? "I know my red flags now, and I'll step back if I see them. " : "";
-    const leave = d.eases.includes("Knowing I can walk away") ? "I know I can walk away. " : "";
-    if (goSlow || red || leave) L.push((goSlow + red + leave).trim());
-    const step = d.ladder.map((id) => (LADDER.find((x) => x[0] === id) || [])[1]).filter(Boolean)[0];
-    if (step) L.push(`This week I'll try one small thing: ${lower(step)}.`);
+    L.push(`Thank you for working so hard to keep me safe from ${fear}.`);
+    const hurt = d.hurts.length ? (HURT_PHRASE[d.hurts[0]] || "what happened") : "";
+    if (d.does.length) L.push(`I understand why you ${verb(d.does[0])}.${hurt ? ` After ${hurt}, it made sense.` : ""}`);
+    else if (hurt) L.push(`After ${hurt}, it made sense to close the door.`);
+    const lean = d.green.length ? ` I'll lean in when ${lower(d.green[0])}` : "";
+    const back = d.red.length ? `${lean ? ", and" : " I'll"} step back ${wide() ? "from" : "if I see"} ${lower(d.red[0])}` : "";
+    L.push(`But I'm not the same person I was then. I know what safe looks like now.${lean}${back}${lean || back ? "." : ""}`);
+    if (d.moments.length) {
+      const m = d.moments.slice(0, 2).map((x) => (MOMENT_IDEAS.concat(MOMENT_IDEAS_W).includes(x) ? lower(x) : x));
+      L.push(`${wide() ? "I've seen goodness, too" : "I've seen people show up for me"}: ${m.join(", and ")}.`);
+    }
+    if (d.ladder.length) L.push(`This week I'll take one small step: ${lower(d.ladder[0])}.${d.evenif.length ? ` And if it doesn't go well, I'll ${lower(d.evenif[0])}.` : ""}`);
+    const WHO_LINE = { dating: "My heart can open again, slowly, with someone who earns it.", friends: "There are people with the capacity to care, and I can let them in a little at a time.", people: "There are people with the capacity to care, and I can let them in a little at a time.", family: "I can choose how close to be, and still keep myself safe.", community: "I can find my place among people who are safe.", world: "The world has hurt me, and it also holds kindness. I don't have to trust all of it to let some of it in." };
+    if (WHO_LINE[d.who]) L.push(WHO_LINE[d.who]);
     L.push("You don't have to guard the door alone anymore. You can rest a little. I've got us.");
+    if (d.noteAdd.trim()) L.push(d.noteAdd.trim());
     return L;
   }
-  function v6() {
-    return `${label(6, "A note to the protector")}
-      <h2 class="q" tabindex="-1">A note to the part that <em>protects you</em></h2>
-      <p class="hint">Here's a note written from your answers. Read it slowly, maybe out loud. Add anything you'd like to say in your own words.</p>
-      <div class="note">${noteText().map((l) => `<p>${esc(l)}</p>`).join("")}</div>
-      <label class="field-label" for="note-add">Anything you'd like to add? <small>(optional)</small></label>
-      <textarea id="note-add" rows="3" maxlength="600" placeholder="e.g. I'm not the same person I was then. I know more now.">${esc(d.noteAdd)}</textarea>
-      ${nav("See my trust compass")}`;
+  /* ---------- the letter: unfolds line by line, with optional music and an on-device voice ---------- */
+  const envSVG = `<svg class="env" viewBox="0 0 220 150" aria-hidden="true">
+    <rect x="10" y="40" width="200" height="104" rx="8" fill="#F3E3CC" stroke="#D9BE98" stroke-width="2"/>
+    <path d="M10 48 L110 112 L210 48" fill="none" stroke="#D9BE98" stroke-width="2"/>
+    <g class="flap"><path d="M10 44 L110 4 L210 44 L110 100z" fill="#F7EBD8" stroke="#D9BE98" stroke-width="2" stroke-linejoin="round"/></g>
+    <circle class="seal" cx="110" cy="74" r="13" fill="#C98B4E"/><path class="seal" d="M104 74 q6 -9 12 0 q-6 9 -12 0z" fill="#F6D7B0"/>
+  </svg>`;
+  function vLetter() {
+    const lines = noteText();
+    return `<p class="step-label">Your letter</p>
+      <h2 class="q" tabindex="-1">A letter to the part that <em>protects you</em></h2>
+      <p class="hint">Written from your own answers. Read it slowly. If you like, play soft music or have it read to you.</p>
+      <div class="letter-stage${letterOpened || reduceMotion ? " opened" : ""}" id="letter-stage">
+        <div class="motes" aria-hidden="true">${reduceMotion ? "" : Array.from({ length: 9 }, (_, i) => `<i style="left:${8 + i * 10.5}%;animation-delay:${(i * 0.9).toFixed(1)}s"></i>`).join("")}</div>
+        ${envSVG}
+        <article class="letter" id="letter" aria-label="Your letter">
+          ${lines.map((l, i) => `<p class="ln${i === 0 ? " salute" : ""}" style="--i:${i}">${esc(l)}</p>`).join("")}
+          <p class="ln sign" style="--i:${lines.length}">With care, me</p>
+        </article>
+      </div>
+      <div class="listen no-print" role="group" aria-label="Listen">
+        <div class="l-row"><span class="l-lab">Music</span>${[["", "Off"], ["music", "🎵 Gentle"], ["waves", "🌊 Waves"]].map(([k, l]) => `<button type="button" class="pill" data-music="${k}" aria-pressed="${(d.music || "") === k}">${l}</button>`).join("")}</div>
+        <div class="l-row" id="voice-row"><span class="l-lab">Voice</span>
+          <button type="button" class="pill read" data-act="read" id="read-btn" aria-pressed="false">🔊 Read it to me</button>
+          <select id="voice-pick" aria-label="Choose a voice"></select>
+          <select id="rate-pick" aria-label="Reading speed"><option value="0.75" ${d.rate == 0.75 ? "selected" : ""}>Slower</option><option value="0.85" ${d.rate == 0.85 ? "selected" : ""}>Gentle</option><option value="1" ${d.rate == 1 ? "selected" : ""}>Normal</option></select>
+        </div>
+        <p class="l-note" id="voice-note">Music and voice are made on your device. Nothing is sent anywhere.</p>
+      </div>
+      <label class="field-label" for="note-add">Add your own words <small>(optional, they join the letter)</small></label>
+      <textarea id="note-add" rows="3" maxlength="600" placeholder="e.g. I know more now. I can take care of us.">${esc(d.noteAdd)}</textarea>
+      <div class="actions"><button type="button" class="btn btn-primary" data-act="to-compass">See my trust compass</button><button type="button" class="btn btn-text" data-act="back-letter">Back</button></div>`;
+  }
+  let letterOpened = false;
+
+  /* sound (same on-device engine as Grief, Gently) */
+  let AC = null, bus = null, waves = null, music = null;
+  function ensureCtx() {
+    if (AC) { if (AC.state === "suspended") AC.resume(); return true; }
+    const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return false;
+    try {
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+      AC = new Ctx();
+      bus = AC.createGain(); bus.gain.value = 0.7; bus.connect(AC.destination);
+      return true;
+    } catch (_) { AC = null; return false; }
+  }
+  const ramp = (param, v, secs) => { const t = AC.currentTime; param.cancelScheduledValues(t); param.setValueAtTime(Math.max(param.value, 0.0001), t); param.exponentialRampToValueAtTime(Math.max(v, 0.0001), t + secs); };
+  function ensureWaves() {
+    if (waves) return;
+    /* brown noise, softened: low cutoff and a gentle swell, like surf heard from a little way off */
+    const len = AC.sampleRate * 6, buf = AC.createBuffer(2, len, AC.sampleRate), fade = AC.sampleRate * 0.5;
+    for (let ch = 0; ch < 2; ch++) { const x = buf.getChannelData(ch); let last = 0; for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 3.2; } for (let i = 0; i < fade; i++) { const k = i / fade; x[i] = x[i] * k + x[len - fade + i] * (1 - k); } }
+    const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; src.loopEnd = (len - fade) / AC.sampleRate;
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 300; lp.Q.value = 0.3;
+    const g = AC.createGain(); g.gain.value = 0.0001;
+    src.connect(lp); lp.connect(g); g.connect(bus); src.start();
+    waves = { lp, g };
+  }
+  /* a soft reverb made from decaying noise */
+  function reverb(secs) {
+    const len = AC.sampleRate * secs, ir = AC.createBuffer(2, len, AC.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const x = ir.getChannelData(ch); for (let i = 0; i < len; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    const c = AC.createConvolver(); c.buffer = ir; return c;
+  }
+  /* four warm chords in C major, slow and open */
+  const CHORDS = [[130.81, 196.00, 329.63, 493.88], [110.00, 164.81, 261.63, 392.00], [87.31, 130.81, 220.00, 329.63], [98.00, 146.83, 220.00, 293.66]];
+  const CHIMES = [659.25, 523.25, 587.33, 493.88];
+  function ensureMusic() {
+    if (music) return;
+    const g = AC.createGain(); g.gain.value = 0.0001;
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1600;
+    const dry = AC.createGain(); dry.gain.value = 0.7; const wet = AC.createGain(); wet.gain.value = 0.45; const rv = reverb(3.5);
+    g.connect(lp); lp.connect(dry); dry.connect(bus); lp.connect(rv); rv.connect(wet); wet.connect(bus);
+    music = { g, next: 0, i: 0, timer: null };
+  }
+  function note(f, t, dur, peak, type = "sine") {
+    const o = AC.createOscillator(), e = AC.createGain(); o.type = type; o.frequency.value = f;
+    e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(peak, t + 2.4); e.gain.setValueAtTime(peak, t + dur - 3); e.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(e); e.connect(music.g); o.start(t); o.stop(t + dur + 0.1);
+  }
+  function chime(f, t) {
+    if (!music) return;
+    const o = AC.createOscillator(), e = AC.createGain(); o.type = "sine"; o.frequency.value = f;
+    e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(0.035, t + 0.04); e.gain.exponentialRampToValueAtTime(0.0001, t + 4);
+    o.connect(e); e.connect(music.g); o.start(t); o.stop(t + 4.1);
+  }
+  function musicTick() {
+    while (music.next < AC.currentTime + 1.5) {
+      const ch = CHORDS[music.i % CHORDS.length];
+      ch.forEach((f, k) => { note(f, music.next, 11, k === 0 ? 0.05 : 0.032); note(f * 1.003, music.next, 11, 0.012); });
+      music.i++; music.next += 8;
+    }
+  }
+  function startMusic() { ensureMusic(); if (music.timer) return; music.next = AC.currentTime + 0.1; musicTick(); music.timer = setInterval(musicTick, 400); }
+  function stopMusic() { if (music && music.timer) { clearInterval(music.timer); music.timer = null; } }
+
+  function musicOn() {
+    const m = d.music; if (!m || !ensureCtx()) return;
+    if (m === "music") { if (waves) ramp(waves.g.gain, 0.0001, 1); startMusic(); ramp(music.g.gain, 0.7, 4); }
+    else { stopMusic(); if (music) ramp(music.g.gain, 0.0001, 1); ensureWaves(); ramp(waves.g.gain, 0.08, 4); ramp(waves.lp.frequency, 340, 4); }
+  }
+  function musicOff(secs = 1.5) { if (!AC) return; if (music) ramp(music.g.gain, 0.0001, secs); if (waves) ramp(waves.g.gain, 0.0001, secs); setTimeout(() => { if (!d.music || view !== "letter") stopMusic(); }, secs * 1000 + 100); }
+  document.addEventListener("visibilitychange", () => { if (!AC) return; document.hidden ? AC.suspend() : (d.music && view === "letter" && AC.resume()); });
+
+  /* voice: on-device voices only (localService), so the letter never leaves the device */
+  const synth = window.speechSynthesis; let vTok = 0;
+  function localVoices() {
+    if (!synth) return [];
+    const bad = /compact|eloquence|grandma|grandpa|bad news|bells|bubbles|zarvox|whisper|trinoids|organ|cellos|jester|albert|fred|junior|ralph|kathy|superstar|boing|wobble|rocko|shelley|reed|sandy|flo|eddy/i;
+    const score = (v) => (/premium/i.test(v.name) ? 100 : 0) + (/enhanced|natural|neural/i.test(v.name) ? 60 : 0) + (/^(Ava|Zoe|Samantha|Allison|Susan|Serena|Kate|Karen|Moira|Tessa|Evan|Nathan|Daniel|Jenny|Aria|Libby|Sonia)/i.test(v.name) ? 20 : 0) + (/en[-_]US/i.test(v.lang) ? 5 : 0);
+    return synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang) && !bad.test(v.name)).sort((a, b) => score(b) - score(a)).slice(0, 6);
+  }
+  function fillVoices() {
+    const sel = $("voice-pick"); if (!sel) return;
+    const vs = localVoices(), row = $("voice-row");
+    if (!vs.length) { row.hidden = true; $("voice-note").textContent = "Music is made on your device. Your device doesn't have a built-in voice for reading aloud, so that option is hidden. Nothing is sent anywhere."; return; }
+    row.hidden = false;
+    sel.innerHTML = vs.map((v) => `<option value="${esc(v.name)}" ${v.name === d.voice ? "selected" : ""}>${esc(v.name.replace(/\s*\(.*\)$/, ""))}</option>`).join("");
+    if (!vs.some((v) => v.name === d.voice)) d.voice = vs[0].name;
+  }
+  if (synth) synth.addEventListener?.("voiceschanged", fillVoices);
+  function hush() {
+    vTok++; if (synth) synth.cancel();
+    const b = $("read-btn"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "🔊 Read it to me"; }
+    document.querySelectorAll(".letter .ln.speaking").forEach((p) => p.classList.remove("speaking"));
+    if (music && d.music === "music" && AC) ramp(music.g.gain, 0.7, 1.5);
+  }
+  function readAloud() {
+    const v = localVoices().find((x) => x.name === d.voice) || localVoices()[0]; if (!v) return;
+    synth.cancel(); const tok = ++vTok, b = $("read-btn");
+    b.setAttribute("aria-pressed", "true"); b.textContent = "■ Stop reading";
+    if (music && d.music === "music" && AC) ramp(music.g.gain, 0.4, 1.5);
+    if (waves && d.music === "waves" && AC) ramp(waves.g.gain, 0.05, 1.5);
+    const ps = [...document.querySelectorAll(".letter .ln")];
+    let i = 0;
+    const next = () => {
+      if (tok !== vTok) return;
+      ps.forEach((p) => p.classList.remove("speaking"));
+      if (i >= ps.length) { hush(); if (waves && d.music === "waves" && AC) ramp(waves.g.gain, 0.08, 2); return; }
+      const p = ps[i++]; p.classList.add("speaking");
+      const u = new SpeechSynthesisUtterance(p.textContent); u.voice = v; u.lang = v.lang; u.rate = +d.rate || 0.85; u.pitch = 0.95; u.volume = 0.95;
+      u.onend = () => setTimeout(next, 700); u.onerror = () => hush();
+      synth.speak(u);
+    };
+    next();
   }
 
-  const steps = () => d.ladder.map((id) => (LADDER.find((x) => x[0] === id) || [])[1]).filter(Boolean);
+  const steps = () => d.ladder.slice();
   function vDone() {
     const sec = (title, items, wide) => items.length ? `<div class="k-sec${wide ? " wide" : ""}"><h3>${title}</h3><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
-    const note = noteText().join("\n") + (d.noteAdd.trim() ? "\n" + d.noteAdd.trim() : "");
+    const note = noteText().join("\n");
     return `<p class="step-label">Your trust compass</p>
       <h2 class="q" tabindex="-1">Something to <em>keep</em></h2>
       <p class="hint">Come back to this before a date, a hard conversation, or whenever the old fear gets loud. It's saved only on this device.</p>
@@ -744,7 +931,7 @@ h1 em, .q em { color: var(--tg); }
           ${d.moments.length ? `<div class="k-sec"><h3>🫙 ${d.moments.length} moment${d.moments.length === 1 ? "" : "s"} of trust</h3><ul>${d.moments.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
           ${sec("🪜 My small step this week", steps())}
           ${sec("🤍 Even if it doesn't go well, I'll", d.evenif)}
-          <div class="k-sec wide"><h3>A note to my protector</h3><p class="k-note">${esc(note)}</p></div>
+          <div class="k-sec wide"><h3>✉️ A letter to my protector</h3><p class="k-note">${esc(note)}</p></div>
         </div>
         <p class="k-close">Not everyone is safe, and not everyone is the person who hurt me. I can open the door a little and still take care of myself.</p>
       </div>
@@ -754,6 +941,7 @@ h1 em, .q em { color: var(--tg); }
       </div>
       ${shareBox()}
       <div class="actions no-print">
+        <button type="button" class="btn btn-ghost" data-act="reopen">Open my letter again</button>
         <button type="button" class="btn btn-ghost" data-act="copy">Copy</button>
         <button type="button" class="btn btn-ghost" data-act="print">Print or Save as PDF</button>
         <span class="status" id="copy-status" role="status" aria-live="polite"></span>
@@ -793,7 +981,7 @@ h1 em, .q em { color: var(--tg); }
     const list = (t, a) => { if (a.length) L.push(t, ...a.map((x) => "- " + x), ""); };
     list("I lean in when (green):", d.green); list("I slow down and watch when (yellow):", d.yellow); list("I step back when (red):", d.red);
     list(`Moments of trust (${d.moments.length}):`, d.moments); list("My small step this week:", steps()); list("Even if it doesn't go well, I'll:", d.evenif);
-    L.push("A note to my protector:", ...noteText(), ...(d.noteAdd.trim() ? [d.noteAdd.trim()] : []), "");
+    L.push("A letter to my protector:", ...noteText(), "");
     L.push("Not everyone is safe, and not everyone is the person who hurt me. I can open the door a little and still take care of myself.", "", "Trust, Gently · beyondtheroomtherapy.com/tools/trust-gently.html");
     return L.join("\n");
   }
@@ -807,11 +995,16 @@ h1 em, .q em { color: var(--tg); }
   /* ================== RENDER ================== */
   let view = d.done ? "done" : "welcome";
   function render(focus = true) {
-    const html = view === "welcome" ? vWelcome() : view === "done" ? vDone() : [null, v1, v2, v3, v4, v5, v6][d.step]();
+    hush(); if (view !== "letter") musicOff(0.8);
+    const html = view === "welcome" ? vWelcome() : view === "done" ? vDone() : view === "letter" ? vLetter() : [null, v1, v2, v3, v4, v5][d.step]();
     $("stage").innerHTML = html;
     const inFlow = view === "flow";
     $("toolbar").hidden = !inFlow;
     $("progress").innerHTML = inFlow ? Array.from({ length: STEPS }, (_, i) => `<li class="${i < d.step ? "on" : ""}"></li>`).join("") : "";
+    if (view === "letter") {
+      fillVoices();
+      if (!letterOpened && !reduceMotion) setTimeout(() => { const st = $("letter-stage"); if (st) st.classList.add("opened"); letterOpened = true; }, 500); else letterOpened = true;
+    }
     if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
   }
   const nextBtn = () => $("stage").querySelector('[data-act="next"]');
@@ -829,7 +1022,7 @@ h1 em, .q em { color: var(--tg); }
     const n = d.moments.length, wrap = $("stage").querySelector(".jar-wrap");
     wrap.querySelector("svg").outerHTML = jarSVG(n, reduceMotion ? -1 : n - 1);
     $("jar-count").textContent = `${n} moment${n === 1 ? "" : "s"} of trust`;
-    $("jar-msg").textContent = n >= 3 ? "Each one is someone with the capacity to care. They exist, and some of them are already in your life." : "Add a few. They can be small.";
+    $("jar-msg").textContent = n >= 3 ? jarMsg() : "Add a few. They can be small.";
     $("moments").innerHTML = momentsList();
   }
   function addCustom(id) {
@@ -844,15 +1037,34 @@ h1 em, .q em { color: var(--tg); }
   $("ground-btn").addEventListener("click", () => { const g = $("grounding"), open = g.hidden; g.hidden = !open; $("ground-btn").setAttribute("aria-expanded", String(open)); });
   $("ground-x").addEventListener("click", () => { $("grounding").hidden = true; $("ground-btn").setAttribute("aria-expanded", "false"); });
 
-  $("stage").addEventListener("input", (e) => { if (e.target.id === "note-add") { d.noteAdd = e.target.value; save(); } });
+  $("stage").addEventListener("input", (e) => {
+    if (e.target.id === "note-add") {
+      d.noteAdd = e.target.value; save();
+      const art = $("letter"); if (!art) return;
+      let add = art.querySelector(".ln.own"); const sign = art.querySelector(".ln.sign");
+      if (!d.noteAdd.trim()) { if (add) add.remove(); return; }
+      if (!add) { add = document.createElement("p"); add.className = "ln own"; art.insertBefore(add, sign); }
+      add.textContent = d.noteAdd.trim();
+    }
+  });
+  $("stage").addEventListener("change", (e) => {
+    if (e.target.id === "voice-pick") { d.voice = e.target.value; save(); if ($("read-btn").getAttribute("aria-pressed") === "true") readAloud(); }
+    if (e.target.id === "rate-pick") { d.rate = +e.target.value; save(); }
+  });
   $("stage").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches(".add-row input")) { e.preventDefault(); addCustom(e.target.id); } });
 
-  const LISTS = { hurt: "hurts", does: "does", fear: "fears", ease: "eases", green: "green", yellow: "yellow", red: "red", evenif: "evenif" };
+  const LISTS = { hurt: "hurts", does: "does", fear: "fears", green: "green", yellow: "yellow", red: "red", evenif: "evenif" };
   $("stage").addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const a = t.dataset.act;
     if (t.dataset.share) { if (t.dataset.share === "email") window.location.href = `mailto:${therapist && therapist.reply ? encodeURIComponent(therapist.reply) : ""}?subject=${encodeURIComponent("My trust compass" + (therapist ? " · for our session" : " · for my therapy session"))}&body=${encodeURIComponent(textSummary())}`; else printNow(); return; }
-    if (t.dataset.who) { d.who = t.dataset.who; save(); $("stage").querySelectorAll("[data-who]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); $("echo").textContent = hurtEcho(); nextBtn().disabled = false; return; }
+    if (t.dataset.who) {
+      const wasWide = wide(); d.who = t.dataset.who;
+      if (wasWide !== wide()) { d.hurts = []; d.does = []; d.fears = []; d.green = []; d.yellow = []; d.red = []; d.ladder = []; }
+      save(); $("stage").querySelectorAll("[data-who]").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
+      $("hurt-chips").innerHTML = chipsFor("data-hurt", pickList(HURTS_P, HURTS_W), d.hurts);
+      $("echo").textContent = hurtEcho(); nextBtn().disabled = false; return;
+    }
     for (const k in LISTS) {
       const v = t.dataset[k];
       if (v !== undefined && t.classList.contains("chip")) {
@@ -867,7 +1079,7 @@ h1 em, .q em { color: var(--tg); }
     if (t.dataset.del !== undefined) { d.moments.splice(+t.dataset.del, 1); save(); render(false); return; }
     if (t.dataset.step) {
       const on = toggle(d.ladder, t.dataset.step); t.setAttribute("aria-pressed", String(on)); save();
-      const i = LADDER.findIndex((x) => x[0] === t.dataset.step); const r = $("ladder-svg") && $("ladder-svg").querySelectorAll(".rung")[i]; if (r) r.classList.toggle("on", on);
+      const i = ladderList().findIndex((x) => x[0] === t.dataset.step); const r = $("ladder-svg") && $("ladder-svg").querySelectorAll(".rung")[i]; if (r) r.classList.toggle("on", on);
       return;
     }
     if (a === "thank") {
@@ -879,7 +1091,17 @@ h1 em, .q em { color: var(--tg); }
     if (a === "restart") { d = blank(); save(); go(1); return; }
     if (a === "edit") { d.done = false; go(1); return; }
     if (a === "back") { if (d.step <= 1) { view = "welcome"; render(); } else go(d.step - 1); return; }
-    if (a === "next") { if (d.step < STEPS) { go(d.step + 1); return; } d.done = true; save(); view = "done"; render(); return; }
+    if (a === "next") { if (d.step < STEPS) { go(d.step + 1); return; } letterOpened = false; view = "letter"; render(); musicOn(); return; }
+    if (t.dataset.music !== undefined) {
+      d.music = t.dataset.music; save();
+      $("stage").querySelectorAll("[data-music]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.music === d.music)));
+      musicOff(0.8); if (d.music) setTimeout(musicOn, 850);
+      return;
+    }
+    if (a === "read") { $("read-btn").getAttribute("aria-pressed") === "true" ? hush() : readAloud(); return; }
+    if (a === "to-compass") { d.done = true; save(); view = "done"; render(); return; }
+    if (a === "back-letter") { go(STEPS); return; }
+    if (a === "reopen") { letterOpened = false; view = "letter"; render(); musicOn(); return; }
     if (a === "copy") { copyText(textSummary()); return; }
     if (a === "print") { printNow(); return; }
     if (a === "erase") {
