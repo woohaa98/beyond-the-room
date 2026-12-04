@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trust, Gently · Beyond the Room</title>
 <meta name="description" content="For when you've been hurt or let down, by people or by the world, and part of you has closed the door: thank the protective part, know what safe looks like, notice the goodness that's there, take one small step, and read a letter written from your own words.">
-<!-- Privacy: no analytics, tracking, or data requests. Progress saves only in this browser (localStorage). Music and voice are made on the device. Nothing is sent. -->
+<!-- Privacy: no analytics, tracking, or data requests. Progress saves only in this browser (localStorage). Music is made on the device. Nothing is sent. -->
 <link rel="preload" href="../resources/assets/fonts/lora-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../resources/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -457,7 +457,6 @@ h1 em, .q em { color: var(--tg); }
 .letter .ln.own { opacity: 1; transform: none; animation: none !important; font-style: italic; }
 .letter .ln.salute { font-style: italic; color: #7A5A30; }
 .letter .ln.sign { text-align: right; font-style: italic; color: #7A5A30; margin: 16px 0 0; }
-.letter .ln.speaking { background: rgba(242,200,120,.28); box-shadow: 0 0 0 6px rgba(242,200,120,.28); }
 @keyframes ln-in { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
 .letter-stage .motes i { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: #F2C98A; opacity: 0; animation: tg-mote 9s ease-in infinite; }
 @keyframes tg-mote { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .75; } 100% { opacity: 0; transform: translateY(-300px) translateX(14px); } }
@@ -468,9 +467,6 @@ h1 em, .q em { color: var(--tg); }
 .l-lab { font-size: 13px; font-weight: 600; color: var(--tg-ink); min-width: 46px; }
 .pill { appearance: none; font: inherit; font-size: 14px; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 38px; color: var(--ink); }
 .pill[aria-pressed="true"] { border-color: var(--tg); background: #fff; box-shadow: inset 0 0 0 1px var(--tg); color: var(--tg-ink); font-weight: 600; }
-.pill.read { background: #B77A3A; border-color: #B77A3A; color: #fff; font-weight: 600; }
-.pill.read[aria-pressed="true"] { background: #8E5C28; box-shadow: none; color: #fff; }
-.listen select { font: inherit; font-size: 14px; padding: 7px 10px; min-height: 38px; border-radius: 8px; border: 1px solid var(--line); background: #fff; max-width: 170px; }
 .l-note { margin: 0; font-size: 12.5px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .letter, .letter .ln { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
@@ -562,7 +558,7 @@ h1 em, .q em { color: var(--tg); }
 
   /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
   const blank = () => ({ step: 0, done: false, who: "", hurts: [], does: [], fears: [], thanked: false,
-    green: [], yellow: [], red: [], moments: [], ladder: [], evenif: [], noteAdd: "", music: "music", voice: "", rate: 0.85 });
+    green: [], yellow: [], red: [], moments: [], ladder: [], evenif: [], noteAdd: "", music: "music" });
   let d = blank();
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) d = Object.assign(blank(), JSON.parse(raw)); } catch (_) {}
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (_) {} };
@@ -767,7 +763,7 @@ h1 em, .q em { color: var(--tg); }
     if (d.noteAdd.trim()) L.push(d.noteAdd.trim());
     return L;
   }
-  /* ---------- the letter: unfolds line by line, with optional music and an on-device voice ---------- */
+  /* ---------- the letter: unfolds line by line, with optional music ---------- */
   const envSVG = `<svg class="env" viewBox="0 0 220 150" aria-hidden="true">
     <rect x="10" y="40" width="200" height="104" rx="8" fill="#F3E3CC" stroke="#D9BE98" stroke-width="2"/>
     <path d="M10 48 L110 112 L210 48" fill="none" stroke="#D9BE98" stroke-width="2"/>
@@ -778,7 +774,7 @@ h1 em, .q em { color: var(--tg); }
     const lines = noteText();
     return `<p class="step-label">Your letter</p>
       <h2 class="q" tabindex="-1">A letter to the part that <em>protects you</em></h2>
-      <p class="hint">Written from your own answers. Read it slowly. If you like, play soft music or have it read to you.</p>
+      <p class="hint">Written from your own answers. Read it slowly, maybe out loud, with soft music if you like.</p>
       <div class="letter-stage${letterOpened || reduceMotion ? " opened" : ""}" id="letter-stage">
         <div class="motes" aria-hidden="true">${reduceMotion ? "" : Array.from({ length: 9 }, (_, i) => `<i style="left:${8 + i * 10.5}%;animation-delay:${(i * 0.9).toFixed(1)}s"></i>`).join("")}</div>
         ${envSVG}
@@ -789,12 +785,7 @@ h1 em, .q em { color: var(--tg); }
       </div>
       <div class="listen no-print" role="group" aria-label="Listen">
         <div class="l-row"><span class="l-lab">Music</span>${[["", "Off"], ["music", "🎵 Gentle"], ["waves", "🌊 Waves"]].map(([k, l]) => `<button type="button" class="pill" data-music="${k}" aria-pressed="${(d.music || "") === k}">${l}</button>`).join("")}</div>
-        <div class="l-row" id="voice-row"><span class="l-lab">Voice</span>
-          <button type="button" class="pill read" data-act="read" id="read-btn" aria-pressed="false">🔊 Read it to me</button>
-          <select id="voice-pick" aria-label="Choose a voice"></select>
-          <select id="rate-pick" aria-label="Reading speed"><option value="0.75" ${d.rate == 0.75 ? "selected" : ""}>Slower</option><option value="0.85" ${d.rate == 0.85 ? "selected" : ""}>Gentle</option><option value="1" ${d.rate == 1 ? "selected" : ""}>Normal</option></select>
-        </div>
-        <p class="l-note" id="voice-note">Music and voice are made on your device. Nothing is sent anywhere.</p>
+        <p class="l-note">Music is made on your device. Nothing is sent anywhere.</p>
       </div>
       <label class="field-label" for="note-add">Add your own words <small>(optional, they join the letter)</small></label>
       <textarea id="note-add" rows="3" maxlength="600" placeholder="e.g. I know more now. I can take care of us.">${esc(d.noteAdd)}</textarea>
@@ -872,48 +863,6 @@ h1 em, .q em { color: var(--tg); }
   function musicOff(secs = 1.5) { if (!AC) return; if (music) ramp(music.g.gain, 0.0001, secs); if (waves) ramp(waves.g.gain, 0.0001, secs); setTimeout(() => { if (!d.music || view !== "letter") stopMusic(); }, secs * 1000 + 100); }
   document.addEventListener("visibilitychange", () => { if (!AC) return; document.hidden ? AC.suspend() : (d.music && view === "letter" && AC.resume()); });
 
-  /* voice: on-device voices only (localService), so the letter never leaves the device */
-  const synth = window.speechSynthesis; let vTok = 0;
-  function localVoices() {
-    if (!synth) return [];
-    const bad = /compact|eloquence|grandma|grandpa|bad news|bells|bubbles|zarvox|whisper|trinoids|organ|cellos|jester|albert|fred|junior|ralph|kathy|superstar|boing|wobble|rocko|shelley|reed|sandy|flo|eddy/i;
-    const score = (v) => (/premium/i.test(v.name) ? 100 : 0) + (/enhanced|natural|neural/i.test(v.name) ? 60 : 0) + (/^(Ava|Zoe|Samantha|Allison|Susan|Serena|Kate|Karen|Moira|Tessa|Evan|Nathan|Daniel|Jenny|Aria|Libby|Sonia)/i.test(v.name) ? 20 : 0) + (/en[-_]US/i.test(v.lang) ? 5 : 0);
-    return synth.getVoices().filter((v) => v.localService && /^en/i.test(v.lang) && !bad.test(v.name)).sort((a, b) => score(b) - score(a)).slice(0, 6);
-  }
-  function fillVoices() {
-    const sel = $("voice-pick"); if (!sel) return;
-    const vs = localVoices(), row = $("voice-row");
-    if (!vs.length) { row.hidden = true; $("voice-note").textContent = "Music is made on your device. Your device doesn't have a built-in voice for reading aloud, so that option is hidden. Nothing is sent anywhere."; return; }
-    row.hidden = false;
-    sel.innerHTML = vs.map((v) => `<option value="${esc(v.name)}" ${v.name === d.voice ? "selected" : ""}>${esc(v.name.replace(/\s*\(.*\)$/, ""))}</option>`).join("");
-    if (!vs.some((v) => v.name === d.voice)) d.voice = vs[0].name;
-  }
-  if (synth) synth.addEventListener?.("voiceschanged", fillVoices);
-  function hush() {
-    vTok++; if (synth) synth.cancel();
-    const b = $("read-btn"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "🔊 Read it to me"; }
-    document.querySelectorAll(".letter .ln.speaking").forEach((p) => p.classList.remove("speaking"));
-    if (music && d.music === "music" && AC) ramp(music.g.gain, 0.7, 1.5);
-  }
-  function readAloud() {
-    const v = localVoices().find((x) => x.name === d.voice) || localVoices()[0]; if (!v) return;
-    synth.cancel(); const tok = ++vTok, b = $("read-btn");
-    b.setAttribute("aria-pressed", "true"); b.textContent = "■ Stop reading";
-    if (music && d.music === "music" && AC) ramp(music.g.gain, 0.4, 1.5);
-    if (waves && d.music === "waves" && AC) ramp(waves.g.gain, 0.05, 1.5);
-    const ps = [...document.querySelectorAll(".letter .ln")];
-    let i = 0;
-    const next = () => {
-      if (tok !== vTok) return;
-      ps.forEach((p) => p.classList.remove("speaking"));
-      if (i >= ps.length) { hush(); if (waves && d.music === "waves" && AC) ramp(waves.g.gain, 0.08, 2); return; }
-      const p = ps[i++]; p.classList.add("speaking");
-      const u = new SpeechSynthesisUtterance(p.textContent); u.voice = v; u.lang = v.lang; u.rate = +d.rate || 0.85; u.pitch = 0.95; u.volume = 0.95;
-      u.onend = () => setTimeout(next, 700); u.onerror = () => hush();
-      synth.speak(u);
-    };
-    next();
-  }
 
   const steps = () => d.ladder.slice();
   function vDone() {
@@ -995,14 +944,13 @@ h1 em, .q em { color: var(--tg); }
   /* ================== RENDER ================== */
   let view = d.done ? "done" : "welcome";
   function render(focus = true) {
-    hush(); if (view !== "letter") musicOff(0.8);
+    if (view !== "letter") musicOff(0.8);
     const html = view === "welcome" ? vWelcome() : view === "done" ? vDone() : view === "letter" ? vLetter() : [null, v1, v2, v3, v4, v5][d.step]();
     $("stage").innerHTML = html;
     const inFlow = view === "flow";
     $("toolbar").hidden = !inFlow;
     $("progress").innerHTML = inFlow ? Array.from({ length: STEPS }, (_, i) => `<li class="${i < d.step ? "on" : ""}"></li>`).join("") : "";
     if (view === "letter") {
-      fillVoices();
       if (!letterOpened && !reduceMotion) setTimeout(() => { const st = $("letter-stage"); if (st) st.classList.add("opened"); letterOpened = true; }, 500); else letterOpened = true;
     }
     if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
@@ -1048,8 +996,6 @@ h1 em, .q em { color: var(--tg); }
     }
   });
   $("stage").addEventListener("change", (e) => {
-    if (e.target.id === "voice-pick") { d.voice = e.target.value; save(); if ($("read-btn").getAttribute("aria-pressed") === "true") readAloud(); }
-    if (e.target.id === "rate-pick") { d.rate = +e.target.value; save(); }
   });
   $("stage").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches(".add-row input")) { e.preventDefault(); addCustom(e.target.id); } });
 
@@ -1098,7 +1044,6 @@ h1 em, .q em { color: var(--tg); }
       musicOff(0.8); if (d.music) setTimeout(musicOn, 850);
       return;
     }
-    if (a === "read") { $("read-btn").getAttribute("aria-pressed") === "true" ? hush() : readAloud(); return; }
     if (a === "to-compass") { d.done = true; save(); view = "done"; render(); return; }
     if (a === "back-letter") { go(STEPS); return; }
     if (a === "reopen") { letterOpened = false; view = "letter"; render(); musicOn(); return; }
