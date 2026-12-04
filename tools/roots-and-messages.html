@@ -331,12 +331,16 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     <div class="toolbar"><ol class="progress" id="progress" aria-hidden="true"></ol></div>
     <div class="map-wrap" id="map-wrap" hidden><div id="map" class="map-scroll"></div><p class="map-hint" aria-hidden="true">Swipe to see the whole map</p><div class="legend" id="legend" aria-hidden="true"></div></div>
     <section id="stage"></section>
-    <section class="rel" aria-labelledby="rel-h" style="margin-top:48px">
-      <p class="eyebrow" style="margin-bottom:6px">Keep exploring</p>
-      <h2 id="rel-h" style="font-family:var(--font-display);font-weight:400;font-size:24px;margin:0 0 12px">Related</h2>
-      <div class="options two">
-        <a class="opt" style="text-decoration:none" href="life-chapters.html"><span><b>Life Chapters</b><small>Name the chapters of your life so far and title the next one.</small></span></a>
-        <a class="opt" style="text-decoration:none" href="../resources/resource.html?id=attachment-styles"><span><b>Attachment Styles in Relationships</b><small>How we seek closeness and handle distance, and how security grows.</small></span></a>
+    <section class="rel" aria-labelledby="rel-h">
+      <p class="rel-end" aria-hidden="true"><span>Separate from this tool</span></p>
+      <div class="rel-box">
+      <p class="rel-eyebrow">Optional · Keep exploring</p>
+      <h2 id="rel-h">Related</h2>
+      <p class="rel-sub">Not part of the steps above. A tool and a guide you might explore another time. They open in a new tab, so your place here stays put.</p>
+      <ul class="rel-list">
+        <li><a target="_blank" rel="noopener" href="life-chapters.html"><b>Life Chapters</b><span>Name the chapters of your life so far and title the next one.</span><em>Open the tool ↗<span class="sr-only"> (opens in a new tab)</span></em></a></li>
+        <li><a target="_blank" rel="noopener" href="../resources/resource.html?id=attachment-styles"><b>Attachment Styles in Relationships</b><span>How we seek closeness and handle distance, and how security grows.</span><em>Read the guide ↗<span class="sr-only"> (opens in a new tab)</span></em></a></li>
+      </ul>
       </div>
     </section>
   </main>
