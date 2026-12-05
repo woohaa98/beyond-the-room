@@ -436,6 +436,29 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .redo-row .over-confirm .strong { color: #8E2F2F; font-weight: 600; }
 .redo-done { color: #0E7C72; font-weight: 500; }
 @media print { .redo-row { display: none !important; } }
+
+/* ---- simpler, more rewarding flow ---- */
+.threadbar { flex: 1; min-width: 0; }
+.threadbar svg { width: 100%; height: 34px; display: block; overflow: visible; }
+.threadbar .tb-tangle { stroke: var(--warm); transition: opacity .6s ease; }
+.threadbar .tb-smooth { stroke: var(--accent); transition: stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1); }
+.threadbar .tb-dot { fill: var(--accent); transition: cx .9s cubic-bezier(.3,.8,.3,1), cy .9s cubic-bezier(.3,.8,.3,1); }
+.cheer { display: flex; gap: 10px; align-items: center; margin: 0 0 18px; padding: 10px 14px; border-radius: 12px; background: #FBF4E6; color: #6B4A12; font-size: 15px; font-weight: 500; animation: cheerIn .5s cubic-bezier(.2,.9,.3,1.3) both; }
+.cheer .sp { font-size: 20px; animation: twinkle 1.6s ease-in-out 2; }
+@keyframes cheerIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes twinkle { 50% { transform: rotate(18deg) scale(1.25); } }
+.opt .emo { flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--sand); display: grid; place-items: center; font-size: 20px; }
+.opt[aria-pressed="true"] .emo { background: #fff; }
+.opt.sit { align-items: center; padding: 12px 14px; }
+.opt.sit b { font-weight: 500; font-size: 15px; }
+.section-gap { margin-top: 30px; padding-top: 24px; border-top: 1px dashed var(--line); }
+.mini-h { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.25; margin: 0 0 6px; }
+.mini-h em { color: var(--warm); font-style: italic; }
+.delta { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; vertical-align: 3px; }
+.delta[hidden] { display: none; }
+.opt-trap { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+@media (prefers-reduced-motion: reduce) { .cheer, .cheer .sp { animation: none !important; } }
+@media print { .cheer { display: none !important; } .threadbar { display: none; } }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -462,7 +485,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     <header>
       <p class="eyebrow">Beyond the Room · CBT</p>
       <h1>Untangle the <em>Pattern</em></h1>
-      <p class="lede">Putting off homework because you're afraid it won't be good enough. Skipping a party because you're sure you won't measure up. This exercise helps you see how one rigid thought drives a feeling and a habit, and how to loosen it, one small step at a time. Mostly tapping; about 10 minutes.</p>
+      <p class="lede">Putting off homework because you're afraid it won't be good enough. Skipping a party because you're sure you won't measure up. This exercise helps you see how one rigid thought drives a feeling and a habit, and how to loosen it. Five short steps, mostly tapping; about 7 minutes.</p>
       <p class="fit-note">If the thought is an obsession, an unwanted thought you feel you must check, undo, or get reassurance about, weighing the evidence can turn into reassurance-seeking. <a href="ride-the-wave.html">Ride the Wave</a> is the better fit for OCD and panic.</p>
     </header>
 
@@ -473,7 +496,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     </div>
 
     <div class="toolbar">
-      <ol class="progress" id="progress" aria-hidden="true"></ol>
+      <div class="threadbar" id="progress" aria-hidden="true"></div>
       <button type="button" class="ground-btn" id="ground-btn" aria-expanded="false" aria-controls="grounding">🌿 Pause</button>
     </div>
     <div class="grounding fade-in" id="grounding" hidden role="note">
@@ -514,7 +537,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   <footer class="disclaimer">
     <p>A self-guided exercise based on cognitive behavioral therapy (CBT): the thought record, common thinking traps, and behavioral experiments. It's for education and practice, not a substitute for therapy.</p>
     <p>The goal isn't positive thinking. It's more accurate, flexible thinking. If a thought feels too heavy to work with alone, bring it to a therapist. If you're in crisis in the U.S., call or text 988.</p>
-    <p>Your answers are saved only in this browser on this device so you can come back after you try your step. Nothing is sent anywhere.</p>
+    <p>Your progress saves on this device so you can come back after you try your step. Nothing is sent anywhere unless you choose to share it.</p>
       <p class="feedback-line">These tools are evolving, and your feedback helps shape them. <a href="mailto:hello@beyondtheroomtherapy.com?subject=Feedback%20on%20Untangle%20the%20Pattern&amp;body=What%20helped%3A%0A%0AWhat%20was%20confusing%20or%20could%20be%20better%3A%0A%0A%28Please%20leave%20out%20personal%20or%20health%20details.%29%0A">Share feedback</a> (please leave out personal or health details).</p>
   </footer>
 </div>
@@ -528,13 +551,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
      theme: "work" (tasks, school, performance) or "social" (people, events, how I come across)
      ------------------------------------------------------------------ */
   const SITUATIONS = [
-    { id: "task", label: "Starting homework, a project, or a work task", theme: "work" },
-    { id: "feedback", label: "Getting feedback, a grade, or a review", theme: "work" },
-    { id: "new", label: "Trying something new or hard", theme: "work" },
-    { id: "party", label: "A party, gathering, or group event", theme: "social" },
-    { id: "speak", label: "Speaking up in class, a meeting, or a group", theme: "social" },
-    { id: "reach", label: "Reaching out, texting back, or making plans", theme: "social" },
-    { id: "other", label: "Something else", theme: "" }
+    { id: "task", icon: "📚", label: "Starting homework, a project, or a work task", theme: "work" },
+    { id: "feedback", icon: "📝", label: "Getting feedback, a grade, or a review", theme: "work" },
+    { id: "new", icon: "🧗", label: "Trying something new or hard", theme: "work" },
+    { id: "party", icon: "🎉", label: "A party, gathering, or group event", theme: "social" },
+    { id: "speak", icon: "🙋", label: "Speaking up in class, a meeting, or a group", theme: "social" },
+    { id: "reach", icon: "💬", label: "Reaching out, texting back, or making plans", theme: "social" },
+    { id: "other", icon: "✏️", label: "Something else", theme: "" }
   ];
 
   const THOUGHTS = {
@@ -604,8 +627,17 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const KEY = "wk-untangle-v1";
-  const STEPS = 10; // 0 intro, 1..8 steps, 9 card
+  const KEY = "wk-untangle-v3", OLD_KEY = "wk-untangle-v1";
+  const STEPS = 7; // 0 intro, 1..5 steps, 6 summary
+  const LAST = STEPS - 1;
+  /* a short, warm line shown at the top of the next screen after each step */
+  const CHEERS = {
+    2: "You caught the thought. Naming it is the hardest part.",
+    3: "Here's your loop. Seeing it is how it starts to loosen.",
+    4: "Fair-minded judging. That takes practice.",
+    5: "A new thought to carry with you. One last step."
+  };
+  let cheer = "";
   const blank = () => ({ v2: true, step: 0, situation: "", situationText: "", thoughts: [], thoughtOwn: "", belief: 70, feelings: [], intensity: 6,
     behaviors: [], behaviorOwn: "", results: [], traps: [], evFor: [], evAgainst: [], evOwn: "", balanced: "", balancedOwn: "",
     beliefAfter: 50, intensityAfter: 5, smallStep: "", smallStepOwn: "", predict: 60, when: "", outcome: "", outcomeNote: "", predictAfter: 30 });
@@ -620,10 +652,17 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     if (d.balanced && !BALANCED[th].includes(d.balanced)) d.balanced = "";
   }
   /* what each step's "Clear this step" resets */
-  const STEP_FIELDS = { 1: ["situation", "situationText"], 2: ["thoughts", "thoughtOwn", "belief"], 3: ["feelings", "intensity"], 4: ["behaviors", "behaviorOwn", "results"],
-    5: ["traps"], 6: ["evFor", "evAgainst", "evOwn"], 7: ["balanced", "balancedOwn", "beliefAfter", "intensityAfter"], 8: ["smallStep", "smallStepOwn", "when", "predict"] };
+  const STEP_FIELDS = { 1: ["situation", "situationText", "thoughts", "thoughtOwn", "belief"], 2: ["feelings", "intensity", "behaviors", "behaviorOwn", "results"],
+    3: ["traps", "evFor", "evAgainst", "evOwn"], 4: ["balanced", "balancedOwn", "beliefAfter", "intensityAfter"], 5: ["smallStep", "smallStepOwn", "when", "predict"] };
 
-  function load() { try { const r = localStorage.getItem(KEY); if (r) { const raw = JSON.parse(r), o = Object.assign(blank(), raw); if (!raw.v2) { if (o.step >= 8) o.step = o.step + 1; o.v2 = true; } o.step = Math.max(0, Math.min(+o.step || 0, STEPS - 1)); return o; } } catch (_) {} return blank(); }
+  function load() {
+    try {
+      let r = localStorage.getItem(KEY), fromOld = false;
+      if (!r) { r = localStorage.getItem(OLD_KEY); fromOld = !!r; }
+      if (r) { const o = Object.assign(blank(), JSON.parse(r)); o.step = fromOld ? 0 : Math.max(0, Math.min(+o.step || 0, LAST)); return o; }
+    } catch (_) {}
+    return blank();
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (_) {} }
 
   const sit = () => SITUATIONS.find((x) => x.id === d.situation);
@@ -690,7 +729,19 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     else (sharePrint || printSummaryText)();
   });
 
-  $("progress").innerHTML = "<li></li>".repeat(STEPS - 1);
+  /* the thread at the top: tangled at the start, smoother with every step */
+  $("progress").innerHTML = `<svg viewBox="0 0 540 110" preserveAspectRatio="none">
+      <path class="tb-tangle" d="M8 62 C 34 62, 44 22, 72 30 C 100 38, 62 96, 46 72 C 30 48, 92 18, 108 52 C 120 80, 72 92, 80 64 C 88 36, 140 30, 150 58 C 158 84, 118 92, 122 66 C 126 42, 168 48, 196 60" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <path class="tb-base" d="M196 60 C 236 44, 262 76, 302 60 S 372 44, 410 60 S 482 76, 532 60" fill="none" stroke="#DFE3E9" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <path class="tb-smooth" id="tb-smooth" pathLength="1" d="M196 60 C 236 44, 262 76, 302 60 S 372 44, 410 60 S 482 76, 532 60" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <circle class="tb-dot" id="tb-dot" cx="196" cy="60" r="9"/>
+    </svg>`;
+  function paintThread() {
+    const p = d.step / LAST, sm = $("tb-smooth"), dot = $("tb-dot");
+    $("progress").querySelector(".tb-tangle").style.opacity = String(Math.max(.12, 1 - p * .9));
+    sm.style.strokeDashoffset = String(1 - p);
+    try { const L = sm.getTotalLength(), pt = sm.getPointAtLength(L * p); dot.setAttribute("cx", pt.x.toFixed(1)); dot.setAttribute("cy", pt.y.toFixed(1)); } catch (_) {}
+  }
 
   /* ---------- builders ---------- */
   const chip = (key, v, pressed, extra = "") => `<button type="button" class="chip" data-multi="${key}" data-val="${esc(v)}"${extra} aria-pressed="${pressed}">${esc(v)}</button>`;
@@ -703,7 +754,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const nav = (label, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${label}</button>
       ${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
   const redo = () => `<p class="redo-row"><button type="button" class="btn-text" data-act="clear-step">↺ Clear this step</button><span aria-hidden="true">·</span><button type="button" class="btn-text" data-act="ask-over">Start over</button><span class="over-confirm" id="over-confirm" hidden>Erase all your answers and start from the beginning? <button type="button" class="btn-text strong" data-act="erase">Yes, erase</button> <button type="button" class="btn-text" data-act="keep">Keep them</button></span></p>`;
-  const label = (n, t) => `<p class="step-label">Step ${n} of 8 · ${t}</p>`;
+  const label = (n, t) => `<p class="step-label">Step ${n} of 5 · ${t}</p>`;
+  const cheerHTML = () => cheer ? `<p class="cheer" role="status"><span class="sp" aria-hidden="true">✨</span><span>${esc(cheer)}</span></p>` : "";
 
   function loopHTML() {
     const rows = [
@@ -740,7 +792,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${node("t", "Thought", short(allThoughts().map((t) => `"${t}"`).join(" "), 120))}
       ${node("f", "Feeling", d.feelings.length ? `${d.feelings.join(", ")} · ${d.intensity}/10` : "")}
       ${node("a", "What I do", behaviorList().join(" · "))}
-      ${node("r", "What happens", d.results.join(" · "))}
+      ${node("r", "What happens", d.results.length ? d.results.join(" · ") : "Quick relief, then the thought feels a little truer")}
       <div class="mid">${SPIN}<span class="k">When</span><span class="v">${esc(short(situationText(), 70))}</span></div>
     </div>`;
   }
@@ -876,113 +928,102 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
           <div><span aria-hidden="true">🔍</span><b>Check it</b><small>is the thought 100% true?</small></div>
           <div><span aria-hidden="true">🌱</span><b>Try it</b><small>a new thought and one small step</small></div>
         </div>
-        <p class="hint" style="margin-bottom:0">The goal isn't to think positive. It's to think more <em>fairly</em>. About 10 minutes.</p>
+        <p class="hint" style="margin-bottom:0">The goal isn't to think positive. It's to think more <em>fairly</em>. Five short steps, about 7 minutes.</p>
       </article>
       ${nav("Start", true, false)}`,
 
-    1: () => `
-      ${buildHTML(1)}
-      ${label(1, "The situation")}
-      <h2 class="q" tabindex="-1">Where does this pattern <em>show up</em>?</h2>
-      <p class="hint">Pick the closest match. Think of one recent, specific time.</p>
-      <div class="options two">${SITUATIONS.map((x) => `<button type="button" class="opt${x.id === "other" ? " dashed" : ""}" data-set="situation" data-val="${x.id}" aria-pressed="${d.situation === x.id}"><span><b>${esc(x.label)}</b></span></button>`).join("")}</div>
-      ${ownLine("situationText", d.situation === "other" ? "Describe it in a few words" : "Add a detail (optional)", "e.g. my history essay due Friday", d.situation === "other")}
-      ${nav("Continue", d.situation && (d.situation !== "other" || d.situationText.trim()))}`,
-
-    2: () => {
+    1: () => {
       const th = theme(), lists = [[th === "social" ? "About people and how I come across" : "About doing well", THOUGHTS[th]], ["Other common ones", THOUGHTS[th === "social" ? "work" : "social"].concat(THOUGHTS.any)]];
       return `
-      ${buildHTML(2)}
-      ${label(2, "The thought")}
-      <h2 class="q" tabindex="-1">What goes through your <em>mind</em>?</h2>
-      <p class="hint">These are "automatic thoughts": quick, convincing, and often unquestioned. Tap any that sound familiar.</p>
-      <div class="tcloud" id="tcloud" style="--cloud:${cloudBg()}" aria-live="polite">${cloudInner()}</div>
-      ${lists.map(([t, l], i) => `<p class="group-name">${t}</p>${i === 0 ? chips("thoughts", l.map((x) => x[0])) : `<details class="own-words"${l.some(([x]) => d.thoughts.includes(x)) ? " open" : ""}><summary>Show more thoughts</summary>${chips("thoughts", l.map((x) => x[0]))}</details>`}`).join("")}
-      ${ownLine("thoughtOwn", "Say it in your own words (optional)", "e.g. Everyone will think my essay is stupid")}
-      ${scale("belief", "Right now, how much do you believe this thought?", "0 · not at all", "100 · completely", 100, "%")}
-      ${nav("Continue", allThoughts().length)}`;
+      ${label(1, "The moment and the thought")}
+      <h2 class="q" tabindex="-1">Where does this pattern <em>show up</em>?</h2>
+      <p class="hint">Pick the closest match. Think of one recent, specific time.</p>
+      <div class="options two">${SITUATIONS.map((x) => `<button type="button" class="opt sit${x.id === "other" ? " dashed" : ""}" data-set="situation" data-val="${x.id}" aria-pressed="${d.situation === x.id}"><span class="emo" aria-hidden="true">${x.icon}</span><span><b>${esc(x.label)}</b></span></button>`).join("")}</div>
+      ${ownLine("situationText", d.situation === "other" ? "Describe it in a few words" : "Add a detail (optional)", "e.g. my history essay due Friday", d.situation === "other")}
+      ${d.situation ? `<div class="section-gap fade-in">
+        <h3 class="mini-h">What goes through your <em>mind</em>?</h3>
+        <p class="hint">Quick, convincing thoughts that show up on their own. Tap any that sound familiar.</p>
+        <div class="tcloud" id="tcloud" style="--cloud:${cloudBg()}" aria-live="polite">${cloudInner()}</div>
+        ${lists.map(([t, l], i) => `<p class="group-name">${t}</p>${i === 0 ? chips("thoughts", l.map((x) => x[0])) : `<details class="own-words"${l.some(([x]) => d.thoughts.includes(x)) ? " open" : ""}><summary>Show more thoughts</summary>${chips("thoughts", l.map((x) => x[0]))}</details>`}`).join("")}
+        ${ownLine("thoughtOwn", "Say it in your own words (optional)", "e.g. Everyone will think my essay is stupid")}
+        ${scale("belief", "Right now, how much do you believe it?", "0 · not at all", "100 · completely", 100, "%")}
+      </div>` : ""}
+      ${nav("Continue", okFor[1]())}`;
     },
 
-    3: () => `
-      ${buildHTML(3)}
-      ${label(3, "The feeling")}
+    2: () => `
+      ${cheerHTML()}
+      ${label(2, "Feeling and action")}
       <h2 class="q" tabindex="-1">When you think that, how do you <em>feel</em>?</h2>
       <div class="feelviz" id="feelviz" aria-hidden="true">${feelInner()}</div>
-      <p class="hint">Tap any that fit.</p>
       ${chips("feelings", FEELINGS)}
       ${scale("intensity", "How strong is the feeling?", "0 · barely", "10 · overwhelming")}
-      ${nav("Continue", d.feelings.length)}`,
+      <div class="section-gap">
+        <h3 class="mini-h">And what do you usually <em>do</em> next?</h3>
+        <p class="hint">No judgment. Everyone does something to escape a bad feeling. Tap any that fit.</p>
+        ${chips("behaviors", BEHAVIORS[theme()])}
+        ${ownLine("behaviorOwn", "Something else (optional)", "e.g. Clean my whole room instead")}
+      </div>
+      ${nav("See My Loop", okFor[2]())}`,
 
-    4: () => `
-      ${buildHTML(4)}
-      ${label(4, "What you do")}
-      <h2 class="q" tabindex="-1">What do you usually <em>do</em> next?</h2>
-      <p class="hint">No judgment. Everyone does something to escape a bad feeling. Tap any that fit.</p>
-      ${avoidHTML()}
-      ${chips("behaviors", BEHAVIORS[theme()])}
-      ${ownLine("behaviorOwn", "Something else (optional)", "e.g. Clean my whole room instead")}
-      <p class="sub-q">Then what happened? <small>Tap any</small></p>
-      ${chips("results", RESULTS)}
-      ${nav("See My Pattern", behaviorList().length && d.results.length)}`,
-
-    5: () => {
-      const likely = likelyTraps(), order = likely.concat(Object.keys(TRAPS).filter((k) => !likely.includes(k)));
+    3: () => {
+      const likely = likelyTraps(), order = likely.concat(Object.keys(TRAPS).filter((k) => !likely.includes(k))), cut = Math.max(Math.min(likely.length, 3), 2);
+      const trapBtn = (k) => `<button type="button" class="trap" data-multi="traps" data-val="${k}" aria-pressed="${d.traps.includes(k)}"><b>${esc(TRAPS[k][0])}${likely.includes(k) ? '<span class="likely">likely</span>' : ""}</b><small>${esc(TRAPS[k][1])}</small></button>`;
       return `
-      ${stepMap(5)}
-      ${label(5, "See the pattern")}
+      ${cheerHTML()}
+      ${label(3, "Check it")}
       <h2 class="q" tabindex="-1">Here's your <em>loop</em></h2>
-      <p class="hint">Follow the arrows. What you do brings quick relief, but the thought never gets tested, so it feels a little truer each time.</p>
+      <p class="hint">What you do brings quick relief, but the thought never gets tested, so it feels a little truer each time.</p>
       ${cycleHTML()}
-      <p class="sub-q" style="margin-top:26px">Spot the thinking trap <small>Shortcuts our minds take that make a thought feel truer than it is. Tap any that fit.</small></p>
-      <div class="traps">${order.slice(0, Math.max(likely.length, 3)).map((k) => `<button type="button" class="trap" data-multi="traps" data-val="${k}" aria-pressed="${d.traps.includes(k)}"><b>${esc(TRAPS[k][0])}${likely.includes(k) ? '<span class="likely">likely</span>' : ""}</b><small>${esc(TRAPS[k][1])}</small></button>`).join("")}</div>
-      <details class="more-traps"${order.slice(Math.max(likely.length, 3)).some((k) => d.traps.includes(k)) ? " open" : ""}><summary>See more thinking traps</summary>      <div class="traps">${order.slice(Math.max(likely.length, 3)).map((k) => `<button type="button" class="trap" data-multi="traps" data-val="${k}" aria-pressed="${d.traps.includes(k)}"><b>${esc(TRAPS[k][0])}${likely.includes(k) ? '<span class="likely">likely</span>' : ""}</b><small>${esc(TRAPS[k][1])}</small></button>`).join("")}</div></details>
-      ${nav("Continue", d.traps.length)}`;
+      <div class="section-gap">
+        <h3 class="mini-h">Is the thought <em>100 percent</em> true?</h3>
+        <p class="hint">Be a fair judge. Tap what fits on each side, and watch the scale.</p>
+        ${scaleHTML()}
+        <div class="two-col">
+          <div class="col-box"><h3>What makes it feel true</h3>${chips("evFor", EVIDENCE_FOR)}</div>
+          <div class="col-box against"><h3>What doesn't quite fit</h3>${chips("evAgainst", EVIDENCE_AGAINST[theme()])}</div>
+        </div>
+        <p class="note" id="emo-note" ${d.evFor.includes("It just feels really true") ? "" : "hidden"}><strong>Worth noticing:</strong> a thought feeling true isn't the same as it being true. That's called emotional reasoning, and anxiety is very good at it.</p>
+        ${ownLine("evOwn", "Something else you know (optional)", "e.g. My last essay got a B even though I panicked")}
+        <p class="friend-q"><span aria-hidden="true">💬</span><span><b>Friend check:</b> if a friend said “${esc(short(thoughtMain(), 90))}”, what would you tell them?</span></p>
+        <p class="mini" style="font-size:13.5px;color:var(--muted);margin:8px 0 0">If you notice yourself going over the evidence again and again to feel certain, that may be reassurance-seeking. Pause here, and consider <a href="ride-the-wave.html" style="color:var(--accent)">Ride the Wave</a> instead.</p>
+      </div>
+      <div class="section-gap">
+        <h3 class="mini-h">Which <em>shortcut</em> was your mind taking?</h3>
+        <p class="opt-trap">Optional. Thinking traps make a thought feel truer than it is. Tap any that fit.</p>
+        <div class="traps">${order.slice(0, cut).map(trapBtn).join("")}</div>
+        <details class="more-traps"${order.slice(cut).some((k) => d.traps.includes(k)) ? " open" : ""}><summary>See more thinking traps</summary><div class="traps">${order.slice(cut).map(trapBtn).join("")}</div></details>
+      </div>
+      ${nav("Continue", okFor[3]())}`;
     },
 
-    6: () => `
-      ${stepMap(6)}
-      ${label(6, "Weigh the evidence")}
-      <h2 class="q" tabindex="-1">Is the thought <em>100 percent</em> true?</h2>
-      <p class="prompt-card">"${esc(thoughtMain())}"</p>
-      <p class="hint">Be a fair judge. Tap what fits on each side.</p>
-      ${scaleHTML()}
-      <div class="two-col">
-        <div class="col-box"><h3>What makes it feel true</h3>${chips("evFor", EVIDENCE_FOR)}</div>
-        <div class="col-box against"><h3>What doesn't quite fit</h3>${chips("evAgainst", EVIDENCE_AGAINST[theme()])}</div>
-      </div>
-      <p class="note" id="emo-note" ${d.evFor.includes("It just feels really true") ? "" : "hidden"}><strong>Worth noticing:</strong> a thought feeling true isn't the same as it being true. That's called emotional reasoning, and anxiety is very good at it.</p>
-      ${ownLine("evOwn", "Something else you know (optional)", "e.g. My last essay got a B even though I panicked")}
-      <p class="friend-q"><span aria-hidden="true">💬</span><span><b>Friend check:</b> if a friend said “${esc(short(thoughtMain(), 90))}”, what would you tell them?</span></p>
-      <p class="mini" style="font-size:13.5px;color:var(--muted);margin:8px 0 0">If you notice yourself going over the evidence again and again to feel certain, that may be reassurance-seeking. Pause here, and consider <a href="ride-the-wave.html" style="color:var(--accent)">Ride the Wave</a> instead.</p>
-      ${nav("Continue", d.evFor.length || d.evAgainst.length || d.evOwn.trim())}`,
-
-    7: () => `
-      ${stepMap(7)}
-      ${label(7, "A new thought")}
+    4: () => `
+      ${cheerHTML()}
+      ${label(4, "A new thought")}
       <h2 class="q" tabindex="-1">A more <em>balanced</em> thought</h2>
       ${threadSVG()}
       <div class="thread-caps"><span class="old">“${esc(short(thoughtMain(), 60))}”</span><span class="new" id="new-thought" aria-live="polite">${balancedText() ? `“${esc(short(balancedText(), 90))}”` : "your more balanced thought"}</span></div>
       <p class="hint">Not fake positive. Something you can actually believe. Pick one, or write your own.</p>
       <div class="options">${BALANCED[theme()].map((b) => `<button type="button" class="opt bal" data-set="balanced" data-val="${esc(b)}" aria-pressed="${d.balanced === b && !d.balancedOwn.trim()}"><span class="bal-icon" aria-hidden="true"></span><span><b>${esc(b)}</b></span></button>`).join("")}</div>
       ${ownLine("balancedOwn", "Write my own balanced thought", "e.g. I can turn in something decent, and I can learn from feedback")}
-      ${scale("beliefAfter", `Now, how much do you believe the original thought?`, "0 · not at all", "100 · completely", 100, "%")}
+      ${scale("beliefAfter", `Now, how much do you believe the old thought?`, "0 · not at all", "100 · completely", 100, "%")}
+      <p style="margin:10px 0 0"><span class="delta" id="belief-delta" aria-live="polite"${d.belief > d.beliefAfter ? "" : " hidden"}>${deltaText()}</span></p>
       ${scale("intensityAfter", `And how strong is the feeling (${esc(d.feelings.join(", ").toLowerCase() || "the feeling")}) now?`, "0 · barely", "10 · overwhelming")}
+      ${nav("Continue", okFor[4]())}`,
 
-      ${nav("Continue", balancedText())}`,
-
-    8: () => `
-      ${stepMap(8)}
-      ${label(8, "One small step")}
+    5: () => `
+      ${cheerHTML()}
+      ${label(5, "One small step")}
       <h2 class="q" tabindex="-1">Try one <em>small step</em></h2>
       <p class="hint">The best way to loosen an old thought is to test it. Pick something a little uncomfortable but doable${d.situationText.trim() ? ` for ${esc(window.BTRP ? BTRP.you(d.situationText) : d.situationText)}` : ""}.</p>
-      <div class="options">${STEPS_LIB[theme()].map((b) => `<button type="button" class="opt" data-set="smallStep" data-val="${esc(b)}" aria-pressed="${d.smallStep === b && !d.smallStepOwn.trim()}"><span><b style="font-weight:500">${esc(b)}</b></span></button>`).join("")}</div>
+      <div class="options">${STEPS_LIB[theme()].map((b) => `<button type="button" class="opt" data-set="smallStep" data-val="${esc(b)}" aria-pressed="${d.smallStep === b && !d.smallStepOwn.trim()}"><span class="emo" aria-hidden="true">👣</span><span><b style="font-weight:500">${esc(b)}</b></span></button>`).join("")}</div>
       ${ownLine("smallStepOwn", "My own small step", "e.g. Write the intro paragraph tonight")}
       <p class="group-name" style="margin-top:20px">When will you try it?</p>
       ${chips("when", ["Today", "Tomorrow", "This weekend", "Before my next session"], true)}
       ${scale("predict", "Before you try it: how likely does it feel that things go badly?", "0 · won't happen", "100 · certain", 100, "%")}
-      ${nav("See My Summary", stepText())}`,
+      ${nav("Finish", okFor[5]())}`,
 
-    9: () => {
+    6: () => {
       const traps = d.traps.map((k) => TRAPS[k][0]);
       const tried = d.outcome && d.outcome !== "I haven't tried it yet";
       const loopStep = (ic, k, v) => `<li><span class="ls-ic" aria-hidden="true">${ic}</span><span class="ls-k">${k}</span><span class="ls-v">${esc(short(v || "–", 60))}</span></li>`;
@@ -1058,22 +1099,20 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   const okFor = {
     0: () => true,
-    1: () => d.situation && (d.situation !== "other" || d.situationText.trim()),
-    2: () => allThoughts().length,
-    3: () => d.feelings.length,
-    4: () => behaviorList().length && d.results.length,
-    5: () => d.traps.length,
-    6: () => d.evFor.length || d.evAgainst.length || d.evOwn.trim(),
-    7: () => balancedText(),
-    8: () => stepText()
+    1: () => !!(d.situation && (d.situation !== "other" || d.situationText.trim()) && allThoughts().length),
+    2: () => !!(d.feelings.length && behaviorList().length),
+    3: () => !!(d.evFor.length || d.evAgainst.length || d.evOwn.trim()),
+    4: () => !!balancedText(),
+    5: () => !!stepText()
   };
+  const deltaText = () => `Down ${d.belief - d.beliefAfter} points from ${d.belief}%`;
 
   function render(focus = true) {
     const same = lastView === d.step; lastView = d.step;
     if (!views[d.step]) d.step = Math.max(0, Math.min(+d.step || 0, STEPS - 1)); /* never show an empty page */
-    $("stage").innerHTML = views[d.step]() + (d.step >= 1 && d.step <= 8 ? redo() : "");
-    if (same) $("stage").querySelectorAll(".fade-in").forEach((el) => el.classList.remove("fade-in"));
-    [...$("progress").children].forEach((li, i) => li.classList.toggle("on", i < d.step));
+    $("stage").innerHTML = views[d.step]() + (d.step >= 1 && d.step < LAST ? redo() : "");
+    if (same) $("stage").querySelectorAll(".fade-in, .cheer").forEach((el) => { el.classList.remove("fade-in"); el.style.animation = "none"; });
+    paintThread();
     paintScale();
     if (focus) {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -1082,6 +1121,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   }
   function sync() {
     const n = $("stage").querySelector('[data-act="next"]'); if (n && okFor[d.step]) n.disabled = !okFor[d.step]();
+    const bd = $("belief-delta"); if (bd) { bd.hidden = !(d.belief > d.beliefAfter); bd.textContent = deltaText(); }
     const emo = $("emo-note"); if (emo) emo.hidden = !d.evFor.includes("It just feels really true");
     const op = $("outcome-print"); if (op) { const t = [d.outcome, d.outcomeNote.trim()].filter(Boolean).join(". "); op.hidden = !t; $("outcome-text").textContent = t; }
     paintViz();
@@ -1127,8 +1167,12 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       sync(); return;
     }
     const act = e.target.closest("[data-act]")?.dataset.act; if (!act) return;
-    if (act === "next") { d.step = Math.min(d.step + 1, STEPS - 1); if (d.step === 7) { if (d.beliefAfter === 50 && d.belief < 50) d.beliefAfter = d.belief; } save(); render(); }
-    else if (act === "back") { d.step = Math.max(d.step - 1, 0); save(); render(); }
+    if (act === "next") {
+      d.step = Math.min(d.step + 1, LAST); cheer = CHEERS[d.step] || "";
+      if (d.step === 4 && d.beliefAfter === 50 && d.belief < 50) d.beliefAfter = d.belief;
+      save(); render();
+    }
+    else if (act === "back") { d.step = Math.max(d.step - 1, 0); cheer = ""; save(); render(); }
     else if (act === "clear-step") {
       const base = blank(); (STEP_FIELDS[d.step] || []).forEach((f) => { d[f] = Array.isArray(base[f]) ? [] : base[f]; });
       if (d.step === 1) prune();
@@ -1138,8 +1182,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     else if (act === "ask-over") { const c = $("over-confirm"); if (c) { c.hidden = false; c.querySelector("[data-act=erase]").focus(); } }
     else if (act === "keep") { const c = $("over-confirm"); if (c) c.hidden = true; }
     else if (act === "restart" || act === "erase") {
-      if (act === "erase") { try { localStorage.removeItem(KEY); } catch (_) {} }
-      d = blank(); d.step = 1; save(); render();
+      if (act === "erase") { try { [KEY, OLD_KEY].forEach((k) => localStorage.removeItem(k)); } catch (_) {} }
+      d = blank(); d.step = 1; cheer = "";
+      if (act === "restart") save();
+      render();
     }
     else if (act === "print") { prepPrint(); window.print(); }
     else if (act === "copy") copyText();
@@ -1156,8 +1202,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const L = ["UNTANGLE THE PATTERN", ""];
     if (therapist) L.push(`For a session with ${therapist.name} · ${new Date().toLocaleDateString()}`, "");
     L.push(`Situation: ${situationText()}`, `Thought: ${allThoughts().join("; ")}`, `Feeling: ${d.feelings.join(", ")} (${d.intensity}/10)`,
-      `What I do: ${behaviorList().join(", ")}`, `What happens: ${d.results.join(", ")}`, "",
-      `Thinking traps: ${d.traps.map((k) => TRAPS[k][0]).join(", ")}`);
+      `What I do: ${behaviorList().join(", ")}`, ...(d.results.length ? [`What happens: ${d.results.join(", ")}`] : []), "",
+      ...(d.traps.length ? [`Thinking traps: ${d.traps.map((k) => TRAPS[k][0]).join(", ")}`] : []));
     if (d.evFor.length) L.push(`Feels true because: ${d.evFor.join("; ")}`);
     const ag = [...d.evAgainst, d.evOwn.trim()].filter(Boolean); if (ag.length) L.push(`Doesn't quite fit: ${ag.join("; ")}`);
     L.push("", `Balanced thought: ${balancedText()}`, `Belief in original thought: ${d.belief}% → ${d.beliefAfter}%`, `Feeling strength: ${d.intensity} → ${d.intensityAfter} (out of 10)`,
