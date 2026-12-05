@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# Copies of the site packaged for the phone app, not separate pages
+Disallow: /app/
+
+Sitemap: https://beyondtheroomtherapy.com/sitemap.xml
