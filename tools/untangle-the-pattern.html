@@ -600,13 +600,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const KEY = "wk-untangle-v1";
   const STEPS = 10; // 0 intro, 1..8 steps, 9 card
-  const blank = () => ({ step: 0, situation: "", situationText: "", thoughts: [], thoughtOwn: "", belief: 70, feelings: [], intensity: 6,
+  const blank = () => ({ v2: true, step: 0, situation: "", situationText: "", thoughts: [], thoughtOwn: "", belief: 70, feelings: [], intensity: 6,
     behaviors: [], behaviorOwn: "", results: [], traps: [], evFor: [], evAgainst: [], evOwn: "", balanced: "", balancedOwn: "",
     beliefAfter: 50, intensityAfter: 5, smallStep: "", smallStepOwn: "", predict: 60, when: "", outcome: "", outcomeNote: "", predictAfter: 30 });
   let d = load();
   let lastView = -1;
 
-  function load() { try { const r = localStorage.getItem(KEY); if (r) { const o = Object.assign(blank(), JSON.parse(r)); if (!o.v2) { if (o.step >= 8) o.step = o.step + 1; o.v2 = true; } return o; } } catch (_) {} return blank(); }
+  function load() { try { const r = localStorage.getItem(KEY); if (r) { const raw = JSON.parse(r), o = Object.assign(blank(), raw); if (!raw.v2) { if (o.step >= 8) o.step = o.step + 1; o.v2 = true; } o.step = Math.max(0, Math.min(+o.step || 0, STEPS - 1)); return o; } } catch (_) {} return blank(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (_) {} }
 
   const sit = () => SITUATIONS.find((x) => x.id === d.situation);
@@ -1052,6 +1052,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   function render(focus = true) {
     const same = lastView === d.step; lastView = d.step;
+    if (!views[d.step]) d.step = Math.max(0, Math.min(+d.step || 0, STEPS - 1)); /* never show an empty page */
     $("stage").innerHTML = views[d.step]();
     if (same) $("stage").querySelectorAll(".fade-in").forEach((el) => el.classList.remove("fade-in"));
     [...$("progress").children].forEach((li, i) => li.classList.toggle("on", i < d.step));
