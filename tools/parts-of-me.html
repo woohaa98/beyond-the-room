@@ -307,6 +307,30 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .topic-grid .opt small { text-transform: none; }
 @media (max-width: 520px) { .w-how { grid-template-columns: 1fr; } .w-how div { display: flex; gap: 10px; align-items: center; text-align: left; } .w-how .w-ic { margin: 0; } .w-how small { margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .w-orbit, .w-part, .w-halo, .w-mote, .l-glow, .l-flame { animation: none !important; } }
+.self-edu { margin: 16px 0 18px; border-radius: 14px; background: linear-gradient(160deg, #FFF8EA, #FBF5EC 60%, #F4F2EE); border: 1px solid #F0DFC0; box-shadow: 0 2px 10px rgba(160,127,62,.08); }
+.self-edu > summary { cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 12px 14px; list-style: none; border-radius: 14px; }
+.self-edu > summary::-webkit-details-marker { display: none; }
+.self-edu > summary:hover { background: rgba(255,255,255,.5); }
+.self-edu > summary:focus-visible { outline: 2px solid #D4A24C; outline-offset: 2px; }
+.se-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: #FFF1D2; box-shadow: 0 0 0 6px rgba(249,223,166,.35); }
+.se-t { flex: 1; } .se-t b { display: block; font-size: 15.5px; color: #6B4E18; } .se-t small { display: block; font-size: 13px; color: #A07F3E; margin-top: 1px; }
+.se-chev { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid #F0DFC0; color: #A07F3E; font-size: 20px; line-height: 1; transition: transform .25s; }
+.self-edu[open] .se-chev { transform: rotate(90deg); }
+.self-edu[open] .se-t small { visibility: hidden; height: 0; margin: 0; }
+.se-body { padding: 0 16px 8px; animation: fadeUp .4s ease both; }
+.se-lead { margin: 0; font-size: 16px; line-height: 1.5; color: #3E3424; }
+.se-top { display: flex; gap: 14px; align-items: center; margin-bottom: 4px; }
+.se-sun { width: 72px; height: 72px; flex: none; }
+.se-rays { transform-box: fill-box; transform-origin: center; animation: se-turn 40s linear infinite; }
+@keyframes se-turn { to { transform: rotate(360deg); } }
+.se-top p, .se-how p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: #3E3424; }
+.se-lab { margin: 6px 0 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #A07F3E; }
+.se-cs { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.se-cs li { font-size: 13.5px; padding: 4px 11px; border-radius: 999px; background: #fff; border: 1px solid #F0DFC0; color: #6B5320; }
+.se-how { border-top: 1px dashed #EAD7B3; padding-top: 10px; }
+@media (max-width: 520px) { .se-sun { width: 60px; height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .se-rays { animation: none; } }
+@media print { .self-edu { display: none !important; } }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -402,6 +426,23 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     "Identity or a life transition",
     "Something else"
   ];
+
+  /* ---------- psychoeducation: what "Self" means (IFS). Clinical review: Elise ---------- */
+  const SELF_CS = ["Calm", "Curiosity", "Compassion", "Clarity", "Confidence", "Courage", "Creativity", "Connectedness"];
+  function selfEdu(open) {
+    const nm = midName();
+    const body = `
+      <div class="se-top">
+        <p class="se-lead">Self is the calm, kind <em>you</em> underneath all your parts. It's never broken, only sometimes crowded out.</p>
+      </div>
+      <p class="se-lab">Self feels like</p>
+      <ul class="se-cs">${SELF_CS.map((c) => `<li>${c}</li>`).join("")}</ul>
+      <div class="se-how">
+        <p>💛 When ${esc(nm)} feels you're with it, it can relax a little. So can you.</p>
+        <p>🔍 Feeling curious or kind toward it? That's Self. Annoyed or scared? Another part may be stepping in. Ask it for a little room.</p>
+      </div>`;
+    return `<details class="self-edu"${open ? " open" : ""}><summary><span class="se-ic" aria-hidden="true">🌞</span><span class="se-t"><b>What is “Self”?</b><small>Tap to learn how it helps your parts · 20-second read</small></span><span class="se-chev" aria-hidden="true">›</span></summary><div class="se-body">${body}</div></details>`;
+  }
 
   /* step 1 visuals */
   const TOPIC_LOOK = {
@@ -637,11 +678,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         firefighter: ["The pain would be too much", "I'd be overwhelmed", "I'd fall apart", "I'd feel completely alone", "I'd get hurt again", "Something unbearable would surface"],
         identity: ["I'd lose who I am", "I'd make the wrong choice", "I'd be stuck forever", "I'd waste my potential", "I'd lose my security", "People would see me differently"]
       } },
-    { key: "q2", label: "What it protects me from", q: () => "Which feelings is it trying to keep away from you?",
+    { key: "q2", label: "What it protects me from", q: (p) => `Which feelings is ${p} trying to keep away from you?`,
       options: ["Shame", "Rejection", "Failure", "Loneliness", "Sadness or grief", "Fear", "Anger", "Feeling powerless", "Being criticized", "Uncertainty", "Feeling like a burden"] },
-    { key: "q3", label: "How long it's been working", q: () => "How long do you sense it's been doing this job?", single: true,
+    { key: "q3", label: "How long it's been working", q: (p) => `How long do you sense ${p} has been doing this job?`, single: true,
       options: ["Since I was a child", "Since my teens", "Since a specific event or change", "The last few years", "Only recently", "I'm not sure"] },
-    { key: "q4", label: "What it needs", q: () => "What does it need from you, your calmer and wiser Self?",
+    { key: "q4", label: "What it needs", q: (p) => `What does ${p} need from you, your calmer and wiser Self?`,
       options: ["To know I'm safe now", "To be thanked for working so hard", "To know I can handle this", "Some rest", "To trust me to lead", "To be heard, not fixed", "Permission to do less", "To know it's not alone"] }
   ];
   const optionsFor = (q) => Array.isArray(q.options) ? q.options : (q.options[partGroup()] || q.options.manager);
@@ -908,6 +949,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="step-label">Step 4 of 6 · Getting to know ${esc(partName())}</p>
       <h2 class="q" tabindex="-1">Stay <em>curious</em></h2>
       ${relBlock()}
+      ${selfEdu(false)}
       <p class="subcount">Question ${sub + 1} of ${QUESTIONS.length}</p>
       <p class="prompt-card">${esc(cur.q(midName()))}</p>
       <p class="pick-hint">${cur.single ? "Tap the one that fits best." : "Tap any that fit. Go with your first sense."}</p>
