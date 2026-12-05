@@ -430,6 +430,12 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .sub-q small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
 .more-traps { margin: 10px 0 0; } .more-traps > summary { cursor: pointer; font-size: 14.5px; font-weight: 600; color: var(--accent, #0E7C72); padding: 6px 0; } .more-traps .traps { margin-top: 8px; }
 .friend-q { display: flex; gap: 10px; margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: #FBF4E6; font-size: 15px; line-height: 1.5; }
+.redo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.redo-row .btn-text { font-size: 14px; }
+.redo-row .over-confirm { flex-basis: 100%; padding: 10px 12px; border-radius: 10px; background: #FBEDEA; color: #6B2C24; }
+.redo-row .over-confirm .strong { color: #8E2F2F; font-weight: 600; }
+.redo-done { color: #0E7C72; font-weight: 500; }
+@media print { .redo-row { display: none !important; } }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -605,6 +611,17 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     beliefAfter: 50, intensityAfter: 5, smallStep: "", smallStepOwn: "", predict: 60, when: "", outcome: "", outcomeNote: "", predictAfter: 30 });
   let d = load();
   let lastView = -1;
+  /* drop answers that belong to a different situation's lists, so nothing hidden carries into the summary */
+  function prune() {
+    const th = theme();
+    d.behaviors = d.behaviors.filter((x) => BEHAVIORS[th].includes(x));
+    d.evAgainst = d.evAgainst.filter((x) => EVIDENCE_AGAINST[th].includes(x));
+    if (d.smallStep && !STEPS_LIB[th].includes(d.smallStep)) d.smallStep = "";
+    if (d.balanced && !BALANCED[th].includes(d.balanced)) d.balanced = "";
+  }
+  /* what each step's "Clear this step" resets */
+  const STEP_FIELDS = { 1: ["situation", "situationText"], 2: ["thoughts", "thoughtOwn", "belief"], 3: ["feelings", "intensity"], 4: ["behaviors", "behaviorOwn", "results"],
+    5: ["traps"], 6: ["evFor", "evAgainst", "evOwn"], 7: ["balanced", "balancedOwn", "beliefAfter", "intensityAfter"], 8: ["smallStep", "smallStepOwn", "when", "predict"] };
 
   function load() { try { const r = localStorage.getItem(KEY); if (r) { const raw = JSON.parse(r), o = Object.assign(blank(), raw); if (!raw.v2) { if (o.step >= 8) o.step = o.step + 1; o.v2 = true; } o.step = Math.max(0, Math.min(+o.step || 0, STEPS - 1)); return o; } } catch (_) {} return blank(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (_) {} }
@@ -685,6 +702,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <div class="ends"><span>${lo}</span><span>${hi}</span></div></div>`;
   const nav = (label, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${label}</button>
       ${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
+  const redo = () => `<p class="redo-row"><button type="button" class="btn-text" data-act="clear-step">↺ Clear this step</button><span aria-hidden="true">·</span><button type="button" class="btn-text" data-act="ask-over">Start over</button><span class="over-confirm" id="over-confirm" hidden>Erase all your answers and start from the beginning? <button type="button" class="btn-text strong" data-act="erase">Yes, erase</button> <button type="button" class="btn-text" data-act="keep">Keep them</button></span></p>`;
   const label = (n, t) => `<p class="step-label">Step ${n} of 8 · ${t}</p>`;
 
   function loopHTML() {
@@ -1053,7 +1071,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function render(focus = true) {
     const same = lastView === d.step; lastView = d.step;
     if (!views[d.step]) d.step = Math.max(0, Math.min(+d.step || 0, STEPS - 1)); /* never show an empty page */
-    $("stage").innerHTML = views[d.step]();
+    $("stage").innerHTML = views[d.step]() + (d.step >= 1 && d.step <= 8 ? redo() : "");
     if (same) $("stage").querySelectorAll(".fade-in").forEach((el) => el.classList.remove("fade-in"));
     [...$("progress").children].forEach((li, i) => li.classList.toggle("on", i < d.step));
     paintScale();
@@ -1103,7 +1121,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       d[k] = v;
       if (k === "balanced") d.balancedOwn = "";
       if (k === "smallStep") d.smallStepOwn = "";
-      if (k === "situation") { save(); render(false); const again = $("stage").querySelector(`[data-set="situation"][data-val="${v}"]`); if (v === "other") { const inp = $("stage").querySelector('[data-field="situationText"]'); if (inp) inp.focus(); } else if (again) again.focus(); return; }
+      if (k === "situation") { prune(); save(); render(false); const again = $("stage").querySelector(`[data-set="situation"][data-val="${v}"]`); if (v === "other") { const inp = $("stage").querySelector('[data-field="situationText"]'); if (inp) inp.focus(); } else if (again) again.focus(); return; }
       $("stage").querySelectorAll(`[data-set="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", b === st));
       const own = $("stage").querySelector(`[data-field="${k}Own"]`); if (own) own.value = "";
       sync(); return;
@@ -1111,9 +1129,17 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const act = e.target.closest("[data-act]")?.dataset.act; if (!act) return;
     if (act === "next") { d.step = Math.min(d.step + 1, STEPS - 1); if (d.step === 7) { if (d.beliefAfter === 50 && d.belief < 50) d.beliefAfter = d.belief; } save(); render(); }
     else if (act === "back") { d.step = Math.max(d.step - 1, 0); save(); render(); }
+    else if (act === "clear-step") {
+      const base = blank(); (STEP_FIELDS[d.step] || []).forEach((f) => { d[f] = Array.isArray(base[f]) ? [] : base[f]; });
+      if (d.step === 1) prune();
+      save(); render(false);
+      const st = $("stage").querySelector(".redo-row"); if (st) { const n = document.createElement("span"); n.className = "redo-done"; n.textContent = "Cleared."; n.setAttribute("role", "status"); st.appendChild(n); }
+    }
+    else if (act === "ask-over") { const c = $("over-confirm"); if (c) { c.hidden = false; c.querySelector("[data-act=erase]").focus(); } }
+    else if (act === "keep") { const c = $("over-confirm"); if (c) c.hidden = true; }
     else if (act === "restart" || act === "erase") {
       if (act === "erase") { try { localStorage.removeItem(KEY); } catch (_) {} }
-      d = blank(); if (act === "restart") d.step = 1; save(); render();
+      d = blank(); d.step = 1; save(); render();
     }
     else if (act === "print") { prepPrint(); window.print(); }
     else if (act === "copy") copyText();
