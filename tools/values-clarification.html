@@ -312,6 +312,49 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .craft-item b { display: flex; justify-content: space-between; font-size: 15px; }
 .craft-item b small { color: var(--muted); font-weight: 500; }
 .craft-item ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
+/* ---- visual layer ---- */
+.v-tile { flex: none; display: inline-grid; place-items: center; border-radius: 12px; background: var(--vb); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vi) 18%, transparent); line-height: 1; }
+.val { align-items: center; border-radius: 14px; padding: 10px 12px; transition: border-color .2s, background .2s, transform .15s, box-shadow .2s; }
+.val .v-txt { flex: 1; min-width: 0; }
+.val .box { margin: 0 0 0 auto; border-radius: 50%; }
+.val[aria-pressed="true"] { border-color: var(--vi); background: color-mix(in srgb, var(--vb) 70%, #fff); box-shadow: 0 4px 14px color-mix(in srgb, var(--vi) 18%, transparent); }
+.val[aria-pressed="true"] .box { background: var(--vi); border-color: var(--vi); }
+.val[aria-pressed="true"] .v-tile { animation: vt-pop .35s cubic-bezier(.3,1.6,.5,1); }
+.val:active { transform: scale(.98); }
+@keyframes vt-pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+@media (max-width: 420px) { .values { grid-template-columns: 1fr 1fr; gap: 8px; } .val { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; position: relative; } .val .box { position: absolute; top: 8px; right: 8px; } .val small { font-size: 12px; } }
+.vc-hero { margin: 0 0 18px; border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #FDF5E8, #F4F6F1); }
+.vc-hero svg { display: block; width: 100%; height: auto; }
+.vc-hero figcaption { text-align: center; font-size: 12.5px; color: #3F5A4D; background: #D3E5DA; padding: 2px 0 9px; }
+.vc-needle { transform-origin: 0 0; animation: vc-seek 6s ease-in-out infinite; }
+@keyframes vc-seek { 0%, 100% { transform: rotate(-24deg); } 40% { transform: rotate(18deg); } 70% { transform: rotate(4deg); } }
+.vc-float { animation: vc-bob 5s ease-in-out infinite; }
+@keyframes vc-bob { 0%, 100% { transform: translateY(0); opacity: .85; } 50% { transform: translateY(-6px); opacity: 1; } }
+.pick { border-radius: 14px; }
+.pick .st-ic { display: block; font-size: 24px; margin-bottom: 6px; }
+.pick[aria-pressed="true"] .st-ic { animation: vt-pop .35s cubic-bezier(.3,1.6,.5,1); }
+#choose-count { flex: 1 1 100%; }
+.tray { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-radius: 12px; background: #F7F4EE; border: 1px solid #ECE4D6; }
+.tray-icons { display: inline-flex; }
+.tray-icons .ti { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 15px; background: var(--vb); border: 2px solid #fff; margin-left: -6px; animation: vt-pop .3s ease; }
+.tray-icons .ti:first-child { margin-left: 0; }
+.tray-t { font-size: 14px; color: var(--muted); } .tray-t b { color: var(--ink); }
+.def-card { border-top: 4px solid var(--vi); }
+.def-card h3 { display: flex; align-items: center; gap: 10px; }
+.sum-values .num { background: none; width: auto; height: auto; }
+@media (prefers-reduced-motion: reduce) { .vc-needle, .vc-float, .val[aria-pressed="true"] .v-tile, .tray-icons .ti, .pick[aria-pressed="true"] .st-ic { animation: none !important; } }
+/* on the last step the buttons sit in the page instead of covering the summary */
+@media (max-width: 760px) {
+  main div.nav:has(#next[hidden]) { position: static !important; margin: 22px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; backdrop-filter: none !important; flex-direction: column !important; align-items: stretch !important; flex-wrap: wrap !important; }
+  main div.nav:has(#next[hidden]) #end-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; }
+  main div.nav:has(#next[hidden]) #end-actions .btn { justify-content: center; }
+  main div.nav:has(#next[hidden]) #email { grid-column: 1 / -1; }
+}
+.pick { display: block; }
+@media (max-width: 400px) { .pick { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; } .pick .st-ic { grid-row: span 2; margin: 0; } }
+/* the tray stays in view while scrolling the values */
+#s-choose .toolbar:has(#choose-count) { position: sticky; top: 0; z-index: 6; background: linear-gradient(#fff 80%, rgba(255,255,255,0)); padding: 8px 0 10px; }
+@media (max-width: 760px) { #s-choose .toolbar:has(#choose-count) { top: 58px; } }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -364,6 +407,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
     <!-- 1. Start -->
     <section id="s-start" aria-labelledby="q-start">
+      <figure class="vc-hero" aria-hidden="true"><svg viewBox="0 0 640 170">
+        <path d="M0 132 Q 160 104 320 124 T 640 114 V170 H0z" fill="#E4EFE9"/><path d="M0 148 Q 200 132 380 144 T 640 138 V170 H0z" fill="#D3E5DA"/>
+        <path d="M60 140 C 160 120, 220 128, 300 112" fill="none" stroke="#F1DEC0" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 14"/>
+        <g transform="translate(320 76)"><circle r="56" fill="#FFFDF7" stroke="#D8C7A6" stroke-width="3"/><circle r="46" fill="none" stroke="#EADFCB" stroke-width="1.5"/>
+          <g font-family="DM Sans, sans-serif" font-size="11" fill="#9A8A6E" text-anchor="middle"><text y="-31">N</text><text y="39">S</text><text x="36" y="4">E</text><text x="-36" y="4">W</text></g>
+          <g class="vc-needle"><path d="M0 -38 L7 0 L0 6 L-7 0z" fill="#0E7C72"/><path d="M0 38 L7 0 L0 -6 L-7 0z" fill="#E3A15C"/></g><circle r="4.5" fill="#24403D"/></g>
+        ${["🏆", "🫶", "🎨", "🌱", "🧭", "✨"].map((e, i) => `<text class="vc-float" x="${[118, 196, 448, 520, 84, 570][i]}" y="${[66, 40, 46, 80, 104, 40][i]}" font-size="22" style="animation-delay:${i * .8}s">${e}</text>`).join("")}
+      </svg><figcaption>Find what matters most, and let it point the way</figcaption></figure>
       <h2 class="q" id="q-start" tabindex="-1">Where are you <em>right now</em>?</h2>
       <p class="hint">Your answer tailors the rest of the exercise: the questions, the fields to explore, and the next steps you'll see.</p>
       <div class="stages" id="stages" role="group" aria-label="Your stage"></div>
@@ -642,6 +693,21 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     ["Variety","change and different kinds of tasks",["Consulting","Event planning","Journalism","Emergency services"],"new projects and people on a regular basis"],
     ["Wisdom","deep understanding and good judgment",["Academia","Counseling & psychology","Mentoring","Research & science"],"time to think and reflect deeply"]
   ];
+
+  /* a picture and a color for each value (families: doing, freedom, people, care, mind, steadiness, meaning) */
+  const VC = { doing: ["#FBEEDC", "#C98A2E"], free: ["#E4F1F6", "#3C86A6"], people: ["#FBE7EC", "#C2577A"], care: ["#E6F3EA", "#3E8E5E"], mind: ["#EDE9F7", "#6C5BB0"], steady: ["#EEF0F3", "#5C6B80"], meaning: ["#FFF3D6", "#B88A1C"] };
+  const VICON = {
+    "Achievement": ["🏆", "doing"], "Adventure": ["🧗", "free"], "Authenticity": ["🪞", "free"], "Autonomy": ["🧭", "free"], "Balance": ["⚖️", "steady"],
+    "Beauty": ["🌸", "mind"], "Belonging": ["🏡", "people"], "Collaboration": ["🤝", "people"], "Compassion": ["💗", "care"], "Contribution": ["🌍", "meaning"],
+    "Creativity": ["🎨", "mind"], "Curiosity": ["🔍", "mind"], "Family": ["👨‍👩‍👧", "people"], "Fairness": ["⚖", "meaning"], "Financial security": ["💰", "steady"],
+    "Growth": ["🌱", "doing"], "Health": ["🍎", "care"], "Honesty": ["💬", "meaning"], "Humor & play": ["😄", "people"], "Influence": ["📣", "doing"],
+    "Leadership": ["🚩", "doing"], "Mastery": ["🎯", "doing"], "Nature": ["🌲", "care"], "Order": ["🗂️", "steady"], "Purpose": ["✨", "meaning"],
+    "Recognition": ["🏅", "doing"], "Relationships": ["🫶", "people"], "Responsibility": ["🛡️", "steady"], "Security": ["🏠", "steady"], "Service": ["🙌", "care"],
+    "Spirituality": ["🕊️", "meaning"], "Sustainability": ["♻️", "care"], "Tradition & heritage": ["🏮", "meaning"], "Variety": ["🎲", "free"], "Wisdom": ["🦉", "mind"]
+  };
+  const vic = (n) => { const [ic, fam] = VICON[n] || ["⭐", "meaning"]; const [bg, ink] = VC[fam]; return { ic, bg, ink }; };
+  const vTile = (n, size = 38) => { const v = vic(n); return `<span class="v-tile" aria-hidden="true" style="--vb:${v.bg};--vi:${v.ink};width:${size}px;height:${size}px;font-size:${Math.round(size * .5)}px">${v.ic}</span>`; };
+  const STAGE_ICON = { pre: "🎒", college: "🎓", grad: "🎉", early: "🌱", stuck: "🧱", change: "🔀" };
 
   const STAGES = [
     { id: "pre", name: "Before college", sub: "exploring what to study or do next" },
@@ -951,7 +1017,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   /* 1. start */
   function renderStart() {
-    $("stages").innerHTML = STAGES.map((s) => `<button type="button" class="pick" data-stage="${s.id}" aria-pressed="${S.stage === s.id}"><strong>${s.name}</strong><small>${s.sub}</small></button>`).join("");
+    $("stages").innerHTML = STAGES.map((s) => `<button type="button" class="pick" data-stage="${s.id}" aria-pressed="${S.stage === s.id}"><span class="st-ic" aria-hidden="true">${STAGE_ICON[s.id] || "📍"}</span><strong>${s.name}</strong><small>${s.sub}</small></button>`).join("");
     $("peak").value = S.peak;
     if (S.peak.trim()) $("peak-more").open = true;
     $("peak-q").textContent = SI().warm;
@@ -995,14 +1061,19 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   });
 
   /* 2. choose */
+  function trayHTML() {
+    const n = S.chosen.length, msg = n === 0 ? "Tap the values that feel like you" : n < 8 ? "Keep going. Aim for about 8 to 15." : n <= 15 ? "Nice range. You'll narrow it down next." : "That's a lot! You'll narrow it down next.";
+    return `<span class="tray"><span class="tray-icons">${S.chosen.slice(-12).map((v) => `<span class="ti" style="--vb:${vic(v).bg}" title="${esc(v)}">${vic(v).ic}</span>`).join("")}</span><span class="tray-t"><b>${n}</b> chosen · ${msg}</span></span>`;
+  }
   function valButton(name, pressed, group) {
     const v = info(name);
-    return `<button type="button" class="val" data-v="${esc(name)}" data-group="${group}" aria-pressed="${pressed}"><span class="box">${CHECK}</span><span><b>${esc(name)}</b><small>${esc(v[1])}</small></span></button>`;
+    const c = vic(name);
+    return `<button type="button" class="val" data-v="${esc(name)}" data-group="${group}" aria-pressed="${pressed}" style="--vb:${c.bg};--vi:${c.ink}">${vTile(name)}<span class="v-txt"><b>${esc(name)}</b><small>${esc(v[1])}</small></span><span class="box">${CHECK}</span></button>`;
   }
   function renderChoose() {
     $("s-choose").querySelector(".hint").textContent = SI().choose + " Go with your gut; you'll narrow down next. Aim for about 8 to 15.";
     $("values").innerHTML = allValues().map((n) => valButton(n, S.chosen.includes(n), "choose")).join("");
-    $("choose-count").innerHTML = `<b>${S.chosen.length}</b> chosen`;
+    $("choose-count").innerHTML = trayHTML();
   }
   $("values").addEventListener("click", (e) => {
     const b = e.target.closest(".val"); if (!b) return;
@@ -1010,7 +1081,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     S.chosen = S.chosen.includes(n) ? S.chosen.filter((x) => x !== n) : S.chosen.concat(n);
     S.top = S.top.filter((x) => S.chosen.includes(x)); S.ranked = S.ranked.filter((x) => S.top.includes(x));
     b.setAttribute("aria-pressed", String(S.chosen.includes(n)));
-    $("choose-count").innerHTML = `<b>${S.chosen.length}</b> chosen`; save(); updateNext();
+    $("choose-count").innerHTML = trayHTML(); save(); updateNext();
   });
   $("clear-choices").addEventListener("click", () => { S.chosen = []; S.top = []; S.ranked = []; save(); renderChoose(); updateNext(); });
   function addOwn() {
@@ -1093,7 +1164,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function renderRank(focus) {
     S.ranked = S.ranked.filter((x) => S.top.includes(x)).concat(S.top.filter((x) => !S.ranked.includes(x)));
     save();
-    $("rank").innerHTML = S.ranked.map((n, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><span class="txt"><b>${esc(n)}</b><small>${esc(info(n)[1])}</small></span><span class="moves"><button type="button" class="icon-btn" data-move="-1" data-i="${i}" aria-label="Move ${esc(n)} up" ${i === 0 ? "disabled" : ""}>${UP}</button><button type="button" class="icon-btn" data-move="1" data-i="${i}" aria-label="Move ${esc(n)} down" ${i === S.ranked.length - 1 ? "disabled" : ""}>${DOWN}</button></span></li>`).join("");
+    $("rank").innerHTML = S.ranked.map((n, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span>${vTile(n, 40)}<span class="txt"><b>${esc(n)}</b><small>${esc(info(n)[1])}</small></span><span class="moves"><button type="button" class="icon-btn" data-move="-1" data-i="${i}" aria-label="Move ${esc(n)} up" ${i === 0 ? "disabled" : ""}>${UP}</button><button type="button" class="icon-btn" data-move="1" data-i="${i}" aria-label="Move ${esc(n)} down" ${i === S.ranked.length - 1 ? "disabled" : ""}>${DOWN}</button></span></li>`).join("");
     paintCompass("compass-rank", S.ranked);
     if (focus) { const el = $("rank").querySelector(focus); if (el && !el.disabled) el.focus(); else { const alt = $("rank").querySelectorAll(".icon-btn:not(:disabled)")[0]; if (alt) alt.focus(); } }
   }
@@ -1110,7 +1181,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     $("define").innerHTML = S.ranked.map((n, i) => {
       const live = S.living[n] ?? 5;
       const opts = MEANINGS[n] || [], picked = S.meanings[n] || [], own = S.defs[n] || "";
-      return `<div class="def-card"><h3><span>#${i + 1}</span>${esc(n)}</h3><p class="meaning">${esc(info(n)[1])}</p>
+      return `<div class="def-card" style="--vi:${vic(n).ink};--vb:${vic(n).bg}"><h3>${vTile(n, 40)}<span>#${i + 1}</span>${esc(n)}</h3><p class="meaning">${esc(info(n)[1])}</p>
         ${opts.length ? `<span class="pick-label" id="m-l-${i}">For me, ${esc(n.toLowerCase())} means…</span>
         <div class="chips" role="group" aria-labelledby="m-l-${i}">${opts.map((o) => `<button type="button" class="chip" data-mean="${esc(n)}" data-opt="${esc(o)}" aria-pressed="${picked.includes(o)}">${esc(o)}</button>`).join("")}</div>` : ""}
         <details class="optional-line"${own.trim() || !opts.length ? " open" : ""}><summary>${opts.length ? "Or say it in your own words (optional)" : "What it means to you (optional)"}</summary>
@@ -1267,7 +1338,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     $("sum-role").hidden = !hasRole(); if (hasRole()) $("sum-role").querySelector("b").textContent = rl;
     $("sum-values").innerHTML = S.ranked.map((n, i) => {
       const live = S.living[n] ?? 5, def = meaningText(n);
-      return `<li><span class="num">${i + 1}</span><div><b>${esc(n)}</b>${def ? `<p>${esc(def)}</p>` : (S.custom.includes(n) ? "" : `<p>${esc(info(n)[1])}</p>`)}<div class="bar" title="Living it now: ${live} of 10"><i style="width:${live * 10}%"></i></div><p style="font-size:12.5px">Living it now: ${live} of 10</p></div></li>`;
+      return `<li><span class="num">${vTile(n, 34)}</span><div><b>${i + 1}. ${esc(n)}</b>${def ? `<p>${esc(def)}</p>` : (S.custom.includes(n) ? "" : `<p>${esc(info(n)[1])}</p>`)}<div class="bar" title="Living it now: ${live} of 10"><i style="width:${live * 10}%"></i></div><p style="font-size:12.5px">Living it now: ${live} of 10</p></div></li>`;
     }).join("");
     const peak = [S.peakPicks.join(" · "), S.peak.trim()].filter(Boolean).join("\n"); $("sum-peak").hidden = !peak; $("sum-peak").querySelector("p").textContent = peak;
     const fs = fieldScores(), curious = fs.filter((x) => S.reactions[x.f] === "yes").map((x) => x.f), maybe = fs.filter((x) => S.reactions[x.f] === "maybe").map((x) => x.f), no = fs.filter((x) => S.reactions[x.f] === "no").map((x) => x.f);
