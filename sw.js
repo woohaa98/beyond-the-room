@@ -2,7 +2,7 @@
    Keeps a copy of this site's own pages, styles, fonts, and pictures on this device, so the tools open
    even without a connection. It only handles requests to this site. It never sees or stores what you
    type in a tool, and it never sends anything anywhere. */
-const CACHE = "btr-offline-v15";
+const CACHE = "btr-offline-v16";
 const CORE = [
   "/",
   "/tools/",

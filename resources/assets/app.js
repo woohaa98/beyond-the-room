@@ -291,9 +291,21 @@
     }
 
     var c = cat(r.category);
-    document.title = r.title + " · Therapy Resources · Beyond the Room";
+    document.title = r.title + " · Free Therapy Resource · Beyond the Room";
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", r.description);
+    /* help search engines treat each guide as its own page */
+    try {
+      var url = "https://beyondtheroomtherapy.com/resources/resource.html?id=" + encodeURIComponent(r.id);
+      var canon = document.querySelector('link[rel="canonical"]');
+      if (!canon) { canon = document.createElement("link"); canon.rel = "canonical"; document.head.appendChild(canon); }
+      canon.href = url;
+      [["og:title", r.title + " · Beyond the Room"], ["og:description", r.description], ["og:url", url], ["og:type", "article"]].forEach(function (p) {
+        var m = document.querySelector('meta[property="' + p[0] + '"]');
+        if (!m) { m = document.createElement("meta"); m.setAttribute("property", p[0]); document.head.appendChild(m); }
+        m.setAttribute("content", p[1]);
+      });
+    } catch (_) {}
     sheet.dataset.tone = c.tone;
 
     /* Email to a client: opens the therapist's own email app (mailto). Nothing is sent by the site. */
