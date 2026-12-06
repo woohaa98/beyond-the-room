@@ -305,6 +305,22 @@
         if (!m) { m = document.createElement("meta"); m.setAttribute("property", p[0]); document.head.appendChild(m); }
         m.setAttribute("content", p[1]);
       });
+      /* structured data for this guide: written by the site, never anything a reader types */
+      var ld = document.createElement("script"); ld.type = "application/ld+json";
+      var site = "https://beyondtheroomtherapy.com";
+      ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+        { "@type": "Article", "@id": url + "#article", "headline": r.title, "description": r.description, "url": url, "inLanguage": "en",
+          "articleSection": c.title, "keywords": (r.tags || []).join(", "), "isAccessibleForFree": true,
+          "dateModified": r.lastReviewed || undefined, "image": site + "/assets/og/resources.png",
+          "author": { "@type": "Person", "@id": site + "/#person", "name": "Woohee (Elise) Kwak", "url": "https://wooheekwak.me" },
+          "publisher": { "@type": "Organization", "@id": site + "/#organization", "name": "Beyond the Room", "url": site + "/" },
+          "isPartOf": { "@type": "WebSite", "@id": site + "/#website", "name": "Beyond the Room", "url": site + "/" },
+          "citation": (r.references || []).map(function (x) { return String(x).replace(/<[^>]+>/g, ""); }) },
+        { "@type": "BreadcrumbList", "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": site + "/" },
+          { "@type": "ListItem", "position": 2, "name": "Therapy resources", "item": site + "/resources/" },
+          { "@type": "ListItem", "position": 3, "name": r.title, "item": url }] }] }).replace(/</g, "\\u003c");
+      document.head.appendChild(ld);
     } catch (_) {}
     sheet.dataset.tone = c.tone;
 

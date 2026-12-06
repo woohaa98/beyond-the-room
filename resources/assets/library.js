@@ -346,7 +346,7 @@ window.RESOURCE_LIBRARY = {
       status: "published",
       lastReviewed: "2026-12-06",
       title: "Living with Uncertainty: Tolerance & Flexibility",
-      description: "Why not knowing feels so hard, how the mind tries to make things certain, and how to stay flexible and keep choosing what matters when you can't know how things will turn out.",
+      description: "Why not knowing feels so hard, how the mind tries to make things certain, and how to stay flexible and choose what matters when you can't be sure.",
       framework: "Draws on research on intolerance of uncertainty, cognitive behavioral treatment of worry, and psychological flexibility from Acceptance and Commitment Therapy",
       tags: ["uncertainty", "not knowing", "what if", "worry", "anxiety", "control", "reassurance", "checking", "avoidance", "flexibility", "psychological flexibility", "ACT", "CBT", "self-doubt", "decisions", "change"],
       what: "Uncertainty tolerance is how well you can live with not knowing how something will turn out. Nobody enjoys uncertainty, but when it feels unbearable, the mind works hard to make things certain: by worrying, checking, asking for reassurance, over-preparing, or avoiding. Psychological flexibility is the other half of the picture. It's the ability to notice difficult thoughts and feelings, make room for them, and still choose actions that matter to you.",

@@ -6,7 +6,8 @@
     var main = document.querySelector("main"), header = main && main.querySelector(":scope > header");
     if (!main || !header || document.querySelector(".m-bar")) return;
     var h1 = header.querySelector("h1");
-    var title = h1 ? h1.textContent.trim() : document.title.split("·")[0].trim();
+    var hc = h1 ? h1.cloneNode(true) : null; if (hc) hc.querySelectorAll(".h1-sub").forEach(function (x) { x.remove(); });
+    var title = hc ? hc.textContent.trim() : document.title.split("·")[0].trim();
     var priv = header.querySelector(".privacy-line");
     var saves = /saves on this device|saves only|progress saves/i.test((priv && priv.textContent) || document.body.textContent.slice(0, 4000));
 
