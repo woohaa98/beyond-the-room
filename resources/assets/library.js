@@ -46,7 +46,7 @@ window.RESOURCE_LIBRARY = {
     "drop-the-rope":        { title: "Drop the Rope", href: "../tools/drop-the-rope.html", blurb: "What you resist persists: make room for discomfort and take one willing step." },
     "roots-and-messages":   { title: "Roots & Messages", href: "../tools/roots-and-messages.html", blurb: "Map your family and choose which messages to carry, rewrite, or leave." },
     "grief-gently":         { title: "Grief, Gently", href: "../tools/grief-gently.html", blurb: "A calm place to be with a loss: notice today's grief, breathe with a wave, and keep a light for what you carry." },
-    "even-if":              { title: "What If → Even If", href: "../tools/even-if.html", blurb: "Catch a what-if, sort what you can do from what you can't know yet, and build a steadier even if." },
+    "even-if":              { title: "What If → Even If", href: "../tools/even-if.html", blurb: "Catch a what-if, see what's in your hands, let a kinder voice answer, and build a steadier even if." },
     "worry-time":           { title: "Worry Time", href: "../tools/worry-time.html", blurb: "Postpone worries to a short daily window, then sort what you can act on from what you can let be." },
     "self-compassion-break":{ title: "Self-Compassion Break", href: "../tools/self-compassion-break.html", blurb: "Three short steps to meet a hard moment with kindness instead of criticism." },
     "staying-well-plan":    { title: "Staying-Well Plan", href: "../tools/staying-well-plan.html", blurb: "For bipolar disorder: map your early warning signs and what you and your supporters will do." },
@@ -335,6 +335,46 @@ window.RESOURCE_LIBRARY = {
         "Nolen-Hoeksema, S., Wisco, B. E., & Lyubomirsky, S. (2008). Rethinking rumination. <em>Perspectives on Psychological Science, 3</em>(5), 400–424.",
         "Watkins, E. R. (2008). Constructive and unconstructive repetitive thought. <em>Psychological Bulletin, 134</em>(2), 163–206.",
         "Watkins, E. R. (2016). <em>Rumination-focused cognitive-behavioral therapy for depression</em>. Guilford Press."
+      ]
+    },
+
+    /* ---------------------------------------------------------- uncertainty */
+    {
+      id: "uncertainty-tolerance",
+      tools: ["even-if", "worry-time", "drop-the-rope"],
+      category: "growth",
+      status: "published",
+      lastReviewed: "2026-12-06",
+      title: "Living with Uncertainty: Tolerance & Flexibility",
+      description: "Why not knowing feels so hard, how the mind tries to make things certain, and how to stay flexible and keep choosing what matters when you can't know how things will turn out.",
+      framework: "Draws on research on intolerance of uncertainty, cognitive behavioral treatment of worry, and psychological flexibility from Acceptance and Commitment Therapy",
+      tags: ["uncertainty", "not knowing", "what if", "worry", "anxiety", "control", "reassurance", "checking", "avoidance", "flexibility", "psychological flexibility", "ACT", "CBT", "self-doubt", "decisions", "change"],
+      what: "Uncertainty tolerance is how well you can live with not knowing how something will turn out. Nobody enjoys uncertainty, but when it feels unbearable, the mind works hard to make things certain: by worrying, checking, asking for reassurance, over-preparing, or avoiding. Psychological flexibility is the other half of the picture. It's the ability to notice difficult thoughts and feelings, make room for them, and still choose actions that matter to you.",
+      diagram: "diagrams/uncertainty.svg",
+      diagramAlt: "A what-if question at the top splits into two paths. Chasing certainty: worry, check, seek reassurance or avoid, then brief relief, then doubt comes back louder, looping back to the start. Staying flexible: notice and make room, choose what's in your hands, then confidence grows. Underneath: you can't choose every outcome, you can choose how you meet it.",
+      diagramCaption: "An original illustration of two ways of responding to uncertainty, based on research on worry and psychological flexibility. Real life is messier than any diagram.",
+      why: [
+        "The brain is built to predict. When it can't, not knowing can register as a possible threat, so the body raises its alarm and pushes you to find an answer. Researchers call a strong, hard-to-bear reaction to not knowing “intolerance of uncertainty.” It's closely linked to chronic worry and generalized anxiety, and it shows up in OCD, health anxiety, and other anxiety problems too.",
+        "The ways we try to get certain often backfire. Worry feels like preparation, reassurance brings relief, and avoiding feels safe. But each one brings only short relief, and quietly teaches the brain that uncertainty is something you can't handle. So the next “what if” comes back louder.",
+        "Flexibility works differently. Instead of trying to remove uncertainty, it changes your relationship with it. You can't choose every outcome, but you can almost always choose your next response: where you put your attention, how you speak to yourself, and one small step toward what matters."
+      ],
+      note: { label: "Normal or a concern?", text: "Disliking uncertainty is human, especially around health, money, relationships, work, or big decisions. It's worth attention when the need to know takes up hours of your day, when checking or asking for reassurance feels hard to stop, or when you put off things that matter because you can't be sure how they'll go. These patterns respond well to therapy, including CBT approaches that work directly on intolerance of uncertainty." },
+      help: [
+        { title: "Notice the what if, and name it", text: "When a what if shows up, label it: “There's the what-if voice.” Naming a thought creates a little distance, so you can choose what to do with it instead of automatically following it." },
+        { title: "Sort what's in your hands", text: "Split the worry into what you can do something about and what you can't know yet. Take one small step on the first. For the second, practice letting the question stay open, without solving it tonight." },
+        { title: "Practice small doses of not knowing", text: "Try planned experiments with uncertainty: send the email after one read, not five; try somewhere new without checking every review; wait an hour before asking for reassurance. Notice that the discomfort rises, then settles on its own, and that you coped." },
+        { title: "Answer with a kinder voice and an “even if”", text: "Swap “What if it goes wrong?” for “Even if it doesn't go the way I hope, I can…”. Remembering times you've coped before, and speaking to yourself the way a good friend would, builds trust that you'll manage whatever comes." }
+      ],
+      reflection: "Think of one uncertainty in your life right now. Even without knowing how it will turn out, what's one choice that's still yours to make?",
+      takeaway: "You can't always know what will happen. You can almost always choose how you meet it.",
+      references: [
+        "Carleton, R. N. (2016). Into the unknown: A review and synthesis of contemporary models involving uncertainty. <em>Journal of Anxiety Disorders, 39</em>, 30–43.",
+        "Dugas, M. J., Gagnon, F., Ladouceur, R., & Freeston, M. H. (1998). Generalized anxiety disorder: A preliminary test of a conceptual model. <em>Behaviour Research and Therapy, 36</em>(2), 215–226.",
+        "Freeston, M. H., Rhéaume, J., Letarte, H., Dugas, M. J., & Ladouceur, R. (1994). Why do people worry? <em>Personality and Individual Differences, 17</em>(6), 791–802.",
+        "Hayes, S. C., Luoma, J. B., Bond, F. W., Masuda, A., & Lillis, J. (2006). Acceptance and commitment therapy: Model, processes and outcomes. <em>Behaviour Research and Therapy, 44</em>(1), 1–25.",
+        "Kashdan, T. B., & Rottenberg, J. (2010). Psychological flexibility as a fundamental aspect of health. <em>Clinical Psychology Review, 30</em>(7), 865–878.",
+        "Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity, 2</em>(2), 85–101.",
+        "Robichaud, M., Koerner, N., & Dugas, M. J. (2019). <em>Cognitive behavioral treatment for generalized anxiety disorder: From science to practice</em> (2nd ed.). Routledge."
       ]
     },
 

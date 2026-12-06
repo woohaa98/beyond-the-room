@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" id="dg-unc">
+  <title>Two ways to meet not knowing</title>
+  <style>
+    #dg-unc text { font-family: "DM Sans", Helvetica, Arial, sans-serif; fill: #0F1B2D; }
+    #dg-unc .h { font-size: 15px; font-weight: 600; }
+    #dg-unc .s { font-size: 12.5px; fill: #657083; }
+    #dg-unc .c { font-family: Bricolage Grotesque, DM Sans, sans-serif; font-style: italic; font-size: 18px; }
+    #dg-unc .lab { font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; }
+    #dg-unc .lab.l { fill: #1F3A5F; } #dg-unc .lab.r { fill: #0E7C72; }
+    #dg-unc .g { font-size: 14.5px; font-weight: 600; fill: #0B4F49; }
+    #dg-unc .gs { font-size: 12.5px; fill: #0B4F49; }
+    #dg-unc .foot { font-family: Bricolage Grotesque, DM Sans, sans-serif; font-size: 15px; fill: #0E7C72; }
+  </style>
+  <defs>
+    <marker id="dgu-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1F3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="dgu-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#0E7C72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+
+  <!-- start: not knowing -->
+  <rect x="200" y="8" width="200" height="58" rx="29" fill="#E9EDF3" stroke="#1F3A5F" stroke-width="1.6"/>
+  <text x="300" y="34" text-anchor="middle" class="c">“What if…?”</text>
+  <text x="300" y="53" text-anchor="middle" class="s">not knowing how it will go</text>
+  <path d="M232 64 C 190 84, 160 92, 150 108" fill="none" stroke="#1F3A5F" stroke-width="1.8" marker-end="url(#dgu-b)"/>
+  <path d="M368 64 C 410 84, 440 92, 450 108" fill="none" stroke="#0E7C72" stroke-width="1.8" marker-end="url(#dgu-g)"/>
+
+  <!-- left: chasing certainty -->
+  <text x="150" y="126" text-anchor="middle" class="lab l">CHASING CERTAINTY</text>
+  <rect x="40" y="138" width="220" height="56" rx="14" fill="#fff" stroke="#9FB3CC" stroke-width="1.6"/>
+  <text x="150" y="161" text-anchor="middle" class="h">Worry, check, seek reassurance</text>
+  <text x="150" y="181" text-anchor="middle" class="s">or avoid it altogether</text>
+  <path d="M150 196 V 212" fill="none" stroke="#1F3A5F" stroke-width="1.8" marker-end="url(#dgu-b)"/>
+  <rect x="40" y="216" width="220" height="56" rx="14" fill="#fff" stroke="#9FB3CC" stroke-width="1.6"/>
+  <text x="150" y="239" text-anchor="middle" class="h">Brief relief</text>
+  <text x="150" y="259" text-anchor="middle" class="s">for a moment, it feels settled</text>
+  <path d="M150 274 V 290" fill="none" stroke="#1F3A5F" stroke-width="1.8" marker-end="url(#dgu-b)"/>
+  <rect x="40" y="294" width="220" height="56" rx="14" fill="#E9EDF3" stroke="#1F3A5F" stroke-width="1.6"/>
+  <text x="150" y="317" text-anchor="middle" class="h">Doubt comes back louder</text>
+  <text x="150" y="337" text-anchor="middle" class="s">“I can't handle not knowing”</text>
+  <path d="M40 322 C 6 300, 6 190, 38 168" fill="none" stroke="#9FB3CC" stroke-width="1.8" stroke-dasharray="4 5" marker-end="url(#dgu-b)"/>
+
+  <!-- right: flexible response -->
+  <text x="450" y="126" text-anchor="middle" class="lab r">STAYING FLEXIBLE</text>
+  <rect x="340" y="138" width="220" height="56" rx="14" fill="#E3F2F0" stroke="#0E7C72" stroke-width="1.6"/>
+  <text x="450" y="161" text-anchor="middle" class="g">Notice and make room</text>
+  <text x="450" y="181" text-anchor="middle" class="gs">“There's the what-if voice”</text>
+  <path d="M450 196 V 212" fill="none" stroke="#0E7C72" stroke-width="1.8" marker-end="url(#dgu-g)"/>
+  <rect x="340" y="216" width="220" height="56" rx="14" fill="#E3F2F0" stroke="#0E7C72" stroke-width="1.6"/>
+  <text x="450" y="239" text-anchor="middle" class="g">Choose what's in your hands</text>
+  <text x="450" y="259" text-anchor="middle" class="gs">one step toward what matters</text>
+  <path d="M450 274 V 290" fill="none" stroke="#0E7C72" stroke-width="1.8" marker-end="url(#dgu-g)"/>
+  <rect x="340" y="294" width="220" height="56" rx="14" fill="#0E7C72"/>
+  <text x="450" y="317" text-anchor="middle" class="h" style="fill:#fff">Confidence grows</text>
+  <text x="450" y="337" text-anchor="middle" class="s" style="fill:#E3F2F0">“I can cope, even if”</text>
+
+  <text x="300" y="374" text-anchor="middle" class="foot">You can't choose every outcome. You can choose how you meet it.</text>
+</svg>
