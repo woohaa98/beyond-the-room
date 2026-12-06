@@ -77,7 +77,9 @@ h1 em, .q em { color: var(--warm); font-style: italic; }
 }
 .opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.opt .icon { font-size: 20px; line-height: 1.2; }
+.opt .icon { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #EEF3F1; color: #3D6B66; font-size: 0; }
+.opt .icon svg { width: 20px; height: 20px; }
+.opt[aria-pressed="true"] .icon { background: #fff; }
 .opt b { display: block; font-weight: 600; font-size: 15.5px; }
 .opt small { display: block; color: var(--muted); font-size: 14px; margin-top: 1px; }
 .opt.dashed { border-style: dashed; }
@@ -575,7 +577,7 @@ h1 em, .q em { color: var(--tg); }
   const hasSaved = () => !!(d.who || d.hurts.length || d.does.length || d.green.length || d.moments.length || d.ladder.length);
 
   /* ================== CONTENT (clinical review: Elise) ================== */
-  const WHO = [["dating", "Dating and romantic relationships", "💞"], ["friends", "Friendships", "🤝"], ["family", "Family", "🏡"], ["people", "People in general", "👥"], ["community", "My community or society", "🏘️"], ["world", "The world, and life itself", "🌍"]];
+  const WHO = [["dating", "Dating and romantic relationships", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'], ["friends", "Friendships", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 5.5a2.5 2.5 0 1 1 0 5M17 14c2.3.4 4 2.1 4 5"/></svg>'], ["family", "Family", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>'], ["people", "People in general", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="6.5" r="2.5"/><circle cx="18" cy="8" r="2"/><path d="M2.5 18c0-2.5 1.6-4.5 3.5-4.5M21.5 18c0-2.5-1.6-4.5-3.5-4.5M7.5 19c0-3 2-5.5 4.5-5.5s4.5 2.5 4.5 5.5"/></svg>'], ["community", "My community or society", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V10l4-3 4 3v10M13 20V6h6v14M8 13h2M8 16h2M15.5 9h1M15.5 12h1M15.5 15h1"/></svg>'], ["world", "The world, and life itself", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.6 2.6 13.4 0 16M12 4c-2.6 2.6-2.6 13.4 0 16"/></svg>']];
   const wide = () => d.who === "community" || d.who === "world";
   const HURTS_P = ["I was cheated on or betrayed", "Promises weren't kept", "People weren't sincere with me", "I opened up and got hurt", "People pulled away once I cared", "I kept meeting people who wouldn't commit", "It's built up over time"];
   const HURTS_W = ["The world feels unsafe or unfair", "People in charge let me down", "I've seen too much cruelty", "Life keeps taking things from me", "I don't feel I belong anywhere", "It's built up over time"];
@@ -619,30 +621,26 @@ h1 em, .q em { color: var(--tg); }
 
   /* ================== VISUALS (decorative, drawn on this device) ================== */
   const heroSVG = `<svg viewBox="0 0 720 220" aria-hidden="true">
-    <circle class="tg-sun" cx="540" cy="96" r="60" fill="#FBD9B4"/><circle cx="540" cy="96" r="28" fill="#FFEBD2"/>
-    <path class="tg-bird" d="M40 50 q 6 -6 12 0 q 6 -6 12 0" fill="none" stroke="#8A9C98" stroke-width="2" stroke-linecap="round"/>
-    <path d="M0 168 Q 180 140 360 160 T 720 150 V220 H0z" fill="#D8E7DF"/>
-    <path d="M0 186 Q 200 170 380 184 T 720 178 V220 H0z" fill="#C3DACD"/>
-    <path d="M330 184 C 380 176, 470 156, 540 150" fill="none" stroke="#F3DDBF" stroke-width="10" stroke-linecap="round" opacity=".8"/>
-    <g fill="#8BB9A3"><circle cx="150" cy="150" r="18"/><circle cx="176" cy="142" r="22"/><circle cx="204" cy="152" r="16"/><circle cx="520" cy="146" r="14"/><circle cx="604" cy="140" r="20"/></g>
-    <g stroke="#6E8C84" stroke-width="5" stroke-linecap="round"><line x1="232" y1="104" x2="232" y2="184"/><line x1="324" y1="104" x2="324" y2="184"/></g>
-    <g stroke="#9BB3AC" stroke-width="3"><line x1="236" y1="130" x2="320" y2="130"/><line x1="236" y1="160" x2="320" y2="160"/></g>
-    <g class="tg-gate"><rect x="234" y="112" width="86" height="64" rx="4" fill="none" stroke="#3D6B66" stroke-width="4"/>
-      <g stroke="#3D6B66" stroke-width="3"><line x1="256" y1="114" x2="256" y2="174"/><line x1="277" y1="114" x2="277" y2="174"/><line x1="298" y1="114" x2="298" y2="174"/></g>
-      <path d="M234 112 Q 277 92 320 112" fill="none" stroke="#3D6B66" stroke-width="4"/></g>
-    <g fill="#E8A06B"><circle cx="262" cy="190" r="4"/><circle cx="300" cy="196" r="3"/></g>
+    <defs><linearGradient id="tgLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE3C4" stop-opacity=".95"/><stop offset="1" stop-color="#FBE3C4" stop-opacity="0"/></linearGradient>
+      <radialGradient id="tgGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FCE6CB"/><stop offset="1" stop-color="#FCE6CB" stop-opacity="0"/></radialGradient></defs>
+    <circle class="tg-sun" cx="372" cy="118" r="120" fill="url(#tgGlow)"/>
+    <path d="M0 162 Q 200 140 380 156 T 720 146 V220 H0z" fill="#DCE8E1"/>
+    <path d="M0 184 Q 220 168 400 182 T 720 176 V220 H0z" fill="#C9DDD2"/>
+    <path d="M338 176 L 300 220 H 470 L 404 176z" fill="url(#tgLight)"/>
+    <clipPath id="tgArch"><path d="M336 176 V92 a36 36 0 0 1 72 0 V176z"/></clipPath>
+    <path d="M336 176 V92 a36 36 0 0 1 72 0 V176z" fill="#FCEAD2"/>
+    <g class="tg-gate"><rect x="362" y="40" width="50" height="140" fill="#E4ECE8" stroke="#3D6B66" stroke-width="1.6" clip-path="url(#tgArch)"/><circle cx="369" cy="132" r="2" fill="#3D6B66"/></g>
+    <path d="M336 176 V92 a36 36 0 0 1 72 0 V176" fill="none" stroke="#3D6B66" stroke-width="2.4" stroke-linejoin="round"/>
   </svg>`;
 
   const guardSVG = `<svg viewBox="0 0 92 100" aria-hidden="true">
-    <circle class="glow" cx="46" cy="50" r="44" fill="#FBE2BF"/>
-    <circle cx="46" cy="30" r="15" fill="#F3D7C2" stroke="#3D6B66" stroke-width="2"/>
-    <path d="M38 30 q 2 3 4 0 M50 30 q 2 3 4 0" fill="none" stroke="#3D6B66" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M42 37 q 4 3 8 0" fill="none" stroke="#3D6B66" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M24 92 q 0 -38 22 -40 q 22 2 22 40z" fill="#8FB8AA" stroke="#3D6B66" stroke-width="2"/>
-    <g class="shield"><path d="M58 52 h22 v12 c0 12 -8 20 -11 22 c-3 -2 -11 -10 -11 -22z" fill="#F6E6C8" stroke="#3D6B66" stroke-width="2"/><path d="M69 60 l0 16 M62 66 h14" stroke="#C98B4E" stroke-width="2" stroke-linecap="round"/></g>
+    <circle class="glow" cx="46" cy="50" r="42" fill="#FBE2BF" opacity=".7"/>
+    <circle cx="46" cy="50" r="34" fill="none" stroke="#C9DAD3" stroke-width="1.5"/>
+    <g class="shield"><path d="M46 24 l20 7 v15 c0 15 -10 24 -20 29 c-10 -5 -20 -14 -20 -29 v-15z" fill="#F7F3EC" stroke="#3D6B66" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M46 34 v30" stroke="#C9A27A" stroke-width="1.6" stroke-linecap="round"/></g>
   </svg>`;
 
-  const MARBLE_COLORS = ["#E3A15C", "#8FB8AA", "#C9877A", "#B9C8E4", "#F2CF86", "#9CC5A8"];
+  const MARBLE_COLORS = ["#C9B08E", "#A7BEB3", "#C4A89D", "#B3BCCB", "#D3C3A2", "#9EB3A5"];
   function jarSVG(n, newIdx = -1) {
     const pos = (i) => { const row = Math.floor(i / 5), col = i % 5; return [38 + col * 18 + (row % 2) * 9, 168 - row * 16]; };
     const marbles = Array.from({ length: Math.min(n, 40) }, (_, i) => { const [x, y] = pos(i); return `<circle class="marble${i === newIdx ? " new" : ""}" cx="${x}" cy="${y}" r="8" fill="${MARBLE_COLORS[i % MARBLE_COLORS.length]}" stroke="rgba(0,0,0,.08)"/>`; }).join("");
@@ -650,7 +648,7 @@ h1 em, .q em { color: var(--tg); }
       <rect x="40" y="10" width="70" height="14" rx="4" fill="#D9C3A3"/>
       <path d="M30 30 q -6 4 -6 14 v124 q 0 14 14 14 h74 q 14 0 14 -14 v-124 q 0 -10 -6 -14z" fill="rgba(255,255,255,.55)" stroke="#9FB7B0" stroke-width="2.5"/>
       ${marbles}
-      <path d="M40 46 v100" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <path d="M40 46 v100" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
     </svg>`;
   }
 
@@ -669,7 +667,7 @@ h1 em, .q em { color: var(--tg); }
     return `<figure class="tg-hero">${heroSVG}</figure>
       <div class="tg-how">
         <div><b>Honor the protector</b><span>thank the part of you that closed the door</span></div>
-        <div><b>Know what safe looks like</b><span>your own green, yellow and red flags</span></div>
+        <div><b>Know what safe looks like</b><span>your own signs of safety, and of caution</span></div>
         <div><b>Open a little</b><span>notice who has shown up, and take one small step</span></div>
       </div>
       <p class="tg-gentle">You don't have to trust everyone, or anyone, today. This is about trusting yourself to choose wisely, one small step at a time.</p>
@@ -706,7 +704,7 @@ h1 em, .q em { color: var(--tg); }
       <div class="chips">${chipsFor("data-fear", pickList(FEARS, FEARS_W), d.fears)}</div>
       <div class="thanks-card" id="thanks-card" ${d.does.length || d.fears.length ? "" : "hidden"}>
         <p id="thanks-text">${esc(thanksText())}</p>
-        <button type="button" class="btn" data-act="thank">${d.thanked ? "Say it again 🤍" : "Say thank you 🤍"}</button>
+        <button type="button" class="btn" data-act="thank">${d.thanked ? "Thank it again" : "Thank this part"}</button>
         ${d.thanked ? `<p class="got">It may relax a little when it feels seen.</p>` : ""}
       </div>
       ${nav("Continue")}`;
@@ -718,19 +716,19 @@ h1 em, .q em { color: var(--tg); }
       <h2 class="q" tabindex="-1">What does <em>safe</em> look like to you?</h2>
       <p class="hint">${wide() ? "Not every person or place is safe, and not every one is unsafe. Knowing your own signs lets you choose where to lean in." : "Instead of keeping everyone out, you can let people in slowly and watch how they show up."} Choose what matters to you. Knowing your own signs is what lets the protector rest.</p>
       <div class="flags">
-        ${col("g", "green", "Green: lean in", wide() ? "Signs a person or place is safe enough" : "Signs someone can be trusted a little more", pickList(GREEN, GREEN_W))}
-        ${col("y", "yellow", "Yellow: slow down", "A cue to pause and watch, not to run", pickList(YELLOW, YELLOW_W))}
-        ${col("r", "red", "Red: step back", "Signs to protect yourself", pickList(RED, RED_W))}
+        ${col("g", "green", "Safe enough to lean in", wide() ? "Signs a person or place is safe enough" : "Signs someone can be trusted a little more", pickList(GREEN, GREEN_W))}
+        ${col("y", "yellow", "Worth slowing down for", "A cue to pause and watch, not to run", pickList(YELLOW, YELLOW_W))}
+        ${col("r", "red", "Reasons to step back", "Signs to protect yourself", pickList(RED, RED_W))}
       </div>
       ${nav("Continue")}`;
   }
 
   function v4() {
     const n = d.moments.length;
-    return `${label(4, "The trust jar")}
+    return `${label(4, "Small moments of trust")}
       <h2 class="q" tabindex="-1">${wide() ? "Notice the <em>goodness</em> that's there" : "Notice who has <em>shown up</em>"}</h2>
-      <p class="hint">Trust is built in small moments, one marble at a time. After being hurt, the mind remembers the hurts and quietly forgets the kindness. ${wide() ? "Add moments of goodness you've seen or received, big or small: from a friend, a neighbor, a stranger, or the news." : "Add moments, big or small, from anyone in your life: a friend, family, a coworker, even a stranger."}</p>
-      <div class="jar-wrap">${jarSVG(n)}<div><p class="count" id="jar-count">${n ? `${n} moment${n === 1 ? "" : "s"} of trust` : "An empty jar, for now"}</p><p id="jar-msg">${n >= 3 ? jarMsg() : "Add a few. They can be small."}</p></div></div>
+      <p class="hint">Trust is built in small moments rather than grand gestures. Brené Brown pictures it as marbles added to a jar, one at a time. After being hurt, the mind remembers the hurts and quietly forgets the kindness. ${wide() ? "Add moments of goodness you've seen or received, big or small: from a friend, a neighbor, a stranger, or the news." : "Add moments, big or small, from anyone in your life: a friend, family, a coworker, even a stranger."}</p>
+      <div class="jar-wrap">${jarSVG(n)}<div><p class="count" id="jar-count">${n ? `${n} moment${n === 1 ? "" : "s"} of trust` : "Nothing added yet"}</p><p id="jar-msg">${n >= 3 ? jarMsg() : "Add a few. Small ones count."}</p></div></div>
       <div class="chips">${pickList(MOMENT_IDEAS, MOMENT_IDEAS_W).map((m) => `<button type="button" class="chip" data-idea="${esc(m)}">+ ${esc(m)}</button>`).join("")}</div>
       ${addRow("moment-in", "Who, and what they did (e.g. Jess drove me to the airport)")}
       <ul class="moments" id="moments">${momentsList()}</ul>
@@ -749,7 +747,7 @@ h1 em, .q em { color: var(--tg); }
         <div class="steps">${ladderList().map(([t, size]) => `<button type="button" class="opt" data-step="${esc(t)}" aria-pressed="${d.ladder.includes(t)}"><span><b>${esc(t)}</b><small>${size} step</small></span></button>`).join("")}</div></div>
       <div class="evenif"><h3>And even if it doesn't go well…</h3><p>Choose what you'll do. Having a plan is what makes a small risk feel safe enough to try.</p>
         <div class="chips">${chipsFor("data-evenif", EVENIF, d.evenif)}</div></div>
-      ${nav("Open my letter ✉️")}`;
+      ${nav("Open my letter")}`;
   }
 
   function noteText() {
@@ -794,7 +792,7 @@ h1 em, .q em { color: var(--tg); }
         </article>
       </div>
       <div class="listen no-print" role="group" aria-label="Listen">
-        <div class="l-row"><span class="l-lab">Music</span><button type="button" class="pill" data-act="calm-open">🎵 Choose calm music</button><button type="button" class="pill" data-act="calm-off" id="calm-off-btn">Turn off</button></div>
+        <div class="l-row"><span class="l-lab">Music</span><button type="button" class="pill" data-act="calm-open">Choose calm music</button><button type="button" class="pill" data-act="calm-off" id="calm-off-btn">Turn off</button></div>
         <p class="l-note">Music is made on your device. Nothing is sent anywhere.</p>
       </div>
       <label class="field-label" for="note-add">Add your own words <small>(optional, they join the letter)</small></label>
@@ -818,13 +816,13 @@ h1 em, .q em { color: var(--tg); }
       <div class="keep">
         <div class="k-top">${gateMini}<p class="k-title">My trust compass</p><p class="k-sub">Opening the door a little, at my own pace</p></div>
         <div class="k-grid">
-          ${sec("🟢 I lean in when", d.green)}
-          ${sec("🔴 I step back when", d.red)}
-          ${sec("🟡 I slow down and watch when", d.yellow)}
-          ${d.moments.length ? `<div class="k-sec"><h3>🫙 ${d.moments.length} moment${d.moments.length === 1 ? "" : "s"} of trust</h3><ul>${d.moments.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-          ${sec("🪜 My small step this week", steps())}
-          ${sec("🤍 Even if it doesn't go well, I'll", d.evenif)}
-          <div class="k-sec wide"><h3>✉️ A letter to my protector</h3><p class="k-note">${esc(note)}</p></div>
+          ${sec("I lean in when", d.green)}
+          ${sec("I step back when", d.red)}
+          ${sec("I slow down and watch when", d.yellow)}
+          ${d.moments.length ? `<div class="k-sec"><h3>${d.moments.length} moment${d.moments.length === 1 ? "" : "s"} of trust</h3><ul>${d.moments.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+          ${sec("My small step this week", steps())}
+          ${sec("Even if it doesn't go well, I'll", d.evenif)}
+          <div class="k-sec wide"><h3>A letter to my protector</h3><p class="k-note">${esc(note)}</p></div>
         </div>
         <p class="k-close">Not everyone is safe, and not everyone is the person who hurt me. I can open the door a little and still take care of myself.</p>
       </div>
@@ -913,7 +911,7 @@ h1 em, .q em { color: var(--tg); }
     const n = d.moments.length, wrap = $("stage").querySelector(".jar-wrap");
     wrap.querySelector("svg").outerHTML = jarSVG(n, reduceMotion ? -1 : n - 1);
     $("jar-count").textContent = `${n} moment${n === 1 ? "" : "s"} of trust`;
-    $("jar-msg").textContent = n >= 3 ? jarMsg() : "Add a few. They can be small.";
+    $("jar-msg").textContent = n >= 3 ? jarMsg() : "Add a few. Small ones count.";
     $("moments").innerHTML = momentsList();
   }
   function addCustom(id) {
@@ -972,7 +970,7 @@ h1 em, .q em { color: var(--tg); }
       return;
     }
     if (a === "thank") {
-      d.thanked = true; save(); $("guard").classList.add("thanked"); t.textContent = "Say it again 🤍";
+      d.thanked = true; save(); $("guard").classList.add("thanked"); t.textContent = "Thank it again";
       if (!t.parentNode.querySelector(".got")) { const p = document.createElement("p"); p.className = "got"; p.textContent = "It may relax a little when it feels seen."; t.parentNode.appendChild(p); }
       return;
     }
