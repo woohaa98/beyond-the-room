@@ -472,6 +472,46 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   .evenif-card .step b { color: #000 !important; }
   .evenif-card::after { display: none; }
 }
+.always { display: flex; gap: 14px; align-items: flex-start; margin: 18px 0 0; padding: 16px 18px; border-radius: 12px; background: linear-gradient(135deg, #E3F2F0, #F3F5F8); }
+.always svg { width: 40px; height: 40px; flex: none; }
+.always p { margin: 0; font-size: 15px; line-height: 1.55; }
+.always strong { color: var(--accent); }
+.always a { color: var(--accent); font-weight: 500; }
+.pick-step { margin: 22px 0 0; padding: 18px 20px; border-radius: 12px; border: 1.5px solid var(--accent); background: #fff; }
+.pick-step h3 { font-size: 16px; font-weight: 600; margin: 0 0 2px; }
+.pick-step > p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.pick-step .field { margin: 14px 0 0; }
+.dialog { display: grid; gap: 12px; margin: 16px 0 14px; }
+.bub { position: relative; border-radius: 16px; padding: 14px 18px; }
+.bub .who { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
+.bub.wi { background: #EEF1F5; color: #4A5A70; margin-right: 18%; border-bottom-left-radius: 4px; }
+.bub.wi p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 17px; }
+.bub.wi .who { color: #6B7B91; }
+.bub.kv { background: linear-gradient(150deg, #FFF8EE, #F1F8F6); border: 1.5px solid #E7C89A; margin-left: 8%; border-bottom-right-radius: 4px; box-shadow: 0 10px 26px rgba(201,142,46,.12); }
+.bub.kv .who { color: #A06A1E; }
+.kv-prompt { margin: 0 0 10px; font-size: 15px; color: var(--ink); }
+.bub.kv textarea { background: #fff; font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
+@media (max-width: 560px) { .bub.wi { margin-right: 6%; } .bub.kv { margin-left: 0; } }
+.let-land { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: #FFF8EE; }
+.let-land[hidden] { display: none; }
+.let-land p { margin: 0; flex: 1 1 260px; font-size: 15px; }
+.let-land strong { color: #A06A1E; }
+.kv-remind { margin: 0 0 14px; padding: 12px 16px; border-left: 3px solid #E7C89A; background: #FFF8EE; border-radius: 0 10px 10px 0; font-family: var(--font-display); font-size: 16.5px; line-height: 1.5; }
+.kv-remind span { display: block; font-family: "DM Sans", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #A06A1E; margin-bottom: 2px; }
+.evenif-card .kv-in { margin: 16px 0 0; position: relative; font-family: var(--font-display); font-size: 17px; line-height: 1.5; color: #FBE7C6; }
+.evenif-card .kv-in span { display: block; font-family: "DM Sans", sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #E7C89A; margin-bottom: 4px; }
+.saved-open { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.saved-open em { display: inline-block; margin-top: 4px; font-style: normal; font-size: 13px; font-weight: 500; color: var(--accent); }
+.saved-cards li:has(.saved-open:hover) { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.redo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 20px 0 0; font-size: 14px; color: var(--muted); }
+.redo-row .btn-text { font-size: 14px; padding: 6px 4px; }
+main .rel:not([hidden]) { display: block; }
+.redo-row .over-confirm { flex-basis: 100%; padding: 10px 12px; border-radius: 10px; background: #FBEDEA; color: #6B2C24; }
+.redo-row .over-confirm[hidden] { display: none; }
+.redo-row .over-confirm .strong { color: #8E2F2F; font-weight: 600; }
+.redo-done { color: var(--accent); font-weight: 500; }
+.rel[hidden] { display: none !important; }
+@media print { .redo-row, .let-land { display: none !important; } .evenif-card .kv-in, .evenif-card .kv-in span { color: #333 !important; } }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -497,7 +537,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     <header>
       <p class="eyebrow">Beyond the Room · Self-Doubt &amp; Worry</p>
       <h1>What If <em>→ Even If</em></h1>
-      <p class="lede">For the self-doubt that keeps asking “what if I can't do it?” or “what if I never get there?” Catch the what if, sort what you can do from what you can't know yet, gather proof of what you've already handled, and build a steadier “even if.” About 10 minutes.</p>
+      <p class="lede">For the self-doubt that keeps asking “what if I can't do it?” or “what if I never get there?” Catch the what if, sort what's in your hands from what you can't know yet, choose one small step, gather proof of what you've already handled, let a kinder voice answer, and build a steadier “even if.” About 10 minutes.</p>
       <p class="privacy-line">Your progress saves on this device. Nothing is sent anywhere unless you choose to share it.</p>
     </header>
     <div class="session-banner" id="session-banner" role="note" hidden>
@@ -511,6 +551,18 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <button type="button" class="x" id="ground-x" aria-label="Close">×</button>
     </div>
     <section id="stage" aria-live="polite"></section>
+    <section class="rel" id="rel" aria-labelledby="rel-h">
+      <p class="rel-end" aria-hidden="true"><span>Separate from this tool</span></p>
+      <div class="rel-box">
+      <p class="rel-eyebrow">Optional reading · Therapy Resources</p>
+      <h2 id="rel-h">Related reading</h2>
+      <p class="rel-sub">Not part of the steps above. Short guides that explain the ideas behind this tool. They open in a new tab, so your place here stays put.</p>
+      <ul class="rel-list">
+        <li><a target="_blank" rel="noopener" href="../resources/resource.html?id=uncertainty-tolerance"><b>Living with Uncertainty</b><span>Why not knowing feels so hard, and how to stay flexible when you can't be sure.</span><em>Read the guide ↗<span class="sr-only"> (opens in a new tab)</span></em></a></li>
+        <li><a target="_blank" rel="noopener" href="../resources/resource.html?id=rumination"><b>Understanding Rumination</b><span>Why the mind replays the same thoughts, and how to loosen the loop.</span><em>Read the guide ↗<span class="sr-only"> (opens in a new tab)</span></em></a></li>
+      </ul>
+      </div>
+    </section>
     <div class="print-head"><b>What If → Even If</b><span id="ph-line"></span></div>
   </main>
   <footer class="disclaimer">
@@ -546,10 +598,12 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   })();
 
   /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
-  const blankDraft = () => ({ step: 0, whatif: "", before: 6, stories: [], storyOwn: "", can: [], cant: [], next: "", when: "", kind: "", fear: "", cope: "", because: "", after: null });
+  const blankDraft = () => ({ v: 2, started: 0, step: 0, whatif: "", before: 6, stories: [], storyOwn: "", can: [], cant: [], next: "", when: "", voice: "", kind: "", fear: "", cope: "", because: "", after: null });
   const fresh = () => ({ proofs: [], cards: [], d: blankDraft() });
   let S = fresh();
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const v = JSON.parse(raw); S = Object.assign(fresh(), v); S.d = Object.assign(blankDraft(), v.d || {}); } } catch (_) {}
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const v = JSON.parse(raw); S = Object.assign(fresh(), v); const old = v.d || {}; S.d = Object.assign(blankDraft(), old);
+      /* drafts from the 7-step version: sort and small step are now one step */
+      if (!old.v) { S.d.step = ({ 4: 3, 5: 4, 6: 5, 7: 6 })[S.d.step] || Math.min(S.d.step || 0, 6); S.d.v = 2; } } } catch (_) {}
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (_) {} };
   const hasSaved = () => !!(S.proofs.length || S.cards.length || S.d.whatif);
   const D = () => S.d;
@@ -557,11 +611,19 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   /* ================== CONTENT (clinical review: Elise) ================== */
   const EXAMPLES = ["What if I can't handle it?", "What if I'm not good enough?", "What if I fail and people see it?", "What if I never get where I want to be?", "What if I let people down?", "What if I'm not cut out for this?"];
   const STORIES = ["I'm not enough", "I'll be found out", "I'll fall behind", "I'll let people down", "I have to get it perfect", "I'll never get there", "It's all on me"];
-  const CAN_SUGG = ["Prepare a little", "Ask for help or feedback", "Get the facts", "Check where I actually stand", "Rest and look after my body", "Aim for good enough"];
+  const CAN_SUGG = ["Prepare a little", "Ask for help or feedback", "Get the facts", "Aim for good enough", "Look after myself while I wait", "Talk it through with someone I trust", "Make room for not knowing"];
   const CANT_SUGG = ["How it will turn out", "What others will think", "Whether I'll feel nervous", "The far future", "Every possible problem"];
   const NEXT_SUGG = ["Spend 10 minutes preparing one thing", "Write down my questions and ask someone", "Do just the first small piece", "Get a good night's sleep", "Check the facts instead of guessing"];
   const WHEN = ["Today", "Tomorrow", "This week"];
   const PROOF_PROMPTS = ["A first day somewhere new", "A hard conversation I got through", "Something I learned from scratch", "A time I was nervous and showed up anyway", "A setback I recovered from"];
+  /* who answers the what-if voice (step 5) */
+  const VOICES = [
+    ["friend", "A good friend", "Picture a friend who knows you well hearing this what if. What would they say back?", "My friend would say"],
+    ["believer", "Someone who believes in me", "Think of someone who has seen you at your best. What do they know about you that the what-if voice forgets?", "They would say"],
+    ["wiser", "My wiser self", "Imagine yourself a year from now, looking back on this moment. What would you want to tell yourself today?", "My wiser self would say"],
+    ["loved", "Me, to someone I love", "If someone you love said this what if to you, what would you tell them? Now say it to yourself.", "I would tell them"]
+  ];
+  const voiceOf = (id) => VOICES.find((x) => x[0] === id);
   const KIND = ["It makes sense you're nervous. It shows you care.", "You don't have to be perfect to do this well.", "You've handled hard things before.", "One step at a time is enough.", "Being new at something isn't the same as failing at it."];
   const FEAR_SUGG = ["it doesn't go perfectly", "I feel nervous the whole time", "I make a mistake", "it takes longer than I hoped"];
   const COPE_SUGG = ["take it one step at a time", "ask for help", "learn from it and keep going", "be kind to myself while I figure it out"];
@@ -574,7 +636,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const topicCan = (t) => { const k = BTRP && BTRP.topic(t); return (k && T_CAN[k]) || []; };
   const topicProof = (t) => { const k = BTRP && BTRP.topic(t); return (k && T_PROOF[k]) || []; };
 
-  const STEPS = 7;
+  const STEPS = 6;
   const fearFrom = (w) => {
     let t = String(w || "").trim().replace(/^what\s+if\s*/i, "").replace(/[?!.\s]+$/, "");
     if (t && !/^I\b/.test(t)) t = t.charAt(0).toLowerCase() + t.slice(1);
@@ -669,8 +731,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${heroArt}
       <div class="wi-how" aria-label="How it works">
         <div><b>Catch the <em>what if</em></b><span>Write it down and notice the voice behind it.</span></div>
-        <div><b>Sort and steady</b><span>Separate what you can do from what you can't know yet. Find one small step.</span></div>
-        <div><b>Build your <strong>even if</strong></b><span>Use your own proof and a kinder voice to answer it.</span></div>
+        <div><b>See your choices</b><span>Separate what's in your hands from what you can't know yet, and choose one small step.</span></div>
+        <div><b>Answer it kindly</b><span>Gather your proof, hear a kinder voice, and build your <strong>even if</strong>.</span></div>
       </div>
       <p class="callout warm"><strong>A note.</strong> This is for everyday self-doubt and “what if” worry. It won't make the worry disappear, and it doesn't need to. It helps you answer it. If you're in crisis or thinking about harming yourself, call or text 988 (U.S.).</p>
       ${S.proofs.length ? `<p class="proof-n" style="margin-top:18px">Your proof file: ${S.proofs.length} ${S.proofs.length === 1 ? "entry" : "entries"}</p>` : ""}
@@ -678,7 +740,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <button type="button" class="btn btn-primary" data-act="begin">${d.whatif ? "Continue where I left off" : "Start"}</button>
         ${d.whatif ? '<button type="button" class="btn btn-ghost" data-act="restart">Start fresh</button>' : ""}
       </div>
-      ${cards.length ? `<div class="saved-cards"><h3>Your saved Even Ifs</h3><ul>${cards.map((c) => `<li><p>${esc(evenIfText(c))}</p><small>${esc(new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}${c.whatif ? " · for “" + esc(c.whatif) + "”" : ""}</small></li>`).join("")}</ul></div>` : ""}
+      ${cards.length ? `<div class="saved-cards"><h3>Your saved Even Ifs</h3><ul>${cards.map((c) => `<li><button type="button" class="saved-open" data-open="${S.cards.indexOf(c)}"><p>${esc(evenIfText(c))}</p><small>${esc(new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}${c.whatif ? " · for “" + esc(c.whatif) + "”" : ""}</small><em>Open</em></button></li>`).join("")}</ul></div>` : ""}
       ${eraseBox()}`;
   }
 
@@ -727,31 +789,29 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${sugg(`data-sug-${kind}`, sug.filter((x) => !items.includes(x)))}</div>`;
   }
   function v3() {
-    const d = D();
+    const d = D(), picks = d.can.concat(NEXT_SUGG.filter((x) => !d.can.includes(x))).slice(0, 9);
     return `${label(3)}
-      <h2 class="q" tabindex="-1">Sort what you can do from what you can't know yet</h2>
-      <p class="hint">Worry mixes the two together. Pulling them apart turns a fog into a shorter list.</p>
+      <h2 class="q" tabindex="-1">What's in your hands, and what isn't?</h2>
+      <p class="hint">Worry mixes the two together. Pull them apart, then choose one thing to start with.</p>
       <div class="sort">
-        ${bin("can", "I can do something about", "Within your reach this week.", d.can, topicCan(d.whatif).concat(CAN_SUGG))}
-        ${bin("cant", "I can't know yet", "Only time will answer these.", d.cant, CANT_SUGG)}
+        ${bin("cant", "I can't know or control yet", "Only time will answer these. You can let them stay open.", d.cant, CANT_SUGG)}
+        ${bin("can", "I can do something about", "Within your reach. Small counts.", d.can, topicCan(d.whatif).concat(CAN_SUGG))}
       </div>
-      <p class="callout">For the <strong>“can't know yet”</strong> side, the work isn't solving it. It's making a little room for not knowing. For the <strong>“can do”</strong> side, you'll pick one thing next.</p>
-      ${nav("Continue")}`;
-  }
-
-  function v4() {
-    const d = D(), fromCan = d.can.filter((x) => !NEXT_SUGG.includes(x));
-    return `${label(4)}
-      <h2 class="q" tabindex="-1">Shrink it to one small step</h2>
-      <p class="hint">“What if” questions are big and abstract. “How” questions are small and doable. What's one step you could take in the next day or two?</p>
-      <input type="text" id="next" maxlength="140" placeholder="My next small step…" value="${esc(d.next)}">
-      ${sugg("data-next", fromCan.concat(NEXT_SUGG).slice(0, 8))}
-      <div class="field"><label>When?</label><div class="chipset">${WHEN.map((x) => chip("data-when", x, d.when === x)).join("")}</div></div>
+      <div class="always"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#0E7C72" stroke-width="1.6"/><path d="M20 30V18M20 18l-7-7M20 18l7-7M13 11v5M13 11h5M27 11v5M27 11h-5" fill="none" stroke="#0E7C72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>You always have a choice.</strong> You can't choose every outcome, but you can choose how you meet it. Waiting well, resting, asking for support, and letting a question stay open are choices too. <a href="../resources/resource.html?id=uncertainty-tolerance" target="_blank" rel="noopener">Why not knowing feels so hard ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div>
+      <div class="pick-step">
+        <h3>Choose one small step to start with</h3>
+        <p>Pick one from your list, or write your own. Something you could do in the next day or two.</p>
+        <div class="chipset">${picks.map((x) => chip("data-next", x, d.next === x)).join("")}</div>
+        <label class="sr-only" for="next" style="position:absolute;left:-9999px">My next small step</label>
+        <input type="text" id="next" maxlength="140" placeholder="Or my own small step…" value="${esc(picks.includes(d.next) ? "" : d.next)}">
+        <div class="field"><label>When?</label><div class="chipset">${WHEN.map((x) => chip("data-when", x, d.when === x)).join("")}</div></div>
+      </div>
       ${nav("Continue", !!d.next.trim())}`;
   }
 
-  function v5() {
-    return `${label(5)}
+  function v4() {
+    return `${label(4)}
       <h2 class="q" tabindex="-1">Your proof file</h2>
       <p class="hint">Self-doubt has a short memory. List times you doubted yourself and did it anyway, or got through something you weren't sure you could. Small counts. These stay saved here and grow every time you use this tool.</p>
       <div class="jar-row">${proofJar(S.proofs.length)}<div><p class="proof-n">${S.proofs.length ? `${S.proofs.length} ${S.proofs.length === 1 ? "star" : "stars"} in your jar` : "Add your first star"}</p><p class="jar-note">Every entry adds a star. Next time self-doubt says “you can't,” this jar says “you have.”</p></div></div>
@@ -762,25 +822,35 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Continue")}`;
   }
 
-  function v6() {
-    const d = D();
-    return `${label(6)}
-      <h2 class="q" tabindex="-1">What would a kinder voice say?</h2>
-      <p class="hint">Imagine a good friend told you this exact what if. Or picture someone who believes in you. What would they say back?</p>
-      <p class="echo">“${esc(d.whatif)}”</p>
-      <textarea id="kind" rows="4" maxlength="500" placeholder="They might say…">${esc(d.kind)}</textarea>
-      <p class="ex-k">Starters you can tap and edit:</p>
+  function v5() {
+    const d = D(), vo = voiceOf(d.voice);
+    return `${label(5)}
+      <h2 class="q" tabindex="-1">Let a kinder voice answer</h2>
+      <p class="hint">The what-if voice is loud, but it isn't the only voice you have. Choose who's speaking, then let them answer.</p>
+      <div class="field"><label>Whose voice?</label><div class="chipset">${VOICES.map(([id, l]) => chip("data-voice", l, d.voice === id).replace(`data-voice="${esc(l)}"`, `data-voice="${id}"`)).join("")}</div></div>
+      <div class="dialog">
+        <div class="bub wi"><span class="who">The what-if voice</span><p>“${esc(d.whatif)}”</p></div>
+        <div class="bub kv"><span class="who" id="kv-who">${vo ? esc(vo[1]) : "A kinder voice"}</span>
+          <p class="kv-prompt" id="kv-prompt">${vo ? esc(vo[2]) : "Imagine someone who cares about you heard this. What would they say back?"}</p>
+          <label class="sr-only" for="kind" style="position:absolute;left:-9999px">What the kinder voice says</label>
+          <textarea id="kind" rows="4" maxlength="500" placeholder="${vo ? esc(vo[3]) + "…" : "They might say…"}">${esc(d.kind)}</textarea></div>
+      </div>
+      <p class="ex-k">Starters you can tap and make your own:</p>
       ${sugg("data-kind", [`It makes sense to wonder “${BTRP ? BTRP.quote(D().whatif, 90) : D().whatif}” when something matters this much.`].concat(KIND))}
+      <div class="let-land" id="let-land" ${d.kind.trim() ? "" : "hidden"}>
+        <p><strong>Let it land.</strong> Read it slowly, once or twice. Notice anything that softens, even a little.</p>
+        <button type="button" class="btn btn-ghost" data-act="calm-open">Play calm music while I read</button>
+      </div>
       ${nav("Continue")}`;
   }
 
-  function v7() {
+  function v6() {
     const d = D();
     if (!d.fear) d.fear = fearFrom(d.whatif);
     const proofSugg = S.proofs.slice(-3).map((p) => { const t = (p.text.split(": ").pop() || p.text).replace(/[.!]+$/, ""); return "I've done hard things before, like when I " + t.replace(/^I\s+/i, ""); });
     const copeSugg = (d.next ? [d.next.charAt(0).toLowerCase() + d.next.slice(1)] : []).concat(COPE_SUGG);
     const after = d.after == null ? d.before : d.after;
-    return `${label(7)}
+    return `${label(6)}
       <h2 class="q" tabindex="-1">Build your “even if”</h2>
       <p class="hint">You're not promising it'll all go well. You're reminding yourself you can cope if it doesn't.</p>
       <div class="builder">
@@ -788,6 +858,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <div class="part p2"><b>I can…</b><input type="text" id="cope" maxlength="160" value="${esc(d.cope)}" placeholder="what I'd do" aria-label="I can">${sugg("data-cope", copeSugg.slice(0, 5))}</div>
         <div class="part p3"><b>because…</b><input type="text" id="because" maxlength="200" value="${esc(d.because)}" placeholder="what I know about myself (optional)" aria-label="because">${sugg("data-because", proofSugg.concat(BECAUSE_SUGG).slice(0, 5))}</div>
       </div>
+      ${d.kind.trim() ? `<p class="kv-remind"><span>${voiceOf(d.voice) ? esc(voiceOf(d.voice)[1]) : "Your kinder voice"} said:</span> “${esc(d.kind.trim())}”</p>` : ""}
       <div class="field"><label>Your even if</label><div class="evenif-card"><p class="ei" id="preview">${evenIfHtml(d)}</p></div></div>
       <div class="loud">
         <label for="after">Say it to yourself once or twice. How loud is the what if now?</label>
@@ -798,7 +869,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   }
 
   function vDone() {
-    const c = S.cards[S.cards.length - 1]; if (!c) return vWelcome();
+    const c = S.cards[doneIdx >= 0 ? doneIdx : S.cards.length - 1]; if (!c) return vWelcome();
     const down = c.after < c.before;
     return `
       <div class="done-head">${sprout(7, 56)}<div><h2 class="q" tabindex="-1">Your Even If</h2><p class="hint" style="margin:0">In full bloom. Come back to it whenever the what if does.</p></div></div>
@@ -807,12 +878,12 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <p class="k">What if → Even if</p>
         <p class="wi">${esc(c.whatif)}</p>
         <p class="ei">${evenIfHtml(c)}</p>
+        ${c.kind ? `<p class="kv-in"><span>${voiceOf(c.voice) ? esc(voiceOf(c.voice)[1]) : "A kinder voice"}</span>“${esc(c.kind)}”</p>` : ""}
         ${c.next ? `<p class="step"><b>My next step:</b> ${esc(c.next)}${c.when ? ` (${esc(c.when.toLowerCase())})` : ""}</p>` : ""}
       </div>
       <div class="meter"><span class="m-cloud">${cloud(c.before)}</span><span>Before</span><div class="bar b"><i style="width:${c.before * 10}%"></i></div><output>${c.before}</output></div>
       <div class="meter"><span class="m-cloud">${cloud(c.after)}</span><span>Now</span><div class="bar a"><i style="width:${c.after * 10}%"></i></div><output>${c.after}</output></div>
       <p class="callout ${down ? "" : "warm"}">${down ? `<strong>It got a little quieter (${c.before} → ${c.after}).</strong> That's the practice working. The what if may come back. When it does, you have an answer ready.` : `<strong>It's still loud, and that's okay.</strong> Worry doesn't always quiet on cue. Saying your even if again later, and taking your small step, often helps more than any one moment here.`}</p>
-      ${c.kind ? `<div class="card-sec"><h3>A kinder voice</h3><p>${esc(c.kind)}</p></div>` : ""}
       ${c.stories && c.stories.length ? `<div class="card-sec"><h3>The story underneath</h3><div class="tag-row">${c.stories.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>` : ""}
       ${c.can && c.can.length ? `<div class="card-sec"><h3>What I can do</h3><ul>${c.can.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
       ${c.cant && c.cant.length ? `<div class="card-sec"><h3>What I can't know yet</h3><ul>${c.cant.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
@@ -824,6 +895,20 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       </div>
       <p class="erase-row"><button type="button" class="btn-text" data-act="another">Work on another what if</button></p>
       ${eraseBox()}`;
+  }
+
+  /* redo: clear just this step, or start this what if over (proof file and saved Even Ifs stay) */
+  const REDO_LABEL = { 4: "Clear what I added this time" };
+  function redoRow(step) {
+    return `<div class="redo-row no-print"><button type="button" class="btn-text" data-act="clear-step">↺ ${REDO_LABEL[step] || "Clear this step"}</button><span aria-hidden="true">·</span><button type="button" class="btn-text" data-act="ask-over">Start over</button>
+      <span class="over-confirm" id="over-confirm" hidden>Start this what if over from step 1? Your proof file and saved Even Ifs stay. <button type="button" class="btn-text strong" data-act="restart">Yes, start over</button> <button type="button" class="btn-text" data-act="keep">Keep going</button></span>
+      <span class="redo-done" id="redo-done" role="status" aria-live="polite"></span></div>`;
+  }
+  function clearStep(step) {
+    const d = D(), b = blankDraft();
+    const F = { 1: ["whatif", "before", "fear"], 2: ["stories", "storyOwn"], 3: ["can", "cant", "next", "when"], 5: ["voice", "kind"], 6: ["fear", "cope", "because", "after"] };
+    if (step === 4) S.proofs = S.proofs.filter((p) => !(d.started && p.at >= d.started));
+    (F[step] || []).forEach((k) => { d[k] = Array.isArray(b[k]) ? [] : b[k]; });
   }
 
   function eraseBox() {
@@ -847,7 +932,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     </div>`;
   }
   function textSummary() {
-    const c = S.cards[S.cards.length - 1]; if (!c) return "";
+    const c = S.cards[doneIdx >= 0 ? doneIdx : S.cards.length - 1]; if (!c) return "";
     const L = ["WHAT IF → EVEN IF · " + new Date(c.at).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }), ""];
     if (therapist) L.push(`For a session with ${therapist.name}`, "");
     L.push(`What if: ${c.whatif}`, `How loud: ${c.before}/10 before, ${c.after}/10 after`, "");
@@ -855,7 +940,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     if (c.can && c.can.length) L.push("What I can do:", ...c.can.map((x) => "- " + x), "");
     if (c.cant && c.cant.length) L.push("What I can't know yet:", ...c.cant.map((x) => "- " + x), "");
     if (c.next) L.push(`My next step: ${c.next}${c.when ? " (" + c.when.toLowerCase() + ")" : ""}`, "");
-    if (c.kind) L.push(`A kinder voice: ${c.kind}`, "");
+    if (c.kind) L.push(`A kinder voice${voiceOf(c.voice) ? " (" + voiceOf(c.voice)[1].toLowerCase() + ")" : ""}: ${c.kind}`, "");
     L.push(`My even if: ${evenIfText(c)}`, "", "What If → Even If · beyondtheroomtherapy.com/tools/even-if.html");
     return L.join("\n");
   }
@@ -867,12 +952,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function printNow() { const ph = $("ph-line"); if (ph) ph.textContent = (therapist ? `For a session with ${therapist.name} · ` : "") + new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); window.print(); }
 
   /* ================== RENDER ================== */
-  let view = "welcome";
+  let view = "welcome", doneIdx = -1;
   function render(focus = true) {
     const d = D();
-    const html = view === "welcome" ? vWelcome() : view === "done" ? vDone() : [null, v1, v2, v3, v4, v5, v6, v7][d.step]();
+    if (view === "flow" && !(d.step >= 1 && d.step <= STEPS)) d.step = 1;
+    const html = view === "welcome" ? vWelcome() : view === "done" ? vDone() : [null, v1, v2, v3, v4, v5, v6][d.step]() + redoRow(d.step);
     $("stage").innerHTML = html;
     const inFlow = view === "flow";
+    $("rel").hidden = inFlow;
     $("toolbar").hidden = !inFlow;
     if (inFlow) $("progress").innerHTML = Array.from({ length: STEPS }, (_, i) => `<li class="${i < d.step ? "on" : ""}"></li>`).join("");
     if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
@@ -889,8 +976,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     if (t.id === "wi-text") { d.whatif = t.value; d.fear = ""; nextBtn().disabled = !t.value.trim(); }
     else if (t.id === "before" || t.id === "after") { d[t.id] = +t.value; $(t.id + "-out").textContent = t.value; const g = $(t.id + "-cloud").querySelector("g"), v = +t.value; g.style.transform = `scale(${(0.55 + v * 0.045).toFixed(3)})`; if ((v >= 7) !== !!g.querySelector(".cl-rain") || Math.floor(v / 2) !== +($(t.id + "-cloud").dataset.b || -1)) { $(t.id + "-cloud").innerHTML = cloud(v); $(t.id + "-cloud").dataset.b = Math.floor(v / 2); } }
     else if (t.id === "story-own") { d.storyOwn = t.value; $("story-note").hidden = !(d.stories.length || d.storyOwn.trim()); }
-    else if (t.id === "next") { d.next = t.value; nextBtn().disabled = !t.value.trim(); }
-    else if (t.id === "kind") d.kind = t.value;
+    else if (t.id === "next") { d.next = t.value; $("stage").querySelectorAll("[data-next]").forEach((b) => b.setAttribute("aria-pressed", "false")); nextBtn().disabled = !t.value.trim(); }
+    else if (t.id === "kind") { d.kind = t.value; const l = $("let-land"); if (l) l.hidden = !t.value.trim(); }
     else if (t.id === "fear" || t.id === "cope" || t.id === "because") { d[t.id] = t.value; $("preview").innerHTML = evenIfHtml(d); nextBtn().disabled = !(d.fear.trim() && d.cope.trim()); }
     else return;
     save();
@@ -923,7 +1010,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     if (t.dataset.sugCant !== undefined) { addTo("cant", t.dataset.sugCant); return; }
     if (t.dataset.add) { addTo(t.dataset.add, $("add-" + t.dataset.add).value); return; }
     if (t.dataset.del) { d[t.dataset.del].splice(+t.dataset.i, 1); save(); render(false); return; }
-    if (t.dataset.next !== undefined) { setInput("next", t.dataset.next); return; }
+    if (t.dataset.next !== undefined) { d.next = d.next === t.dataset.next ? "" : t.dataset.next; $("next").value = ""; $("stage").querySelectorAll("[data-next]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.next === d.next))); nextBtn().disabled = !d.next.trim(); save(); return; }
+    if (t.dataset.voice) { d.voice = d.voice === t.dataset.voice ? "" : t.dataset.voice; save(); render(false); return; }
+    if (t.dataset.open !== undefined) { doneIdx = +t.dataset.open; view = "done"; render(); return; }
     if (t.dataset.when) { d.when = d.when === t.dataset.when ? "" : t.dataset.when; $("stage").querySelectorAll("[data-when]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.when === d.when))); save(); return; }
     if (t.dataset.pp !== undefined) { setInput("proof-in", t.dataset.pp + ": "); return; }
     if (t.dataset.delproof !== undefined) { S.proofs.splice(+t.dataset.delproof, 1); save(); render(false); return; }
@@ -932,20 +1021,24 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     if (t.dataset.cope !== undefined) { setInput("cope", t.dataset.cope); return; }
     if (t.dataset.because !== undefined) { setInput("because", t.dataset.because); return; }
     if (a === "add-proof") { addProof($("proof-in").value); return; }
-    if (a === "begin") { go(d.step || 1); return; }
-    if (a === "restart" || a === "another") { S.d = blankDraft(); save(); go(1); return; }
+    if (a === "begin") { if (!d.started) d.started = Date.now(); go(d.step || 1); return; }
+    if (a === "restart" || a === "another") { S.d = blankDraft(); S.d.started = Date.now(); doneIdx = -1; save(); go(1); return; }
+    if (a === "clear-step") { clearStep(d.step); save(); render(false); const r = $("redo-done"); if (r) r.textContent = "Cleared."; return; }
+    if (a === "ask-over") { const c = $("over-confirm"); if (c) { c.hidden = false; c.querySelector("[data-act=restart]").focus(); } return; }
+    if (a === "keep") { const c = $("over-confirm"); if (c) c.hidden = true; return; }
+    if (a === "calm-open") { if (window.BTRCalm) window.BTRCalm.open(); return; }
     if (a === "back") { if (d.step <= 1) { view = "welcome"; render(); } else go(d.step - 1); return; }
     if (a === "next") {
-      if (d.step === 5) { const p = $("proof-in"); if (p && p.value.trim()) { S.proofs.push({ text: p.value.trim(), at: Date.now() }); } }
+      if (d.step === 4) { const p = $("proof-in"); if (p && p.value.trim()) { S.proofs.push({ text: p.value.trim(), at: Date.now() }); } }
       if (d.step < STEPS) { go(d.step + 1); return; }
-      const card = { at: Date.now(), whatif: d.whatif.trim(), before: d.before, after: d.after == null ? d.before : d.after, stories: d.stories.concat(d.storyOwn.trim() ? [d.storyOwn.trim()] : []), can: d.can.slice(), cant: d.cant.slice(), next: d.next.trim(), when: d.when, kind: d.kind.trim(), fear: d.fear.trim(), cope: d.cope.trim(), because: d.because.trim() };
-      S.cards.push(card); S.cards = S.cards.slice(-50); S.d = blankDraft(); save(); view = "done"; render(); return;
+      const card = { at: Date.now(), whatif: d.whatif.trim(), before: d.before, after: d.after == null ? d.before : d.after, stories: d.stories.concat(d.storyOwn.trim() ? [d.storyOwn.trim()] : []), can: d.can.slice(), cant: d.cant.slice(), next: d.next.trim(), when: d.when, voice: d.voice, kind: d.kind.trim(), fear: d.fear.trim(), cope: d.cope.trim(), because: d.because.trim() };
+      S.cards.push(card); S.cards = S.cards.slice(-50); S.d = blankDraft(); doneIdx = -1; save(); view = "done"; render(); return;
     }
     if (a === "copy") { copyText(textSummary()); return; }
     if (a === "print") { printNow(); return; }
     if (a === "erase") {
       try { localStorage.removeItem(STORE_KEY); } catch (_) {}
-      S = fresh(); view = "welcome"; render(false);
+      S = fresh(); view = "welcome"; doneIdx = -1; render(false);
       const s = $("erase-status"); if (s) s.textContent = "Erased from this device.";
       return;
     }
