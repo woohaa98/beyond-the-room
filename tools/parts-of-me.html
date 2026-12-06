@@ -247,16 +247,21 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
 }
 .part-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.part-cell { align-self: start; }
-.part-more { margin: 0 4px 4px; font-size: 14px; }
-.part-more summary { cursor: pointer; color: var(--accent, #0E7C72); font-weight: 500; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; min-height: 32px; }
-.part-more summary::-webkit-details-marker { display: none; }
-.part-more summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.4px solid currentColor; font-size: 13px; line-height: 1; }
-.part-more[open] summary::before { content: "−"; }
-.part-more dl { margin: 6px 0 2px; padding: 12px 14px; border-radius: 10px; background: var(--sand, #F6F1EA); }
-.part-more dt { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #657083); margin-top: 8px; }
-.part-more dt:first-child { margin-top: 0; }
-.part-more dd { margin: 2px 0 0; line-height: 1.5; color: var(--ink, #0F1B2D); }
+.part-cell { align-self: start; position: relative; }
+.part-info { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; border: 1.3px solid #C9D3D8; background: #fff; color: #5A6675; font: italic 600 13px/1 Georgia, serif; display: grid; place-items: center; cursor: pointer; padding: 0; z-index: 2; }
+@media not ((hover: hover) and (pointer: fine)) { .part-cell > button:first-child { padding-right: 42px; } }
+.part-cell.show .part-info { background: #0E7C72; border-color: #0E7C72; color: #fff; }
+.part-pop { position: absolute; left: 0; right: 0; top: calc(100% - 6px); z-index: 20; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid #E3E8EC; box-shadow: 0 14px 34px rgba(15,27,45,.16); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; pointer-events: none; text-align: left; }
+.part-pop .pp-h { margin: 0 0 6px; font-weight: 600; font-size: 15px; color: var(--ink, #0F1B2D); }
+.part-pop dl { margin: 0; }
+.part-pop dt { font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #0E7C72; margin-top: 9px; }
+.part-pop dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink, #0F1B2D); }
+.part-cell.show .part-pop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .part-info { display: none; }
+  .part-cell:hover .part-pop, .part-cell:focus-within .part-pop { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease .35s, transform .18s ease .35s, visibility 0s linear .35s; }
+}
+@media print { .part-pop, .part-info { display: none !important; } }
 .thanks-moment { overflow: hidden; isolation: isolate; transition: box-shadow .8s ease, border-color .8s ease; }
 .thanks-moment > *:not(.tm-orb):not(.tm-fx) { position: relative; z-index: 1; }
 .tm-orb { position: absolute; left: 50%; top: 42%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,120,.55), rgba(255,214,120,0) 70%); transform: scale(.4); opacity: 0; pointer-events: none; z-index: 0; }
@@ -533,8 +538,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   /* Fuller descriptions people can open before choosing: [how it shows up, what it may be protecting, what it might need].
      Written in an IFS-informed, non-pathologizing voice. (Clinical review: Elise) */
-  const openMore = new Set();
-  document.addEventListener("toggle", e => { const el = e.target; if (el.matches && el.matches(".part-more")) { el.open ? openMore.add(el.dataset.more) : openMore.delete(el.dataset.more); } }, true);
+  /* part details: hover on desktop, the small "i" on touch screens */
+  document.addEventListener("click", e => {
+    const info = e.target.closest(".part-info");
+    document.querySelectorAll(".part-cell.show").forEach(c => { if (!info || c !== info.parentElement) { c.classList.remove("show"); const b = c.querySelector(".part-info"); if (b) b.setAttribute("aria-expanded", "false"); } });
+    if (info) { const c = info.parentElement, on = c.classList.toggle("show"); info.setAttribute("aria-expanded", on ? "true" : "false"); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".part-cell.show").forEach(c => { c.classList.remove("show"); const b = c.querySelector(".part-info"); if (b) b.setAttribute("aria-expanded", "false"); }); });
   const MORE = {
     perfectionist: ["Rewrites the email five times, notices the one flaw, finds it hard to call something done.", "Often protects you from criticism, shame, or feeling not good enough.", "To hear that good enough is safe, and that your worth isn't on the line each time."],
     achiever: ["Keeps raising the bar, feels restless after a win, measures days by what got done.", "Often protects you from feeling ordinary, overlooked, or unworthy without accomplishments.", "Permission to rest, and to be valued for who you are, not only what you produce."],
@@ -910,7 +920,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       return `
       <p class="step-label">Step 2 of 6 · Meet the part</p>
       <h2 class="q" tabindex="-1">When you think about ${about}, which <em>part</em> shows up?</h2>
-      <p class="hint">Go with your first instinct. Narrow it down by the kind of energy you notice, or browse them all. Tap “Learn more” to read about any part.</p>
+      <p class="hint">Go with your first instinct. Narrow it down by the kind of energy you notice, or browse them all. Hover over a part (or tap its <b>i</b>) to read more about it.</p>
       ${mapBlock()}
       <div class="fam-filter" role="group" aria-label="Kind of energy">
         <button type="button" data-set="category" data-val="unsure" aria-pressed="${!fam}">All parts</button>
@@ -921,7 +931,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         ${groups.length > 1 ? `<p class="group-name">${FAMILY[g].icon} ${esc(GROUP_NAMES[g])}</p>` : ""}
         <div class="options two">
           ${PARTS[g].map(([id, label, desc]) => `<div class="part-cell">${opt(`data-set="part" data-val="${id}"`, d.part === id, `<span class="picon" aria-hidden="true" style="background:${FAMILY[g].soft}">${ICONS[id]}</span><span><b>${esc(label)}</b><small>${esc(desc)}</small></span>`)}
-            ${MORE[id] ? `<details class="part-more" data-more="${id}"${openMore.has(id) ? " open" : ""}><summary aria-label="Learn more about ${esc(label)}">Learn more</summary><dl><dt>How it can show up</dt><dd>${esc(MORE[id][0])}</dd><dt>What it may be protecting</dt><dd>${esc(MORE[id][1])}</dd><dt>What it might need</dt><dd>${esc(MORE[id][2])}</dd></dl></details>` : ""}</div>`).join("")}
+            ${MORE[id] ? `<button type="button" class="part-info" aria-expanded="false" aria-controls="pop-${id}" aria-label="About ${esc(label)}">i</button><div class="part-pop" id="pop-${id}" role="note"><p class="pp-h">${ICONS[id]} ${esc(label)}</p><dl><dt>How it can show up</dt><dd>${esc(MORE[id][0])}</dd><dt>What it may be protecting</dt><dd>${esc(MORE[id][1])}</dd><dt>What it might need</dt><dd>${esc(MORE[id][2])}</dd></dl></div>` : ""}</div>`).join("")}
         </div>`).join("")}
       <div class="options" style="margin-top:10px">
         ${opt('data-set="part" data-val="custom"', d.part === "custom", `<span class="picon" aria-hidden="true">✏️</span><span><b>I'll name my own</b><small>in my own words</small></span>`, "dashed")}
