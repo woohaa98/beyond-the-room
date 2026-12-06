@@ -77,7 +77,9 @@ h1 em, .q em { color: var(--warm); font-style: italic; }
 }
 .opt:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.opt .icon { font-size: 20px; line-height: 1.2; }
+.opt .icon { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #EEF3F1; color: #3D6B66; font-size: 0; }
+.opt .icon svg { width: 20px; height: 20px; }
+.opt[aria-pressed="true"] .icon { background: #fff; }
 .opt b { display: block; font-weight: 600; font-size: 15.5px; }
 .opt small { display: block; color: var(--muted); font-size: 14px; margin-top: 1px; }
 .opt.dashed { border-style: dashed; }
@@ -571,9 +573,9 @@ h1 em, .q em { color: var(--dusk); }
 
   /* ================== CONTENT (clinical review: Elise) ================== */
   const KINDS = [
-    ["person", "Someone I love", "them", "🕊️"], ["pet", "A pet", "them", "🐾"], ["baby", "A pregnancy or baby", "them", "🤍"],
-    ["relationship", "A relationship that ended", "it", "💔"], ["health", "My health or body", "it", "🌿"], ["place", "A home or place", "it", "🏡"],
-    ["role", "A job, role, or identity", "it", "🧭"], ["future", "A future I imagined", "it", "🌅"], ["other", "Something else", "it", "✏️"]
+    ["person", "Someone I love", "them", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>'], ["pet", "A pet", "them", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="11" r="1.6"/><circle cx="9.5" cy="7.5" r="1.6"/><circle cx="14.5" cy="7.5" r="1.6"/><circle cx="17.5" cy="11" r="1.6"/><path d="M12 13c-2.5 0-5 2.6-5 4.6 0 1.4 1.2 2 2.5 2 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.3 0 2.5-.6 2.5-2 0-2-2.5-4.6-5-4.6z"/></svg>'], ["baby", "A pregnancy or baby", "them", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z"/></svg>'],
+    ["relationship", "A relationship that ended", "it", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>'], ["health", "My health or body", "it", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg>'], ["place", "A home or place", "it", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>'],
+    ["role", "A job, role, or identity", "it", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M15 9l-2 4-4 2 2-4z"/></svg>'], ["future", "A future I imagined", "it", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 8v2M5.6 11.6 7 13M18.4 11.6 17 13"/></svg>'], ["other", "Something else", "it", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>']
   ];
   const WHEN = ["It hasn't happened yet, but I know it's coming", "Days ago", "Weeks ago", "Months ago", "A year or more", "It comes back on certain days"];
   const WEATHER = [
@@ -744,7 +746,7 @@ h1 em, .q em { color: var(--dusk); }
   function stopWave() { if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; } }
 
   /* ---------- gentle sound: made on this device with Web Audio (no audio files, nothing downloaded or sent) ---------- */
-  const SOUNDS = [["", "Off"], ["waves", "🌊 Soft waves"]];
+  const SOUNDS = [["", "Off"], ["waves", "Soft waves"]];
   const soundMode = () => (d.sound ? "waves" : "");
   const soundHint = () => soundMode() === "music" ? "Soft chords that rise and settle with your breath, made right here on your device." : "Quiet surf that swells as you breathe in and recedes as you breathe out, made right here on your device.";
   let AC = null, bus = null, waves = null, music = null;
@@ -869,7 +871,7 @@ h1 em, .q em { color: var(--dusk); }
       <h2 class="q" tabindex="-1">Grief moves <em>back and forth</em></h2>
       <p class="hint">People tend to move between feeling the loss and tending to life: rest, tasks, small new things. Both are part of grieving. Moving between them is how many people find their way.</p>
       <figure class="shores" id="shores">${shoresSVG(d.lean)}</figure>
-      <div class="lean"><label for="lean" class="field-label" style="font-weight:500">Lately, where has your boat been?</label>
+      <div class="lean"><label for="lean" class="field-label" style="font-weight:500">Lately, where have you been spending more of your time?</label>
         <input type="range" id="lean" min="0" max="10" step="1" value="${d.lean}" aria-valuetext="${d.lean <= 3 ? "closer to feeling the loss" : d.lean >= 7 ? "closer to tending to life" : "in between"}">
         <div class="ends"><span>Feeling the loss</span><span>Tending to life</span></div></div>
       <p class="echo-soft" id="lean-txt">${esc(leanText(d.lean))}</p>
@@ -925,7 +927,7 @@ h1 em, .q em { color: var(--dusk); }
       <p class="hint">You can come back to this whenever grief rises. It's saved only on this device.</p>
       <div class="keep-sound no-print" role="group" aria-label="Gentle sound">
         <button type="button" class="ks-play" data-act="keep-play" id="ks-play" aria-pressed="false"><span class="ks-ic" aria-hidden="true">▶</span><span class="ks-t">Play gentle sound</span></button>
-        <span class="ks-pick"><button type="button" data-act="keep-choose">🎵 Choose a sound</button></span>
+        <span class="ks-pick"><button type="button" data-act="keep-choose">Choose a sound</button></span>
       </div>
       <div class="keep">${motes}
         ${candleSVG(true)}
