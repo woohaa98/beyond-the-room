@@ -1,0 +1,533 @@
+{
+  "_readme": "One entry per public tool. scripts/seo.py builds each tool's search metadata, structured data, share image, 'About this tool' section and the sitemap from this file. Add an entry when you add a tool, then run: python3 scripts/seo.py build",
+  "tools": [
+    {
+      "slug": "values-clarification",
+      "name": "Values Clarification Exercise",
+      "subtitle": "Interactive ACT Values Exercise",
+      "description": "Find what matters most to you: an interactive ACT values clarification exercise. Sort, rank and define your core values. Free, private, no sign-up.",
+      "keyword": "ACT values clarification exercise",
+      "secondary": [
+        "core values exercise",
+        "values worksheet",
+        "career values"
+      ],
+      "minutes": 12,
+      "audience": "Adults, students and career changers who feel stuck about what's next, and therapists who use values work in ACT or career counseling.",
+      "use": "Clients sort and rank their values at home, put their top values into their own words, and bring the summary to session to connect values with goals and next steps.",
+      "approach": "Values clarification from Acceptance and Commitment Therapy (ACT), and career-development research on work values.",
+      "refs": [
+        "Hayes, S. C., Strosahl, K. D., & Wilson, K. G. (2012). <em>Acceptance and commitment therapy: The process and practice of mindful change</em> (2nd ed.). Guilford Press.",
+        "Wilson, K. G., Sandoz, E. K., Kitchens, J., & Roberts, M. (2010). The Valued Living Questionnaire: Defining and measuring valued action within a behavioral framework. <em>The Psychological Record, 60</em>(2), 249–272."
+      ],
+      "related": [
+        "drop-the-rope",
+        "life-chapters",
+        "best-possible-self"
+      ],
+      "title": "Values Clarification: Free Interactive ACT Values Exercise"
+    },
+    {
+      "slug": "untangle-the-pattern",
+      "name": "Untangle the Pattern",
+      "subtitle": "Interactive CBT Thought Record",
+      "description": "An interactive CBT thought record: map the thought, feeling and behavior, spot the thinking trap, weigh the evidence, and test a balanced thought.",
+      "keyword": "interactive CBT thought record",
+      "secondary": [
+        "cognitive distortions exercise",
+        "CBT homework",
+        "behavioral experiment"
+      ],
+      "minutes": 10,
+      "audience": "Teens and adults caught in a rigid thought that drives avoidance or procrastination, and therapists assigning CBT homework.",
+      "use": "Clients complete a thought record on a real situation between sessions, then bring the summary, including a small behavioral experiment and its result, to review together.",
+      "approach": "Cognitive behavioral therapy (CBT): the thought record, common thinking traps, and behavioral experiments.",
+      "refs": [
+        "Beck, J. S. (2021). <em>Cognitive behavior therapy: Basics and beyond</em> (3rd ed.). Guilford Press.",
+        "Bennett-Levy, J., Butler, G., Fennell, M., Hackmann, A., Mueller, M., & Westbrook, D. (Eds.). (2004). <em>Oxford guide to behavioural experiments in cognitive therapy</em>. Oxford University Press."
+      ],
+      "related": [
+        "even-if",
+        "worry-time",
+        "drop-the-rope"
+      ]
+    },
+    {
+      "slug": "even-if",
+      "name": "What If → Even If",
+      "subtitle": "Exercise for Worry, Self-Doubt and Uncertainty",
+      "description": "An anxiety and worry exercise for what-if thoughts: sort what's in your hands, choose one step, hear a kinder voice, and build a steadier even if.",
+      "keyword": "what if thoughts anxiety exercise",
+      "secondary": [
+        "worry management exercise",
+        "intolerance of uncertainty",
+        "self-doubt"
+      ],
+      "minutes": 10,
+      "audience": "Adults and teens stuck on “what if I can't?” worry and self-doubt, and therapists working on worry, rumination or uncertainty.",
+      "use": "Clients catch a what-if as it happens, sort what they can act on, gather proof of past coping, and save an even-if statement to practice and review in session.",
+      "approach": "Cognitive behavioral approaches to worry and intolerance of uncertainty, rumination-focused CBT, defusion from ACT, self-compassion, and self-efficacy.",
+      "refs": [
+        "Watkins, E. R. (2016). <em>Rumination-focused cognitive-behavioral therapy for depression</em>. Guilford Press.",
+        "Dugas, M. J., Gagnon, F., Ladouceur, R., & Freeston, M. H. (1998). Generalized anxiety disorder: A preliminary test of a conceptual model. <em>Behaviour Research and Therapy, 36</em>(2), 215–226.",
+        "Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. <em>Psychological Review, 84</em>(2), 191–215."
+      ],
+      "related": [
+        "worry-time",
+        "untangle-the-pattern",
+        "self-compassion-break"
+      ]
+    },
+    {
+      "slug": "roots-and-messages",
+      "name": "Roots & Messages",
+      "subtitle": "Interactive Family Map (Genogram) Exercise",
+      "description": "A visual family map inspired by the genogram: map three generations, notice the messages passed down, and choose which to carry, rewrite, or leave.",
+      "keyword": "interactive genogram exercise",
+      "secondary": [
+        "family map",
+        "family systems exercise",
+        "generational patterns"
+      ],
+      "minutes": 12,
+      "audience": "Adults curious about the patterns and messages their family passed down, and therapists using family systems or multicultural work.",
+      "use": "Clients sketch their family map at their own pace, then bring the map and the messages they chose to keep or rewrite to explore together. It works well to finish with a therapist.",
+      "approach": "The genogram and family systems thinking, simplified into a reflective, visual map. Not a clinical genogram.",
+      "refs": [
+        "McGoldrick, M., Gerson, R., & Petry, S. (2020). <em>Genograms: Assessment and treatment</em> (4th ed.). W. W. Norton.",
+        "Bowen, M. (1978). <em>Family therapy in clinical practice</em>. Jason Aronson."
+      ],
+      "related": [
+        "parts-of-me",
+        "life-chapters",
+        "trust-gently"
+      ]
+    },
+    {
+      "slug": "parts-of-me",
+      "name": "Parts of Me",
+      "subtitle": "IFS-Informed Parts Work Exercise",
+      "description": "An IFS-informed parts work exercise: get to know an inner critic or protective part, what it does, what it fears, and what it needs from you.",
+      "keyword": "IFS parts work exercise",
+      "secondary": [
+        "inner critic exercise",
+        "Internal Family Systems worksheet",
+        "protector parts"
+      ],
+      "minutes": 10,
+      "audience": "Adults and teens who notice an inner critic, a people-pleaser or a part that shuts down, and therapists who use parts language in session.",
+      "use": "Clients meet one part between sessions, name what it protects and what it needs, and bring the summary to continue the conversation with that part in session.",
+      "approach": "Inspired by Internal Family Systems (IFS), developed by Richard C. Schwartz, and self-compassion. Not affiliated with the IFS Institute.",
+      "refs": [
+        "Schwartz, R. C., & Sweezy, M. (2020). <em>Internal family systems therapy</em> (2nd ed.). Guilford Press.",
+        "Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity, 2</em>(2), 85–101."
+      ],
+      "related": [
+        "trust-gently",
+        "self-compassion-break",
+        "roots-and-messages"
+      ]
+    },
+    {
+      "slug": "drop-the-rope",
+      "name": "Drop the Rope",
+      "subtitle": "ACT Willingness and Defusion Exercise",
+      "description": "An ACT exercise for procrastination and avoidance: see how struggling keeps a feeling stuck, practice willingness and defusion, and take one step.",
+      "keyword": "cognitive defusion exercise",
+      "secondary": [
+        "ACT willingness exercise",
+        "procrastination",
+        "experiential avoidance"
+      ],
+      "minutes": 6,
+      "audience": "Adults and teens who keep putting things off to avoid an uncomfortable feeling, and therapists teaching acceptance and willingness.",
+      "use": "Clients practice making room for a feeling instead of fighting it, choose one willing step for the week, and bring what happened to session.",
+      "approach": "Acceptance and Commitment Therapy (ACT): willingness, defusion, and the tug-of-war metaphor.",
+      "refs": [
+        "Hayes, S. C., Strosahl, K. D., & Wilson, K. G. (2012). <em>Acceptance and commitment therapy: The process and practice of mindful change</em> (2nd ed.). Guilford Press.",
+        "Harris, R. (2019). <em>ACT made simple</em> (2nd ed.). New Harbinger."
+      ],
+      "related": [
+        "values-clarification",
+        "small-steps",
+        "ride-the-wave"
+      ]
+    },
+    {
+      "slug": "daily-mantra",
+      "name": "Daily Mantra",
+      "subtitle": "Personal Affirmation and Self-Compassion Practice",
+      "description": "Shape a personal mantra for the morning or night: choose a tone and theme, add your own words, breathe with it, and keep it as a card. Free, private.",
+      "keyword": "self-compassion affirmations",
+      "secondary": [
+        "personal mantra",
+        "daily affirmation",
+        "paced breathing"
+      ],
+      "minutes": 5,
+      "audience": "Adults who want a steadying phrase to return to, and therapists supporting self-compassion or daily grounding practice.",
+      "use": "Clients craft a mantra in their own words, practice it with paced breathing each day, and share it in session to deepen what it means to them.",
+      "approach": "Self-affirmation and self-compassion research, acceptance-based practice, and paced breathing.",
+      "refs": [
+        "Cohen, G. L., & Sherman, D. K. (2014). The psychology of change: Self-affirmation and social psychological intervention. <em>Annual Review of Psychology, 65</em>, 333–371.",
+        "Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity, 2</em>(2), 85–101."
+      ],
+      "related": [
+        "self-compassion-break",
+        "daily-nourishment",
+        "meet-the-feeling"
+      ]
+    },
+    {
+      "slug": "daily-nourishment",
+      "name": "Daily Nourishment Check-In",
+      "subtitle": "60-Second Self-Care Check-In",
+      "description": "A 60-second self-care check-in: notice what you need today, what's filling you up and what's draining you, and choose one small way to nourish yourself.",
+      "keyword": "daily self-care check-in",
+      "secondary": [
+        "self-care check in",
+        "burnout",
+        "wellbeing check-in"
+      ],
+      "minutes": 2,
+      "audience": "Busy or depleted adults, and therapists who want a light daily check-in for clients between sessions.",
+      "use": "Clients check in briefly each day and choose one small act of care, building awareness of what nourishes and what drains them to discuss in session.",
+      "approach": "Self-compassion and self-care practice, with attention to emotional awareness.",
+      "refs": [
+        "Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity, 2</em>(2), 85–101."
+      ],
+      "related": [
+        "small-steps",
+        "daily-mantra",
+        "meet-the-feeling"
+      ]
+    },
+    {
+      "slug": "meet-the-feeling",
+      "name": "Meet the Feeling",
+      "subtitle": "RAIN Emotion Regulation Practice",
+      "description": "An emotional regulation tool based on RAIN: name what you feel, find it in your body, ease that place with a short guided exercise, and let it pass.",
+      "keyword": "emotional regulation tool",
+      "secondary": [
+        "RAIN meditation",
+        "name the feeling",
+        "emotion labeling"
+      ],
+      "minutes": 7,
+      "audience": "Adults and teens with big, confusing or hard-to-name feelings, and therapists teaching emotional awareness and regulation.",
+      "use": "Clients practice naming and allowing a feeling when it shows up during the week, then bring the words they found to explore in session.",
+      "approach": "Emotion labeling, mindfulness, and the RAIN practice (first described by Michele McDonald and adapted by Tara Brach).",
+      "refs": [
+        "Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. <em>Psychological Science, 18</em>(5), 421–428.",
+        "Brach, T. (2019). <em>Radical compassion: Learning to love yourself and your world with the practice of RAIN</em>. Viking."
+      ],
+      "related": [
+        "self-compassion-break",
+        "ride-the-wave",
+        "grief-gently"
+      ]
+    },
+    {
+      "slug": "ride-the-wave",
+      "name": "Ride the Wave",
+      "subtitle": "Urge Surfing and ERP Practice for OCD and Panic",
+      "description": "For OCD, panic and urges: map the cycle, then practice letting an urge rise and fall without checking, escaping or seeking reassurance. ERP-informed.",
+      "keyword": "urge surfing exercise",
+      "secondary": [
+        "ERP practice",
+        "OCD exposure",
+        "panic"
+      ],
+      "minutes": 8,
+      "audience": "Adults and teens with OCD, panic or strong urges, alongside care from a trained therapist, and clinicians using exposure and response prevention.",
+      "use": "Clients practice planned exposures and urge surfing between sessions, rating the urge as it rises and falls, and review the pattern with their therapist.",
+      "approach": "Exposure and response prevention (ERP), inhibitory learning, and mindfulness-based urge surfing.",
+      "refs": [
+        "Abramowitz, J. S., Deacon, B. J., & Whiteside, S. P. H. (2019). <em>Exposure therapy for anxiety: Principles and practice</em> (2nd ed.). Guilford Press.",
+        "Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T., & Vervliet, B. (2014). Maximizing exposure therapy: An inhibitory learning approach. <em>Behaviour Research and Therapy, 58</em>, 10–23.",
+        "Bowen, S., Chawla, N., & Marlatt, G. A. (2011). <em>Mindfulness-based relapse prevention for addictive behaviors</em>. Guilford Press."
+      ],
+      "related": [
+        "worry-time",
+        "drop-the-rope",
+        "meet-the-feeling"
+      ]
+    },
+    {
+      "slug": "small-steps",
+      "name": "Small Steps",
+      "subtitle": "Behavioral Activation Exercise for Low Mood",
+      "description": "Behavioral activation for low mood, burnout or feeling stuck: choose one to three small, doable steps for today, matched to your energy.",
+      "keyword": "behavioral activation exercise",
+      "secondary": [
+        "low mood",
+        "depression homework",
+        "activity scheduling"
+      ],
+      "minutes": 3,
+      "audience": "Adults and teens with low mood, burnout or low motivation, and therapists using behavioral activation.",
+      "use": "Clients pick a few small steps each day, notice how their mood responds, and bring what helped to session to plan the next week.",
+      "approach": "Behavioral activation, a well-researched approach for low mood and depression.",
+      "refs": [
+        "Martell, C. R., Dimidjian, S., & Herman-Dunn, R. (2010). <em>Behavioral activation for depression: A clinician's guide</em>. Guilford Press.",
+        "Ekers, D., Webster, L., Van Straten, A., Cuijpers, P., Richards, D., & Gilbody, S. (2014). Behavioural activation for depression; an update of meta-analysis of effectiveness and sub group analysis. <em>PLoS ONE, 9</em>(6), e100100."
+      ],
+      "related": [
+        "daily-nourishment",
+        "drop-the-rope",
+        "values-clarification"
+      ]
+    },
+    {
+      "slug": "trust-gently",
+      "name": "Trust, Gently",
+      "subtitle": "Exercise for Rebuilding Trust After Betrayal",
+      "description": "For rebuilding trust after betrayal or hurt: thank the protective part, know what safe looks like, notice small moments of trust, and take one step.",
+      "keyword": "rebuilding trust after betrayal exercise",
+      "secondary": [
+        "trust issues",
+        "protective part",
+        "betrayal"
+      ],
+      "minutes": 10,
+      "audience": "Adults who have been hurt or let down and find it hard to trust again, and therapists working with attachment wounds or betrayal.",
+      "use": "Clients name their signs of safety and caution, notice small moments of trust during the week, choose one small step, and bring their letter and compass to session.",
+      "approach": "Internal Family Systems (protective parts), attachment research, research on trust in relationships, and graded, values-guided steps from ACT.",
+      "refs": [
+        "Gottman, J. M. (2011). <em>The science of trust: Emotional attunement for couples</em>. W. W. Norton.",
+        "Schwartz, R. C., & Sweezy, M. (2020). <em>Internal family systems therapy</em> (2nd ed.). Guilford Press.",
+        "Mikulincer, M., & Shaver, P. R. (2016). <em>Attachment in adulthood: Structure, dynamics, and change</em> (2nd ed.). Guilford Press."
+      ],
+      "related": [
+        "parts-of-me",
+        "kind-boundaries",
+        "gentle-start-up"
+      ]
+    },
+    {
+      "slug": "kind-boundaries",
+      "name": "Kind Boundaries",
+      "subtitle": "DBT DEAR MAN Boundary-Setting Tool",
+      "description": "An interactive DBT DEAR MAN worksheet: build a clear, kind way to say no or ask for what you need, and prepare for pushback and the guilt afterward.",
+      "keyword": "DBT DEAR MAN worksheet",
+      "secondary": [
+        "boundary setting",
+        "people-pleasing",
+        "assertiveness"
+      ],
+      "minutes": 8,
+      "audience": "Adults and teens who find it hard to say no or ask for what they need, and therapists teaching interpersonal effectiveness.",
+      "use": "Clients script a real request or boundary before the conversation, rehearse it, and debrief how it went in session.",
+      "approach": "DEAR MAN, an interpersonal effectiveness skill from Dialectical Behavior Therapy (DBT), developed by Marsha Linehan.",
+      "refs": [
+        "Linehan, M. M. (2015). <em>DBT skills training manual</em> (2nd ed.). Guilford Press."
+      ],
+      "related": [
+        "gentle-start-up",
+        "self-compassion-break",
+        "trust-gently"
+      ]
+    },
+    {
+      "slug": "gentle-start-up",
+      "name": "Gentle Start-Up",
+      "subtitle": "Couples Communication Exercise",
+      "description": "A couples communication exercise: turn a complaint into a gentle start-up (I feel… about… I need…), check for the Four Horsemen, and keep repair phrases ready.",
+      "keyword": "Gottman gentle start-up exercise",
+      "secondary": [
+        "couples communication",
+        "Four Horsemen",
+        "repair attempts"
+      ],
+      "minutes": 6,
+      "audience": "Couples who want to raise concerns without starting a fight, and couples therapists working on conflict and repair.",
+      "use": "Partners prepare a gentle start-up before a hard conversation at home and bring what they tried, and what worked, to couples session.",
+      "approach": "Inspired by research on gentle start-up, the Four Horsemen, and repair attempts. Not affiliated with The Gottman Institute.",
+      "refs": [
+        "Gottman, J. M., Coan, J., Carrere, S., & Swanson, C. (1998). Predicting marital happiness and stability from newlywed interactions. <em>Journal of Marriage and the Family, 60</em>(1), 5–22.",
+        "Gottman, J. M., & Silver, N. (2015). <em>The seven principles for making marriage work</em> (Rev. ed.). Harmony Books."
+      ],
+      "related": [
+        "kind-boundaries",
+        "trust-gently",
+        "meet-the-feeling"
+      ]
+    },
+    {
+      "slug": "life-chapters",
+      "name": "Life Chapters",
+      "subtitle": "Narrative Therapy Exercise",
+      "description": "A narrative therapy exercise: name the chapters of your life, notice the thread that runs through them, re-author an old story, and title the next chapter.",
+      "keyword": "narrative therapy exercise",
+      "secondary": [
+        "life story exercise",
+        "re-authoring",
+        "life transitions"
+      ],
+      "minutes": 12,
+      "audience": "Adults in a life transition or reflecting on their story, and therapists using narrative approaches.",
+      "use": "Clients map their chapters between sessions and bring the thread they noticed and the story they want to re-author to explore together.",
+      "approach": "Narrative therapy (Michael White and David Epston) and research on life stories.",
+      "refs": [
+        "White, M., & Epston, D. (1990). <em>Narrative means to therapeutic ends</em>. W. W. Norton.",
+        "McAdams, D. P. (2001). The psychology of life stories. <em>Review of General Psychology, 5</em>(2), 100–122."
+      ],
+      "related": [
+        "best-possible-self",
+        "roots-and-messages",
+        "road-not-taken"
+      ]
+    },
+    {
+      "slug": "best-possible-self",
+      "name": "Best Possible Self",
+      "subtitle": "Guided Future Self Writing Exercise",
+      "description": "The Best Possible Self exercise, guided: imagine your life going as well as it reasonably could, get a letter from your future self, and choose one step.",
+      "keyword": "best possible self exercise",
+      "secondary": [
+        "future self journaling",
+        "optimism exercise",
+        "positive psychology"
+      ],
+      "minutes": 10,
+      "audience": "Adults who want a hopeful sense of direction, and therapists using positive psychology or goal work.",
+      "use": "Clients write about their best possible future, keep the letter, and bring the one step they chose to session.",
+      "approach": "The Best Possible Self exercise from positive psychology research.",
+      "refs": [
+        "King, L. A. (2001). The health benefits of writing about life goals. <em>Personality and Social Psychology Bulletin, 27</em>(7), 798–807.",
+        "Sheldon, K. M., & Lyubomirsky, S. (2006). How to increase and sustain positive emotion: The effects of expressing gratitude and visualizing best possible selves. <em>The Journal of Positive Psychology, 1</em>(2), 73–82."
+      ],
+      "related": [
+        "life-chapters",
+        "values-clarification",
+        "daily-mantra"
+      ]
+    },
+    {
+      "slug": "self-compassion-break",
+      "name": "Self-Compassion Break",
+      "subtitle": "Guided Self-Compassion Exercise",
+      "description": "A guided self-compassion exercise for when you're hard on yourself: notice the hurt, remember you're not alone, and offer the kindness you'd give a friend.",
+      "keyword": "self-compassion exercise",
+      "secondary": [
+        "self-compassion break",
+        "inner critic",
+        "Kristin Neff"
+      ],
+      "minutes": 3,
+      "audience": "Adults and teens with a harsh inner critic, and therapists teaching self-compassion.",
+      "use": "Clients use it in the moment when self-criticism shows up, and bring the words that helped to session.",
+      "approach": "The self-compassion break developed by Kristin Neff, PhD, with ideas from compassion-focused therapy.",
+      "refs": [
+        "Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity, 2</em>(2), 85–101.",
+        "Neff, K. D., & Germer, C. K. (2013). A pilot study and randomized controlled trial of the mindful self-compassion program. <em>Journal of Clinical Psychology, 69</em>(1), 28–44."
+      ],
+      "related": [
+        "parts-of-me",
+        "daily-mantra",
+        "even-if"
+      ]
+    },
+    {
+      "slug": "worry-time",
+      "name": "Worry Time",
+      "subtitle": "CBT Worry Postponement Exercise",
+      "description": "A CBT worry postponement exercise: park each worry as it comes up, return at a set worry time, see what faded, and sort what's left.",
+      "keyword": "scheduled worry time exercise",
+      "secondary": [
+        "worry postponement",
+        "anxiety exercise",
+        "GAD homework"
+      ],
+      "minutes": 10,
+      "audience": "Adults and teens with anxious, looping worry, and therapists treating generalized anxiety.",
+      "use": "Clients postpone worries during the day, review them at a set time, and bring the sorted list to session.",
+      "approach": "Worry postponement (stimulus control for worry), a CBT technique studied for generalized anxiety, with a leaves-on-a-stream exercise from ACT.",
+      "refs": [
+        "Borkovec, T. D., Wilkinson, L., Folensbee, R., & Lerman, C. (1983). Stimulus control applications to the treatment of worry. <em>Behaviour Research and Therapy, 21</em>(3), 247–251.",
+        "McGowan, S. K., & Behar, E. (2013). A preliminary investigation of stimulus control training for worry: Effects on anxiety and insomnia. <em>Behavior Modification, 37</em>(1), 90–112."
+      ],
+      "related": [
+        "even-if",
+        "untangle-the-pattern",
+        "ride-the-wave"
+      ]
+    },
+    {
+      "slug": "grief-gently",
+      "name": "Grief, Gently",
+      "subtitle": "Grief Support Exercise",
+      "description": "A calm grief support exercise: notice how grief feels today, breathe with a wave, see how life grows around grief, and keep a light for what you carry.",
+      "keyword": "grief exercises",
+      "secondary": [
+        "grief support tool",
+        "coping with loss",
+        "continuing bonds"
+      ],
+      "minutes": 10,
+      "audience": "Adults grieving a person, a pet, a relationship, a role or a hoped-for future, and therapists supporting grief.",
+      "use": "Clients return on hard days to notice their grief and breathe, and can bring their keepsake to session.",
+      "approach": "The Dual Process Model of grief, the idea of growing around grief, continuing bonds, and self-compassion.",
+      "refs": [
+        "Stroebe, M., & Schut, H. (1999). The dual process model of coping with bereavement: Rationale and description. <em>Death Studies, 23</em>(3), 197–224.",
+        "Klass, D., Silverman, P. R., & Nickman, S. L. (Eds.). (1996). <em>Continuing bonds: New understandings of grief</em>. Taylor & Francis."
+      ],
+      "related": [
+        "road-not-taken",
+        "meet-the-feeling",
+        "self-compassion-break"
+      ]
+    },
+    {
+      "slug": "road-not-taken",
+      "name": "The Road Not Taken",
+      "subtitle": "Exercise for Regret and If-Only Thoughts",
+      "description": "An exercise for regret and if-only thoughts: honor what was lost, see your choice with kinder eyes, choose your stance, and take one step forward.",
+      "keyword": "coping with regret exercise",
+      "secondary": [
+        "if only thoughts",
+        "logotherapy",
+        "meaning"
+      ],
+      "minutes": 10,
+      "audience": "Adults stuck on a past choice or an if-only, and therapists working with regret, meaning or life transitions.",
+      "use": "Clients work through one regret between sessions and bring the stance and step they chose to explore together.",
+      "approach": "Viktor Frankl's logotherapy, ACT, self-compassion, the dual process model of grief, and research on counterfactual thinking.",
+      "refs": [
+        "Frankl, V. E. (2006). <em>Man's search for meaning</em>. Beacon Press. (Original work published 1946)",
+        "Roese, N. J., & Summerville, A. (2005). What we regret most... and why. <em>Personality and Social Psychology Bulletin, 31</em>(9), 1273–1285."
+      ],
+      "related": [
+        "grief-gently",
+        "life-chapters",
+        "even-if"
+      ]
+    },
+    {
+      "slug": "staying-well-plan",
+      "name": "My Staying-Well Plan",
+      "subtitle": "Bipolar Early Warning Signs Plan",
+      "description": "For bipolar disorder or big mood swings: while steady, map early warning signs, triggers, what helps, and agreements with your care team.",
+      "keyword": "bipolar early warning signs plan",
+      "secondary": [
+        "relapse prevention plan",
+        "mood episode plan",
+        "bipolar psychoeducation"
+      ],
+      "minutes": 15,
+      "audience": "People living with bipolar disorder or big mood swings, their supporters, and clinicians who build relapse prevention plans with clients.",
+      "use": "Clients build the plan while steady, share it with their prescriber, therapist and a trusted person, and revisit it in session.",
+      "approach": "Psychoeducation for bipolar disorder (recognizing early warning signs and planning ahead) and Interpersonal and Social Rhythm Therapy's focus on steady routines. It works alongside, and never replaces, a treatment plan.",
+      "refs": [
+        "Perry, A., Tarrier, N., Morriss, R., McCarthy, E., & Limb, K. (1999). Randomised controlled trial of efficacy of teaching patients with bipolar disorder to identify early symptoms of relapse and obtain treatment. <em>BMJ, 318</em>(7177), 149–153.",
+        "Colom, F., Vieta, E., Martinez-Aran, A., Reinares, M., Goikolea, J. M., Benabarre, A., Torrent, C., Comes, M., Corbella, B., Parramon, G., & Corominas, J. (2003). A randomized trial on the efficacy of group psychoeducation in the prophylaxis of recurrences in bipolar patients whose disease is in remission. <em>Archives of General Psychiatry, 60</em>(4), 402–407.",
+        "Frank, E. (2005). <em>Treating bipolar disorder: A clinician's guide to interpersonal and social rhythm therapy</em>. Guilford Press."
+      ],
+      "related": [
+        "small-steps",
+        "daily-nourishment",
+        "meet-the-feeling"
+      ]
+    }
+  ]
+}

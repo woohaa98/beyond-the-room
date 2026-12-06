@@ -1,0 +1,23 @@
+name: SEO check
+# Runs on every pull request: fails if a tool page, the tools list structured data,
+# or sitemap.xml is out of step with scripts/seo/tools.json and the guide library,
+# or if an internal link is broken. It reads files only; it sends nothing anywhere.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: python3 scripts/seo.py check
