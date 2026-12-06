@@ -339,6 +339,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 @media (max-width: 520px) { .se-sun { width: 60px; height: 60px; } }
 @media (prefers-reduced-motion: reduce) { .se-rays { animation: none; } }
 @media print { .self-edu { display: none !important; } }
+.options.two > [data-set="topic"][data-val="Something else"]:last-child:nth-child(odd) { grid-column: 1 / -1; }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -429,6 +430,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
      ------------------------------------------------------------------ */
   const TOPICS = [
     "A repeating pattern in my behavior",
+    "A feeling or thought that keeps coming back",
     "A difficult decision",
     "Burnout or exhaustion",
     "Conflict in a relationship",
@@ -456,6 +458,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   /* step 1 visuals */
   const TOPIC_LOOK = {
     "A repeating pattern in my behavior": ["🔁", "#E8F0F4", "something I keep doing, even when I don't want to"],
+    "A feeling or thought that keeps coming back": ["🌀", "#EEF0F8", "the same worry, mood, or inner voice, again and again"],
     "A difficult decision": ["🧭", "#FBF1E2", "parts of me want different things"],
     "Burnout or exhaustion": ["🪫", "#F6EAE6", "running on empty"],
     "Conflict in a relationship": ["💬", "#EAF1EC", "tension with someone who matters"],
