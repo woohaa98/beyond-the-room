@@ -429,6 +429,34 @@
       ]
     },
     {
+      "slug": "practice-of-self-love",
+      "name": "The Practice of Self-Love",
+      "subtitle": "Self-Compassion and Self-Worth Exercises",
+      "description": "For when you know your worth but can't feel it: guided self-compassion exercises, believable kind statements, and small acts of self-love. Free, private.",
+      "keyword": "self-compassion exercises",
+      "secondary": [
+        "self-worth exercises",
+        "contingent self-worth",
+        "shame and self-criticism",
+        "self-love practice"
+      ],
+      "minutes": 12,
+      "audience": "Adults whose sense of worth depends on achievement, approval, or getting things right, and therapists working with shame, self-criticism, perfectionism, or people-pleasing.",
+      "use": "Clients work through a hard moment with the guided exploration, choose believable statements and small acts of care, and bring their reflection to session. Exercises and the two-minute practice can be revisited on their own between sessions.",
+      "approach": "Self-compassion (Kristin Neff), compassion-focused therapy, Acceptance and Commitment Therapy, schema therapy concepts, and research on contingent self-worth and shame.",
+      "refs": [
+        "Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity, 2</em>(2), 85–101.",
+        "Gilbert, P. (2009). Introducing compassion-focused therapy. <em>Advances in Psychiatric Treatment, 15</em>(3), 199–208.",
+        "Crocker, J., & Wolfe, C. T. (2001). Contingencies of self-worth. <em>Psychological Review, 108</em>(3), 593–623.",
+        "Breines, J. G., & Chen, S. (2012). Self-compassion increases self-improvement motivation. <em>Personality and Social Psychology Bulletin, 38</em>(9), 1133–1143."
+      ],
+      "related": [
+        "self-compassion-break",
+        "parts-of-me",
+        "even-if"
+      ]
+    },
+    {
       "slug": "worry-time",
       "name": "Worry Time",
       "subtitle": "CBT Worry Postponement Exercise",
