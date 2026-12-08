@@ -369,6 +369,67 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .more-words summary { cursor: pointer; padding: 11px 0; font-weight: 500; }
 .more-words .st-list, .more-words .refs { margin-bottom: 12px; }
 #stage .rung .lvl { color: #535E70; }
+/* lighter, more visual version */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 620px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { appearance: none; font: inherit; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 10px 12px; color: var(--ink); font-size: 14px; line-height: 1.3; transition: border-color .15s, background .15s, transform .15s; }
+.tile svg { width: 30px; height: 30px; color: #3D6B66; padding: 8px; box-sizing: content-box; background: #EEF3F1; border-radius: 50%; }
+.tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+.tile[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile[aria-pressed="true"] svg { background: var(--accent); color: #fff; }
+.tiles.acts .tile svg { color: #9A5B33; background: #FBEFE6; }
+.tiles.acts .tile[aria-pressed="true"] svg { background: #C98E5A; color: #fff; }
+.moment-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13.5px; color: #3D6B66; background: #EEF3F1; border-radius: 999px; padding: 4px 12px 4px 6px; }
+.moment-tag svg { width: 20px; height: 20px; }
+.fam { margin: 0 0 12px; }
+.fam-k { display: block; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #535E70; margin: 0 0 6px; }
+.feel-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.feel { appearance: none; font: inherit; font-size: 15px; cursor: pointer; border-radius: 999px; padding: 9px 16px; border: 1.5px solid transparent; color: var(--ink); }
+.fam-self .feel, .feel.fam-self { background: #F8E7E4; } .fam-anger .feel, .feel.fam-anger { background: #FBEADB; }
+.fam-sad .feel, .feel.fam-sad { background: #E4EBF6; } .fam-fear .feel, .feel.fam-fear { background: #ECE6F6; } .feel.fam-other { background: #EEF0F3; }
+.feel[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; box-shadow: 0 3px 10px rgba(15,27,45,.12); }
+.gentle-note { margin: 14px 0 0; font-size: 13.5px; color: #535E70; }
+.verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 620px) { .verdicts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.verdict { appearance: none; font: inherit; cursor: pointer; font-family: var(--font-display); font-size: 16.5px; background: #F1F3F7; color: #334155; border: 1.5px solid transparent; border-radius: 12px; padding: 14px 10px; }
+.verdict.quiet { font-family: var(--font-body); font-size: 14px; background: #fff; border: 1px dashed #C9D0DA; color: #535E70; }
+.verdict[aria-pressed="true"] { border-color: #8E2F2F; background: #F8E7E4; color: #5A2620; }
+.vs { display: grid; justify-items: center; gap: 4px; margin: 4px 0 12px; }
+.vs-old { font-family: var(--font-display); font-size: 18px; color: #4A5A70; background: #EEF1F5; border-radius: 14px; padding: 12px 18px; text-align: center; text-decoration: line-through; text-decoration-color: rgba(74,90,112,.45); }
+.vs-old span { display: block; font-family: var(--font-body); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; margin: 0 0 2px; }
+.vs-arrow svg { width: 26px; height: 26px; color: #C98E5A; transform: rotate(90deg); }
+.rf.act { border-left-color: #C98E5A; }
+.moment-card { border-radius: 18px; padding: 22px; background: linear-gradient(150deg, #FFF6EE 0%, #F6F3EC 55%, #EAF4F2 100%); border: 1px solid #EADBC8; }
+.mc-top { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.mc-top svg { width: 26px; height: 26px; padding: 9px; box-sizing: content-box; border-radius: 50%; background: #fff; color: #3D6B66; }
+.mc-top b { display: block; font-size: 16px; } .mc-top small { color: #535E70; font-size: 13px; }
+.mc-feel { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.mc-feel .feel { cursor: default; padding: 5px 12px; font-size: 13.5px; }
+.mc-old { margin: 0 0 4px; font-family: var(--font-display); color: #8A6A6A; font-size: 16px; }
+.mc-new { margin: 0 0 16px; font-family: var(--font-display); font-size: clamp(21px, 3.6vw, 25px); line-height: 1.35; color: #2C2420; }
+.mc-step { margin: 0; padding: 12px 14px; background: rgba(255,255,255,.75); border-radius: 12px; font-size: 16px; }
+.mc-step span { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #9A5B33; margin: 0 0 2px; }
+.loop { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
+.cycle .cap { margin: 10px 0 0; font-size: 14.5px; color: #334155; text-align: center; }
+.stairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.stairs li { margin-left: calc(var(--i) * 6%); display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 9px 12px; font-size: 15px; border: 1px solid #BFE0DC; }
+.stairs li span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 12px; font-weight: 600; background: #E3F2F0; color: #0B6158; }
+.stairs li:last-child { background: #0E7C72; color: #fff; border-color: #0E7C72; } .stairs li:last-child span { background: #fff; }
+.cta-next { margin: 26px 0 0; padding: 18px; border-radius: 14px; background: var(--accent-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.cta-next p { margin: 0; font-weight: 500; }
+.climb { list-style: none; margin: 12px 0 6px; padding: 0; display: grid; gap: 6px; }
+.climb li { margin-left: calc((3 - var(--i)) * 0%); margin-right: calc((3 - var(--i)) * 7%); }
+.climb button { appearance: none; width: 100%; font: inherit; text-align: left; cursor: pointer; font-family: var(--font-display); font-size: 17px; line-height: 1.4; background: #fff; border: 1px solid var(--line); border-left: 4px solid #E7C89A; border-radius: 12px; padding: 11px 14px; color: var(--ink); }
+.climb li:nth-child(1) button { border-left-color: #0E7C72; } .climb li:nth-child(2) button { border-left-color: #5FA79E; } .climb li:nth-child(3) button { border-left-color: #B9C98F; }
+.climb button .lvl { display: block; font-family: var(--font-body); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: #535E70; margin-bottom: 2px; }
+.climb button[aria-pressed="true"] { background: #FFF8EE; border-color: #C98E5A; box-shadow: 0 4px 14px rgba(201,142,90,.18); }
+.instead { font-size: 13.5px; color: #535E70; margin: 0 0 12px; } .instead s { color: #626B7A; }
+.sv-t { margin: 0; font-family: var(--font-display); font-size: 17px; line-height: 1.4; }
+.dots { display: flex; flex-wrap: wrap; gap: 10px; }
+.dots span { display: grid; justify-items: center; gap: 2px; font-size: 11.5px; color: #535E70; }
+.dots svg { width: 20px; height: 20px; padding: 8px; box-sizing: content-box; border-radius: 50%; background: #FBEFE6; color: #9A5B33; }
+@media (max-width: 620px) { .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+
 
 #stage .hint, .back-hub, .ex-card small, .mini-opt small, .big-opt small, .rung .lvl, .lens .lhint { color: #535E70; }
 .rung-set .instead s { color: #626B7A; }
@@ -603,7 +664,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     <g fill="#E7B47E" opacity=".8"><circle cx="318" cy="62" r="2.2"/><circle cx="404" cy="56" r="1.8"/><circle cx="342" cy="40" r="1.6"/><circle cx="392" cy="78" r="1.4"/></g>
   </svg>
       <p class="sl-central">You don't have to feel worthy to begin treating yourself as worthy.</p>
-      <p class="sl-central-sub">Self-love is a practice before it becomes a feeling. Pick any path below. You can switch paths whenever you like, and each one keeps your place.</p>
+      <p class="sl-central-sub">Self-love is a practice before it becomes a feeling. Start by understanding why, then explore a moment, find kind words, or choose a small act. Switch paths anytime; each one keeps your place.</p>
     </div>
     <section id="stage"></section>
     <section class="rel" aria-labelledby="rel-h">
@@ -640,11 +701,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     @media print { .about-tool { display: none !important; } }
   </style>
   <h2 id="about-tool-h">About this tool</h2>
-  <p class="at-sub">The Practice of Self-Love: Self-Compassion and Self-Worth Exercises. Free, private, about 12 minutes.</p>
+  <p class="at-sub">The Practice of Self-Love: Self-Compassion and Self-Worth Exercises. Free, private, about 8 minutes.</p>
   <h3>Who it's for</h3>
   <p>Adults whose sense of worth depends on achievement, approval, or getting things right, and therapists working with shame, self-criticism, perfectionism, or people-pleasing.</p>
   <h3>Between sessions</h3>
-  <p>Clients work through a hard moment with the guided exploration, choose believable statements and small acts of care, and bring their reflection to session. Exercises and the two-minute practice can be revisited on their own between sessions. Therapists can send it with one link. Nothing a client writes is collected.</p>
+  <p>Clients start with a short visual explanation, explore a hard moment in five taps, choose kind words that feel believable, and pick one small act of care. They can bring the moment card to session. Therapists can send it with one link. Nothing a client writes is collected.</p>
   <h3>Grounded in</h3>
   <p>Self-compassion (Kristin Neff), compassion-focused therapy, Acceptance and Commitment Therapy, schema therapy concepts, and research on contingent self-worth and shame.</p>
   <h3>A note on evidence</h3>
@@ -764,7 +825,6 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     ["Other", [["envy", "wanting what someone else has"], ["exhaustion", "too tired to hold it all"], ["numbness", "feeling flat, far away, or nothing at all"], ["confusion", "not sure what I feel yet"]]]
   ];
   const EDEF = Object.fromEntries(EMO.flatMap((g) => g[1]));
-  const NEEDS = ["To be seen accurately", "Fairness", "Belonging", "Being competent", "Being a good person", "Respect", "Approval", "Safety", "Rest", "Autonomy", "Closeness", "Being enough"];
   const BELIEFS = [
     ["I'm only okay if I do things perfectly.", "unrelenting standards"],
     ["I'm only okay if people approve of me.", "approval-seeking"],
@@ -786,22 +846,6 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     "I'm stupid": "One mistake or gap doesn't define your intelligence or your worth.",
     "I'm broken": "You're hurting, and you're responding the way a hurt person does. That's human, not broken."
   };
-  const PROTECT = [
-    ["Replaying it over and over", "trying to solve it or make sure it never happens again"],
-    ["Overexplaining", "trying to be understood so the hurt stops"],
-    ["Getting defensive", "shielding a tender spot from more pain"],
-    ["Working harder, perfecting", "trying to earn back a sense of being okay"],
-    ["Seeking reassurance", "looking for proof that I'm still okay"],
-    ["Withdrawing or hiding", "avoiding more exposure or rejection"],
-    ["People-pleasing", "keeping connection safe"],
-    ["Criticizing myself harshly", "trying to whip myself into doing better before anyone else can judge me"],
-    ["Numbing or distracting", "turning down feelings that seem too big"],
-    ["Apologizing again and again", "trying to make sure I'm forgiven"],
-    ["Comparing", "trying to figure out where I stand"],
-    ["Giving up", "protecting myself from trying and failing again"]
-  ];
-  const COSTS = ["Time", "Sleep", "Rest", "Closeness", "Peace of mind", "Honesty", "Joy"];
-  const WHEN = ["Today", "Tomorrow", "This week"];
 
   /* when self-compassion feels impossible: gentlest first */
   const LADDER = [
@@ -820,23 +864,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   const MANTRAS = ["I can be misunderstood and still be worthy.", "I can be misperceived and still trust myself.", "I can make mistakes and still deserve kindness.", "I can disappoint someone and still be lovable.", "Feedback is information, not a verdict on my worth.", "My value exists even when it goes unrecognized.", "Someone else's strengths do not diminish my worth.", "I can take responsibility without withdrawing compassion from myself.", "I can acknowledge my shortcomings without rejecting my humanity.", "I can grow without rejecting who I am today.", "I do not need to earn the right to rest.", "I will not abandon myself when I need myself the most."];
 
-  const CARE = ["Rest without earning it", "Eat something nourishing, even if I'm disappointed in myself", "Set one boundary despite fearing disapproval", "Apologize once, clearly, without punishing myself", "Let a misunderstanding stay unresolved", "Take care of my body when I feel inadequate", "Let a hard feeling be here without fixing it", "Ask for support instead of handling it all alone", "Go to bed on time", "Step outside for ten minutes", "Say no to one extra thing", "Drink water and eat a real meal"];
 
-  /* a few practices to come back to */
-  const EX = [
-    { id: "friend", t: "As you'd speak to someone you love", min: 3,
-      why: "Most of us are kinder to others than to ourselves. Borrowing the words you'd give a friend is often easier than inventing new ones.",
-      when: "When you can't find anything kind to say to yourself." },
-    { id: "repair", t: "Accountable, not attacking", min: 4,
-      why: "Accountability looks at what happened and what you'll do about it. Self-punishment adds suffering that doesn't help anyone. You can keep the first and set down the second.",
-      when: "After you've made a mistake or hurt someone." },
-    { id: "noval", t: "Sitting without reassurance", min: 3,
-      why: "Each time you don't act on the urge to check or seek reassurance, and you get through it, you learn you can carry not knowing. That's new emotional learning.",
-      when: "When you're waiting for a reply, a reaction, or approval." },
-    { id: "values", t: "Even though I feel…", min: 3,
-      why: "In Acceptance and Commitment Therapy, you don't have to wait to feel ready. You can carry a feeling and still take a step toward what matters.",
-      when: "When a feeling is telling you to hide, quit, or prove yourself." }
-  ];
 
   /* psychoeducation */
   const LEARN = [
@@ -884,48 +912,71 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   /* ------------------------------------------------------------ state (this device only) */
   const KEY = "btr-self-love-v1";
-  const NSTEPS = 6;
-  const blankDraft = () => ({ v: 2, step: 0, max: 0, scen: "", own: "", fact: "", story: "", emo: [], emoOwn: "", intensity: 5, needs: [], meanings: [], meaningOwn: "", sg: "", reframe: "", reframeOwn: "", believe: "", act: "", actOwn: "", when: "" });
-  const blank = () => ({ v: 2, tab: "pause", statements: [], log: [], explorations: [], rate: {}, draft: blankDraft() });
+  const TABS = [["learn", "Understand", "book", "Learn"], ["explore", "Explore a moment", "path", "Explore"], ["words", "Kind words", "quote", "Words"], ["acts", "Small acts", "sun", "Acts"]];
+  const blankDraft = () => ({ v: 3, step: 0, max: 0, scen: "", emo: [], meaning: "", reframe: "", act: "" });
+  const blank = () => ({ v: 3, tab: "learn", statements: [], log: [], explorations: [], edge: {}, draft: blankDraft() });
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const o = JSON.parse(raw), s = Object.assign(blank(), o);
-        s.draft = Object.assign(blankDraft(), o.draft || {});
-        if (!(o.draft && o.draft.v === 2)) { const m = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 3, 5: 3, 6: 4, 7: 5 }; s.draft.step = m[s.draft.step] || 0; s.draft.max = s.draft.step; s.draft.v = 2; }
-        if (!TABS.some((t) => t[0] === s.tab)) s.tab = "pause";
+        s.draft = o.draft && o.draft.v === 3 ? Object.assign(blankDraft(), o.draft) : Object.assign(blankDraft(), { scen: (o.draft && o.draft.scen) || "" });
+        if (!TABS.some((t) => t[0] === s.tab)) s.tab = "learn";
+        s.edge = s.edge || {};
         return s;
       }
     } catch (_) {}
     return blank();
   }
-  const TABS = [["pause", "Pause", "breath", "Pause"], ["explore", "Explore a moment", "path", "Explore"], ["words", "Kind words", "quote", "Words"], ["acts", "Small acts", "sun", "Acts"], ["learn", "Understand", "book", "Learn"]];
   let S = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
   const D = () => S.draft;
   const today = () => { const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); };
   const nice = (iso) => { try { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); } catch (_) { return iso; } };
+  let exploreView = "steps", doneIdx = -1, ladderTheme = LADDER[0].id, mantraShift = 0, gentle = false;
 
-  /* where each path left off (kept while the page is open, so you can leave and come back) */
-  let Q = { step: 0, emo: "", human: "", kind: "", own: "" };
-  let exploreView = "steps", doneIdx = -1, ladderTheme = LADDER[0].id, mantraShift = 0, openPractice = "", X = {}, todayPick = "", timerId = null, breathId = null;
-
-  /* ------------------------------------------------------------ helpers */
+  /* ------------------------------------------------------------ visuals */
   const I = {
     path: '<path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="7" r="1.6"/>',
     quote: '<path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
     book: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',
-    breath: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>'
+    misunderstood: '<path d="M4 5h16v10H9l-5 4z"/><path d="M10.2 8.6a1.9 1.9 0 1 1 2.4 1.8c-.5.2-.6.5-.6 1"/><path d="M12 13h.01"/>',
+    unfair: '<path d="M12 4v15M7 19h10M5 8h14"/><path d="M5 8l-2.5 5h5zM19 8l-2.5 5h5z"/>',
+    mistake: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+    disappoint: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12 7.5l-1.6 3.4 3 1.4-1.4 3.4"/>',
+    criticism: '<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 8.5h8M8 11.5h5M9 16l-2 4"/>',
+    rejection: '<path d="M6 20V4h10v16M3.5 20h17"/><path d="M13 12h.01"/>',
+    validation: '<path d="M12 4l2.3 4.8 5.2.6-3.9 3.6 1.1 5.2L12 15.7 7.3 18.2l1.1-5.2L4.5 9.4l5.2-.6z"/>',
+    goal: '<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+    compare: '<path d="M5 20v-7M10 20V6M15 20v-5M20 20V9"/>',
+    hurt: '<path d="M7.5 16.5l9-9a3 3 0 0 1 4.2 4.2l-9 9a3 3 0 0 1-4.2-4.2z" transform="translate(-2.5 -2.5)"/><path d="M11 11h.01M13 13h.01M11 13h.01M13 11h.01"/>',
+    unproductive: '<rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M6 11v2"/>',
+    boundary: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
+    expect: '<path d="M3 19l6-10 4 6 2-3 6 7z"/><path d="M9 9V5l3 1.5L9 8"/>',
+    own: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+    rest: '<path d="M4 18h16M5 18v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M7 10V7"/>',
+    food: '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 4c-1 2 1 3 0 5M13 4c-1 2 1 3 0 5"/>',
+    support: '<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 5.5a2.5 2.5 0 1 1 0 5M17 14c2.3.4 4 2.1 4 5"/>',
+    outside: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>',
+    feel: '<path d="M3 14c3 0 3-4 6-4s3 4 6 4 3-4 6-4"/><path d="M3 19h18"/>',
+    sleep: '<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z"/>'
   };
-  const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-  const chip = (attr, v, on, label) => `<button type="button" class="chip" ${attr}="${esc(v)}" aria-pressed="${on ? "true" : "false"}">${esc(label || v)}</button>`;
+  const svg = (k, sw = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k] || I.own}</svg>`;
   const H2 = (t) => `<h2 class="q" tabindex="-1">${t}</h2>`;
   const uniq = (a) => [...new Set(a.filter(Boolean))];
   const hasStatement = (t) => S.statements.some((x) => x.text === t);
-  const saveBtn = (t) => hasStatement(t) ? `<span class="saved-tag">Saved</span>` : `<button type="button" class="btn-text" data-save-text="${esc(t)}">Save</button>`;
   const others = (here) => `<div class="also no-print"><span>Try another path:</span>${TABS.filter((t) => t[0] !== here).map((t) => `<button type="button" data-tab="${t[0]}">${esc(t[1])}</button>`).join("")}</div>`;
+
+  /* a lighter set of feelings, colored by family */
+  const FEEL = [
+    ["self", "About myself", ["shame", "guilt", "humiliation", "insecurity", "inadequacy"]],
+    ["anger", "Anger", ["indignation", "resentment", "frustration"]],
+    ["sad", "Sadness", ["disappointment", "hurt", "loneliness"]],
+    ["fear", "Fear", ["anxiety", "fear of rejection", "helplessness"]]
+  ];
+  const famOf = (e) => (FEEL.find((f) => f[2].includes(e)) || ["other"])[0];
+  const ACTS = [["rest", "Rest without earning it"], ["food", "Eat something nourishing"], ["boundary", "Keep one boundary"], ["support", "Ask for support"], ["outside", "Step outside for ten minutes"], ["feel", "Let a hard feeling be here"], ["sleep", "Go to bed on time"], ["mistake", "Apologize once, without punishing myself"]];
 
   function dailyMantra() {
     let list = S.statements.map((x) => x.text);
@@ -935,284 +986,152 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     return { text: list[(day + mantraShift) % list.length], fromSaved: S.statements.length > 0 };
   }
 
-  /* ------------------------------------------------------------ Pause (two minutes) */
-  const Q_EMO = ["hurt", "ashamed", "anxious", "disappointed", "angry", "lonely", "not enough", "tired", "overwhelmed"];
-  const Q_HUMAN = ["Other people feel this too.", "This is part of being human.", "I'm not the only one who struggles with this.", "Many people would feel this in my place."];
-  const Q_KIND = [LADDER[0].rungs[0], LADDER[3].rungs[0], LADDER[2].rungs[0], "I can be gentle with myself right now.", "I will not abandon myself when I need myself the most."];
-  const qEmo = () => Q.emo === "not enough" ? "feeling not enough" : Q.emo;
-  function vPause() {
-    const n = Q.step, label = `<p class="step-label">Pause · ${n + 1} of 4</p>`;
-    const nav = (ok) => `<div class="nav">${n > 0 ? `<button type="button" class="btn btn-ghost" data-act="q-back">Back</button>` : "<span></span>"}<button type="button" class="btn btn-primary" id="next" data-act="q-next" ${ok ? "" : "disabled"}>Continue</button></div>`;
-    if (n === 0) return `${label}${H2("Two minutes for yourself")}<p class="hint">Start with three slow breaths. Breathe out a little longer than you breathe in.</p>
-      <div class="breath" id="breath"><div class="orb"></div><p class="cue" id="cue">When you're ready</p><p class="sub" id="cue-sub">About 30 seconds</p><button type="button" class="btn btn-ghost" data-act="q-breathe">Begin three breaths</button></div>${nav(true)}`;
-    if (n === 1) return `${label}${H2("What's here right now?")}<p class="hint">One word is enough.</p><div class="chipset">${Q_EMO.map((x) => chip("data-q-emo", x, Q.emo === x)).join("")}</div>
-      <p class="sec-k" style="margin-top:22px">You're not alone in this</p><div class="rf-list">${Q_HUMAN.map((x) => `<button type="button" class="rf" data-q-human="${esc(x)}" aria-pressed="${Q.human === x}">${esc(x)}</button>`).join("")}</div>${nav(!!(Q.emo && Q.human))}`;
-    if (n === 2) return `${label}${H2("Stay on your own side")}<p class="hint">Pick the one that feels true enough, not the one that sounds best. If it's okay for you, rest a hand on your chest or your arm while you read it.</p>
-      <div class="rf-list">${Q_KIND.map((x) => `<button type="button" class="rf" data-q-kind="${esc(x)}" aria-pressed="${Q.kind === x && !Q.own}">${esc(x)}</button>`).join("")}</div>
-      <label class="sr-only" for="q-own" style="position:absolute;left:-9999px">Or in your own words</label><input type="text" id="q-own" maxlength="160" placeholder="Or in your own words…" value="${esc(Q.own)}" style="margin-top:10px">${nav(!!(Q.kind || Q.own.trim()))}`;
-    const kind = Q.own.trim() || Q.kind;
-    return `${label}${H2("Take this with you")}
-      <div class="summary-card"><p class="big">This is ${esc(qEmo())}. This is a hard moment.</p><p class="big" style="margin-top:10px">${esc(Q.human)}</p><p class="big" style="margin-top:10px">${esc(kind)}</p></div>
-      <div class="row-btns">${hasStatement(kind) ? "" : `<button type="button" class="btn btn-primary" data-save-text="${esc(kind)}">Save this sentence</button>`}<button type="button" class="btn btn-ghost" data-act="q-copy">Copy</button><button type="button" class="btn btn-ghost" data-act="q-again">Start the pause again</button></div>
-      <p class="status-line" id="copy-status" role="status" aria-live="polite"></p>${others("pause")}`;
+  /* ------------------------------------------------------------ Understand (first) */
+  const OLD = ["Trigger", "Emotional activation", "Threat to self-worth", "Protective behavior", "Temporary relief", "Dependence on validation"];
+  const NEW = ["Trigger", "Emotional awareness", "Acceptance", "Compassionate response", "Values-based action", "New emotional learning"];
+  function loopSVG() {
+    const cx = 160, cy = 150, r = 104, pos = OLD.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / OLD.length; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+    const words = (t) => { const w = t.split(" "); return w.length > 1 && t.length > 11 ? [w.slice(0, Math.ceil(w.length / 2)).join(" "), w.slice(Math.ceil(w.length / 2)).join(" ")] : [t]; };
+    return `<svg class="loop" viewBox="0 0 320 300" role="img" aria-label="A cycle: ${OLD.join(", then ")}, and back to trigger.">
+      <defs><marker id="lp-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#8A93A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#C9D0DA" stroke-width="2" stroke-dasharray="3 6"/>
+      ${pos.map((p, i) => { const q = pos[(i + 1) % pos.length], a1 = Math.atan2(p[1] - cy, p[0] - cx) + .36, a2 = Math.atan2(q[1] - cy, q[0] - cx) - .36; return `<path d="M${cx + r * Math.cos(a1)} ${cy + r * Math.sin(a1)} A${r} ${r} 0 0 1 ${cx + r * Math.cos(a2)} ${cy + r * Math.sin(a2)}" fill="none" stroke="#8A93A3" stroke-width="1.8" marker-end="url(#lp-ar)"/>`; }).join("")}
+      ${pos.map(([x, y], i) => { const w = words(OLD[i]); return `<g><rect x="${x - 60}" y="${y - 24}" width="120" height="48" rx="24" fill="${i === 2 ? "#F7E3E0" : "#fff"}" stroke="#C9D0DA"/>${w.map((ln, k) => `<text x="${x}" y="${y + (w.length === 1 ? 5 : k === 0 ? -3 : 13)}" text-anchor="middle" font-size="13.5" font-family="DM Sans, sans-serif" fill="#334155">${esc(ln)}</text>`).join("")}</g>`; }).join("")}
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="13" font-family="Bricolage Grotesque, DM Sans, sans-serif" fill="#4A5A70">and again</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="13" font-family="Bricolage Grotesque, DM Sans, sans-serif" fill="#4A5A70">and again</text>
+    </svg>`;
+  }
+  function vLearn() {
+    return `${H2("Understanding self-love")}<p class="hint">Start here. Two pictures and a few short ideas about why worth can feel conditional, and why practice matters even when kind words feel unnatural.</p>
+      <div class="cycle old"><h3>A cycle many people know</h3>${loopSVG()}<p class="cap">When worth feels threatened, we protect it. The relief is brief, so we keep needing proof.</p></div>
+      <div class="cycle new"><h3>A pathway you can practice</h3><ol class="stairs">${NEW.map((t, i) => `<li style="--i:${i}"><span>${i + 1}</span>${esc(t)}</li>`).join("")}</ol><p class="cap">Each time you meet a hard moment this way, your mind gets a new experience to learn from.</p></div>
+      <p class="sec-k">Key ideas</p><div class="acc">${LEARN.map(([t, p]) => `<details><summary>${esc(t)}</summary><p>${esc(p)}</p></details>`).join("")}</div>
+      <p class="sec-k">Foundations</p><p class="hint" style="margin-top:0"><span class="badge r">Research</span>findings from published studies. <span class="badge t">Theory</span>models used to explain and guide practice.</p>
+      <div class="acc">${FOUND.map(([k, t, p]) => `<details><summary><span><span class="badge ${k}">${k === "r" ? "Research" : "Theory"}</span>${esc(t)}</span></summary><p>${esc(p)}</p></details>`).join("")}</div>
+      <details class="more-words" style="margin-top:14px"><summary>References</summary><ol class="refs">${REFS.map((r) => `<li>${r}</li>`).join("")}</ol></details>
+      <div class="cta-next no-print"><p>Ready to try it with something real?</p><button type="button" class="btn btn-primary" data-tab="explore">Explore a moment</button></div>`;
   }
 
-  /* ------------------------------------------------------------ Explore a moment (six steps) */
-  const STEP_NAMES = ["Situation", "Notice", "Feel", "Meaning", "Reframe", "One step"];
+  /* ------------------------------------------------------------ Explore a moment: five taps */
+  const STEP_NAMES = ["Situation", "Feeling", "Meaning", "Kinder view", "One step"];
   function stepper() {
     const d = D();
     return `<ol class="stepper" aria-label="Steps">${STEP_NAMES.map((n, i) => `<li><button type="button" data-step="${i}" ${i > d.max ? "disabled" : ""} ${i === d.step ? 'aria-current="step"' : ""}><span>${i + 1}</span>${esc(n)}</button></li>`).join("")}</ol>`;
   }
-  function navX(txt, ok = true) { return `<div class="nav">${D().step > 0 ? `<button type="button" class="btn btn-ghost" data-act="x-back">Back</button>` : `<span></span>`}<button type="button" class="btn btn-primary" id="next" data-act="x-next" ${ok ? "" : "disabled"}>${txt}</button></div>`; }
-  function redoRow() {
-    return `<div class="redo-row no-print"><button type="button" class="btn-text" data-act="clear-step">↺ Clear this step</button><span aria-hidden="true">·</span><button type="button" class="btn-text" data-act="ask-over">Start over</button>
-      <span class="over-confirm" id="over-confirm" hidden>Start this exploration over? Your saved statements and past explorations stay. <button type="button" class="btn-text strong" data-act="restart">Yes, start over</button> <button type="button" class="btn-text" data-act="keep">Keep going</button></span><span class="status-line" id="redo-done" role="status" aria-live="polite" style="margin:0"></span></div>`;
-  }
-  const STEP_FIELDS = { 0: ["scen", "own"], 1: ["fact", "story"], 2: ["emo", "emoOwn", "intensity"], 3: ["needs", "meanings", "meaningOwn", "sg"], 4: ["reframe", "reframeOwn", "believe"], 5: ["act", "actOwn", "when"] };
-  function canNext() {
-    const d = D();
-    switch (d.step) {
-      case 0: return !!d.scen && (d.scen !== "own" || !!d.own.trim());
-      case 2: return d.emo.length > 0 || !!d.emoOwn.trim();
-      case 4: return !!(d.reframe || d.reframeOwn.trim());
-      case 5: return !!(d.act || d.actOwn.trim());
-      default: return true;
-    }
-  }
-  const SG = { guilt: ["More about what I did", "Guilt says I did something that matters. It can guide repair."],
-    shame: ["More about who I am", "Shame says I am bad. It's one of the most painful emotions, and it tells you to hide. Its message can feel completely true, but a feeling isn't a verdict."],
-    both: ["Both", "Many hard moments carry both. You can take responsibility for what you did without accepting the verdict about who you are."],
-    unsure: ["Not sure", "That's okay. A quick check: does the thought start with “I did…” or with “I am…”?"] };
-  function crisisNote() { return D().intensity >= 8 ? `<div class="soft crisis" id="crisis">That's a lot to hold. You can switch to <button type="button" class="btn-text" style="padding:0;color:inherit" data-tab="pause">Pause</button> and breathe first, then come back here. If you're having thoughts of harming yourself, in the U.S. call or text 988.</div>` : `<div id="crisis"></div>`; }
-  function reframeOptions() { const d = D(), s = scen(d.scen); return uniq(s.reframes.concat(d.meanings.map((m) => MEANINGS[m]), ["You can stay on your own side while you sort this out."])); }
-  function believeNote() {
-    const d = D();
-    if (d.believe === "Not yet") return `<div class="soft warm">That's honest, and it's okay. Try a gentler version, one that feels true enough to practice:</div><div class="rf-list" style="margin-top:8px">${LADDER.slice(0, 4).map((l) => `<button type="button" class="rf" data-rf="${esc(l.rungs[0])}" aria-pressed="${d.reframe === l.rungs[0]}">${esc(l.rungs[0])}</button>`).join("")}</div>`;
-    if (d.believe === "A little") return `<div class="soft">A little is enough to practice with. Believability tends to grow with repetition, not force.</div>`;
-    if (d.believe === "Mostly") return `<div class="soft teal">Keep it close. You can save it at the end.</div>`;
-    return "";
-  }
+  const canNext = () => { const d = D(); return [!!d.scen, d.emo.length > 0, !!d.meaning, !!d.reframe, !!d.act][d.step]; };
+  function navX(txt) { return `<div class="nav">${D().step > 0 ? `<button type="button" class="btn btn-ghost" data-act="x-back">Back</button>` : `<span></span>`}<button type="button" class="btn btn-primary" id="next" data-act="x-next" ${canNext() ? "" : "disabled"}>${txt}</button></div>`; }
+  const restartRow = () => `<div class="redo-row no-print"><button type="button" class="btn-text" data-act="ask-over">Start over</button><span class="over-confirm" id="over-confirm" hidden>Start this moment over? Past explorations and saved sentences stay. <button type="button" class="btn-text strong" data-act="restart">Yes, start over</button> <button type="button" class="btn-text" data-act="keep">Keep going</button></span></div>`;
+  function reframeOptions() { const d = D(), s = scen(d.scen); return uniq(s.reframes.concat(MEANINGS[d.meaning] ? [MEANINGS[d.meaning]] : [])).slice(0, 3); }
   function vExplore() {
     if (exploreView === "summary") return vSummary();
-    const d = D(), s = scen(d.scen), head = `${stepper()}`;
+    const d = D(), s = scen(d.scen);
     if (d.step === 0) {
-      const past = S.explorations.map((e, i) => ({ e, i })).slice(-5).reverse();
-      return `${head}${H2("What's happening?")}<p class="hint">Choose the situation closest to yours. You can leave at any time and come back to the same step.</p>
-      <div class="scen">${SCEN.map((x) => `<button type="button" class="opt" data-one="scen" data-v="${x.id}" aria-pressed="${d.scen === x.id}">${esc(x.label)}</button>`).join("")}<button type="button" class="opt" data-one="scen" data-v="own" aria-pressed="${d.scen === "own"}">Something else</button></div>
-      ${d.scen === "own" ? `<label class="sr-only" for="f-own" style="position:absolute;left:-9999px">What's happening</label><input type="text" id="f-own" data-f="own" maxlength="140" placeholder="In a few words, what's happening?" value="${esc(d.own)}" style="margin-top:12px">` : ""}
-      ${navX("Continue", canNext())}${redoRow()}
-      ${past.length ? `<p class="sec-k">Past explorations</p><ul class="recent">${past.map(({ e, i }) => `<li><button type="button" data-open="${i}">${esc(e.scen === "own" ? (e.own || "My situation") : scen(e.scen).label)}<small>${nice(e.d)} · ${esc(e.reframe)}</small></button></li>`).join("")}</ul>` : ""}`;
+      const past = S.explorations.map((e, i) => ({ e, i })).slice(-4).reverse();
+      return `${stepper()}${H2("What happened?")}<p class="hint">Tap the moment closest to yours.</p>
+      <div class="tiles">${SCEN.map((x) => `<button type="button" class="tile" data-pick="scen" data-v="${x.id}" aria-pressed="${d.scen === x.id}">${svg(x.id)}<span>${esc(x.label)}</span></button>`).join("")}</div>
+      ${navX("Continue")}
+      ${past.length ? `<p class="sec-k">Past moments</p><ul class="recent">${past.map(({ e, i }) => `<li><button type="button" data-open="${i}">${esc(scen(e.scen).label)}<small>${nice(e.d)} · ${esc(e.reframe)}</small></button></li>`).join("")}</ul>` : ""}`;
     }
-    if (d.step === 1) return `${head}${H2("Notice: what happened?")}<p class="hint">Separate what happened from what you're telling yourself about it. Both matter. They're just different.</p>
-      <div class="two-col"><div class="lens fact"><label for="f-fact">What happened</label><span class="lhint">As a camera would record it.</span><textarea id="f-fact" data-f="fact" rows="4" maxlength="600" placeholder="For example: ${esc(s.fact)}">${esc(d.fact)}</textarea></div>
-        <div class="lens story"><label for="f-story">What I'm telling myself</label><span class="lhint">The meaning, the prediction, the judgment.</span><textarea id="f-story" data-f="story" rows="4" maxlength="600" placeholder="For example: ${esc(s.story)}">${esc(d.story)}</textarea></div></div>
-      <div class="soft">The facts are often smaller than the story. That's a clue to where the hurt is coming from.</div>
-      ${navX("Continue")}${redoRow()}`;
-    if (d.step === 2) return `${head}${H2("What are you feeling?")}<p class="hint">Pick as many as fit. Tap a word to see what it means. Feelings often come in layers.</p>
-      ${EMO.map(([g, list]) => `<div class="egroup"><h3>${g}</h3><div class="chipset">${list.map(([e]) => chip("data-multi=\"emo\" data-v", e, d.emo.includes(e))).join("")}</div></div>`).join("")}
-      <p class="edef" id="edef" aria-live="polite"></p>
-      <label class="sr-only" for="f-emoOwn" style="position:absolute;left:-9999px">Another feeling</label><input type="text" id="f-emoOwn" data-f="emoOwn" maxlength="80" placeholder="Another word for it…" value="${esc(d.emoOwn)}">
-      <div class="field" style="margin-top:18px"><label for="f-int">How strong is the strongest feeling right now? <b id="int-v">${d.intensity}</b>/10</label><input type="range" id="f-int" data-f="intensity" min="0" max="10" step="1" value="${d.intensity}" style="width:100%"></div>
-      ${crisisNote()}${navX("Continue", canNext())}${redoRow()}`;
-    if (d.step === 3) return `${head}${H2("What does it touch, and what am I making it mean?")}<p class="hint">Pain often points to something that matters. Then the mind can jump from what happened to a verdict about who you are.</p>
-      <p class="sec-k" style="margin-top:4px">What matters to me here</p><div class="chipset">${NEEDS.map((n) => chip("data-multi=\"needs\" data-v", n, d.needs.includes(n))).join("")}</div>
-      <p class="sec-k">What I'm making it mean about me</p><div class="chipset">${Object.keys(MEANINGS).map((m) => chip("data-multi=\"meanings\" data-v", m, d.meanings.includes(m))).join("")}</div>
-      <label class="sr-only" for="f-mo" style="position:absolute;left:-9999px">Something else it means</label><input type="text" id="f-mo" data-f="meaningOwn" maxlength="120" placeholder="Or: I'm…" value="${esc(d.meaningOwn)}" style="margin-top:10px">
-      <p class="sec-k">Is this more guilt, or more shame?</p>
-      <div class="gs">${Object.entries(SG).map(([k, v]) => `<button type="button" class="opt" data-one="sg" data-v="${k}" aria-pressed="${d.sg === k}">${esc(v[0])}</button>`).join("")}</div>
-      <div class="soft warm" id="sg-note" ${d.sg ? "" : "hidden"}>${d.sg ? esc(SG[d.sg][1]) : ""}</div>
-      ${navX("Continue")}${redoRow()}`;
-    if (d.step === 4) {
-      const said = d.story.trim() || d.meanings.concat(d.meaningOwn.trim() ? [d.meaningOwn.trim()] : []).join(" ") || "This hurts.";
-      const chosen = d.reframeOwn.trim() || d.reframe;
-      return `${head}${H2("A kinder way to see this")}<p class="hint">Not a cover-up, and not pretending it's fine. A view that's realistic and on your side.</p>
-      <div class="mirror"><div class="said"><span>What I've been telling myself</span>“${esc(said)}”</div><div class="kind" id="rf-show"><span>A kinder view</span>${chosen ? esc(chosen) : "Choose one below, or write your own."}</div></div>
-      <div class="rf-list">${reframeOptions().map((r) => `<button type="button" class="rf" data-rf="${esc(r)}" aria-pressed="${d.reframe === r && !d.reframeOwn.trim()}">${esc(r)}</button>`).join("")}</div>
-      <label class="sr-only" for="f-rfo" style="position:absolute;left:-9999px">In my own words</label><textarea id="f-rfo" data-f="reframeOwn" rows="2" maxlength="300" placeholder="Or in your own words…" style="margin-top:10px">${esc(d.reframeOwn)}</textarea>
-      <p class="sec-k" style="margin-top:20px">How believable does it feel right now?</p>
-      <div class="believe">${["Not yet", "A little", "Mostly"].map((b) => chip("data-one=\"believe\" data-v", b, d.believe === b)).join("")}</div>
-      <div id="believe-note">${believeNote()}</div>
-      ${navX("Continue", canNext())}${redoRow()}`;
+    if (d.step === 1) return `${stepper()}<p class="moment-tag">${svg(d.scen)}${esc(s.label)}</p>${H2("What are you feeling?")}<p class="hint">Tap up to three. There's no right answer.</p>
+      ${FEEL.map(([fam, name, list]) => `<div class="fam fam-${fam}"><span class="fam-k">${name}</span><div class="feel-row">${list.map((e) => `<button type="button" class="feel" data-feel="${esc(e)}" aria-pressed="${d.emo.includes(e)}">${esc(e)}</button>`).join("")}</div></div>`).join("")}
+      <p class="edef" id="edef" aria-live="polite">${d.emo.length ? `<b>${esc(d.emo[d.emo.length - 1])}:</b> ${esc(EDEF[d.emo[d.emo.length - 1]] || "")}` : ""}</p>
+      <div id="crisis">${crisisNote()}</div>
+      ${navX("Continue")}${restartRow()}`;
+    if (d.step === 2) return `${stepper()}<p class="moment-tag">${svg(d.scen)}${esc(s.label)}</p>${H2("What is it telling you about yourself?")}<p class="hint">When something hurts, the mind can jump to a verdict. Tap the one that's loudest.</p>
+      <div class="verdicts">${Object.keys(MEANINGS).map((m) => `<button type="button" class="verdict" data-pick="meaning" data-v="${esc(m)}" aria-pressed="${d.meaning === m}">“${esc(m)}”</button>`).join("")}<button type="button" class="verdict quiet" data-pick="meaning" data-v="none" aria-pressed="${d.meaning === "none"}">None of these</button></div>
+      ${navX("Continue")}${restartRow()}`;
+    if (d.step === 3) {
+      const said = d.meaning && d.meaning !== "none" ? d.meaning : s.story;
+      const opts = gentle ? LADDER.slice(0, 4).map((l) => l.rungs[0]) : reframeOptions();
+      return `${stepper()}<p class="moment-tag">${svg(d.scen)}${esc(s.label)}</p>${H2("A kinder way to see this")}<p class="hint">Tap the one that feels truest. Not pretending it's fine, just on your side.</p>
+      <div class="vs"><div class="vs-old"><span>The hurt says</span>“${esc(said)}”</div><div class="vs-arrow" aria-hidden="true">${svg("path")}</div></div>
+      <div class="rf-list">${opts.map((r) => `<button type="button" class="rf" data-pick="reframe" data-v="${esc(r)}" aria-pressed="${d.reframe === r}">${esc(r)}</button>`).join("")}</div>
+      <button type="button" class="btn-text" data-act="gentle" style="padding:10px 0 0">${gentle ? "Show the other options" : "These feel like too much right now? See gentler ones"}</button>
+      ${navX("Continue")}${restartRow()}`;
     }
-    const acts = uniq(s.acts.concat(CARE.slice(0, 5)));
-    return `${head}${H2("One small step")}<p class="hint">Choose one thing that treats you as worthy, whether or not you feel it yet. Small is the point.</p>
-      <div class="chipset">${acts.map((a) => chip("data-one=\"act\" data-v", a, d.act === a && !d.actOwn.trim())).join("")}</div>
-      <label class="sr-only" for="f-ao" style="position:absolute;left:-9999px">My own small step</label><input type="text" id="f-ao" data-f="actOwn" maxlength="160" placeholder="Or my own small step…" value="${esc(d.actOwn)}" style="margin-top:10px">
-      <div class="field" style="margin-top:16px"><label>When?</label><div class="chipset">${WHEN.map((w) => chip("data-one=\"when\" data-v", w, d.when === w)).join("")}</div></div>
-      <div class="soft warm">You don't have to feel worthy to begin treating yourself as worthy.</div>
-      ${navX("See my reflection", canNext())}${redoRow()}`;
+    const acts = uniq(s.acts.slice(0, 2).concat(["Rest without earning it", "Let a hard feeling be here", "Ask for support"]));
+    return `${stepper()}<p class="moment-tag">${svg(d.scen)}${esc(s.label)}</p>${H2("One small step")}<p class="hint">Tap one thing that treats you as worthy, whether or not you feel it yet.</p>
+      <div class="rf-list">${acts.map((a) => `<button type="button" class="rf act" data-pick="act" data-v="${esc(a)}" aria-pressed="${d.act === a}">${esc(a)}</button>`).join("")}</div>
+      ${navX("See my moment")}${restartRow()}`;
   }
+  function crisisNote() { return `<p class="gentle-note">You can stop anytime and come back later. If you're having thoughts of harming yourself, in the U.S. call or text 988.</p>`; }
   function finishExploration() {
     const d = D();
-    S.explorations.push({ d: today(), scen: d.scen, own: d.own.trim(), fact: d.fact.trim(), story: d.story.trim(), emo: d.emo.slice(), emoOwn: d.emoOwn.trim(), intensity: d.intensity, needs: d.needs.slice(), meanings: d.meanings.slice(), meaningOwn: d.meaningOwn.trim(), sg: d.sg, reframe: d.reframeOwn.trim() || d.reframe, act: d.actOwn.trim() || d.act, when: d.when });
-    S.explorations = S.explorations.slice(-20); S.draft = blankDraft(); doneIdx = S.explorations.length - 1; exploreView = "summary"; save();
+    S.explorations.push({ d: today(), scen: d.scen, emo: d.emo.slice(), meaning: d.meaning === "none" ? "" : d.meaning, reframe: d.reframe, act: d.act });
+    S.explorations = S.explorations.slice(-20); S.draft = blankDraft(); doneIdx = S.explorations.length - 1; exploreView = "summary"; gentle = false; save();
   }
   function vSummary() {
     const e = S.explorations[doneIdx]; if (!e) { exploreView = "steps"; return vExplore(); }
-    const s = scen(e.scen), feelings = e.emo.concat(e.emoOwn ? [e.emoOwn] : []), means = e.meanings.concat(e.meaningOwn ? [e.meaningOwn] : []);
-    const sec = (h, body) => body ? `<h3>${h}</h3>${body}` : "";
-    return `<div class="print-head"><b>The Practice of Self-Love</b> · <span id="ph-line"></span></div>${H2("Your reflection")}<p class="hint">${nice(e.d)} · ${esc(e.scen === "own" ? e.own : s.label)}</p>
-      <div class="summary-card">
-        ${sec("What happened", e.fact ? `<p>${esc(e.fact)}</p>` : "")}
-        ${sec("What I was telling myself", e.story ? `<p>${esc(e.story)}</p>` : "")}
-        ${sec("What I felt", feelings.length ? `<p>${esc(feelings.join(", "))} · strongest at ${e.intensity}/10</p>` : "")}
-        ${sec("What it touched", (e.needs || []).length ? `<p>${esc(e.needs.join(", "))}</p>` : "")}
-        ${sec("What I made it mean", means.length || e.sg ? `<p>${esc(means.join(" "))}${e.sg ? `${means.length ? " · " : ""}${esc(SG[e.sg][0].toLowerCase())}` : ""}</p>` : "")}
-        ${sec("A kinder view", `<p class="big">${esc(e.reframe)}</p>`)}
-        ${sec("My next step", `<p class="big">${esc(e.act)}${e.when ? ` <span style="font-family:var(--font-body);font-size:15px;color:var(--muted)">· ${esc(e.when.toLowerCase())}</span>` : ""}</p>`)}
+    const s = scen(e.scen), means = e.meaning || (e.meanings || [])[0] || "";
+    return `<div class="print-head"><b>The Practice of Self-Love</b> · <span id="ph-line"></span></div>
+      <div class="moment-card">
+        <div class="mc-top">${svg(e.scen)}<div><b>${esc(s.label)}</b><small>${nice(e.d)}</small></div></div>
+        ${(e.emo || []).length ? `<div class="mc-feel">${e.emo.map((x) => `<span class="feel fam-${famOf(x)}">${esc(x)}</span>`).join("")}</div>` : ""}
+        ${means ? `<p class="mc-old"><s>“${esc(means)}”</s></p>` : ""}
+        <p class="mc-new">${esc(e.reframe)}</p>
+        <p class="mc-step"><span>My next step</span>${esc(e.act)}</p>
       </div>
-      <div class="row-btns no-print">${hasStatement(e.reframe) ? "" : `<button type="button" class="btn btn-primary" data-save-text="${esc(e.reframe)}">Save my kinder view</button>`}<button type="button" class="btn btn-ghost" data-act="copy">Copy</button><button type="button" class="btn btn-ghost" data-act="explore-new">Explore another moment</button></div>
+      <div class="row-btns no-print">${hasStatement(e.reframe) ? `<span class="saved-tag">Saved to Kind words</span>` : `<button type="button" class="btn btn-primary" data-save-text="${esc(e.reframe)}">Save to Kind words</button>`}<button type="button" class="btn btn-ghost" data-act="copy">Copy</button><button type="button" class="btn btn-ghost" data-act="explore-new">Another moment</button></div>
       <p class="status-line" id="copy-status" role="status" aria-live="polite"></p>
       ${shareBox()}${others("explore")}`;
   }
   function textSummary() {
     const e = S.explorations[doneIdx]; if (!e) return "";
-    const s = scen(e.scen), L = ["The Practice of Self-Love · my reflection", nice(e.d) + " · " + (e.scen === "own" ? e.own : s.label), ""];
-    const add = (h, v) => { if (v) L.push(h + ": " + v); };
-    add("What happened", e.fact); add("What I was telling myself", e.story);
-    add("What I felt", e.emo.concat(e.emoOwn ? [e.emoOwn] : []).join(", ") + (e.emo.length || e.emoOwn ? ` (strongest ${e.intensity}/10)` : ""));
-    add("What it touched", (e.needs || []).join(", ")); add("What I made it mean", e.meanings.concat(e.meaningOwn ? [e.meaningOwn] : []).join(" ") + (e.sg ? ` (${SG[e.sg][0].toLowerCase()})` : ""));
-    L.push(""); add("A kinder view", e.reframe); add("My next step", e.act + (e.when ? ` (${e.when.toLowerCase()})` : ""));
-    L.push("", "From The Practice of Self-Love · beyondtheroomtherapy.com/tools/practice-of-self-love.html");
+    const s = scen(e.scen), means = e.meaning || (e.meanings || [])[0] || "";
+    const L = ["The Practice of Self-Love · a moment", nice(e.d) + " · " + s.label, ""];
+    if ((e.emo || []).length) L.push("What I felt: " + e.emo.join(", "));
+    if (means) L.push("What the hurt said: " + means);
+    L.push("A kinder view: " + e.reframe, "My next step: " + e.act, "", "From The Practice of Self-Love · beyondtheroomtherapy.com/tools/practice-of-self-love.html");
     return L.join("\n");
   }
 
   /* ------------------------------------------------------------ Kind words */
-  const RATE = ["Not yet", "Somewhat", "True enough"];
-  function edgeOf(set) {
-    let edge = -1;
-    set.rungs.forEach((r, i) => { if (S.rate[r] === "True enough") edge = i; });
-    if (edge < 0) set.rungs.forEach((r, i) => { if (S.rate[r] === "Somewhat") edge = i; });
-    return edge;
-  }
   function vWords() {
-    const m = dailyMantra(), set = LADDER.find((l) => l.id === ladderTheme) || LADDER[0], edge = edgeOf(set);
-    const last = S.explorations.length ? scen(S.explorations[S.explorations.length - 1].scen).mantras : [];
-    const sugg = uniq(last.concat(MANTRAS)).filter((t) => !hasStatement(t));
-    return `${H2("Kind words")}<p class="hint">Sentences to come back to. Start with ones that feel believable. Your saved sentences become your daily mantra, one a day.</p>
+    const m = dailyMantra(), set = LADDER.find((l) => l.id === ladderTheme) || LADDER[0], edge = S.edge[set.id];
+    return `${H2("Kind words")}
       <div class="mantra-card"><p class="k">${m.fromSaved ? "Today's mantra, from your sentences" : "A mantra for today"}</p><p class="m" id="mantra">${esc(m.text)}</p>
-        <div class="row"><button type="button" data-act="mantra-next">Another</button><button type="button" data-act="mantra-copy">Copy</button>${m.fromSaved || hasStatement(m.text) ? "" : `<button type="button" data-save-text="${esc(m.text)}">Save</button>`}</div><p class="status-line" id="mantra-status" role="status" aria-live="polite"></p></div>
-
+        <div class="row"><button type="button" data-act="mantra-next">Another</button><button type="button" data-act="mantra-copy">Copy</button>${hasStatement(m.text) ? "" : `<button type="button" data-save-text="${esc(m.text)}">Save</button>`}</div><p class="status-line" id="mantra-status" role="status" aria-live="polite"></p></div>
       <p class="sec-k">When kind words don't land</p>
-      <p class="hint" style="margin-top:0">You don't have to feel it first, or start with the strongest version. Rate how believable each sentence feels. The strongest one that still feels <b>true enough</b> is your edge. Practice that one.</p>
+      <p class="hint" style="margin-top:0">Climb only as high as feels true. Tap the highest step you can honestly say today.</p>
       <div class="chipset" role="group" aria-label="Theme">${LADDER.map((l) => `<button type="button" class="chip" data-theme="${l.id}" aria-pressed="${l.id === set.id}">${esc(l.theme)}</button>`).join("")}</div>
-      <div class="rung-set" style="margin-top:12px"><p class="instead">Instead of <s>${esc(set.instead)}</s>, try:</p>
-        ${set.rungs.map((r, i) => `<div class="rung${i === edge ? " edge" : ""}"><p><span class="lvl">${LEVELS[Math.min(i, 3)]}${i === edge ? `<span class="edge-tag">Your edge</span>` : ""}</span>${esc(r)}</p>
-          <div><div class="rate" role="group" aria-label="How believable">${RATE.map((v) => `<button type="button" data-rate="${esc(r)}" data-v="${v}" aria-pressed="${S.rate[r] === v}">${v}</button>`).join("")}</div>${i === edge ? `<div style="text-align:right;margin-top:4px">${saveBtn(r)}</div>` : ""}</div></div>`).join("")}</div>
-
-      <p class="sec-k">My sentences</p>
-      ${S.statements.length ? `<div class="saved">${S.statements.map((x, i) => `<div class="saved-item"><label class="sr-only" for="st-${i}" style="position:absolute;left:-9999px">Sentence ${i + 1}</label><textarea id="st-${i}" data-st="${i}" rows="2" maxlength="200">${esc(x.text)}</textarea><div class="row"><button type="button" data-st-copy="${i}">Copy</button><button type="button" data-st-del="${i}">Remove</button></div></div>`).join("")}</div>` : `<p class="hint" style="margin-top:0">Nothing saved yet. Save one from above or below, or write your own.</p>`}
-      <div class="inline-add"><label class="sr-only" for="st-new" style="position:absolute;left:-9999px">A sentence in my own words</label><input type="text" id="st-new" maxlength="200" placeholder="Write your own: I can…"><button type="button" class="btn btn-ghost" data-act="st-add">Save</button></div>
-      <p class="status-line" id="st-status" role="status" aria-live="polite"></p>
-      <details class="more-words"><summary>More sentences to choose from</summary><div class="st-list">${sugg.map((t) => `<div class="st-item" style="grid-template-columns:1fr auto"><span style="font-family:var(--font-display);font-size:16.5px">${esc(t)}</span>${saveBtn(t)}</div>`).join("")}</div></details>
+      <ol class="climb" aria-label="From gentlest to strongest">${set.rungs.map((r, i) => `<li style="--i:${i}"><button type="button" data-edge="${i}" aria-pressed="${edge === i}"><span class="lvl">${LEVELS[Math.min(i, 3)]}</span>${esc(r)}</button></li>`).reverse().join("")}</ol>
+      <p class="instead">Instead of forcing <s>${esc(set.instead)}</s></p>
+      ${edge != null && set.rungs[edge] ? `<div class="soft teal">Your step for now: <b>${esc(set.rungs[edge])}</b> ${hasStatement(set.rungs[edge]) ? `<span class="saved-tag">Saved</span>` : `<button type="button" class="btn-text" data-save-text="${esc(set.rungs[edge])}" style="padding:0 0 0 6px;color:#0B6158;font-weight:600">Save it</button>`}</div>` : ""}
+      <details class="more-words"><summary>My saved sentences (${S.statements.length})</summary>
+        ${S.statements.length ? `<div class="saved">${S.statements.map((x, i) => `<div class="saved-item"><p class="sv-t">${esc(x.text)}</p><div class="row"><button type="button" data-st-copy="${i}">Copy</button><button type="button" data-st-del="${i}">Remove</button></div></div>`).join("")}</div>` : `<p class="hint">Nothing saved yet. Tap Save on any sentence you'd like to keep.</p>`}
+        <p class="status-line" id="st-status" role="status" aria-live="polite"></p></details>
       ${others("words")}`;
   }
 
   /* ------------------------------------------------------------ Small acts */
-  const VALUES = ["honesty", "kindness", "courage", "connection", "growth", "health", "fairness", "family", "rest", "integrity"];
-  const PUNISH = ["replaying it all night", "calling myself names", "refusing to rest", "apologizing over and over", "pulling away from people"];
-  function practiceTry(id) {
-    switch (id) {
-      case "friend": return `<label for="x-friend">A friend tells you about this exact situation. What would you say to them?</label><textarea id="x-friend" rows="4" maxlength="600" placeholder="Oh, that sounds so hard. Of course you feel…">${esc(X.friend || "")}</textarea>
-        <button type="button" class="btn btn-ghost" data-act="x-mirror" style="margin-top:10px">Now read it as yours</button>`;
-      case "repair": return `<div class="two-col"><div><label for="x-did">What I did</label><input type="text" id="x-did" maxlength="160" placeholder="I snapped at my sister" value="${esc(X["x-did"] || "")}"></div><div><label for="x-impact">Its impact</label><input type="text" id="x-impact" maxlength="160" placeholder="she felt dismissed" value="${esc(X["x-impact"] || "")}"></div></div>
-        <label for="x-fix" style="margin-top:12px;display:block">One way to make it right</label><input type="text" id="x-fix" maxlength="160" placeholder="apologize and ask what she needed" value="${esc(X["x-fix"] || "")}">
-        <p class="sec-k">The punishment I'll set down</p><div class="chipset">${PUNISH.map((p) => chip("data-x=\"drop\" data-v", p, X.drop === p)).join("")}</div>`;
-      case "noval": return `<label for="x-urge">The urge I'm noticing</label><input type="text" id="x-urge" maxlength="140" placeholder="To check my phone, ask if they're upset, explain again…" value="${esc(X["x-urge"] || "")}">
-        <p class="sec-k">How long?</p><div class="chipset">${[1, 2, 5].map((m) => chip("data-x=\"dur\" data-v", String(m), String(X.dur || "2") === String(m), m + " min")).join("")}</div>
-        <div class="timer" id="timer"><span class="t" id="t-left">${X.dur || 2}:00</span><p class="cue" id="t-cue">You don't have to act on the urge. Just notice it.</p><button type="button" class="btn btn-ghost" data-act="x-timer">Start</button></div>`;
-      case "values": return `<label for="x-feel">Even though I feel…</label><input type="text" id="x-feel" maxlength="80" placeholder="ashamed, scared, not good enough" value="${esc(X["x-feel"] || "")}">
-        <p class="sec-k">What matters to me here</p><div class="chipset">${VALUES.map((v) => chip("data-x=\"val\" data-v", v, X.val === v)).join("")}</div>
-        <label for="x-do" style="margin-top:14px;display:block">One small action that fits</label><input type="text" id="x-do" maxlength="160" placeholder="send the email, show up, rest" value="${esc(X["x-do"] || "")}">`;
-    }
-    return "";
-  }
-  function outText(id) {
-    const v = (k) => String(X[k] || "").trim();
-    if (id === "repair") return v("x-did") ? `${v("x-did")}${v("x-impact") ? `, and ${v("x-impact")}` : ""}. ${v("x-fix") ? `I'll ${v("x-fix").replace(/^i('ll| will)\s+/i, "")}. ` : ""}${X.drop ? `I won't add ${X.drop}. ` : ""}I can take responsibility and stay on my own side.` : "";
-    if (id === "values") return v("x-feel") || v("x-do") ? `Even though I feel ${v("x-feel") || "this"}, I'll ${v("x-do") || "take one small step"}${X.val ? `, because I value ${X.val}` : ""}.` : "";
-    return "";
-  }
   function vActs() {
     const t = S.log.find((x) => x.d === today());
-    return `${H2("Small acts")}<p class="hint">When kind words don't land, kind actions still can. Treating yourself as someone worth caring for is practice, whether or not the feeling follows yet.</p>
-      <p class="prompt-card">What is one way I can treat myself as someone worthy of care today, regardless of how I feel about myself?</p>
-      ${t ? `<div class="soft teal" style="margin:0 0 14px">Today: <b>${esc(t.a)}</b>. Partly done still counts.</div>` : ""}
-      <div class="chipset">${CARE.map((c) => chip("data-today", c, todayPick === c)).join("")}</div>
-      <label class="sr-only" for="today-own" style="position:absolute;left:-9999px">My own act of care</label><input type="text" id="today-own" maxlength="160" placeholder="Or my own…" style="margin-top:10px">
-      <div style="margin-top:14px"><button type="button" class="btn btn-primary" data-act="today-save">${t ? "Change today's act" : "This is my act of care today"}</button></div>
-      <p class="status-line" id="today-status" role="status" aria-live="polite"></p>
-      ${S.log.length ? `<p class="hint" style="margin-top:10px">Recent: ${S.log.slice(0, 5).map((x) => `${esc(x.a)} <span style="white-space:nowrap">(${nice(x.d)})</span>`).join(" · ")}. No streaks here, on purpose. A missed day is just a day.</p>` : ""}
-      <p class="sec-k">Practices for harder moments</p>
-      <div class="acc">${EX.map((x) => `<details data-practice="${x.id}" ${openPractice === x.id ? "open" : ""}><summary><span>${esc(x.t)} <small style="font-weight:400;color:var(--muted)">· ${x.min} min</small></span></summary>
-        <p><b>Why it may help:</b> ${esc(x.why)}</p><p><b>When:</b> ${esc(x.when)}</p>
-        <div class="try" style="margin-bottom:14px">${openPractice === x.id ? practiceTry(x.id) : ""}${["repair", "values", "friend", "noval"].includes(x.id) ? `<div class="out" id="x-out-${x.id}" aria-live="polite">${esc(outText(x.id))}</div>` : ""}
-          ${["repair", "values"].includes(x.id) ? `<div style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn-text" data-act="x-save" data-for="${x.id}" style="padding:4px 0">Save to Kind words</button><button type="button" class="btn-text" data-act="x-copy" data-for="${x.id}" style="padding:4px 0">Copy</button></div>` : ""}
-          <p class="status-line" id="x-status-${x.id}" role="status" aria-live="polite"></p></div></details>`).join("")}</div>
+    return `${H2("Small acts")}<p class="hint">When kind words don't land, kind actions still can. Tap one way to treat yourself as someone worth caring for today, however you feel about yourself.</p>
+      <div class="tiles acts">${ACTS.map(([ic, a]) => `<button type="button" class="tile" data-care="${esc(a)}" aria-pressed="${t && t.a === a}">${svg(ic)}<span>${esc(a)}</span></button>`).join("")}</div>
+      <p class="status-line" id="today-status" role="status" aria-live="polite">${t ? `Today: ${esc(t.a)}. Partly done still counts.` : ""}</p>
+      ${S.log.length > 1 ? `<p class="sec-k">Recent</p><div class="dots">${S.log.slice(0, 7).map((x) => `<span title="${esc(x.a)}">${svg((ACTS.find((a) => a[1] === x.a) || ["own"])[0], 1.6)}<small>${esc(nice(x.d).replace(/, \d{4}$/, ""))}</small></span>`).join("")}</div>` : ""}
+      <p class="hint" style="margin-top:14px">No streaks here, on purpose. A missed day is just a day.</p>
       ${others("acts")}`;
   }
 
-  /* ------------------------------------------------------------ Understand */
-  const flow = (items, cls) => `<ol class="flow">${items.map((x, i) => `${i ? `<li class="ar" aria-hidden="true">→</li>` : ""}<li${i === items.length - 1 && cls ? ` class="${cls}"` : ""}>${esc(x)}</li>`).join("")}</ol>`;
-  function vLearn() {
-    return `${H2("Understanding self-love")}<p class="hint">Short explanations of what's going on, and why practicing matters even when kind words feel unnatural.</p>
-      <div class="cycle old"><h3>A cycle many people know</h3>${flow(["Trigger", "Emotional activation", "Threat to self-worth", "Protective behavior", "Temporary relief", "Still depending on validation"])}
-        <p class="loopback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>Then the next trigger lands on the same tender spot, and it starts again.</p></div>
-      <div class="cycle new"><h3>Another pathway you can practice</h3>${flow(["Trigger", "Emotional awareness", "Acceptance", "Compassionate response", "Values-based action", "New emotional learning"], "last")}</div>
-      <p class="sec-k">Key ideas</p><div class="acc">${LEARN.map(([t, p]) => `<details><summary>${esc(t)}</summary><p>${esc(p)}</p></details>`).join("")}</div>
-      <p class="sec-k">Foundations</p><p class="hint" style="margin-top:0"><span class="badge r">Research</span>findings from published studies. <span class="badge t">Theory</span>models used to explain and guide practice.</p>
-      <div class="acc">${FOUND.map(([k, t, p]) => `<details><summary><span><span class="badge ${k}">${k === "r" ? "Research" : "Theory"}</span>${esc(t)}</span></summary><p>${esc(p)}</p></details>`).join("")}</div>
-      <details class="more-words" style="margin-top:14px"><summary>References</summary><ol class="refs">${REFS.map((r) => `<li>${r}</li>`).join("")}</ol></details>
-      ${others("learn")}`;
-  }
-
   /* ------------------------------------------------------------ frame: tabs always visible */
-  const VIEWS = { pause: vPause, explore: vExplore, words: vWords, acts: vActs, learn: vLearn };
+  const VIEWS = { learn: vLearn, explore: vExplore, words: vWords, acts: vActs };
   function tabsHTML() {
-    const d = D(), badge = (id) => id === "explore" && exploreView === "steps" && d.step > 0 ? `<i>step ${d.step + 1}</i>` : id === "pause" && Q.step > 0 && Q.step < 3 ? `<i>${Q.step + 1} of 4</i>` : "";
+    const d = D(), badge = (id) => id === "explore" && exploreView === "steps" && d.step > 0 ? `<i>step ${d.step + 1}</i>` : "";
     return `<div class="tabs no-print" role="tablist" aria-label="Paths">${TABS.map(([id, label, ic, short]) => `<button type="button" role="tab" id="tab-${id}" data-tab="${id}" aria-selected="${S.tab === id}" aria-controls="panel" aria-label="${esc(label)}">${svg(ic)}<span class="lg">${esc(label)}</span><span class="sm" aria-hidden="true">${esc(short)}</span>${badge(id)}</button>`).join("")}</div>`;
   }
   function render(focus = true) {
-    stopTimers();
     $("stage").innerHTML = `${tabsHTML()}<div class="card fade-in" id="panel" role="tabpanel" aria-labelledby="tab-${S.tab}">${VIEWS[S.tab]()}</div>
       <div class="erase-box no-print"><span>Everything here saves on this device only.</span><button type="button" class="btn-text" data-act="erase-ask">Erase my answers</button>
-        <span class="erase-confirm" id="erase-confirm" hidden>Erase everything this tool saved on this device: explorations, sentences, and acts of care? <button type="button" class="btn-text strong" data-act="erase">Yes, erase</button> <button type="button" class="btn-text" data-act="erase-keep">Keep them</button></span><span class="status-line" id="erase-status" role="status" aria-live="polite" style="margin:0"></span></div>`;
+        <span class="erase-confirm" id="erase-confirm" hidden>Erase everything this tool saved on this device: moments, sentences, and acts of care? <button type="button" class="btn-text strong" data-act="erase">Yes, erase</button> <button type="button" class="btn-text" data-act="erase-keep">Keep them</button></span><span class="status-line" id="erase-status" role="status" aria-live="polite" style="margin:0"></span></div>`;
     if (focus) {
       const top = $("stage").getBoundingClientRect().top + window.scrollY - 70;
       if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
       const h = $("panel").querySelector("h2"); if (h) h.focus({ preventScroll: true });
     }
   }
-  function keepScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
-  function stopTimers() { if (timerId) { clearInterval(timerId); timerId = null; } if (breathId) { clearTimeout(breathId); breathId = null; } }
-  function setTab(id) { S.tab = id; save(); render(); }
-
-  function breathe(count) {
-    const b = $("breath"); if (!b) return;
-    const cue = $("cue"), sub = $("cue-sub"); let n = 0;
-    const btn = b.querySelector("button"); if (btn) btn.hidden = true;
-    const cycle = () => {
-      if (!$("breath")) return;
-      if (n >= count) { b.className = "breath"; cue.textContent = "Notice how you feel now"; sub.textContent = "Nothing needs to change. Just notice."; return; }
-      n++; b.className = "breath in"; cue.textContent = "Breathe in"; sub.textContent = `${n} of ${count}`;
-      breathId = setTimeout(() => { b.className = "breath out"; cue.textContent = "And slowly out"; breathId = setTimeout(cycle, 6000); }, 4000);
-    };
-    cycle();
-  }
-  function startTimer() {
-    const mins = Number(X.dur || 2); let left = mins * 60;
-    const cues = ["Notice the urge. You don't have to act on it.", "Let it rise like a wave. It will peak and fall.", "Breathe out slowly.", "Not knowing is uncomfortable, and you're handling it.", "The urge is a feeling, not an instruction."];
-    const btn = $("timer").querySelector("button"); btn.hidden = true;
-    const tick = () => {
-      const t = $("t-left"); if (!t) { stopTimers(); return; }
-      t.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
-      if (left % 20 === 0) $("t-cue").textContent = cues[(mins * 60 - left) / 20 % cues.length];
-      if (left <= 0) { stopTimers(); $("t-cue").textContent = "Time's up. You stayed with it."; btn.hidden = false; btn.textContent = "Again"; const o = $("x-out-noval"); if (o) o.textContent = `You sat with the urge for ${mins} minute${mins > 1 ? "s" : ""} without acting on it. That's new learning.`; return; }
-      left--;
-    };
-    tick(); timerId = setInterval(tick, 1000);
-  }
-  function addStatement(text, src) { text = String(text || "").trim(); if (!text || hasStatement(text)) return false; S.statements.unshift({ text, src: src || "" }); S.statements = S.statements.slice(0, 60); save(); return true; }
+  const keepScroll = (fn) => { const y = window.scrollY; fn(); window.scrollTo(0, y); };
+  function addStatement(text) { text = String(text || "").trim(); if (!text || hasStatement(text)) return false; S.statements.unshift({ text }); S.statements = S.statements.slice(0, 60); save(); return true; }
   function flash(id, msg) { const s = $(id); if (s) s.textContent = msg; }
   function copyText(text, statusId) {
     const done = (m) => flash(statusId || "copy-status", m);
@@ -1221,91 +1140,47 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   }
 
   /* ------------------------------------------------------------ events */
-  $("stage").addEventListener("input", (e) => {
-    const t = e.target, d = D();
-    if (t.dataset.f) {
-      const f = t.dataset.f; d[f] = f === "intensity" ? Number(t.value) : t.value;
-      if (f === "intensity") { $("int-v").textContent = t.value; $("crisis").outerHTML = crisisNote(); }
-      if (f === "reframeOwn") { $("rf-show").innerHTML = `<span>A kinder view</span>${esc(t.value.trim() || d.reframe || "Choose one below, or write your own.")}`; if (t.value.trim()) $("stage").querySelectorAll("[data-rf]").forEach((b) => b.setAttribute("aria-pressed", "false")); }
-      if (f === "actOwn" && t.value.trim()) $("stage").querySelectorAll('[data-one="act"]').forEach((b) => b.setAttribute("aria-pressed", "false"));
-      save(); const n = $("next"); if (n && S.tab === "explore") n.disabled = !canNext(); return;
-    }
-    if (t.id === "q-own") { Q.own = t.value; if (t.value.trim()) $("stage").querySelectorAll("[data-q-kind]").forEach((b) => b.setAttribute("aria-pressed", "false")); $("next").disabled = !(Q.kind || Q.own.trim()); return; }
-    if (t.dataset.st !== undefined) { const i = +t.dataset.st; if (S.statements[i]) { S.statements[i].text = t.value; save(); } return; }
-    if (t.id === "x-friend") { X.friend = t.value; return; }
-    if (t.id && t.id.startsWith("x-")) { X[t.id] = t.value; ["repair", "values"].forEach((k) => { const o = $("x-out-" + k); if (o) o.textContent = outText(k); }); }
-  });
-  $("stage").addEventListener("toggle", (e) => {
-    const el = e.target; if (!el.matches || !el.matches("[data-practice]")) return;
-    if (el.open) { if (openPractice !== el.dataset.practice) { openPractice = el.dataset.practice; keepScroll(() => render(false)); } }
-    else if (openPractice === el.dataset.practice) { openPractice = ""; }
-  }, true);
-
   $("stage").addEventListener("click", (e) => {
     const t = e.target, d = D();
-    const tb = t.closest("[data-tab]"); if (tb) { setTab(tb.dataset.tab); return; }
+    const tb = t.closest("[data-tab]"); if (tb) { S.tab = tb.dataset.tab; save(); render(); return; }
     const sp = t.closest("[data-step]"); if (sp && !sp.disabled) { exploreView = "steps"; d.step = +sp.dataset.step; save(); render(); return; }
     const op = t.closest("[data-open]"); if (op) { doneIdx = +op.dataset.open; exploreView = "summary"; render(); return; }
-    const sv = t.closest("[data-save-text]"); if (sv) { addStatement(sv.dataset.saveText, S.tab); keepScroll(() => render(false)); flash(S.tab === "words" ? "mantra-status" : "copy-status", "Saved to Kind words."); return; }
-    const one = t.closest("[data-one]"); if (one) {
-      const f = one.dataset.one, v = one.dataset.v; d[f] = d[f] === v && f !== "scen" ? "" : v;
-      if (f === "act") { d.actOwn = ""; const ao = $("f-ao"); if (ao) ao.value = ""; }
-      save();
-      if (f === "scen" || f === "believe") { keepScroll(() => render(false)); return; }
-      $("stage").querySelectorAll(`[data-one="${f}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === d[f])));
-      if (f === "sg") { const n = $("sg-note"); n.hidden = !d.sg; n.textContent = d.sg ? SG[d.sg][1] : ""; }
+    const sv = t.closest("[data-save-text]"); if (sv) { addStatement(sv.dataset.saveText); keepScroll(() => render(false)); flash(S.tab === "words" ? "mantra-status" : "copy-status", "Saved to Kind words."); return; }
+    const pk = t.closest("[data-pick]"); if (pk) {
+      const f = pk.dataset.pick; d[f] = pk.dataset.v; save();
+      $("stage").querySelectorAll(`[data-pick="${f}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === d[f])));
       $("next").disabled = !canNext(); return;
     }
-    const mu = t.closest("[data-multi]"); if (mu) {
-      const f = mu.dataset.multi, v = mu.dataset.v, arr = d[f], i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v);
-      mu.setAttribute("aria-pressed", String(i < 0)); save();
-      if (f === "emo" && $("edef")) $("edef").innerHTML = `<b>${esc(v)}:</b> ${esc(EDEF[v] || "")}`;
-      const n = $("next"); if (n) n.disabled = !canNext(); return;
+    const fe = t.closest("[data-feel]"); if (fe) {
+      const v = fe.dataset.feel, i = d.emo.indexOf(v);
+      if (i >= 0) d.emo.splice(i, 1); else if (d.emo.length < 3) d.emo.push(v); else { flash("edef", "Up to three. Tap one to let it go first."); return; }
+      fe.setAttribute("aria-pressed", String(i < 0)); save();
+      $("edef").innerHTML = i < 0 ? `<b>${esc(v)}:</b> ${esc(EDEF[v] || "")}` : ""; $("crisis").innerHTML = crisisNote(); $("next").disabled = !canNext(); return;
     }
-    const rf = t.closest("[data-rf]"); if (rf) { d.reframe = rf.dataset.rf; d.reframeOwn = ""; const o = $("f-rfo"); if (o) o.value = ""; save(); $("stage").querySelectorAll("[data-rf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rf === d.reframe))); $("rf-show").innerHTML = `<span>A kinder view</span>${esc(d.reframe)}`; $("next").disabled = !canNext(); return; }
-    const qe = t.closest("[data-q-emo]"); if (qe) { Q.emo = qe.dataset.qEmo; $("stage").querySelectorAll("[data-q-emo]").forEach((b) => b.setAttribute("aria-pressed", String(b === qe))); $("next").disabled = !(Q.emo && Q.human); return; }
-    const qh = t.closest("[data-q-human]"); if (qh) { Q.human = qh.dataset.qHuman; $("stage").querySelectorAll("[data-q-human]").forEach((b) => b.setAttribute("aria-pressed", String(b === qh))); $("next").disabled = !(Q.emo && Q.human); return; }
-    const qk = t.closest("[data-q-kind]"); if (qk) { Q.kind = qk.dataset.qKind; Q.own = ""; $("q-own").value = ""; $("stage").querySelectorAll("[data-q-kind]").forEach((b) => b.setAttribute("aria-pressed", String(b === qk))); $("next").disabled = false; return; }
     const th = t.closest("[data-theme]"); if (th) { ladderTheme = th.dataset.theme; keepScroll(() => render(false)); return; }
-    const ra = t.closest("[data-rate]"); if (ra) { const k = ra.dataset.rate; S.rate[k] = S.rate[k] === ra.dataset.v ? "" : ra.dataset.v; save(); keepScroll(() => render(false)); return; }
-    const td = t.closest("[data-today]"); if (td) { todayPick = todayPick === td.dataset.today ? "" : td.dataset.today; $("today-own").value = ""; $("stage").querySelectorAll("[data-today]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.today === todayPick))); return; }
-    const xs = t.closest("[data-x]"); if (xs) {
-      const k = xs.dataset.x; X[k] = X[k] === xs.dataset.v && k !== "dur" ? "" : xs.dataset.v;
-      xs.parentElement.querySelectorAll("[data-x]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === X[k])));
-      if (k === "dur" && !timerId) $("t-left").textContent = X.dur + ":00";
-      ["repair", "values"].forEach((id) => { const o = $("x-out-" + id); if (o) o.textContent = outText(id); }); return;
-    }
+    const ed = t.closest("[data-edge]"); if (ed) { const i = +ed.dataset.edge; S.edge[ladderTheme] = S.edge[ladderTheme] === i ? null : i; save(); keepScroll(() => render(false)); return; }
+    const ca = t.closest("[data-care]"); if (ca) { S.log = S.log.filter((x) => x.d !== today()); S.log.unshift({ d: today(), a: ca.dataset.care }); S.log = S.log.slice(0, 60); save(); keepScroll(() => render(false)); flash("today-status", `Today: ${ca.dataset.care}. Choosing it was already a kind act.`); return; }
     const sc = t.closest("[data-st-copy]"); if (sc) { copyText(S.statements[+sc.dataset.stCopy].text, "st-status"); return; }
-    const sd = t.closest("[data-st-del]"); if (sd) { S.statements.splice(+sd.dataset.stDel, 1); save(); keepScroll(() => render(false)); return; }
+    const sd = t.closest("[data-st-del]"); if (sd) { S.statements.splice(+sd.dataset.stDel, 1); save(); keepScroll(() => { render(false); const m = $("panel").querySelector(".more-words"); if (m) m.open = true; }); return; }
 
-    const ab = t.closest("[data-act]"), a = ab?.dataset.act; if (!a) return;
+    const a = t.closest("[data-act]")?.dataset.act; if (!a) return;
     switch (a) {
       case "mantra-next": mantraShift++; $("mantra").textContent = dailyMantra().text; return;
       case "mantra-copy": copyText($("mantra").textContent, "mantra-status"); return;
       case "erase-ask": { const c = $("erase-confirm"); c.hidden = false; c.querySelector("[data-act=erase]").focus(); return; }
       case "erase-keep": $("erase-confirm").hidden = true; return;
-      case "erase": try { localStorage.removeItem(KEY); } catch (_) {} S = blank(); Q = { step: 0, emo: "", human: "", kind: "", own: "" }; exploreView = "steps"; doneIdx = -1; X = {}; render(); flash("erase-status", "Erased from this device."); return;
-      case "q-breathe": breathe(3); return;
-      case "q-next": Q.step = Math.min(Q.step + 1, 3); render(); return;
-      case "q-back": Q.step = Math.max(0, Q.step - 1); render(); return;
-      case "q-again": Q = { step: 0, emo: "", human: "", kind: "", own: "" }; render(); return;
-      case "q-copy": copyText(`This is ${qEmo()}. This is a hard moment.\n${Q.human}\n${Q.own.trim() || Q.kind}`); return;
-      case "x-next": if (!canNext()) return; if (d.step >= NSTEPS - 1) finishExploration(); else { d.step++; d.max = Math.max(d.max, d.step); } save(); render(); return;
+      case "erase": try { localStorage.removeItem(KEY); } catch (_) {} S = blank(); exploreView = "steps"; doneIdx = -1; render(); flash("erase-status", "Erased from this device."); return;
+      case "x-next": if (!canNext()) return; if (d.step >= STEP_NAMES.length - 1) finishExploration(); else { d.step++; d.max = Math.max(d.max, d.step); } save(); render(); return;
       case "x-back": d.step = Math.max(0, d.step - 1); save(); render(); return;
-      case "clear-step": { const b = blankDraft(); (STEP_FIELDS[d.step] || []).forEach((k) => { d[k] = Array.isArray(b[k]) ? [] : b[k]; }); save(); keepScroll(() => render(false)); flash("redo-done", "Cleared."); return; }
+      case "gentle": gentle = !gentle; keepScroll(() => render(false)); return;
       case "ask-over": { const c = $("over-confirm"); c.hidden = false; c.querySelector("[data-act=restart]").focus(); return; }
       case "keep": $("over-confirm").hidden = true; return;
-      case "restart": S.draft = blankDraft(); save(); render(); return;
-      case "explore-new": S.draft = blankDraft(); exploreView = "steps"; save(); render(); return;
+      case "restart": S.draft = blankDraft(); gentle = false; save(); render(); return;
+      case "explore-new": S.draft = blankDraft(); exploreView = "steps"; gentle = false; save(); render(); return;
       case "copy": copyText(textSummary()); return;
-      case "st-add": { const i = $("st-new"); if (addStatement(i.value, "own")) keepScroll(() => render(false)); else flash("st-status", "Already saved, or empty."); return; }
-      case "today-save": { const own = $("today-own").value.trim(), act = own || todayPick; if (!act) { flash("today-status", "Choose one, or write your own."); return; } S.log = S.log.filter((x) => x.d !== today()); S.log.unshift({ d: today(), a: act }); S.log = S.log.slice(0, 60); save(); keepScroll(() => render(false)); flash("today-status", "Saved for today. Choosing it was already a kind act."); return; }
-      case "x-timer": startTimer(); return;
-      case "x-mirror": { const v = (X.friend || "").trim(), o = $("x-out-friend"); if (o) o.innerHTML = v ? `<span style="display:block;font-family:var(--font-body);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#A06A1E;margin-bottom:4px">Read this slowly, as if it were written to you</span>${esc(v)}` : ""; return; }
-      case "x-save": { const id = ab.dataset.for, o = outText(id); if (!o) { flash("x-status-" + id, "Fill it in first."); return; } flash("x-status-" + id, addStatement(o, "practice") ? "Saved to Kind words." : "Already saved."); return; }
-      case "x-copy": { const id = ab.dataset.for, o = outText(id); if (o) copyText(o, "x-status-" + id); return; }
     }
   });
+  $("stage").addEventListener("mouseover", (e) => { const c = e.target.closest("[data-feel]"); if (c && $("edef")) $("edef").innerHTML = `<b>${esc(c.dataset.feel)}:</b> ${esc(EDEF[c.dataset.feel] || "")}`; });
 
   /* session mode (?from=Name&reply=email), as in the other tools */
   let therapist = null;
