@@ -562,6 +562,27 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const ICON = { "A task for work or school": "💼", "Emails or messages": "✉️", "A hard conversation": "💬", "Bills or paperwork": "🧾", "A health appointment": "🩺", "Starting something new": "🌱", "Cleaning or chores": "🧺", "Exercise": "🏃", "A feeling I don't want to feel": "🌊",
     "being someone who keeps my word": "🤝", "my health": "💚", "my future": "🌅", "the people I love": "👨‍👩‍👧", "peace of mind": "🕊️", "growing and learning": "📚", "doing work I'm proud of": "⭐", "feeling free of this": "🎈",
     "Do it for just 2 minutes": "⏱️", "Open the file, email, or app": "📂", "Write one sentence": "✍️", "Put it on my calendar": "📅", "Ask someone for help": "🙋", "Do the smallest first part": "🪜", "Tell someone I'm starting": "📣" };
+
+  /* fit later steps to what's being avoided: the most likely feelings, escapes and reasons come first,
+     and the first steps are ones that make sense for that kind of thing */
+  const FIT = {
+    "A task for work or school": { feel: ["self-doubt", "fear of failing", "overwhelm", "dread"], esc: ["scroll my phone", "do busywork instead", "tell myself \"later\"", "overthink or over-plan"], why: ["doing work I'm proud of", "my future", "being someone who keeps my word"], starts: ["Open the file and read the first line", "Do it for just 2 minutes", "Write one sentence", "Do the smallest first part", "Ask someone for help"] },
+    "Emails or messages": { feel: ["dread", "anxiety", "overwhelm", "shame"], esc: ["scroll my phone", "tell myself \"later\"", "keep myself busy"], why: ["peace of mind", "the people I love", "being someone who keeps my word"], starts: ["Open the oldest message", "Reply to just one, in two lines", "Write the reply as a draft, send later", "Do it for just 2 minutes", "Put it on my calendar"] },
+    "A hard conversation": { feel: ["anxiety", "fear of failing", "dread", "sadness"], esc: ["tell myself \"later\"", "overthink or over-plan", "keep myself busy"], why: ["the people I love", "peace of mind", "feeling free of this"], starts: ["Write down the first sentence I'll say", "Text them to find a time to talk", "Practice it out loud once", "Put it on my calendar", "Tell someone I'm starting"] },
+    "Bills or paperwork": { feel: ["dread", "shame", "overwhelm", "boredom"], esc: ["tell myself \"later\"", "clean or organize instead", "scroll my phone"], why: ["peace of mind", "feeling free of this", "my future"], starts: ["Open the envelope or account", "Pay or file just one", "Gather everything in one place", "Do it for just 2 minutes", "Ask someone for help"] },
+    "A health appointment": { feel: ["anxiety", "dread", "fear of failing"], esc: ["tell myself \"later\"", "keep myself busy", "overthink or over-plan"], why: ["my health", "the people I love", "peace of mind"], starts: ["Look up the phone number or booking page", "Book it now, in one call", "Write down what I want to ask", "Ask someone to come with me", "Put it on my calendar"] },
+    "Starting something new": { feel: ["self-doubt", "fear of failing", "anxiety"], esc: ["overthink or over-plan", "do busywork instead", "scroll my phone"], why: ["growing and learning", "my future", "feeling free of this"], starts: ["Do the smallest first part", "Find one beginner resource", "Do it for just 2 minutes", "Tell someone I'm starting", "Put it on my calendar"] },
+    "Cleaning or chores": { feel: ["boredom", "overwhelm", "irritation"], esc: ["scroll my phone", "binge shows", "nap or sleep"], why: ["peace of mind", "the people I love", "feeling free of this"], starts: ["Clear one surface", "Set a timer for 5 minutes", "Do just one load or one corner", "Put on music and start", "Ask someone for help"] },
+    "Exercise": { feel: ["boredom", "dread", "self-doubt"], esc: ["scroll my phone", "binge shows", "snack", "tell myself \"later\""], why: ["my health", "my future", "being someone who keeps my word"], starts: ["Put on workout clothes", "Walk around the block", "Do it for just 2 minutes", "Put it on my calendar", "Tell someone I'm starting"] },
+    "A feeling I don't want to feel": { feel: ["sadness", "anxiety", "shame"], esc: ["keep myself busy", "scroll my phone", "binge shows", "snack"], why: ["peace of mind", "growing and learning", "the people I love"], starts: ["Sit with it for 2 minutes", "Write one sentence about it", "Name it out loud", "Tell someone I trust", "Take a slow walk with it"] }
+  };
+  const FIT_WORDS = [["Emails or messages", /email|message|inbox|reply|text back|voicemail/i], ["A hard conversation", /talk|conversation|tell (him|her|them|my)|confront|ask (him|her|them|my)|apolog|break up/i], ["Bills or paperwork", /bill|tax|form|paperwork|insurance|budget|bank|rent/i], ["A health appointment", /doctor|dentist|appointment|therap|checkup|check-up|clinic|prescription/i], ["Cleaning or chores", /clean|laundry|dish|chore|tidy|declutter|garage/i], ["Exercise", /gym|run|workout|exercise|yoga|walk|swim/i], ["A feeling I don't want to feel", /feel|grief|sad|angry|anger|lonely|hurt/i], ["Starting something new", /start|new|learn|apply|application|class|course/i]];
+  const fitKey = () => { const own = d.avoidOwn.trim(); if (own) { const m = FIT_WORDS.find(([, re]) => re.test(own)); return m ? m[0] : "A task for work or school"; } return d.avoid; };
+  const fit = () => FIT[fitKey()] || null;
+  const ordered = (list, top) => top ? [...top.filter((x) => list.includes(x)), ...list.filter((x) => !top.includes(x))] : list;
+  const startList = () => (fit() && fit().starts) || STARTS;
+  const ALIAS = { "Open the file, email, or app": ["Open the file and read the first line", "Open the oldest message", "Open the envelope or account", "Look up the phone number or booking page", "Find one beginner resource"], "Write one sentence": ["Reply to just one, in two lines", "Write the reply as a draft, send later", "Write down the first sentence I'll say", "Write down what I want to ask", "Write one sentence about it", "Name it out loud", "Practice it out loud once"], "Ask someone for help": ["Text them to find a time to talk", "Ask someone to come with me", "Tell someone I trust"], "Do it for just 2 minutes": ["Set a timer for 5 minutes", "Sit with it for 2 minutes", "Put on music and start"], "Do the smallest first part": ["Pay or file just one", "Gather everything in one place", "Clear one surface", "Do just one load or one corner", "Put on workout clothes", "Walk around the block", "Take a slow walk with it", "Book it now, in one call"] };
+  Object.entries(ALIAS).forEach(([k, list]) => list.forEach((t) => { if (!ICON[t] && ICON[k]) ICON[t] = ICON[k]; }));
   const ic = (t) => ICON[t] ? `<span class="icon" aria-hidden="true">${ICON[t]}</span>` : "";
   function avLoop() {
     const node = (k, label, val, on) => `<div class="al-node al-${k}${on ? " on" : ""}"><small>${label}</small><b>${esc(val)}</b></div>`;
@@ -674,9 +695,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${label("Step 2 of 5 · The feeling underneath")}
       <h2 class="q" tabindex="-1">When you think about ${avoidText() ? `<em>${esc(lcFirst(avoidText()))}</em>` : "it"}, what <em>shows up</em>?</h2>
       <p class="hint">Often we're not avoiding the task itself. We're avoiding how it makes us feel.</p>
-      ${chips("feel", FEELS, true)}
+      ${chips("feel", ordered(FEELS, fit() && fit().feel), true)}
       <p class="group-name" style="margin-top:18px">What do you usually do instead?</p>
-      ${chips("escape", ESCAPES, true)}
+      ${chips("escape", ordered(ESCAPES, fit() && fit().esc), true)}
       <div id="av-loop">${avLoop()}</div>
       ${nav("Continue", d.feel.length > 0)}`,
 
@@ -713,10 +734,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${label("Step 5 of 5 · A willing step")}
       <h2 class="q" tabindex="-1">Why does ${avoidText() ? `<em>${esc(lcFirst(avoidText()))}</em>` : "this"} <em>matter</em> to you?</h2>
       <p class="hint">Willingness is easier when you know what it's for.</p>
-      <div class="why-grid">${WHY.map((t) => `<button type="button" class="why-tile" data-k="why" data-v="${esc(t)}" data-multi="0" aria-pressed="${d.why === t}"><span class="wi" aria-hidden="true">${ICON[t] || ""}</span><span>${esc(t)}</span></button>`).join("")}</div>
+      <div class="why-grid">${ordered(WHY, fit() && fit().why).map((t) => `<button type="button" class="why-tile" data-k="why" data-v="${esc(t)}" data-multi="0" aria-pressed="${d.why === t}"><span class="wi" aria-hidden="true">${ICON[t] || ""}</span><span>${esc(t)}</span></button>`).join("")}</div>
       <input type="text" data-field="whyOwn" maxlength="80" style="margin-top:10px" aria-label="In your own words" placeholder="Or in your own words" value="${esc(d.whyOwn)}">
       <p class="group-name" style="margin-top:22px">Your smallest start</p>
-      <div class="options two">${STARTS.map((t) => `<button type="button" class="opt bal" data-start="${esc(t)}" aria-pressed="${d.start === t && !d.startOwn.trim()}">${ic(t)}<span><b style="font-weight:500">${esc(t)}</b></span></button>`).join("")}</div>
+      <div class="options two">${startList().map((t) => `<button type="button" class="opt bal" data-start="${esc(t)}" aria-pressed="${d.start === t && !d.startOwn.trim()}">${ic(t)}<span><b style="font-weight:500">${esc(t)}</b></span></button>`).join("")}</div>
       <input type="text" data-field="startOwn" maxlength="100" style="margin-top:8px" aria-label="Your own smallest start" placeholder="Or my own tiny start" value="${esc(d.startOwn)}">
       <div class="scale" style="margin-top:22px"><p class="dial-q" id="dial-q">${dialQ()}</p>
         <label for="willing" class="sr-only" style="position:absolute;left:-9999px">Willingness</label>
@@ -776,14 +797,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     next();
   }
   /* ---------- follow-through, matched to the smallest start ---------- */
-  const KIND = { "Do it for just 2 minutes": "t2", "Do the smallest first part": "t5", "Open the file, email, or app": "now", "Write one sentence": "now", "Put it on my calendar": "cal", "Ask someone for help": "msg", "Tell someone I'm starting": "msg" };
+  const KIND = { "Open the file and read the first line": "now", "Open the oldest message": "now", "Reply to just one, in two lines": "now", "Write the reply as a draft, send later": "now", "Write down the first sentence I'll say": "now", "Text them to find a time to talk": "msg", "Practice it out loud once": "now", "Open the envelope or account": "now", "Pay or file just one": "now", "Gather everything in one place": "now", "Look up the phone number or booking page": "now", "Book it now, in one call": "now", "Write down what I want to ask": "now", "Ask someone to come with me": "msg", "Find one beginner resource": "now", "Clear one surface": "now", "Set a timer for 5 minutes": "t5", "Do just one load or one corner": "now", "Put on music and start": "now", "Put on workout clothes": "now", "Walk around the block": "now", "Sit with it for 2 minutes": "t2", "Write one sentence about it": "now", "Name it out loud": "now", "Tell someone I trust": "msg", "Take a slow walk with it": "now", "Do it for just 2 minutes": "t2", "Do the smallest first part": "t5", "Open the file, email, or app": "now", "Write one sentence": "now", "Put it on my calendar": "cal", "Ask someone for help": "msg", "Tell someone I'm starting": "msg" };
   const fmt = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
   function timerHTML(mins, lead) {
     return `<p class="hint" style="margin:0">${lead}</p><p class="t" id="run-t">${fmt(mins * 60)}</p>
       <div class="actions" style="justify-content:center;margin:0"><button type="button" class="btn btn-primary" data-act="run" data-mins="${mins}" id="run-btn">Start ${mins} Minutes</button></div>
       <p class="hint" id="run-note" style="margin:8px 0 0"></p>`;
   }
-  const PAST = { "Do it for just 2 minutes": "gave it 2 minutes", "Do the smallest first part": "started the first part", "Open the file, email, or app": "opened it", "Write one sentence": "wrote one sentence", "Put it on my calendar": "made a plan", "Ask someone for help": "reached out for help", "Tell someone I'm starting": "told someone you're starting" };
+  const PAST = { "Open the file and read the first line": "opened it", "Open the oldest message": "opened it", "Reply to just one, in two lines": "replied to one", "Write the reply as a draft, send later": "drafted a reply", "Write down the first sentence I'll say": "wrote your first sentence", "Text them to find a time to talk": "reached out", "Practice it out loud once": "practiced it", "Open the envelope or account": "opened it", "Pay or file just one": "handled one", "Gather everything in one place": "gathered it together", "Look up the phone number or booking page": "looked it up", "Book it now, in one call": "booked it", "Write down what I want to ask": "wrote your questions", "Ask someone to come with me": "asked for company", "Find one beginner resource": "found a resource", "Clear one surface": "cleared a surface", "Set a timer for 5 minutes": "gave it 5 minutes", "Do just one load or one corner": "did one small part", "Put on music and start": "started", "Put on workout clothes": "got ready", "Walk around the block": "took a walk", "Sit with it for 2 minutes": "sat with it", "Write one sentence about it": "wrote about it", "Name it out loud": "named it", "Tell someone I trust": "told someone", "Take a slow walk with it": "walked with it", "Do it for just 2 minutes": "gave it 2 minutes", "Do the smallest first part": "started the first part", "Open the file, email, or app": "opened it", "Write one sentence": "wrote one sentence", "Put it on my calendar": "made a plan", "Ask someone for help": "reached out for help", "Tell someone I'm starting": "told someone you're starting" };
   function celebrate() {
     if (d.done) return; d.done = true;
     const did = d.startOwn.trim() ? "took your step" : PAST[d.start] || "took your step";
@@ -893,7 +914,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   });
   $("stage").addEventListener("click", (e) => {
     const t = e.target;
-    const av = t.closest("[data-avoid]"); if (av) { d.avoid = av.dataset.avoid; d.avoidOwn = ""; const i = $("stage").querySelector('[data-field="avoidOwn"]'); if (i) i.value = ""; $("stage").querySelectorAll("[data-avoid]").forEach((b) => b.setAttribute("aria-pressed", b === av)); sync(); return; }
+    const av = t.closest("[data-avoid]"); if (av) { d.avoid = av.dataset.avoid; d.avoidOwn = ""; if (d.start && !startList().includes(d.start)) d.start = ""; const i = $("stage").querySelector('[data-field="avoidOwn"]'); if (i) i.value = ""; $("stage").querySelectorAll("[data-avoid]").forEach((b) => b.setAttribute("aria-pressed", b === av)); sync(); return; }
     const ch = t.closest("[data-k]"); if (ch) { const k = ch.dataset.k, v = ch.dataset.v;
       if (ch.dataset.multi === "1") { const i = d[k].indexOf(v); i >= 0 ? d[k].splice(i, 1) : d[k].push(v); ch.setAttribute("aria-pressed", i < 0); }
       else { d[k] = d[k] === v ? "" : v; if (k === "why") { d.whyOwn = ""; const i = $("stage").querySelector('[data-field="whyOwn"]'); if (i) i.value = ""; } $("stage").querySelectorAll(`[data-k="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", d[k] === b.dataset.v)); }

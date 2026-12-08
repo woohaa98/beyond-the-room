@@ -436,6 +436,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     { id: "def", short: "Own my part, even a small one.", name: "Defensiveness", ex: "\"It's not my fault,\" counter-attacking, excuses", fix: "Take responsibility for even a small part: \"You're right, I did…\"" },
     { id: "stone", short: "If I'm flooded, take 20 minutes, then come back.", name: "Stonewalling", ex: "Shutting down, going silent, walking away mid-talk", fix: "Notice when you're flooded and take a 20-minute break to calm your body, then come back." }
   ];
+  /* feelings that often come with each topic come first */
+  const TOPIC_FEEL = { chores: ["overwhelmed", "unappreciated", "tired"], time: ["lonely", "disconnected", "sad"], money: ["worried", "anxious", "frustrated"], unheard: ["hurt", "lonely", "unappreciated"], family: ["frustrated", "hurt", "worried"], parenting: ["overwhelmed", "tired", "worried"], affection: ["lonely", "disconnected", "sad"] };
+  const TOPIC_SOFT = { chores: "I know you've had a long week too.", time: "I miss you, and I'd love more time with you.", money: "I want us to feel like a team about this.", unheard: "This matters to me, and so do you.", family: "I know they matter to you too.", parenting: "We both want what's best for the kids.", affection: "I love you, and I miss feeling close." };
   const SOFTENERS = ["I love that you", "I know you've had a long week too.", "Can we talk about something that's been on my mind?", "I'm not trying to blame you."];
   const REPAIR_GROUPS = [
     ["To slow down", ["I need a short break. Can we come back to this in 20 minutes?", "Can we start over? I didn't say that well."]],
@@ -489,7 +492,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${formula(0)}
       <h2 class="q" tabindex="-1">How do you <em>feel</em>?</h2>
       <p class="hint">Name your own feeling, not what your partner did. Tap one or two.</p>
-      <div class="chipset">${FEELINGS.map((f) => `<button type="button" class="chip" data-feel="${f}" aria-pressed="${d.feel.includes(f)}">${f}</button>`).join("")}</div>
+      <div class="chipset">${[...new Set([...(TOPIC_FEEL[d.topic] || []), ...FEELINGS])].map((f) => `<button type="button" class="chip" data-feel="${f}" aria-pressed="${d.feel.includes(f)}">${f}</button>`).join("")}</div>
       <p class="group-name" style="margin-top:22px">About what? Describe the situation, not their character.</p>
       ${topic() && topic().about.length ? `<div class="options">${topic().about.map((a) => `<button type="button" class="opt" data-about="${esc(a)}" aria-pressed="${d.aboutPick === a && !d.aboutOwn.trim()}"><span><b style="font-weight:500">…${esc(a)}</b></span></button>`).join("")}</div>` : ""}
       <details class="own-words"${d.aboutOwn.trim() || !(topic() && topic().about.length) ? " open" : ""}><summary>In my own words</summary>
@@ -506,7 +509,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <details class="own-words"${d.needOwn.trim() || !(topic() && topic().need.length) ? " open" : ""}><summary>In my own words</summary>
         <input type="text" data-field="needOwn" maxlength="120" aria-label="What you need" placeholder="e.g. us to fold it together on Sunday" value="${esc(d.needOwn)}"></details>
       <p class="group-name" style="margin-top:22px">Soften the start (optional)</p>
-      <div class="chipset">${SOFTENERS.map((s) => `<button type="button" class="chip" data-soft="${esc(s)}" aria-pressed="${d.softener === s}">${esc(s === "I love that you" ? "Start with an appreciation" : s)}</button>`).join("")}</div>
+      <div class="chipset">${[...new Set([...(TOPIC_SOFT[d.topic] ? [TOPIC_SOFT[d.topic]] : []), ...SOFTENERS])].map((s) => `<button type="button" class="chip" data-soft="${esc(s)}" aria-pressed="${d.softener === s}">${esc(s === "I love that you" ? "Start with an appreciation" : s)}</button>`).join("")}</div>
       ${d.softener === "I love that you" ? `<input type="text" data-field="appreciation" maxlength="100" style="margin-top:8px" aria-label="An appreciation" placeholder="I love that you… e.g. make me laugh every morning" value="${esc(d.appreciation)}">` : ""}
       ${nav("Check for the Four Horsemen", !!need())}`,
 

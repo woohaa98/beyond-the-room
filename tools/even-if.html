@@ -681,6 +681,9 @@ main .rel:not([hidden]) { display: block; }
   const BTRP = window.BTRP || null;
   const T_CAN = { work: ["Prepare for one meeting or task", "Talk with a colleague or supervisor"], school: ["Study one small section", "Ask for help in class"], partner: ["Have an honest talk with my partner"], kids: ["Plan one calm moment with my child"], family: ["Reach out to someone in my family"], friends: ["Send my friend a message"], money: ["Look at the actual numbers"], health: ["Book the appointment", "Write down my questions for the doctor"], tired: ["Drop one thing from my list"], body: ["Do one kind thing for my body"], lonely: ["Reach out to one person"] };
   const T_PROOF = { work: ["A hard day at work I got through", "A time I was new at a job and learned it"], school: ["A test I was nervous about and got through"], partner: ["A hard conversation with my partner that went okay"], kids: ["A tough parenting moment I handled"], family: ["A family situation I got through"], friends: ["A time I reached out and it helped"], money: ["A tight time I made it through"], health: ["A health scare I got through"], tired: ["A busy stretch I survived"], lonely: ["A time I found my people"] };
+  const T_FEAR = { work: ["it doesn't go well at work", "someone is disappointed in me", "I lose a client or an opportunity"], school: ["I don't get the grade I want", "I have to retake it"], partner: ["we have a hard conversation", "they're upset with me for a while"], kids: ["I have a hard parenting moment", "I don't get it right every time"], family: ["they don't understand me", "it gets tense for a while"], friends: ["they don't reply right away", "it feels awkward at first"], money: ["it takes longer to get on top of it", "I have to ask for help"], health: ["I get news I don't want", "recovery takes longer than I hoped"], lonely: ["I feel alone for a while", "it takes time to find my people"], tired: ["I can't get everything done", "I need more rest than I planned"], mistake: ["I made a mistake", "someone is upset with me"], body: ["I don't feel good about how I look", "it takes time to feel at home in my body"] };
+  const T_KIND = { work: "Your worth isn't your performance review.", school: "One grade doesn't measure what you're capable of.", partner: "You can care about them and still be imperfect.", kids: "Good-enough parenting is real parenting.", family: "You can love them and still have your own path.", friends: "One quiet moment doesn't mean you're not wanted.", money: "Money stress isn't a measure of your worth.", health: "Your body is doing its best, and so are you.", lonely: "Wanting connection is human, not needy.", tired: "Doing less today is still enough.", mistake: "A mistake is something you did, not who you are.", body: "Your body deserves kindness, today as it is." };
+  const topicKey = () => BTRP && BTRP.topic(D().whatif + " " + D().stories.join(" "));
   const topicCan = (t) => { const k = BTRP && BTRP.topic(t); return (k && T_CAN[k]) || []; };
   const topicProof = (t) => { const k = BTRP && BTRP.topic(t); return (k && T_PROOF[k]) || []; };
 
@@ -884,7 +887,7 @@ main .rel:not([hidden]) { display: block; }
           <textarea id="kind" rows="4" maxlength="500" placeholder="${vo ? esc(vo[3]) + "…" : "They might say…"}">${esc(d.kind)}</textarea></div>
       </div>
       <p class="ex-k">Starters you can tap and make your own:</p>
-      ${sugg("data-kind", [`It makes sense to wonder “${BTRP ? BTRP.quote(D().whatif, 90) : D().whatif}” when something matters this much.`].concat(KIND))}
+      ${sugg("data-kind", [`It makes sense to wonder “${BTRP ? BTRP.quote(D().whatif, 90) : D().whatif}” when something matters this much.`].concat(T_KIND[topicKey()] ? [T_KIND[topicKey()]] : [], KIND))}
       <div class="let-land" id="let-land" ${d.kind.trim() ? "" : "hidden"}>
         <p><strong>Let it land.</strong> Read it slowly, once or twice. Notice anything that softens, even a little.</p>
         <button type="button" class="btn btn-ghost" data-act="calm-open">Play calm music while I read</button>
@@ -902,7 +905,7 @@ main .rel:not([hidden]) { display: block; }
       <h2 class="q" tabindex="-1">Build your “even if”</h2>
       <p class="hint">You're not promising it'll all go well. You're reminding yourself you can cope if it doesn't.</p>
       <div class="builder">
-        <div class="part p1"><b>Even if…</b><input type="text" id="fear" maxlength="160" value="${esc(d.fear)}" aria-label="Even if">${sugg("data-fear", FEAR_SUGG)}</div>
+        <div class="part p1"><b>Even if…</b><input type="text" id="fear" maxlength="160" value="${esc(d.fear)}" aria-label="Even if">${sugg("data-fear", [...new Set([...(T_FEAR[topicKey()] || []), ...FEAR_SUGG])].slice(0, 5))}</div>
         <div class="part p2"><b>I can…</b><input type="text" id="cope" maxlength="160" value="${esc(d.cope)}" placeholder="what I'd do" aria-label="I can">${sugg("data-cope", copeSugg.slice(0, 5))}</div>
         <div class="part p3"><b>because…</b><input type="text" id="because" maxlength="200" value="${esc(d.because)}" placeholder="what I know about myself (optional)" aria-label="because">${sugg("data-because", proofSugg.concat(BECAUSE_SUGG).slice(0, 5))}</div>
       </div>

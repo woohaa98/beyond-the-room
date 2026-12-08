@@ -855,7 +855,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Continue")}`,
 
     4: () => {
-      const options = [kindFor(), ...PHRASES];
+      const FAM_PHRASES = { sad: ["It makes sense to miss what mattered.", "I can be sad and still be okay."], anxious: ["I'm safe enough in this moment.", "I don't have to solve it all right now."], angry: ["My anger is telling me something matters.", "I can feel this without acting on it yet."], hurt: ["That hurt, and it's okay that it did.", "My feelings deserve care too."], ashamed: ["I'm a person who made a mistake, not a mistake.", "I can be gentle with the part of me that feels exposed."], tired: ["I'm allowed to rest.", "Numb is a way of coping. I can be patient with it."], good: ["I can let this good feeling in.", "I can savor this for a moment."] };
+      const SPECIAL = { "Fewer demands": "I can let myself have fewer demands today.", "Something new": "I can try something new today.", "People": "I can spend a little time with people today.", "Nature": "I can spend a little time in nature today.", "Accomplishment": "I can let myself notice what I've done today." };
+      const needPhrase = (n) => SPECIAL[n] || (/^To /.test(n) ? `I can look for ways ${n.toLowerCase()} today.` : /^(A |Room )/.test(n) ? `I can give myself ${n.toLowerCase()} today.` : `I can give myself some ${n.toLowerCase()} today.`);
+      const needLine = d.needs.slice(0, 2).map(needPhrase);
+      const options = [...new Set([kindFor(), ...(FAM_PHRASES[d.fam] || []), ...needLine, ...PHRASES])].filter(Boolean).slice(0, 7);
       return `
       ${pill()}
       ${label("N · Nurture")}

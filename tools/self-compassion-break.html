@@ -622,6 +622,15 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     { id: "hug", label: "Hug myself", cue: "Wrap your arms around yourself, and give a gentle squeeze." },
     { id: "skip", label: "Skip this", cue: "That's okay. Kind words alone are enough." }
   ];
+  /* starting points and kind phrases that fit the hard moment chosen in step 1 */
+  const HARD_FIT = {
+    mistake: { ex: ["Of course this stings. You care about doing things well.", "You made a mistake. You're not a mistake.", "You can make it right where you can, and still be kind to yourself."], kind: ["I can learn from this without punishing myself.", "May I forgive myself for being human."] },
+    criticism: { ex: ["That was hard to hear. It makes sense it hurts.", "Their words are one view, not the whole truth about you.", "You can take what's useful and let the rest go."], kind: ["May I hold my own worth while I listen.", "I can be hurt and still be okay."] },
+    left: { ex: ["Being left out hurts. Wanting to belong is deeply human.", "This moment doesn't decide whether you're wanted.", "You're allowed to feel sad about this."], kind: ["May I be a good friend to myself right now.", "I belong, even when it doesn't feel that way."] },
+    compare: { ex: ["Comparing yourself to someone else's best moments isn't fair to you.", "Your path doesn't have to look like theirs.", "There's room for both of you to do well."], kind: ["May I appreciate my own path.", "I am enough as I am, right now."] },
+    much: { ex: ["You've been carrying so much. Of course you're tired.", "You don't have to do it all today.", "Rest isn't something you have to earn."], kind: ["May I give myself permission to rest.", "One thing at a time is enough."] },
+    body: { ex: ["Your body has carried you through so much.", "It's hard to feel this way about yourself. You deserve kindness here too.", "Your worth isn't measured by how you look today."], kind: ["May I treat my body with kindness.", "I can be gentle with my body today."] }
+  };
   const EXAMPLES = ["That sounds really painful. Of course you're upset.", "One mistake doesn't define you. You care, and that's why it stings.", "You've been carrying so much. It makes sense you're tired.", "I'm on your side, whatever happens."];
   const AFTER = [
     { id: "softer", label: "A little softer", say: "Notice that softening. You gave it to yourself, and you can come back to it any time you need it." },
@@ -735,10 +744,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <h3 class="sub-h">What would you say to a close friend?</h3>
       <p class="hint">Imagine someone you care about came to you with exactly this. What would you say to them?</p>
       <div class="field" style="margin-top:0"><label for="friend" class="sr" style="position:absolute;left:-9999px">Your words to a friend</label><textarea id="friend" rows="4" maxlength="600" data-field="friend" placeholder="Write it the way you'd say it to them">${esc(d.friend)}</textarea></div>
-      <details class="examples"><summary>Need a starting point?</summary><ul>${EXAMPLES.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
+      <details class="examples"><summary>Need a starting point?</summary><ul>${[...((HARD_FIT[d.hard] || {}).ex || []), ...EXAMPLES].slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
       <div id="letter" aria-live="polite">${letter()}</div>
       <h3 class="sub-h">And a kind phrase for yourself</h3>
-      ${phraseSet("kind", KIND, "Kind phrases")}
+      ${phraseSet("kind", [...new Set([...((HARD_FIT[d.hard] || {}).kind || []), ...KIND])], "Kind phrases")}
       <p class="say-big" id="say-kind" aria-live="polite">${esc(d.kind)}</p>
       ${nav("Continue", !!d.kind)}`,
 

@@ -497,7 +497,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     <header>
       <p class="eyebrow">Beyond the Room · CBT</p>
       <h1>Untangle the <em>Pattern</em><span class="h1-sub">Interactive CBT Thought Record</span></h1>
-      <p class="lede">Putting off homework because you're afraid it won't be good enough. Skipping a party because you're sure you won't measure up. This exercise helps you see how one rigid thought drives a feeling and a habit, and how to loosen it. Five short steps, mostly tapping; about 7 minutes.</p>
+      <p class="lede">Putting off a task because it might not be good enough. Skipping a party. Spiraling after someone cancels or ends things, or after a mistake. This exercise helps you see how one rigid thought drives a feeling and a habit, and how to loosen it. Five short steps, mostly tapping; about 7 minutes.</p>
       <p class="fit-note">If the thought is an obsession, an unwanted thought you feel you must check, undo, or get reassurance about, weighing the evidence can turn into reassurance-seeking. <a href="ride-the-wave.html">Ride the Wave</a> is the better fit for OCD and panic.</p>
     </header>
 
@@ -568,7 +568,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   <h2 id="about-tool-h">About this tool</h2>
   <p class="at-sub">Untangle the Pattern: Interactive CBT Thought Record. Free, private, about 10 minutes.</p>
   <h3>Who it's for</h3>
-  <p>Teens and adults caught in a rigid thought that drives avoidance or procrastination, and therapists assigning CBT homework.</p>
+  <p>Teens and adults caught in a rigid thought, whether it drives procrastination, social avoidance, or spiraling after an ending or a mistake, and therapists assigning CBT homework.</p>
   <h3>Between sessions</h3>
   <p>Clients complete a thought record on a real situation between sessions, then bring the summary, including a small behavioral experiment and its result, to review together. Therapists can send it with one link. Nothing a client writes is collected.</p>
   <h3>Grounded in</h3>
@@ -605,6 +605,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     { id: "party", icon: "🎉", label: "A party, gathering, or group event", theme: "social" },
     { id: "speak", icon: "🙋", label: "Speaking up in class, a meeting, or a group", theme: "social" },
     { id: "reach", icon: "💬", label: "Reaching out, texting back, or making plans", theme: "social" },
+    { id: "ended", icon: "🚪", label: "Someone cancelled, ended things, or pulled away", theme: "loss" },
+    { id: "mistake", icon: "🩹", label: "Making a mistake or letting someone down", theme: "mistake" },
     { id: "other", icon: "✏️", label: "Something else", theme: "" }
   ];
 
@@ -625,6 +627,22 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ["Everyone else is more interesting than me", ["compare", "discount"]],
       ["I'll embarrass myself", ["catastrophe", "fortune"]]
     ],
+    loss: [
+      ["It's because I'm not good enough", ["personal", "labeling"]],
+      ["They must think I failed them", ["mind", "personal"]],
+      ["If they left, I must be the problem", ["personal", "emotional"]],
+      ["I should have done something different", ["should"]],
+      ["This proves I'm not cut out for this", ["labeling", "catastrophe"]],
+      ["Everyone will leave eventually", ["fortune", "allnothing"]]
+    ],
+    mistake: [
+      ["I always mess things up", ["allnothing", "labeling"]],
+      ["Everyone will think less of me", ["mind", "catastrophe"]],
+      ["I should have known better", ["should"]],
+      ["This will ruin everything", ["catastrophe", "fortune"]],
+      ["I can't be trusted", ["labeling"]],
+      ["I'm a bad person", ["labeling", "emotional"]]
+    ],
     any: [
       ["I can't handle this", ["catastrophe", "discount"]],
       ["It's going to go badly", ["fortune"]],
@@ -636,7 +654,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   const BEHAVIORS = {
     work: ["Put it off", "Scroll, game, or watch something instead", "Over-prepare or keep redoing it", "Do easier tasks first", "Ask others to reassure me", "Give up partway", "Pull an all-nighter at the end"],
-    social: ["Skip it or cancel", "Leave early", "Stay quiet or on my phone", "Spend a long time getting ready", "Only go if a certain person goes", "Drink or distract to get through it", "Replay it afterward for hours"]
+    social: ["Skip it or cancel", "Leave early", "Stay quiet or on my phone", "Spend a long time getting ready", "Only go if a certain person goes", "Drink or distract to get through it", "Replay it afterward for hours"],
+    loss: ["Replay it over and over", "Look for everything I did wrong", "Ask others to reassure me", "Check messages again and again", "Overwork or over-prepare so it won't happen again", "Pull back from others first", "Tell myself I don't care"],
+    mistake: ["Replay it over and over", "Apologize again and again", "Hide it or avoid people", "Overcorrect or overwork", "Ask others to reassure me", "Beat myself up", "Pretend it didn't matter"],
+    any: ["Replay it over and over", "Put things off", "Ask others to reassure me", "Avoid it or pull back", "Overwork or over-prepare", "Distract myself", "Beat myself up"]
   };
 
   const RESULTS = ["I felt relief, for a while", "The stress built up", "The work piled up", "I missed time with people", "I felt worse about myself", "The thought felt even more true", "Others noticed or were disappointed"];
@@ -650,25 +671,86 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     labeling: ["Labeling", "Turning one moment into a verdict about who you are."],
     should: ["\"Should\" rules", "Rigid rules about how you must be or feel."],
     discount: ["Discounting the positive", "Brushing off evidence that you're doing okay."],
-    emotional: ["Emotional reasoning", "\"I feel it, so it must be true.\""]
+    emotional: ["Emotional reasoning", "\"I feel it, so it must be true.\""],
+    personal: ["Personalizing", "Assuming it's all about you, when many things were at play."]
   };
 
   const EVIDENCE_FOR = ["It's happened before", "I've struggled with this kind of thing", "Someone said something like this once", "It just feels really true"];
   const EVIDENCE_AGAINST = {
     work: ["I've finished hard things before", "I've done okay even when I worried", "A rough version is better than nothing", "Most people find this hard too", "One task doesn't define me", "I can ask for help"],
-    social: ["People are mostly focused on themselves", "I've had good moments at events before", "I was invited because people want me there", "How I look is a small part of how people see me", "Feeling awkward is normal and passes", "I can leave if I need to"]
+    social: ["People are mostly focused on themselves", "I've had good moments at events before", "I was invited because people want me there", "How I look is a small part of how people see me", "Feeling awkward is normal and passes", "I can leave if I need to"],
+    loss: ["People step back for many reasons: time, money, life changes, or feeling better", "I don't know all their reasons", "Others have stayed or told me I helped", "Endings are a normal part of this", "One ending doesn't erase what I gave", "I'd tell a friend this doesn't define them", "I can ask for feedback if I want to know more"],
+    mistake: ["Everyone makes mistakes", "I can repair some of it", "It's one moment, not my whole record", "People have forgiven me before", "Noticing it shows I care", "I'd go easier on a friend"],
+    any: ["I've gotten through hard moments before", "I don't have all the facts yet", "There could be other explanations", "This feeling is strong, but feelings aren't facts", "Most people would struggle with this too", "I'd tell a friend something kinder", "I can ask for help"]
   };
 
   const BALANCED = {
     work: ["I might not do it perfectly, and that's okay. Starting is what matters.", "I've handled hard things before. I can take this one step at a time.", "A messy first try is better than no try at all.", "My worth isn't decided by one assignment or task."],
-    social: ["I might feel awkward at first, and that feeling usually passes.", "I can't know what others think, and most people are busy thinking about themselves.", "I don't have to be the most impressive person there to belong.", "I can go for a little while and see what actually happens."]
+    social: ["I might feel awkward at first, and that feeling usually passes.", "I can't know what others think, and most people are busy thinking about themselves.", "I don't have to be the most impressive person there to belong.", "I can go for a little while and see what actually happens."],
+    loss: ["This ending hurts, and it doesn't tell me everything about my worth.", "I can't know all their reasons. I can stay curious instead of deciding it's about me.", "Endings come with caring about people. I can learn from this without punishing myself.", "One ending isn't a verdict on who I am or what I offer."],
+    mistake: ["I made a mistake. That doesn't make me a mistake.", "I can take responsibility and still be kind to myself.", "This is one moment, not the whole picture of me.", "I can repair what I can and learn from the rest."],
+    any: ["This is hard, and I've handled hard things before.", "I don't have all the facts, so I don't have to decide the worst.", "A strong feeling isn't proof. I can take this one step at a time.", "I can be kind to myself while I figure this out."]
   };
 
   const STEPS_LIB = {
     work: ["Work on it for just 10 minutes, then decide", "Do only the very first small piece", "Write a messy first draft on purpose", "Work next to a friend or in a library", "Ask one question about the part I'm stuck on"],
-    social: ["Go for 30 minutes, then decide whether to stay", "Go with, or meet, a friend there", "Say hi to two people", "Ask someone one question about themselves", "Notice three people who also look a little nervous"]
+    social: ["Go for 30 minutes, then decide whether to stay", "Go with, or meet, a friend there", "Say hi to two people", "Ask someone one question about themselves", "Notice three people who also look a little nervous"],
+    loss: ["Write down three times someone told me I helped", "Talk it over with a mentor, supervisor, or friend I trust", "Send a kind closing message, if it fits", "Notice one thing I'd keep doing the same", "Do one caring thing for myself instead of replaying it"],
+    mistake: ["Make one repair or apology, once", "Write what I'd do differently next time", "Tell one trusted person what happened", "Do the next small task instead of replaying it", "Notice one thing I did right today"],
+    any: ["Talk it through with someone I trust", "Write down what I actually know, and what I'm guessing", "Do one small thing I've been avoiding", "Notice what actually happens over the next few days", "Do one caring thing for myself today"]
   };
 
+
+  /* personal fit: each thought gets its own "doesn't quite fit" and balanced lines */
+  const THOUGHT_FIT = {
+    "I won't do a good job": [["I've done okay before, even when I doubted myself"], ["I don't have to know it'll be great to start. I can see how it goes."]],
+    "If it's not perfect, it's a failure": [["There's a lot of room between perfect and failure"], ["Good enough is often good enough. Done can beat perfect."]],
+    "I'm going to fail": [["I'm predicting, not knowing"], ["I don't know how it will turn out yet. I can give it a fair try."]],
+    "I'm not smart or capable enough": [["I've learned hard things before"], ["Struggling with something doesn't mean I'm not capable. It means it's hard."]],
+    "I should be able to do this easily": [["Hard things are supposed to feel hard"], ["It's okay that this is hard. Hard isn't the same as impossible."]],
+    "Everyone will see I'm not good enough": [["Most people are busy with their own worries", "One piece of work doesn't show everything about me"], ["People will see one piece of work, not my whole worth."]],
+    "I won't look good compared to everyone else": [["Other people have off days and doubts too"], ["I don't need to be the best there to belong there."]],
+    "People will judge me": [["I can't actually know what they'll think"], ["Some people might judge, most won't notice much, and I can handle either."]],
+    "I'll say something awkward": [["Everyone says awkward things sometimes, and people forget fast"], ["If I say something awkward, it will pass. It usually does."]],
+    "No one will want to talk to me": [["People have been glad to talk to me before"], ["I can't know until I try. One conversation is enough."]],
+    "Everyone else is more interesting than me": [["I'm comparing my inside to their outside"], ["I don't have to be the most interesting person to be good company."]],
+    "I'll embarrass myself": [["Even if I'm embarrassed, it fades faster than I expect"], ["Embarrassment is uncomfortable, not dangerous. I can get through it."]],
+    "It's because I'm not good enough": [["I don't know their reasons, and many have nothing to do with me"], ["Someone leaving doesn't measure whether I'm good enough."]],
+    "They must think I failed them": [["I'm guessing what they think", "Others have told me I helped"], ["I can't know what they think. I can remember what I actually gave."]],
+    "If they left, I must be the problem": [["Endings usually have many causes, not one"], ["Many things go into an ending. I'm one part of the picture, not all of it."]],
+    "I should have done something different": [["I did what I could with what I knew then"], ["I can learn from this without deciding I failed."]],
+    "This proves I'm not cut out for this": [["One ending can't prove something that big"], ["Endings are part of this. They don't decide whether I belong here."]],
+    "Everyone will leave eventually": [["Some people have stayed"], ["Some people leave and some stay. One ending isn't a prediction about everyone."]],
+    "I always mess things up": [["I get plenty of things right too"], ["I messed this up. That's not the same as always."]],
+    "Everyone will think less of me": [["People often remember how I handle a mistake more than the mistake"], ["How I respond matters more than the mistake, and I can respond well."]],
+    "I should have known better": [["I know more now than I did then"], ["I know better now, and that's how learning works."]],
+    "This will ruin everything": [["Most mistakes can be repaired, at least in part"], ["This is a setback, not the end of everything."]],
+    "I can't be trusted": [["People have trusted me with a lot"], ["One mistake doesn't cancel my track record."]],
+    "I'm a bad person": [["Caring this much shows my values"], ["I did something I regret. Caring about it is what a good person does."]],
+    "I can't handle this": [["I've handled hard things before"], ["This is hard, and I'm still handling it, one step at a time."]],
+    "It's going to go badly": [["I'm predicting, not knowing"], ["It might go badly, or it might not. I can deal with what actually happens."]],
+    "I feel like a failure, so I must be one": [["Feeling like a failure isn't evidence of being one"], ["I feel like a failure right now. Feelings are real, and they aren't facts."]]
+  };
+  /* and each thinking trap offers a line that speaks to the person's own thought */
+  const TRAP_FIT = {
+    allnothing: ["There's room between all and nothing", () => "It isn't all or nothing. There's a middle ground here."],
+    fortune: ["I'm predicting, not knowing", (q) => `I don't know how this will go yet. ${q} is a prediction, not a fact.`],
+    mind: ["I can't actually know what they're thinking", (q) => `I can't read minds. ${q} is a guess, not a fact.`],
+    compare: ["Their outside isn't my inside", () => "Comparing my inside to someone else's outside isn't a fair test."],
+    catastrophe: ["Even if it went badly, I could cope", () => "Even if the worst happened, I'd find a way to cope."],
+    labeling: ["One moment isn't who I am", () => "This is one moment, not a label for who I am."],
+    should: ["\"Should\" is a rule, not a fact", () => "I'd like this to be easier, and it's okay that it isn't."],
+    discount: ["The things that went well count too", () => "The things I've done well count too."],
+    emotional: ["Feeling it strongly doesn't make it true", (q) => `${q} feels true right now. Feeling it isn't the same as it being true.`],
+    personal: ["Many things were at play, not just me", () => "Many things were at play here, not just me."]
+  };
+  const OWN_EX = {
+    work: ["e.g. My last project went fine even though I panicked", "e.g. I can turn in something decent and learn from feedback"],
+    social: ["e.g. Last time, two people were glad I came", "e.g. I can go for a while and see how it actually is"],
+    loss: ["e.g. Someone told me last month that I really helped", "e.g. I can feel sad about this and still trust what I offer"],
+    mistake: ["e.g. I fixed a similar mistake last year", "e.g. I can own this, repair it, and move on"],
+    any: ["e.g. Something like this turned out okay before", "e.g. I can take this one step at a time"]
+  };
   const OUTCOMES = ["It went better than I expected", "About what I expected", "Harder, but I got through it", "The feared thing didn't happen", "I haven't tried it yet"];
 
   /* ------------------------------------------------------------------ */
@@ -695,9 +777,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function prune() {
     const th = theme();
     d.behaviors = d.behaviors.filter((x) => BEHAVIORS[th].includes(x));
-    d.evAgainst = d.evAgainst.filter((x) => EVIDENCE_AGAINST[th].includes(x));
+    const ag = againstOptions(), bo = balancedOptions();
+    d.evAgainst = d.evAgainst.filter((x) => ag.includes(x));
     if (d.smallStep && !STEPS_LIB[th].includes(d.smallStep)) d.smallStep = "";
-    if (d.balanced && !BALANCED[th].includes(d.balanced)) d.balanced = "";
+    if (d.balanced && !bo.includes(d.balanced)) d.balanced = "";
   }
   /* what each step's "Clear this step" resets */
   const STEP_FIELDS = { 1: ["situation", "situationText", "thoughts", "thoughtOwn", "belief"], 2: ["feelings", "intensity", "behaviors", "behaviorOwn", "results"],
@@ -714,16 +797,46 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   function save() { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (_) {} }
 
   const sit = () => SITUATIONS.find((x) => x.id === d.situation);
-  const theme = () => (sit() && sit().theme) || (d.thoughts.some((t) => THOUGHTS.social.some(([x]) => x === t)) ? "social" : "work");
+  const THEME_WORDS = [
+    ["loss", /cancel|terminat|\bend(ed|ing|s)?\b|quit|left me|leaving|broke up|break ?up|ghost|reject|dump|unfollow|stopped (coming|talking|replying|seeing)|didn'?t (reply|respond|call|text)|no reply|pulled away|fired|laid off|let go|drop(ped)? out|no.?show/i],
+    ["mistake", /mistake|messed up|screwed up|forgot|error|wrong|let (them|her|him|someone|people|my \w+) down|hurt (her|him|them|someone|my)|slipped|apologi/i],
+    ["social", /party|meeting|class|text(ing)?|friend|date|group|event|present|speak|gathering|dinner|call/i],
+    ["work", /homework|project|essay|exam|test|deadline|work|task|assignment|report|interview|study|chores|email/i]
+  ];
+  const theme = () => {
+    if (sit() && sit().theme) return sit().theme;
+    const txt = d.situationText || "";
+    for (const [k, re] of THEME_WORDS) if (re.test(txt)) return k;
+    const pick = (k) => d.thoughts.some((t) => THOUGHTS[k].some(([x]) => x === t));
+    return ["loss", "mistake", "social", "work"].find(pick) || "any";
+  };
   const thoughtMain = () => d.thoughtOwn.trim() || d.thoughts[0] || "";
   const allThoughts = () => [...d.thoughts, d.thoughtOwn.trim()].filter(Boolean);
   const likelyTraps = () => {
-    const all = [...THOUGHTS.work, ...THOUGHTS.social, ...THOUGHTS.any], set = [];
+    const all = Object.values(THOUGHTS).flat(), set = [];
     d.thoughts.forEach((t) => { const m = all.find(([x]) => x === t); if (m) m[1].forEach((k) => { if (!set.includes(k)) set.push(k); }); });
+    /* read a thought written in their own words for common traps */
+    const own = d.thoughtOwn.trim(), add = (k) => { if (!set.includes(k)) set.push(k); };
+    if (own) {
+      if (/\b(think|thinks|thought|judge|see|notice|believe)s?\b.*\b(i'?m|me|my)\b|\bthey('| a)re (thinking|judging)|\bwill (think|see|judge|notice)/i.test(own)) add("mind");
+      if (/\b(will|going to|gonna|never going|won'?t)\b/i.test(own)) add("fortune");
+      if (/\b(always|never|everyone|no ?one|nothing|everything|ruin)\b/i.test(own)) add("allnothing");
+      if (/\bshould|must|have to\b/i.test(own)) add("should");
+      if (/\b(i'?m|i am) (a |so |such a |too )?(bad|stupid|failure|useless|terrible|worthless|not good|not enough|incompetent|fraud|loser)/i.test(own)) add("labeling");
+      if (/\b(my fault|because of me|i caused|i'?m the problem|it'?s me)\b/i.test(own)) add("personal");
+      if (/\b(disaster|ruin|end of|catastroph|can'?t handle|never recover)/i.test(own)) add("catastrophe");
+      if (/\b(feel|feels) like\b/i.test(own)) add("emotional");
+    }
     if (d.evFor.includes("It just feels really true") && !set.includes("emotional")) set.push("emotional");
     return set;
   };
   const balancedText = () => d.balancedOwn.trim() || d.balanced;
+  /* options built from this person's own thoughts, traps and situation, then the general ones for the situation */
+  const trapKeys = () => (d.traps.length ? d.traps : likelyTraps());
+  const fitAgainst = () => { const a = []; d.thoughts.forEach((t) => { (THOUGHT_FIT[t] || [[]])[0].forEach((x) => a.push(x)); }); if (d.thoughtOwn.trim() || !a.length) trapKeys().forEach((k) => TRAP_FIT[k] && a.push(TRAP_FIT[k][0])); return [...new Set(a)].slice(0, 4); };
+  const fitBalanced = () => { const q = `“${short(thoughtMain(), 50)}”`, a = []; d.thoughts.forEach((t) => { (THOUGHT_FIT[t] || [[], []])[1].forEach((x) => a.push(x)); }); trapKeys().slice(0, 2).forEach((k) => TRAP_FIT[k] && a.push(TRAP_FIT[k][1](q))); return [...new Set(a)].slice(0, 3); };
+  const againstOptions = () => [...new Set([...fitAgainst(), ...EVIDENCE_AGAINST[theme()]])].slice(0, 9);
+  const balancedOptions = () => [...new Set([...fitBalanced(), ...BALANCED[theme()]])].slice(0, 6);
   const stepText = () => d.smallStepOwn.trim() || d.smallStep;
   const behaviorList = () => [...d.behaviors, d.behaviorOwn.trim()].filter(Boolean);
   const situationText = () => [sit() && sit().id !== "other" ? sit().label : "", d.situationText.trim()].filter(Boolean).join(": ");
@@ -981,13 +1094,14 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${nav("Start", true, false)}`,
 
     1: () => {
-      const th = theme(), lists = [[th === "social" ? "About people and how I come across" : "About doing well", THOUGHTS[th]], ["Other common ones", THOUGHTS[th === "social" ? "work" : "social"].concat(THOUGHTS.any)]];
+      const th = theme(), HEADS = { work: "About doing well", social: "About people and how I come across", loss: "About endings and being let go", mistake: "About getting it wrong", any: "Common ones" };
+      const lists = th === "any" ? [["Common ones", THOUGHTS.any.concat(THOUGHTS.work.slice(0, 3), THOUGHTS.social.slice(0, 2))]] : [[HEADS[th], THOUGHTS[th]], ["Other common ones", THOUGHTS.any]];
       return `
       ${label(1, "The moment and the thought")}
       <h2 class="q" tabindex="-1">Where does this pattern <em>show up</em>?</h2>
       <p class="hint">Pick the closest match. Think of one recent, specific time.</p>
       <div class="options two">${SITUATIONS.map((x) => `<button type="button" class="opt sit${x.id === "other" ? " dashed" : ""}" data-set="situation" data-val="${x.id}" aria-pressed="${d.situation === x.id}"><span class="emo" aria-hidden="true">${x.icon}</span><span><b>${esc(x.label)}</b></span></button>`).join("")}</div>
-      ${ownLine("situationText", d.situation === "other" ? "Describe it in a few words" : "Add a detail (optional)", "e.g. my history essay due Friday", d.situation === "other")}
+      ${ownLine("situationText", d.situation === "other" ? "Describe it in a few words" : "Add a detail (optional)", "e.g. my essay due Friday, or a client ended therapy", d.situation === "other")}
       ${d.situation ? `<div class="section-gap fade-in">
         <h3 class="mini-h">What goes through your <em>mind</em>?</h3>
         <p class="hint">Quick, convincing thoughts that show up on their own. Tap any that sound familiar.</p>
@@ -1029,10 +1143,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         ${scaleHTML()}
         <div class="two-col">
           <div class="col-box"><h3>What makes it feel true</h3>${chips("evFor", EVIDENCE_FOR)}</div>
-          <div class="col-box against"><h3>What doesn't quite fit</h3>${chips("evAgainst", EVIDENCE_AGAINST[theme()])}</div>
+          <div class="col-box against"><h3>What doesn't quite fit</h3>${chips("evAgainst", againstOptions())}</div>
         </div>
         <p class="note" id="emo-note" ${d.evFor.includes("It just feels really true") ? "" : "hidden"}><strong>Worth noticing:</strong> a thought feeling true isn't the same as it being true. That's called emotional reasoning, and anxiety is very good at it.</p>
-        ${ownLine("evOwn", "Something else you know (optional)", "e.g. My last essay got a B even though I panicked")}
+        ${ownLine("evOwn", "Something else you know (optional)", OWN_EX[theme()][0])}
         <p class="friend-q"><span aria-hidden="true">💬</span><span><b>Friend check:</b> if a friend said “${esc(short(thoughtMain(), 90))}”, what would you tell them?</span></p>
         <p class="mini" style="font-size:13.5px;color:var(--muted);margin:8px 0 0">If you notice yourself going over the evidence again and again to feel certain, that may be reassurance-seeking. Pause here, and consider <a href="ride-the-wave.html" style="color:var(--accent)">Ride the Wave</a> instead.</p>
       </div>
@@ -1051,9 +1165,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <h2 class="q" tabindex="-1">A more <em>balanced</em> thought</h2>
       ${threadSVG()}
       <div class="thread-caps"><span class="old">“${esc(short(thoughtMain(), 60))}”</span><span class="new" id="new-thought" aria-live="polite">${balancedText() ? `“${esc(short(balancedText(), 90))}”` : "your more balanced thought"}</span></div>
-      <p class="hint">Not fake positive. Something you can actually believe. Pick one, or write your own.</p>
-      <div class="options">${BALANCED[theme()].map((b) => `<button type="button" class="opt bal" data-set="balanced" data-val="${esc(b)}" aria-pressed="${d.balanced === b && !d.balancedOwn.trim()}"><span class="bal-icon" aria-hidden="true"></span><span><b>${esc(b)}</b></span></button>`).join("")}</div>
-      ${ownLine("balancedOwn", "Write my own balanced thought", "e.g. I can turn in something decent, and I can learn from feedback")}
+      <p class="hint">${situationText() ? `About “${esc(short(situationText(), 70))}”. ` : ""}Not fake positive. Something you can actually believe. The first ones answer your thought directly. Pick one, or write your own.</p>
+      <div class="options">${balancedOptions().map((b) => `<button type="button" class="opt bal" data-set="balanced" data-val="${esc(b)}" aria-pressed="${d.balanced === b && !d.balancedOwn.trim()}"><span class="bal-icon" aria-hidden="true"></span><span><b>${esc(b)}</b></span></button>`).join("")}</div>
+      ${ownLine("balancedOwn", "Write my own balanced thought", OWN_EX[theme()][1])}
       ${scale("beliefAfter", `Now, how much do you believe the old thought?`, "0 · not at all", "100 · completely", 100, "%")}
       <p style="margin:10px 0 0"><span class="delta" id="belief-delta" aria-live="polite"${d.belief > d.beliefAfter ? "" : " hidden"}>${deltaText()}</span></p>
       ${scale("intensityAfter", `And how strong is the feeling (${esc(d.feelings.join(", ").toLowerCase() || "the feeling")}) now?`, "0 · barely", "10 · overwhelming")}
@@ -1176,6 +1290,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     save();
   }
 
+  /* when someone describes their own situation, refresh the thought list to match what they wrote */
+  let lastTheme = null;
+  $("stage").addEventListener("change", (e) => {
+    if (e.target.dataset.field !== "situationText" || d.step !== 1) return;
+    const th = theme(); if (th === lastTheme) return; lastTheme = th;
+    prune(); save(); const y = window.scrollY; render(false); window.scrollTo(0, y);
+  });
   $("stage").addEventListener("input", (e) => {
     const f = e.target.dataset.field; if (!f) return;
     if (e.target.type === "range") {
@@ -1272,6 +1393,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   $("ground-btn").addEventListener("click", () => setG($("grounding").hidden));
   $("ground-close").addEventListener("click", () => { setG(false); $("ground-btn").focus(); });
 
+  prune(); // drop any earlier picks that no longer match this situation
   render(false);
 })();
 </script>

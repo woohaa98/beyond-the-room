@@ -634,6 +634,22 @@ h1 em, .q em { color: var(--dusk); }
     ["wind", "Restless wind", "angry, guilty, asking why", "Anger, guilt, and “why” are part of grief, too. They don't make your love any smaller."],
     ["light", "Breaks of light", "a little lighter today", "Lighter moments aren't forgetting, and they aren't a betrayal. They belong to grieving, too."]
   ];
+  /* ways to be with the loss and with life, fitted to what was lost */
+  const LOSS_BY = {
+    person: ["Let myself cry", "Look at photos or keepsakes", "Write to them", "Visit a place that matters to us", "Talk about them with someone", "Cook or play something they loved"],
+    pet: ["Let myself cry", "Look at photos of them", "Hold their collar, toy, or blanket", "Write about a favorite memory", "Talk about them with someone who knew them", "Walk a route we used to take"],
+    baby: ["Let myself cry", "Hold or look at something I kept", "Write to my baby", "Light a candle", "Talk with someone who understands", "Mark the dates that matter to me"],
+    relationship: ["Let myself cry", "Write what I miss and what I don't", "Write a letter I won't send", "Talk it through with a friend", "Put reminders away for now", "Sit quietly with the feeling"],
+    health: ["Let myself grieve what my body used to do", "Write about what's changed", "Talk with someone who gets it", "Notice what my body still does", "Rest without guilt", "Sit quietly with the feeling"],
+    place: ["Look at photos of that place", "Write about what home felt like there", "Cook a dish from there", "Talk about it with someone who knew it", "Visit, if I can", "Sit quietly with the feeling"],
+    role: ["Let myself feel the loss of who I was there", "Write what that role gave me", "Talk with someone who knew me in it", "Keep one thing that reminds me", "Notice what I still carry from it", "Sit quietly with the feeling"],
+    future: ["Let myself grieve the future I pictured", "Write about what I hoped for", "Talk about it with someone I trust", "Name one part of that hope I can still keep", "Let myself be angry or sad", "Sit quietly with the feeling"]
+  };
+  const LIFE_BY = {
+    role: ["Take a short walk", "See or call a friend", "Spend time on something I'm good at", "Do one small task", "Rest without guilt", "Try one new small thing"],
+    relationship: ["Take a short walk", "See or call a friend", "Do something just for me", "Do one small task", "Watch or read something light", "Try one new small thing"],
+    health: ["Get some gentle movement", "See or call a friend", "Do one thing my body enjoys", "Rest without guilt", "Watch or read something light", "Try one small new routine"]
+  };
   const LOSS_SIDE = ["Let myself cry", "Look at photos or keepsakes", "Write to them or about it", "Visit a place that matters", "Talk about them with someone", "Sit quietly with the feeling"];
   const LIFE_SIDE = ["Take a short walk", "See or call a friend", "Do one small task", "Watch or read something light", "Rest without guilt", "Try one new small thing"];
   const HELPS = ["People who check on me", "Time outside", "Sleep and rest", "Talking about it", "Faith or spirituality", "Music", "A simple routine", "Animals", "Making something", "Moving my body"];
@@ -925,8 +941,8 @@ h1 em, .q em { color: var(--dusk); }
       <p class="echo-soft" id="lean-txt">${esc(leanText(d.lean))}</p>
       <p class="pick-hint" style="margin:20px 0 0">Choose one or two gentle things from either shore for this week, if you'd like.</p>
       <div class="side-grid">
-        <div class="side loss"><h3>Time with the loss</h3><p>Letting the grief be felt</p><div class="chips">${LOSS_SIDE.map((x) => chip("data-loss", x, d.loss.includes(x))).join("")}</div></div>
-        <div class="side life"><h3>Time with life</h3><p>Resting, and rebuilding a little</p><div class="chips">${LIFE_SIDE.map((x) => chip("data-life", x, d.life.includes(x))).join("")}</div></div>
+        <div class="side loss"><h3>Time with the loss</h3><p>Letting the grief be felt</p><div class="chips">${(LOSS_BY[d.kind] || LOSS_SIDE).map((x) => chip("data-loss", x, d.loss.includes(x))).join("")}</div></div>
+        <div class="side life"><h3>Time with life</h3><p>Resting, and rebuilding a little</p><div class="chips">${(LIFE_BY[d.kind] || LIFE_SIDE).map((x) => chip("data-life", x, d.life.includes(x))).join("")}</div></div>
       </div>
       ${nav("Continue")}`;
   }
@@ -1091,7 +1107,7 @@ h1 em, .q em { color: var(--dusk); }
     const a = t.dataset.act;
     if (t.dataset.share) { if (t.dataset.share === "email") window.location.href = `mailto:${therapist && therapist.reply ? encodeURIComponent(therapist.reply) : ""}?subject=${encodeURIComponent("My grief keepsake" + (therapist ? " · for our session" : " · for my therapy session"))}&body=${encodeURIComponent(textSummary())}`; else printNow(); return; }
     if (t.dataset.kind) {
-      d.kind = t.dataset.kind; save();
+      d.kind = t.dataset.kind; { const L = LOSS_BY[d.kind] || LOSS_SIDE, F = LIFE_BY[d.kind] || LIFE_SIDE; d.loss = d.loss.filter((x) => L.includes(x)); d.life = d.life.filter((x) => F.includes(x)); } save();
       $("stage").querySelectorAll("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
       $("own-wrap").hidden = d.kind !== "other";
       const lab = $("stage").querySelector('label[for="name"]'); if (lab) lab.firstChild.textContent = (isThem() ? "Their name, if you'd like" : "A name for it, if you'd like") + " ";

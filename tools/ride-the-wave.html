@@ -364,6 +364,19 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const TRIGGERS = ["Driving", "A crowded or closed-in space", "A body sensation I noticed", "Touching something that feels dirty", "An unwanted thought or image", "Leaving home or being far from help", "Not knowing for sure", "Something I saw or read", "No clear reason"];
   const SENSATIONS = ["Racing or pounding heart", "Tight chest", "Hard to get a full breath", "Dizzy or lightheaded", "Hot or flushed", "Sweaty", "Shaky or trembling", "Nausea or stomach drop", "Tingling or numbness", "Feeling unreal or far away", "Restless, need to move", "Itchy, \"not right\" feeling"];
   const THOUGHTS = ["I'm going to have a panic attack", "I'm losing control", "Something is wrong with my body", "I'll faint, or I can't breathe", "I'm contaminated, or I'll get sick", "I'll make someone else sick", "Something bad will happen if I don't", "Did I do it right? Did I lock it?", "What if I did something terrible?", "I can't stand this feeling", "This will never end"];
+  /* what usually goes with each trigger comes first, so the lists fit what you picked */
+  const TRIG_FIT = {
+    "Driving": { s: ["Racing or pounding heart", "Tight chest", "Dizzy or lightheaded"], t: ["I'm going to have a panic attack", "I'm losing control", "I'll faint, or I can't breathe"], u: ["Roll down the window, get air", "Escape or leave", "Avoid it next time"] },
+    "A crowded or closed-in space": { s: ["Hard to get a full breath", "Racing or pounding heart", "Hot or flushed"], t: ["I'm going to have a panic attack", "I'll faint, or I can't breathe", "I'm losing control"], u: ["Escape or leave", "Avoid it next time", "Distract myself fast"] },
+    "A body sensation I noticed": { s: ["Racing or pounding heart", "Tight chest", "Tingling or numbness"], t: ["Something is wrong with my body", "I'm going to have a panic attack", "I'll faint, or I can't breathe"], u: ["Search online", "Ask someone for reassurance", "Check (again)"] },
+    "Touching something that feels dirty": { s: ["Nausea or stomach drop", "Tingling or numbness"], t: ["I'm contaminated, or I'll get sick", "I'll make someone else sick", "I can't stand this feeling"], u: ["Wash or clean", "Avoid it next time", "Ask someone for reassurance"] },
+    "An unwanted thought or image": { s: ["Racing or pounding heart", "Nausea or stomach drop"], t: ["What if I did something terrible?", "Something bad will happen if I don't", "I can't stand this feeling"], u: ["Argue with the thought in my head", "Count, repeat, or redo", "Ask someone for reassurance"] },
+    "Leaving home or being far from help": { s: ["Racing or pounding heart", "Dizzy or lightheaded", "Feeling unreal or far away"], t: ["I'm going to have a panic attack", "I'm losing control", "Something is wrong with my body"], u: ["Escape or leave", "Reach for a safety item", "Avoid it next time"] },
+    "Not knowing for sure": { s: ["Tight chest", "Racing or pounding heart"], t: ["Did I do it right? Did I lock it?", "Something bad will happen if I don't", "I can't stand this feeling"], u: ["Check (again)", "Ask someone for reassurance", "Search online"] },
+    "Something I saw or read": { s: ["Racing or pounding heart", "Nausea or stomach drop"], t: ["Something is wrong with my body", "What if I did something terrible?", "Something bad will happen if I don't"], u: ["Search online", "Ask someone for reassurance", "Check (again)"] }
+  };
+  const fitFor = (k) => { const top = []; d.trigger.forEach((t) => ((TRIG_FIT[t] || {})[k] || []).forEach((x) => { if (!top.includes(x)) top.push(x); })); return top; };
+  const ordered = (list, top) => [...top.filter((x) => list.includes(x)), ...list.filter((x) => !top.includes(x))];
   const URGES = ["Roll down the window, get air", "Escape or leave", "Wash or clean", "Check (again)", "Ask someone for reassurance", "Search online", "Avoid it next time", "Distract myself fast", "Argue with the thought in my head", "Count, repeat, or redo", "Reach for a safety item", "Something else"];
   const LEARNED = ["The feeling rose, peaked, and eased", "I could handle more than I expected", "What I feared didn't happen", "The urge faded even though I didn't act", "It was hard, and I stayed anyway", "I did the compulsion, and I noticed it without judging myself", "I'm not sure yet"];
 
@@ -554,7 +567,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="step-label">Step 2 of 6 · Anxiety and sensations</p>
       <h2 class="q" tabindex="-1">What is your <em>body</em> doing?</h2>
       <p class="hint">Just notice and name. These are signs of your body's alarm system (fight, flight, or freeze). They're very uncomfortable, and they are not dangerous on their own.</p>
-      ${chips("sensations", SENSATIONS)}
+      ${chips("sensations", ordered(SENSATIONS, fitFor("s")))}
       ${scale("anxiety", "How strong is the anxiety right now?", "0 · calm", "10 · the most intense")}
       ${nav("Continue", d.sensations.length)}`,
 
@@ -564,7 +577,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="step-label">Step 3 of 6 · The "what if"</p>
       <h2 class="q" tabindex="-1">What is anxiety <em>telling</em> you?</h2>
       <p class="hint">Anxiety speaks in predictions. Choose the thoughts that are loudest, or write your own.</p>
-      ${chips("thoughts", THOUGHTS)}
+      ${chips("thoughts", ordered(THOUGHTS, fitFor("t")))}
       ${own("thoughtOwn", "Describe the thought in your own words", "Or in your own words")}
       <div id="defuse">${t.length ? defuse() : ""}</div>
       ${nav("Continue", t.length)}`;
@@ -574,7 +587,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <p class="step-label">Step 4 of 6 · The urge</p>
       <h2 class="q" tabindex="-1">What is the urge <em>asking</em> you to do?</h2>
       <p class="hint">Compulsions can be actions (washing, checking, getting air) or mental (reviewing, arguing with the thought, seeking reassurance, even searching for a guarantee that it will pass).</p>
-      ${chips("urges", URGES)}
+      ${chips("urges", ordered(URGES, fitFor("u")))}
       ${d.urges.includes("Something else") ? own("urgeOwn", "Describe the urge", "What does it want you to do?") : ""}
       ${scale("urge", "How strong is the urge?", "0 · barely there", "10 · I have to")}
       <p class="psy"><strong>Why this matters:</strong> the urge promises relief, and it delivers, briefly. That relief is what keeps the cycle going. Noticing the urge, rather than following it automatically, is where change starts.</p>
