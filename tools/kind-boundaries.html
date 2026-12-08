@@ -412,6 +412,16 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   ];
   const FEEL = ["stretched thin", "overwhelmed", "uncomfortable", "hurt", "frustrated", "worried", "exhausted", "torn"];
   const REINFORCE = ["so I can do my best work on what I've already committed to", "so I have energy to really be present with you", "so I don't end up resentful, which I don't want between us", "so I can take care of my health", "so we can both get what we need", "so this can work long-term"];
+  /* reasons and alternatives that fit who the boundary is with come first */
+  const WHO_FIT = {
+    "My manager or a coworker": { r: ["so I can do my best work on what I've already committed to", "so I can take care of my health"], n: ["I could take it on next week instead.", "Could we look at what to move off my plate?"], f: ["stretched thin", "overwhelmed"] },
+    "A parent or family member": { r: ["so I have energy to really be present with you", "so I don't end up resentful, which I don't want between us"], n: ["Could we find another time that works?", "I could do part of it."], f: ["torn", "uncomfortable"] },
+    "My partner": { r: ["so I don't end up resentful, which I don't want between us", "so we can both get what we need"], n: ["Could we find another time that works?", "Can we figure out a way that works for both of us?"], f: ["hurt", "torn"] },
+    "A friend": { r: ["so I have energy to really be present with you", "so this can work long-term"], n: ["Could we find another time that works?", "What I can do instead is…"], f: ["uncomfortable", "torn"] },
+    "A client or customer": { r: ["so I can do my best work on what I've already committed to", "so this can work long-term"], n: ["What I can do instead is…", "Is there someone else who could help?"], f: ["stretched thin", "worried"] }
+  };
+  const whoFit = (k) => (WHO_FIT[d.who] || {})[k] || [];
+  const ordered = (list, top) => [...new Set([...top, ...list])];
   const NEGOTIATE = ["What I can do instead is…", "Could we find another time that works?", "Is there someone else who could help?", "I could do part of it.", "No alternative this time, and that's okay."];
   const TONES = [["warm", "Warm"], ["direct", "Clear and direct"], ["brief", "Very brief"]];
 
@@ -473,9 +483,9 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <div class="steps-legend" aria-hidden="true"><span><b>D</b>escribe</span><span><b>E</b>xpress</span><span><b>A</b>ssert</span><span><b>R</b>einforce</span><span><b>N</b>egotiate</span></div>
       <div class="field"><label for="describe">Describe the facts, without blame <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
         <input type="text" id="describe" data-field="describe" maxlength="160" placeholder="e.g. You've asked me to stay late three times this week" value="${esc(d.describe)}"></div>
-      <p class="group-name" style="margin-top:18px">Express: I'm feeling…</p>${chipsSingle("feel", FEEL)}
-      <p class="group-name" style="margin-top:14px">Reinforce: why this helps</p>${chipsSingle("reinforce", REINFORCE)}
-      <p class="group-name" style="margin-top:14px">Negotiate: an alternative, if you want one</p>${chipsSingle("negotiate", NEGOTIATE)}
+      <p class="group-name" style="margin-top:18px">Express: I'm feeling…</p>${chipsSingle("feel", ordered(FEEL, whoFit("f")))}
+      <p class="group-name" style="margin-top:14px">Reinforce: why this helps</p>${chipsSingle("reinforce", ordered(REINFORCE, whoFit("r")))}
+      <p class="group-name" style="margin-top:14px">Negotiate: an alternative, if you want one</p>${chipsSingle("negotiate", ordered(NEGOTIATE, whoFit("n")))}
       ${d.negotiate === "What I can do instead is…" ? `<input type="text" data-field="nego2" maxlength="120" style="margin-top:8px" aria-label="What you can do instead" placeholder="e.g. help you find someone else on Monday" value="${esc(d.nego2)}">` : ""}
       <p class="callout warm" style="margin-top:20px"><strong>Assert</strong> is the heart of it: <em>"${esc(assertText())}"</em> Say it plainly. No long apology needed.</p>
       ${nav("See My Message")}`,

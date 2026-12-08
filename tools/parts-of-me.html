@@ -357,6 +357,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 @media (prefers-reduced-motion: reduce) { .se-rays { animation: none; } }
 @media print { .self-edu { display: none !important; } }
 .options.two > [data-set="topic"][data-val="Something else"]:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.often { position: absolute; top: 8px; right: 40px; font-size: 11px; font-weight: 600; color: #9A5B33; background: #FBEFE6; border-radius: 999px; padding: 2px 8px; }
+@media (hover: hover) and (pointer: fine) { .often { right: 10px; } }
 </style>
 <style>
 .rel { margin-top: 48px; }
@@ -870,6 +872,17 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   const midName = () => partName().replace(/^The /, "the ");
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const fill = (t) => cap(t.replaceAll("{p}", midName()));
+  /* parts that often show up with each topic are listed first and marked */
+  const TOPIC_PARTS = {
+    "A repeating pattern in my behavior": ["procrastinator", "saboteur", "numbing", "perfectionist"],
+    "A feeling or thought that keeps coming back": ["critic", "doubter", "planner", "shutdown"],
+    "A difficult decision": ["riskaverse", "doubter", "planner", "visionary"],
+    "Burnout or exhaustion": ["burnedout", "achiever", "responsible", "strong"],
+    "Conflict in a relationship": ["pleaser", "defender", "shutdown", "caretaker"],
+    "Identity or a life transition": ["oldself", "emerging", "riskaverse", "visionary"]
+  };
+  const PART_WORDS = [[/work|job|career|boss|client|deadline/i, ["achiever", "perfectionist", "critic", "burnedout"]], [/partner|husband|wife|friend|family|mom|dad|parent|fight|argu/i, ["pleaser", "defender", "caretaker", "shutdown"]], [/tired|exhaust|burn|overwhelm/i, ["burnedout", "strong", "responsible"]], [/decid|choice|change|move|quit/i, ["riskaverse", "doubter", "visionary"]], [/procrastinat|put off|avoid|scroll|phone/i, ["procrastinator", "numbing", "saboteur"]], [/worth|enough|fail|mistake|critic/i, ["critic", "perfectionist", "doubter"]]];
+  const likelyParts = () => { if (TOPIC_PARTS[d.topic]) return TOPIC_PARTS[d.topic]; const t = d.topicCustom || ""; const m = PART_WORDS.find(([re]) => re.test(t)); return m ? m[1] : []; };
   const topicText = () => d.topic === "Something else" ? d.topicCustom.trim() : d.topic;
   const experimentText = () => d.experiment === "custom" ? d.experimentCustom.trim() : (d.experiment ? fill(d.experiment) : "");
 
@@ -981,7 +994,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       ${groups.map((g) => `
         ${groups.length > 1 ? `<p class="group-name">${FAMILY[g].icon} ${esc(GROUP_NAMES[g])}</p>` : ""}
         <div class="options two">
-          ${PARTS[g].map(([id, label, desc]) => `<div class="part-cell">${opt(`data-set="part" data-val="${id}"`, d.part === id, `<span class="picon" aria-hidden="true" style="background:${FAMILY[g].soft}">${ICONS[id]}</span><span><b>${esc(label)}</b><small>${esc(desc)}</small></span>`)}
+          ${[...PARTS[g]].sort((a, b) => (likelyParts().includes(a[0]) ? 0 : 1) - (likelyParts().includes(b[0]) ? 0 : 1)).map(([id, label, desc]) => `<div class="part-cell">${opt(`data-set="part" data-val="${id}"`, d.part === id, `${likelyParts().includes(id) ? '<span class="often">often with this</span>' : ""}<span class="picon" aria-hidden="true" style="background:${FAMILY[g].soft}">${ICONS[id]}</span><span><b>${esc(label)}</b><small>${esc(desc)}</small></span>`)}
             ${MORE[id] ? `<button type="button" class="part-info" aria-expanded="false" aria-controls="pop-${id}" aria-label="About ${esc(label)}">i</button><div class="part-pop" id="pop-${id}" role="note"><p class="pp-h">${ICONS[id]} ${esc(label)}</p><dl><dt>How it can show up</dt><dd>${esc(MORE[id][0])}</dd><dt>What it may be protecting</dt><dd>${esc(MORE[id][1])}</dd><dt>What it might need</dt><dd>${esc(MORE[id][2])}</dd></dl></div>` : ""}</div>`).join("")}
         </div>`).join("")}
       <div class="options" style="margin-top:10px">
