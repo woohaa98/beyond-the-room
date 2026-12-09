@@ -57,6 +57,7 @@
       <li><a href="#share"><span class="jump-icon"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5Z"/></svg></span>Share a tool with a client</a></li>
       <li><a href="#worksheets"><span class="jump-icon"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8l-.4-.9c-.5-1 .2-2.3 1.4-2.3H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg></span>Expressive arts worksheets</a></li>
       <li><a href="#handouts"><span class="jump-icon"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>Client handouts</a></li>
+      <li><a href="#practice"><span class="jump-icon"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8.5 6.2-3.2 10H6.7L3.5 9.2z"/><circle cx="12" cy="12" r="2.2"/></svg></span>For your own practice</a></li>
       <li><a href="#using"><span class="jump-icon"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg></span>Using these with clients</a></li>
     </ul>
     <p class="clin-evolve">These tools are evolving, and I'd love your clinical feedback. <a href="#feedback">Share your thoughts →</a></p>
@@ -186,6 +187,25 @@
     <div class="category-head"><span class="category-icon"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><h2 id="cat-handouts">Client Handouts</h2></div>
     <p class="category-blurb">One-page psychoeducation guides, each with a diagram, practical strategies, reflection questions, and references. Print one for session, or send the link. Clients can also browse the full <a href="../resources/">library</a> on their own.</p>
     <ul class="handout-list" id="handout-list"></ul>
+  </section>
+
+  <section class="category clin-section" id="practice" aria-labelledby="cat-practice">
+    <div class="category-head"><span class="category-icon"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8.5 6.2-3.2 10H6.7L3.5 9.2z"/><circle cx="12" cy="12" r="2.2"/></svg></span><h2 id="cat-practice">For Your Own Practice</h2></div>
+    <p class="category-blurb">Clinician-facing tools for your own clinical reasoning. These are not for sharing with clients.</p>
+    <a class="practice-card" href="5d/">
+      <span class="practice-tag">New · in development</span>
+      <b>5D Clinical Reasoning Workspace</b>
+      <span>Case conceptualization and treatment planning with the Five Dimensions of Therapeutic Change: a clinical knowledge library across Regulate, Understand, Reconnect, Reorient and Integrate, the 5 Ps, hypothesis mapping, and a fictional case walkthrough. Runs in your browser and saves nothing.</span>
+      <span class="practice-go">Open the workspace →</span>
+    </a>
+    <style>
+      .practice-card { display: grid; gap: 6px; max-width: 760px; background: #fff; border: 1px solid var(--divider); border-left: 5px solid var(--slate); border-radius: 14px; padding: 18px 22px; text-decoration: none; color: var(--text-dark); box-shadow: var(--shadow); transition: transform .2s; }
+      .practice-card:hover { transform: translateY(-2px); }
+      .practice-card b { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--slate); }
+      .practice-tag { font-size: .78rem; font-weight: 600; color: var(--terracotta-ink); letter-spacing: .03em; text-transform: uppercase; }
+      .practice-go { color: var(--terracotta-ink); font-weight: 600; font-size: .95rem; }
+      @media (prefers-reduced-motion: reduce) { .practice-card { transition: none; } }
+    </style>
   </section>
 
   <section class="category clin-section" id="using" aria-labelledby="cat-using">
