@@ -338,6 +338,21 @@ window.RESOURCE_LIBRARY = {
       ]
     },
 
+    /* ---------------------------------------------------------- five dimensions (own page) */
+    {
+      id: "five-dimensions",
+      page: "five-dimensions.html",
+      tools: ["values-clarification", "drop-the-rope", "meet-the-feeling"],
+      category: "growth",
+      status: "published",
+      lastReviewed: "2026-12-08",
+      title: "Five Dimensions of Healing: From Symptom Management to Meaningful Living",
+      description: "A circular map of healing: Regulate, Understand, Reconnect, Reorient and Integrate, with psychological flexibility and self-trust at the center. Includes a private check-in with a radar chart.",
+      framework: "An integrative framework informed by ACT, CBT, nervous system regulation, attachment-based therapy, existential therapy, and relapse prevention",
+      tags: ["healing", "recovery", "framework", "five dimensions", "regulate", "regulation", "nervous system", "safety", "understand", "awareness", "reconnect", "connection", "reorient", "values", "meaning", "purpose", "integrate", "resilience", "setbacks", "relapse prevention", "self-trust", "psychological flexibility", "ACT", "CBT", "attachment", "existential", "check-in", "self-reflection"],
+      diagram: "diagrams/five-dimensions.svg"
+    },
+
     /* ---------------------------------------------------------- uncertainty */
     {
       id: "uncertainty-tolerance",
