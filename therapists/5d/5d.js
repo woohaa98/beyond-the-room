@@ -14,7 +14,7 @@
     { id: "library", name: "Clinical Knowledge Library", icon: "M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13", ready: true },
     { id: "case", name: "Fictional Case Walkthrough", icon: "M9 4h6l1 2h3v15H5V6h3zM9 11h6M9 15h4", ready: true },
     { id: "conceptualize", name: "Case Conceptualization", icon: "M12 3v4M12 17v4M3 12h4M17 12h4M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0", ready: true, blurb: "Pick dimensions, tap what you observe, choose treatment options",
-      plan: ["Structured, de-identified intake fields", "5 Ps formulation builder", "Mechanism-based hypothesis map with competing hypotheses, confidence, missing information and alternative explanations"], demo: "case-5ps" },
+      plan: ["Structured, de-identified intake fields", "Case formulation builder (presenting, predisposing, precipitating, perpetuating and protective factors)", "Mechanism-based hypothesis map with competing hypotheses, confidence, missing information and alternative explanations"], demo: "case-5ps" },
     { id: "profile", name: "5D Clinical Profile", icon: "M12 3l8.5 6.2-3.2 10H6.7L3.5 9.2z", ready: true, blurb: "Rate capacities and compare over time",
       plan: ["0 to 10 or not assessed, client-reported and clinician-observed", "Observations, strengths, barriers, readiness and priority per domain", "Radar chart and five-domain diagram, baseline versus later reviews"], demo: "case-profile" },
     { id: "plan", name: "Treatment Planning", icon: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h5", ready: true, blurb: "Edit, order and export your plan",
@@ -58,7 +58,7 @@
     s.push('<circle cx="320" cy="320" r="106" fill="#0F1B2D"/><text text-anchor="middle" fill="#fff" font-size="22" font-weight="600"><tspan x="320" y="300">Psychological</tspan><tspan x="320" y="327">Flexibility</tspan></text><text x="320" y="360" text-anchor="middle" fill="#A9D9D3" font-size="19">&amp; Self-Trust</text>');
     D.domains.forEach(function (d, i) {
       var p = pts[i];
-      s.push('<a href="#library/' + d.id + '" class="x-node" data-d="' + d.id + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + nr + '" fill="' + d.wash + '" stroke="' + d.ink + '" stroke-width="2.5"/><text x="' + p[0] + '" y="' + (p[1] + 2) + '" text-anchor="middle" fill="' + d.ink + '" font-size="22" font-weight="700" letter-spacing="1">' + d.name.toUpperCase() + '</text><text x="' + p[0] + '" y="' + (p[1] + 28) + '" text-anchor="middle" fill="#3D4A5C" font-size="18">' + d.key + "</text></a>");
+      s.push('<a href="#library/' + d.id + '" class="x-node" data-d="' + d.id + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + nr + '" fill="' + d.wash + '" stroke="' + d.ink + '" stroke-width="2.5"/><text x="' + p[0] + '" y="' + (p[1] + 2) + '" text-anchor="middle" fill="' + d.ink + '" font-size="19" font-weight="700" letter-spacing=".5">' + d.name.toUpperCase() + '</text><text x="' + p[0] + '" y="' + (p[1] + 28) + '" text-anchor="middle" fill="#3D4A5C" font-size="18">' + d.key + "</text></a>");
     });
     s.push("</svg>");
     return s.join("");
@@ -99,7 +99,7 @@
       return '<li><a href="#' + s.id + '" class="x-card' + (ready ? "" : " soon") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + s.icon + '"/></svg><b>' + s.name + "</b><span>" + (ready ? (s.blurb || "Available now") : "Phase " + s.phase + ": in development") + "</span></a></li>";
     }).join("");
     return '<section class="x-intro"><div><h2>Understand not only what to do, but why, when and how</h2>' +
-      "<p>This workspace supports clinical reasoning across five interconnected domains of therapeutic change. Use the <b>5 Ps</b> to understand why a client is struggling, and the <b>5D Framework</b> to identify which capacities may need strengthening. The domains are not stages: clients work across several at once, and priorities shift over time.</p>" +
+      "<p>This workspace supports clinical reasoning across five interconnected domains of therapeutic change. A <b>case formulation</b> helps you understand why a client is struggling: what is presenting now, what made them vulnerable, what triggered it, what keeps it going and what protects them. The <b>5D Framework</b> then helps you identify which capacities may need strengthening. The domains are not stages: clients work across several at once, and priorities shift over time.</p>" +
       '<p class="x-center"><b>At the center:</b> ' + esc(D.center.text) + "</p>" +
       '<div class="x-dpanel" id="x-dpanel" aria-live="polite"></div></div>' +
       '<figure class="x-dfig">' + diagram() + "<figcaption>Hover or focus a domain to preview it. Select it to open the library.</figcaption></figure></section>" +
@@ -252,7 +252,7 @@
       '<dl class="x-dl"><dt>Practice review</dt><dd>' + esc(se.practiceReview) + "</dd><dt>Alliance check-in</dt><dd>" + esc(se.alliance) + "</dd><dt>Emerging hypotheses</dt><dd>" + esc(se.emerging) + "</dd><dt>For supervision</dt><dd>" + esc(se.supervision) + "</dd></dl>";
     var hist = '<ol class="x-timeline">' + c.history.map(function (v) { return "<li><b>" + esc(v.v) + "</b><span>" + esc(v.text) + "</span></li>"; }).join("") + "</ol>";
     var steps = [["case-snapshot", "1", "Organize client information", "<dl class=\"x-dl\">" + snap.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl>"],
-      ["case-5ps", "2", "5 Ps formulation: why is Alex struggling?", '<div class="x-5ps">' + ps.map(function (x) { return "<div><h4>" + x[0] + "<span>" + x[2] + "</span></h4>" + ul(x[1]) + "</div>"; }).join("") + "</div>"],
+      ["case-5ps", "2", "Case formulation: why is Alex struggling?", '<div class="x-5ps">' + ps.map(function (x) { return "<div><h4>" + x[0] + "<span>" + x[2] + "</span></h4>" + ul(x[1]) + "</div>"; }).join("") + "</div>"],
       ["case-map", "3", "Hypothesis map: one symptom, several possible mechanisms", '<p class="x-note">Competing hypotheses for the same symptom. Confidence reflects current evidence and will change.</p><ol class="x-hyps">' + hyp + '</ol><h4 class="x-h4">Alternative explanations to rule in or out</h4><ul class="x-alt">' + hy.alternatives.map(function (a) { return "<li><b>" + esc(a.t) + ".</b> " + esc(a.note) + "</li>"; }).join("") + "</ul>"],
       ["case-profile", "4", "5D clinical profile: which capacities need strengthening?", '<p class="x-note">' + esc(pr.note) + '</p><div class="x-profile">' + radar([{ label: base.label + " (clinician)", color: "#9AA6B6", dash: true, vals: vals(base, "clinician") }, { label: later.label + " (clinician)", color: "#0B6158", vals: vals(later, "clinician") }]) + "<div>" + table + "<h4 class=\"x-h4\">Clinician observations at intake</h4>" + obs + "</div></div>"],
       ["case-plan", "5", "Treatment plan: two goals, not ten", '<p class="x-note">Two concurrent goals keep the work focused. Reconnect and Reorient goals were added at the week-12 review as readiness grew.</p>' + plan],
