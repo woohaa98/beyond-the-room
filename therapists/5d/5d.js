@@ -11,13 +11,13 @@
 
   var SECTIONS = [
     { id: "home", name: "Overview", icon: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" },
-    { id: "library", name: "Clinical Knowledge Library", icon: "M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13", phase: 1 },
-    { id: "case", name: "Fictional Case Walkthrough", icon: "M9 4h6l1 2h3v15H5V6h3zM9 11h6M9 15h4", phase: 1 },
-    { id: "conceptualize", name: "Case Conceptualization", icon: "M12 3v4M12 17v4M3 12h4M17 12h4M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0", phase: 2,
+    { id: "library", name: "Clinical Knowledge Library", icon: "M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13", ready: true },
+    { id: "case", name: "Fictional Case Walkthrough", icon: "M9 4h6l1 2h3v15H5V6h3zM9 11h6M9 15h4", ready: true },
+    { id: "conceptualize", name: "Case Conceptualization", icon: "M12 3v4M12 17v4M3 12h4M17 12h4M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0", ready: true, blurb: "Pick dimensions, tap what you observe, choose treatment options",
       plan: ["Structured, de-identified intake fields", "5 Ps formulation builder", "Mechanism-based hypothesis map with competing hypotheses, confidence, missing information and alternative explanations"], demo: "case-5ps" },
-    { id: "profile", name: "5D Clinical Profile", icon: "M12 3l8.5 6.2-3.2 10H6.7L3.5 9.2z", phase: 2,
+    { id: "profile", name: "5D Clinical Profile", icon: "M12 3l8.5 6.2-3.2 10H6.7L3.5 9.2z", ready: true, blurb: "Rate capacities and compare over time",
       plan: ["0 to 10 or not assessed, client-reported and clinician-observed", "Observations, strengths, barriers, readiness and priority per domain", "Radar chart and five-domain diagram, baseline versus later reviews"], demo: "case-profile" },
-    { id: "plan", name: "Treatment Planning", icon: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h5", phase: 3,
+    { id: "plan", name: "Treatment Planning", icon: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h5", ready: true, blurb: "Edit, order and export your plan",
       plan: ["Editable goals with SMART objectives", "Suggested interventions you can approve, reject, edit and reorder", "Prioritization, pacing and readiness guidance", "Print, PDF and file export"], demo: "case-plan" },
     { id: "session", name: "Session Preparation", icon: "M4 6h16v14H4zM4 10h16M9 3v5M15 3v5", phase: 4,
       plan: ["Session objectives from current priorities", "Exploratory questions, interventions and psychoeducation topics", "Practice review, alliance check-in and supervision notes"], demo: "case-session" },
@@ -95,8 +95,8 @@
   /* ---------- views */
   function home() {
     var cards = SECTIONS.filter(function (s) { return s.id !== "home"; }).map(function (s) {
-      var ready = s.phase === 1;
-      return '<li><a href="#' + s.id + '" class="x-card' + (ready ? "" : " soon") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + s.icon + '"/></svg><b>' + s.name + "</b><span>" + (ready ? "Available now" : "Phase " + s.phase + ": in development") + "</span></a></li>";
+      var ready = !!s.ready;
+      return '<li><a href="#' + s.id + '" class="x-card' + (ready ? "" : " soon") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + s.icon + '"/></svg><b>' + s.name + "</b><span>" + (ready ? (s.blurb || "Available now") : "Phase " + s.phase + ": in development") + "</span></a></li>";
     }).join("");
     return '<section class="x-intro"><div><h2>Understand not only what to do, but why, when and how</h2>' +
       "<p>This workspace supports clinical reasoning across five interconnected domains of therapeutic change. Use the <b>5 Ps</b> to understand why a client is struggling, and the <b>5D Framework</b> to identify which capacities may need strengthening. The domains are not stages: clients work across several at once, and priorities shift over time.</p>" +
@@ -270,15 +270,256 @@
   }
   function notFound() { return '<h2 class="x-h2 first">Not found</h2><p><a href="#home">Back to the overview</a></p>'; }
 
+  /* ---------- guided builder (case conceptualization, profile, plan)
+     State lives only in this variable. Nothing is saved to the browser or sent anywhere.
+     Closing or reloading the tab clears it. Clinicians can download a file and open it again. */
+  var OBS = D.observations || {};
+  var S = blank();
+  function blank() { return { step: 1, domains: [], ratings: {}, obs: {}, other: {}, picked: {}, plan: {}, baseline: null }; }
+  function rating(id) { return S.ratings[id] || (S.ratings[id] = { client: null, clinician: null }); }
+  function obsItem(dom, id) { return (OBS[dom] ? OBS[dom].items : []).filter(function (o) { return o.id === id; })[0]; }
+  function chosen(dom) { return (S.obs[dom] || []).map(function (id) { return obsItem(dom, id); }).filter(Boolean); }
+  function planFor(dom) {
+    if (!S.plan[dom]) { var o = OBS[dom] || {}; S.plan[dom] = { desired: "", goal: o.goal || "", objectives: o.objective || "", practices: (DOM[dom].practices || []).slice(0, 2).join("\n"), review: "Every 4 weeks" }; }
+    return S.plan[dom];
+  }
+  function ranked(dom) {
+    var score = {}, why = {};
+    chosen(dom).forEach(function (o) { o.ints.forEach(function (x, i) { score[x] = (score[x] || 0) + 3 - Math.min(i, 2); (why[x] = why[x] || []).push(o.t); }); });
+    var ids = Object.keys(score);
+    if (!ids.length) ids = (DOM[dom].interventions || []).slice();
+    return ids.filter(function (x) { return INT[x]; }).sort(function (a, b) { return (score[b] || 0) - (score[a] || 0); }).map(function (x) { return { id: x, why: why[x] || [] }; });
+  }
+  var STEPS = ["Dimensions", "Observations", "Focus", "Treatment options", "Plan"];
+
+  function stepper() {
+    return '<ol class="b-steps">' + STEPS.map(function (t, i) {
+      var n = i + 1, can = n === 1 || S.domains.length;
+      return '<li><button type="button" data-step="' + n + '"' + (S.step === n ? ' aria-current="step"' : "") + (can ? "" : " disabled") + "><span>" + n + "</span>" + t + "</button></li>";
+    }).join("") + "</ol>";
+  }
+  function navBtns(nextLabel) {
+    var back = S.step > 1 ? '<button type="button" class="btn btn-quiet" data-go="' + (S.step - 1) + '">← Back</button>' : "<span></span>";
+    var next = S.step < 5 ? '<button type="button" class="btn btn-primary" data-go="' + (S.step + 1) + '"' + (S.domains.length ? "" : " disabled") + ">" + (nextLabel || "Next") + " →</button>" : "";
+    return '<div class="b-nav">' + back + next + "</div>";
+  }
+  function rateSelect(dom, who, label) {
+    var v = rating(dom)[who];
+    return '<label class="b-rate"><span>' + label + '</span><select data-rate="' + dom + '" data-who="' + who + '"><option value=""' + (v == null ? " selected" : "") + ">Not assessed</option>" +
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<option value="' + n + '"' + (v === n ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></label>";
+  }
+
+  function conceptualize() {
+    var h = '<h2 class="x-h2 first">Case Conceptualization</h2><p class="x-lede">Start from what you see. Choose where the work is, tap what you observe, and the workspace shows what to explore and the treatment options that fit. You choose what goes into the plan.</p>' +
+      '<p class="b-deid">Use de-identified information only. Nothing here is saved; download a file if you want to continue later.</p>' + stepper() + '<div class="b-body">';
+    if (S.step === 1) {
+      h += '<h3 class="b-h3">Which dimensions need attention for this client?</h3><p class="x-note">Choose one or more. They aren\'t stages, and most clients need two or three at most at one time. Ratings are optional, informal reflections.</p><div class="b-doms">' +
+        D.domains.map(function (d) {
+          var on = S.domains.indexOf(d.id) >= 0;
+          return '<div class="b-dom' + (on ? " on" : "") + '" style="--ink:' + d.ink + ";--wash:" + d.wash + '"><button type="button" class="b-dom-btn" aria-pressed="' + on + '" data-dom="' + d.id + '"><b>' + d.name + " <span>· " + d.key + "</span></b><em>" + esc(d.focus) + '</em><span class="x-cap">“' + esc(d.capacity) + '”</span><span class="b-check" aria-hidden="true"></span></button>' +
+            (on ? '<div class="b-rates">' + rateSelect(d.id, "client", "Client-reported") + rateSelect(d.id, "clinician", "Your observation") + "</div>" : "") + "</div>";
+        }).join("") + "</div>" + navBtns();
+    } else if (S.step === 2) {
+      h += '<h3 class="b-h3">What are you noticing?</h3><p class="x-note">Tap everything that fits. These are observations, not conclusions.</p>' +
+        S.domains.map(function (id) {
+          var d = DOM[id], sel = S.obs[id] || [];
+          return '<section class="b-sec" style="--ink:' + d.ink + ";--wash:" + d.wash + '"><h4>' + d.name + ' <span>· ' + d.key + '</span></h4><div class="b-chips">' +
+            (OBS[id] ? OBS[id].items : []).map(function (o) { return '<button type="button" class="b-chip" aria-pressed="' + (sel.indexOf(o.id) >= 0) + '" data-obs="' + id + '" data-o="' + o.id + '">' + esc(o.t) + "</button>"; }).join("") +
+            '</div><label class="b-other"><span>Something else you notice (optional)</span><input type="text" data-other="' + id + '" value="' + esc(S.other[id] || "") + '" placeholder="In your own words, no identifying details"></label></section>';
+        }).join("") + navBtns("See what to focus on");
+    } else if (S.step === 3) {
+      h += '<h3 class="b-h3">What to focus on</h3><p class="x-note">Possible mechanisms to explore, based on what you selected. Treat them as hypotheses: look for supporting and conflicting evidence before acting on them.</p>' +
+        S.domains.map(function (id) {
+          var d = DOM[id], list = chosen(id);
+          var body;
+          if (!list.length) body = '<p class="x-note">No observations selected. General areas for this dimension:</p>' + ul(d.mechanisms.map(function (m) { return m.t; })) + '<h5>Assessment areas</h5>' + ul(d.assessment);
+          else {
+            var ex = {}, ask = [], ro = [];
+            list.forEach(function (o) { o.explore.forEach(function (e) { (ex[e] = ex[e] || []).push(o.t); }); o.ask.forEach(function (q) { if (ask.indexOf(q) < 0) ask.push(q); }); o.ruleout.forEach(function (r) { if (ro.indexOf(r) < 0) ro.push(r); }); });
+            body = '<div class="b-focus"><div><h5>Explore whether…</h5><ul>' + Object.keys(ex).map(function (e) { return "<li>" + esc(e) + '<span class="b-from">From: ' + esc(ex[e].join("; ")) + "</span></li>"; }).join("") + "</ul></div>" +
+              "<div><h5>Questions to ask</h5>" + ul(ask, "x-quotes") + "</div><div><h5>Also rule out</h5>" + (ul(ro) || "<p>Nothing specific</p>") + "</div></div>";
+          }
+          if (S.other[id]) body += '<p class="b-yours"><b>Your note:</b> ' + esc(S.other[id]) + "</p>";
+          return '<section class="b-sec" style="--ink:' + d.ink + ";--wash:" + d.wash + '"><h4>' + d.name + ' <span>· ' + d.key + "</span></h4>" + body + "</section>";
+        }).join("") + '<p class="b-safety"><b>Before planning:</b> if there is risk of harm, a possible medical cause, or acute instability, prioritize safety planning, medical evaluation or stabilization first.</p>' + navBtns("See treatment options");
+    } else if (S.step === 4) {
+      h += '<h3 class="b-h3">Treatment options</h3><p class="x-note">Ordered by how well each fits what you observed. Add the ones you find relevant; two or three per dimension is plenty to start.</p>' +
+        S.domains.map(function (id) {
+          var d = DOM[id], picked = S.picked[id] || [];
+          return '<section class="b-sec" style="--ink:' + d.ink + ";--wash:" + d.wash + '"><h4>' + d.name + ' <span>· ' + d.key + '</span></h4><ul class="b-opts">' +
+            ranked(id).map(function (r) {
+              var x = INT[r.id], m = MOD[x.modality], on = picked.indexOf(r.id) >= 0;
+              return '<li class="b-opt' + (on ? " on" : "") + '"><div class="b-opt-main"><b>' + esc(x.name) + "</b> " + ev(x.ev) + ' <span class="x-dim">' + esc(m.abbr) + "</span>" +
+                "<p>" + esc(x.rationale) + "</p>" + (r.why.length ? '<p class="b-from">Fits: ' + esc(r.why.join("; ")) + "</p>" : "") +
+                '<details><summary>When to pause, and how</summary><h5>When to pause</h5>' + ul(x.cautions) + "<h5>How</h5><ol>" + x.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ol><p><a href="#intervention/' + x.id + '">Full details in the library</a></p></details></div>' +
+                '<button type="button" class="btn ' + (on ? "btn-primary" : "btn-secondary") + ' b-add" aria-pressed="' + on + '" data-pick="' + id + '" data-x="' + x.id + '">' + (on ? "✓ In plan" : "Add to plan") + "</button></li>";
+            }).join("") + "</ul></section>";
+        }).join("") + navBtns("Build the plan");
+    } else {
+      var n = S.domains.length;
+      h += '<h3 class="b-h3">Treatment plan</h3><p class="x-note">Everything is editable. Write the desired outcome in the client\'s words, and review the plan together.</p>' +
+        (n > 3 ? '<p class="b-warn">You have ' + n + " dimensions in this plan. Consider focusing on two or three at once so the client isn't overwhelmed. You can move to step 1 to remove some.</p>" : "") +
+        S.domains.map(function (id, gi) {
+          var d = DOM[id], p = planFor(id), picked = S.picked[id] || [];
+          return '<section class="b-sec b-goal" style="--ink:' + d.ink + ";--wash:" + d.wash + '"><h4>Goal ' + (gi + 1) + ": " + d.name + ' <span>· ' + d.key + "</span></h4>" +
+            (chosen(id).length || S.other[id] ? '<p class="b-from">Presenting: ' + esc(chosen(id).map(function (o) { return o.t; }).concat(S.other[id] ? [S.other[id]] : []).join("; ")) + "</p>" : "") +
+            field(id, "desired", "Client-defined desired outcome", "In their words", 1) +
+            field(id, "goal", "Long-term therapeutic goal", "", 2) +
+            field(id, "objectives", "Short-term SMART objectives", "One per line: specific, measurable, achievable, relevant, time-bound", 4) +
+            '<div class="b-field"><span>Interventions</span>' + (picked.length ? '<ol class="b-picked">' + picked.map(function (x, i) {
+              return "<li><span>" + intLink(x) + ' <span class="x-dim">' + esc(MOD[INT[x].modality].abbr) + '</span></span><span class="b-ord"><button type="button" class="b-mini" data-move="' + id + '" data-x="' + x + '" data-dir="-1"' + (i ? "" : " disabled") + ' aria-label="Move ' + esc(INT[x].name) + ' up">↑</button><button type="button" class="b-mini" data-move="' + id + '" data-x="' + x + '" data-dir="1"' + (i < picked.length - 1 ? "" : " disabled") + ' aria-label="Move ' + esc(INT[x].name) + ' down">↓</button><button type="button" class="b-mini" data-drop="' + id + '" data-x="' + x + '" aria-label="Remove ' + esc(INT[x].name) + '">✕</button></span></li>';
+            }).join("") + "</ol>" : '<p class="x-note">None chosen yet. <button type="button" class="b-link" data-go="4">Choose treatment options</button></p>') + "</div>" +
+            field(id, "practices", "Between-session practices", "One per line", 2) +
+            '<label class="b-field"><span>Review timeframe</span><select data-plan="' + id + '" data-k="review">' + ["Every 2 weeks", "Every 4 weeks", "Every 6 weeks", "Every 8 weeks", "At 12 weeks"].map(function (o) { return "<option" + (p.review === o ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select></label>" +
+            '<details class="b-more"><summary>Progress indicators and measures to consider</summary>' + ul(d.progress) + "<ul>" + d.measures.map(measureLine).join("") + "</ul></details></section>";
+        }).join("") +
+        '<div class="b-export"><button type="button" class="btn btn-secondary" data-act="print" onclick="window.print()">Print or save as PDF</button><button type="button" class="btn btn-secondary" data-act="copy" id="b-copy">Copy plan text</button><button type="button" class="btn btn-secondary" data-act="download" id="b-dl">Download file</button><span class="b-status" id="b-status" role="status"></span></div>' +
+        '<p class="x-note">Paste or upload the plan into your practice\'s own records system. Clinician review is required: this is a starting point, not a recommendation for a specific client.</p>' + navBtns();
+    }
+    h += "</div>" + fileBar();
+    return h;
+  }
+  function field(dom, k, label, hint, rows) {
+    var v = planFor(dom)[k] || "";
+    return '<label class="b-field"><span>' + label + (hint ? ' <em>' + hint + "</em>" : "") + '</span><textarea rows="' + rows + '" data-plan="' + dom + '" data-k="' + k + '">' + esc(v) + "</textarea></label>";
+  }
+  function fileBar() {
+    return '<div class="b-file no-print"><span>Continue a saved plan:</span><label class="btn btn-quiet b-open">Open file<input type="file" id="b-open" accept=".json,application/json" hidden></label><button type="button" class="btn btn-quiet" data-act="clear" id="b-clear">Clear everything</button></div>';
+  }
+
+  function planText() {
+    var out = ["5D TREATMENT PLAN (de-identified draft)", "Prepared " + new Date().toLocaleDateString(), ""];
+    S.domains.forEach(function (id, i) {
+      var d = DOM[id], p = planFor(id), r = rating(id);
+      out.push("GOAL " + (i + 1) + ": " + d.name.toUpperCase() + " (" + d.key + ")");
+      out.push("Capacity (informal): client " + (r.client == null ? "not assessed" : r.client + "/10") + ", clinician " + (r.clinician == null ? "not assessed" : r.clinician + "/10"));
+      var pres = chosen(id).map(function (o) { return o.t; }).concat(S.other[id] ? [S.other[id]] : []);
+      if (pres.length) out.push("Presenting: " + pres.join("; "));
+      if (p.desired) out.push("Client's desired outcome: " + p.desired);
+      out.push("Long-term goal: " + p.goal, "Objectives:");
+      p.objectives.split("\n").filter(Boolean).forEach(function (o) { out.push("  - " + o); });
+      out.push("Interventions: " + ((S.picked[id] || []).map(function (x) { return INT[x].name + " (" + MOD[INT[x].modality].abbr + ")"; }).join("; ") || "to be chosen"));
+      if (p.practices) out.push("Between sessions: " + p.practices.split("\n").filter(Boolean).join("; "));
+      out.push("Review: " + p.review, "");
+    });
+    out.push("Informal 5D reflections are not validated scores. Clinician review required.");
+    return out.join("\n");
+  }
+  var stat;
+  function say(t) { var el = document.getElementById("b-status"); if (el) { el.textContent = t; clearTimeout(stat); stat = setTimeout(function () { el.textContent = ""; }, 2600); } }
+  function download(name, text, type) {
+    var a = document.createElement("a"), url = URL.createObjectURL(new Blob([text], { type: type }));
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function builderAfter() {
+    view.querySelectorAll("[data-step],[data-go]").forEach(function (b) { b.addEventListener("click", function () { S.step = +(b.getAttribute("data-step") || b.getAttribute("data-go")); rerender(true); }); });
+    view.querySelectorAll("[data-dom]").forEach(function (b) { b.addEventListener("click", function () {
+      var id = b.getAttribute("data-dom"), i = S.domains.indexOf(id);
+      if (i >= 0) S.domains.splice(i, 1); else { S.domains.push(id); S.domains.sort(function (a, c) { return D.domains.indexOf(DOM[a]) - D.domains.indexOf(DOM[c]); }); }
+      rerender(false, '[data-dom="' + id + '"]');
+    }); });
+    view.querySelectorAll("[data-rate]").forEach(function (sel) { sel.addEventListener("change", function () { rating(sel.getAttribute("data-rate"))[sel.getAttribute("data-who")] = sel.value === "" ? null : +sel.value; }); });
+    view.querySelectorAll("[data-obs]").forEach(function (b) { b.addEventListener("click", function () {
+      var dom = b.getAttribute("data-obs"), o = b.getAttribute("data-o"), list = S.obs[dom] = S.obs[dom] || [], i = list.indexOf(o);
+      if (i >= 0) list.splice(i, 1); else list.push(o);
+      b.setAttribute("aria-pressed", i < 0);
+    }); });
+    view.querySelectorAll("[data-other]").forEach(function (inp) { inp.addEventListener("input", function () { S.other[inp.getAttribute("data-other")] = inp.value.slice(0, 300); }); });
+    view.querySelectorAll("[data-pick]").forEach(function (b) { b.addEventListener("click", function () {
+      var dom = b.getAttribute("data-pick"), x = b.getAttribute("data-x"), list = S.picked[dom] = S.picked[dom] || [], i = list.indexOf(x);
+      if (i >= 0) list.splice(i, 1); else list.push(x);
+      var on = i < 0; b.setAttribute("aria-pressed", on); b.textContent = on ? "✓ In plan" : "Add to plan"; b.className = "btn " + (on ? "btn-primary" : "btn-secondary") + " b-add"; b.closest(".b-opt").classList.toggle("on", on);
+    }); });
+    view.querySelectorAll("[data-plan]").forEach(function (f) { f.addEventListener(f.tagName === "SELECT" ? "change" : "input", function () { planFor(f.getAttribute("data-plan"))[f.getAttribute("data-k")] = f.value; }); });
+    view.querySelectorAll("[data-move]").forEach(function (b) { b.addEventListener("click", function () {
+      var dom = b.getAttribute("data-move"), x = b.getAttribute("data-x"), list = S.picked[dom], i = list.indexOf(x), j = i + +b.getAttribute("data-dir");
+      list.splice(i, 1); list.splice(j, 0, x); rerender(false, '[data-move="' + dom + '"][data-x="' + x + '"][data-dir="' + b.getAttribute("data-dir") + '"]');
+    }); });
+    view.querySelectorAll("[data-drop]").forEach(function (b) { b.addEventListener("click", function () { var dom = b.getAttribute("data-drop"), list = S.picked[dom]; list.splice(list.indexOf(b.getAttribute("data-x")), 1); rerender(false); }); });
+    var copy = document.getElementById("b-copy");
+    if (copy) copy.addEventListener("click", function () {
+      var t = planText();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { say("Copied."); }, function () { say("Couldn't copy. Try Print instead."); });
+      else say("Couldn't copy. Try Print instead.");
+    });
+    var dl = document.getElementById("b-dl");
+    if (dl) dl.addEventListener("click", function () {
+      download("5d-plan.json", JSON.stringify({ kind: "5d-plan", version: 1, state: S }, null, 2), "application/json");
+      say("Downloaded. Open it here later to continue.");
+    });
+    fileAfter();
+  }
+  function fileAfter() {
+    var open = document.getElementById("b-open");
+    if (open) open.addEventListener("change", function () {
+      var f = open.files && open.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var data = JSON.parse(r.result);
+          if (!data || data.kind !== "5d-plan" || !data.state || !Array.isArray(data.state.domains)) throw new Error("bad");
+          var st = data.state, n = blank();
+          n.domains = st.domains.filter(function (id) { return DOM[id]; });
+          ["ratings", "obs", "other", "picked", "plan"].forEach(function (k) { if (st[k] && typeof st[k] === "object") n[k] = st[k]; });
+          n.baseline = st.baseline || null; n.step = Math.min(5, Math.max(1, +st.step || 1));
+          S = n; rerender(true);
+        } catch (e) { alertInline("That file isn't a 5D plan from this workspace."); }
+      };
+      r.readAsText(f);
+    });
+    var clear = document.getElementById("b-clear");
+    if (clear) clear.addEventListener("click", function () {
+      if (clear.getAttribute("data-sure") !== "1") { clear.setAttribute("data-sure", "1"); clear.textContent = "Tap again to clear everything"; return; }
+      S = blank(); rerender(true);
+    });
+  }
+  function alertInline(t) { var el = view.querySelector(".b-file"); if (el) { var p = document.createElement("p"); p.className = "b-warn"; p.setAttribute("role", "alert"); p.textContent = t; el.appendChild(p); } }
+  function rerender(top, focusSel) {
+    var y = window.scrollY;
+    route(true);
+    if (top) { var b = view.querySelector(".b-steps") || view; window.scrollTo(0, b.getBoundingClientRect().top + window.scrollY - 90); var c = view.querySelector('[aria-current="step"]'); if (c) c.focus({ preventScroll: true }); }
+    else { window.scrollTo(0, y); var f = focusSel && view.querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- 5D clinical profile */
+  function profilePage() {
+    var cur = { client: {}, clinician: {} };
+    D.domains.forEach(function (d) { var r = rating(d.id); cur.client[d.id] = r.client; cur.clinician[d.id] = r.clinician; });
+    var series = [{ label: "Clinician observation", color: "#0B6158", vals: cur.clinician }, { label: "Client-reported", color: "#9A4A3C", dash: true, vals: cur.client }];
+    if (S.baseline) series.unshift({ label: "Baseline (" + S.baseline.label + ") clinician", color: "#9AA6B6", dash: true, vals: S.baseline.clinician });
+    return '<h2 class="x-h2 first">5D Clinical Profile</h2><p class="x-lede">Rate current capacity in each dimension, from the client\'s report and from your own observation. Leave anything you haven\'t assessed as “Not assessed”: it is never counted as zero.</p>' +
+      '<p class="b-deid">Informal clinical reflections, not validated assessment scores. These ratings are shared with Case Conceptualization.</p>' +
+      '<div class="x-profile"><div>' + radar(series) + "</div><div>" +
+      '<table class="x-table b-ptable"><thead><tr><th scope="col">Dimension</th><th scope="col">Client-reported</th><th scope="col">Your observation</th></tr></thead><tbody>' +
+      D.domains.map(function (d) { return '<tr><th scope="row" style="color:' + d.ink + '">' + d.name + '<br><span class="x-dim">' + d.key + "</span></th><td>" + rateSelect(d.id, "client", '<span class="sr-only">' + d.name + " client-reported</span>") + "</td><td>" + rateSelect(d.id, "clinician", '<span class="sr-only">' + d.name + " your observation</span>") + "</td></tr>"; }).join("") +
+      "</tbody></table>" +
+      '<div class="b-export"><button type="button" class="btn btn-secondary" data-act="baseline" id="b-base">' + (S.baseline ? "Update baseline to now" : "Mark these as baseline") + "</button>" + (S.baseline ? '<button type="button" class="btn btn-quiet" data-act="unbaseline" id="b-unbase">Remove baseline</button>' : "") + '<button type="button" class="btn btn-quiet" data-act="print" onclick="window.print()">Print</button></div>' +
+      '<p class="x-note">Mark a baseline at intake, then update ratings at each review to compare. Download the plan file from Case Conceptualization to keep both.</p></div></div>' +
+      '<p><a class="btn btn-secondary" href="#conceptualize">Continue to Case Conceptualization →</a></p>' + fileBar();
+  }
+  function profileAfter() {
+    view.querySelectorAll("[data-rate]").forEach(function (sel) { sel.addEventListener("change", function () { rating(sel.getAttribute("data-rate"))[sel.getAttribute("data-who")] = sel.value === "" ? null : +sel.value; rerender(false, '[data-rate="' + sel.getAttribute("data-rate") + '"][data-who="' + sel.getAttribute("data-who") + '"]'); }); });
+    var b = document.getElementById("b-base");
+    b.addEventListener("click", function () { var snap = { label: new Date().toLocaleDateString(), clinician: {}, client: {} }; D.domains.forEach(function (d) { var r = rating(d.id); snap.clinician[d.id] = r.clinician; snap.client[d.id] = r.client; }); S.baseline = snap; rerender(false, "#b-base"); });
+    var u = document.getElementById("b-unbase"); if (u) u.addEventListener("click", function () { S.baseline = null; rerender(false, "#b-base"); });
+    fileAfter();
+  }
+
   /* ---------- router */
   function nav(active) {
     document.getElementById("x-nav").innerHTML = SECTIONS.map(function (s) {
-      return '<li><a href="#' + s.id + '"' + (s.id === active ? ' aria-current="page"' : "") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + s.icon + '"/></svg><span>' + s.name + "</span>" + (s.phase > 1 ? '<em>P' + s.phase + "</em>" : "") + "</a></li>";
+      return '<li><a href="#' + s.id + '"' + (s.id === active ? ' aria-current="page"' : "") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + s.icon + '"/></svg><span>' + s.name + "</span>" + (s.phase && !s.ready ? '<em>P' + s.phase + "</em>" : "") + "</a></li>";
     }).join("");
   }
-  function route() {
+  function route(stay) {
+    stay = stay === true;
     var h = decodeURIComponent(location.hash.replace(/^#/, "")) || "home", parts = h.split("/"), top = parts[0], html, after, active = top, anchor = null;
+    if (top === "plan" && !stay) { S.step = 5; }
     if (top === "home") { html = home(); after = homeAfter; }
+    else if (top === "conceptualize" || top === "plan") { html = conceptualize(); after = builderAfter; }
+    else if (top === "profile") { html = profilePage(); after = profileAfter; }
     else if (top === "library" && parts[1]) { html = domainPage(parts[1]); active = "library"; }
     else if (top === "library") { html = library(); after = libraryAfter; }
     else if (top === "approach") { html = approachPage(parts[1]); active = "library"; }
@@ -288,6 +529,7 @@
     nav(active);
     view.innerHTML = html;
     if (after) after();
+    if (stay) return;
     var el = anchor && document.getElementById(anchor);
     if (el) el.scrollIntoView({ block: "start" }); else if (!route.first) { view.focus({ preventScroll: true }); window.scrollTo(0, document.querySelector(".x-shell").offsetTop - 70); }
     route.first = false;
@@ -296,6 +538,7 @@
   var closed = [];
   window.addEventListener("beforeprint", function () { closed = [].slice.call(view.querySelectorAll("details:not([open])")); closed.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { closed.forEach(function (d) { d.open = false; }); closed = []; });
+  window.addEventListener("beforeunload", function (e) { if (S.domains.length) { e.preventDefault(); e.returnValue = ""; } });
   route.first = true;
   window.addEventListener("hashchange", route);
   route();
