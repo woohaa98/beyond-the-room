@@ -201,17 +201,17 @@
       }).join("");
 
     function card(r) {
-      var c = cat(r.category);
+      var c = cat(r.category), href = q(r.page || "resource.html?id=" + r.id);
       return '<li class="card" data-tone="' + c.tone + '">' +
         (r.status === "review" ? '<span class="badge badge-review">In review</span>' : "") +
         (r.kind === "condition"
           ? '<div class="card-thumb cond-thumb" aria-hidden="true">' + ci(r.icon, "ci ci-xl") + "</div>"
           : '<div class="card-thumb" aria-hidden="true"><img src="' + r.diagram + '" alt="" loading="lazy" width="640" height="320"></div>') +
         '<p class="card-tag">' + esc(c.title) + "</p>" +
-        '<h3><a href="' + q("resource.html?id=" + r.id) + '">' + esc(r.title) + "</a></h3>" +
+        '<h3><a href="' + href + '">' + esc(r.title) + "</a></h3>" +
         '<p class="desc">' + esc(r.description) + "</p>" +
         '<div class="card-actions">' +
-          '<a class="btn btn-primary" href="' + q("resource.html?id=" + r.id) + '" aria-label="View resource: ' + esc(r.title) + '">View Resource ' + ICON.view + "</a>" +
+          '<a class="btn btn-primary" href="' + href + '" aria-label="View resource: ' + esc(r.title) + '">View Resource ' + ICON.view + "</a>" +
           '<a class="btn btn-secondary" href="pdf/' + r.id + '.pdf" download aria-label="Download PDF: ' + esc(r.title) + '">' + ICON.pdf + " PDF</a>" +
         "</div></li>";
     }
@@ -280,6 +280,7 @@
   if (sheet) {
     var id = params.get("id");
     var r = LIB.resources.find(function (x) { return x.id === id; });
+    if (r && r.page && visible(r)) { location.replace(r.page); return; }
     var back = document.getElementById("back-link");
     if (back) back.href = q("./");
 

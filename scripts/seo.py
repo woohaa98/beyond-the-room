@@ -56,7 +56,7 @@ def load_tools():
 
 
 def load_guides():
-    js = "global.window={};require(%s);console.log(JSON.stringify(window.RESOURCE_LIBRARY.resources.map(r=>({id:r.id,status:r.status,lastReviewed:r.lastReviewed,title:r.title}))))" % json.dumps(os.path.join(ROOT, "resources/assets/library.js"))
+    js = "global.window={};require(%s);console.log(JSON.stringify(window.RESOURCE_LIBRARY.resources.map(r=>({id:r.id,page:r.page||'',status:r.status,lastReviewed:r.lastReviewed,title:r.title}))))" % json.dumps(os.path.join(ROOT, "resources/assets/library.js"))
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
     return [g for g in json.loads(out) if g.get("status") == "published"]
 
@@ -279,7 +279,7 @@ def lastmod(path):
 def sitemap(tools, guides):
     rows = [(SITE + p, lastmod(f), pr) for p, f, pr in STATIC_PAGES]
     rows += [(url_of(t), lastmod(f"tools/{t['slug']}.html"), "0.8") for t in tools]
-    rows += [(f"{SITE}/resources/resource.html?id={g['id']}", g.get("lastReviewed") or lastmod("resources/assets/library.js"), "0.7") for g in guides]
+    rows += [((f"{SITE}/resources/{g['page']}" if g.get("page") else f"{SITE}/resources/resource.html?id={g['id']}"), g.get("lastReviewed") or lastmod("resources/assets/library.js"), "0.7") for g in guides]
     body = "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{m}</lastmod><priority>{p}</priority></url>\n" for u, m, p in rows)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n"
 
