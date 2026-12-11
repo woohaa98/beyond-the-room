@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" id="dg-dm">
+  <title>DEAR MAN: seven parts of a clear, kind request</title>
+  <style>
+    #dg-dm text { font-family: "DM Sans", Helvetica, Arial, sans-serif; fill: #0F1B2D; }
+    #dg-dm .lab { font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; fill: #657083; }
+    #dg-dm .big { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-size: 30px; font-weight: 600; fill: #fff; }
+    #dg-dm .n { font-size: 14.5px; font-weight: 600; }
+    #dg-dm .s { font-size: 12.5px; fill: #3D4A5C; }
+    #dg-dm .foot { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-size: 16px; fill: #0E7C72; }
+  </style>
+  <text class="lab" x="20" y="24">WHAT YOU SAY</text>
+  <rect x="20" y="34" width="131" height="118" rx="14" fill="#E6EEF7" stroke="#2F5D8A" stroke-width="1.5"/>
+  <rect x="63.5" y="46" width="44" height="44" rx="10" fill="#2F5D8A"/>
+  <text class="big" x="85.5" y="79" text-anchor="middle">D</text>
+  <text class="n" x="85.5" y="114" text-anchor="middle" style="fill:#2F5D8A">Describe</text>
+  <text class="s" x="85.5" y="134" text-anchor="middle">the facts</text>
+  <rect x="163" y="34" width="131" height="118" rx="14" fill="#F8E8EC" stroke="#A24D5E" stroke-width="1.5"/>
+  <rect x="206.5" y="46" width="44" height="44" rx="10" fill="#A24D5E"/>
+  <text class="big" x="228.5" y="79" text-anchor="middle">E</text>
+  <text class="n" x="228.5" y="114" text-anchor="middle" style="fill:#A24D5E">Express</text>
+  <text class="s" x="228.5" y="134" text-anchor="middle">how you feel</text>
+  <rect x="306" y="34" width="131" height="118" rx="14" fill="#E3F2F0" stroke="#0B6158" stroke-width="1.5"/>
+  <rect x="349.5" y="46" width="44" height="44" rx="10" fill="#0B6158"/>
+  <text class="big" x="371.5" y="79" text-anchor="middle">A</text>
+  <text class="n" x="371.5" y="114" text-anchor="middle" style="fill:#0B6158">Assert</text>
+  <text class="s" x="371.5" y="134" text-anchor="middle">what you ask</text>
+  <rect x="449" y="34" width="131" height="118" rx="14" fill="#F6EEDB" stroke="#7A5A12" stroke-width="1.5"/>
+  <rect x="492.5" y="46" width="44" height="44" rx="10" fill="#7A5A12"/>
+  <text class="big" x="514.5" y="79" text-anchor="middle">R</text>
+  <text class="n" x="514.5" y="114" text-anchor="middle" style="fill:#7A5A12">Reinforce</text>
+  <text class="s" x="514.5" y="134" text-anchor="middle">why it matters</text>
+  <text class="lab" x="20" y="194">HOW YOU SAY IT</text>
+  <rect x="20" y="204" width="131" height="118" rx="14" fill="#ECE8F5" stroke="#5B4A8A" stroke-width="1.5"/>
+  <rect x="63.5" y="216" width="44" height="44" rx="10" fill="#5B4A8A"/>
+  <text class="big" x="85.5" y="249" text-anchor="middle">M</text>
+  <text class="n" x="85.5" y="284" text-anchor="middle" style="fill:#5B4A8A">Mindful</text>
+  <text class="s" x="85.5" y="304" text-anchor="middle">stay on goal</text>
+  <rect x="163" y="204" width="131" height="118" rx="14" fill="#ECEEF2" stroke="#3D4A5C" stroke-width="1.5"/>
+  <rect x="206.5" y="216" width="44" height="44" rx="10" fill="#3D4A5C"/>
+  <text class="big" x="228.5" y="249" text-anchor="middle">A</text>
+  <text class="n" x="228.5" y="284" text-anchor="middle" style="fill:#3D4A5C">Appear</text>
+  <text class="s" x="228.5" y="304" text-anchor="middle">confident</text>
+  <text class="lab" x="306" y="194">FINDING A WAY</text>
+  <rect x="306" y="204" width="274" height="118" rx="14" fill="#F7E9E5" stroke="#9A4A3C" stroke-width="1.5"/>
+  <rect x="421.0" y="216" width="44" height="44" rx="10" fill="#9A4A3C"/>
+  <text class="big" x="443.0" y="249" text-anchor="middle">N</text>
+  <text class="n" x="443.0" y="284" text-anchor="middle" style="fill:#9A4A3C">Negotiate</text>
+  <text class="s" x="443.0" y="304" text-anchor="middle">find a way</text>
+  <text class="foot" x="300" y="362" text-anchor="middle">Clear and kind can go together.</text>
+</svg>
