@@ -230,6 +230,56 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
   body.printing-summary > *:not(#print-summary) { display: none !important; }
   body.printing-summary #print-summary { display: block !important; font: 12pt/1.6 Georgia, serif; white-space: pre-wrap; color: #222; }
 }
+/* DEAR MAN letters */
+.dm-rail { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.dm-rail li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.dm-rail b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--ink); color: var(--ink); background: #fff; font-family: var(--font-display); font-size: 19px; font-weight: 600; transition: transform .2s; }
+.dm-rail span { font-size: 11px; line-height: 1.2; color: var(--muted); }
+.dm-rail li.done b { background: var(--wash); }
+.dm-rail li.now b { background: var(--ink); color: #fff; transform: scale(1.12); box-shadow: 0 4px 12px rgba(15,27,45,.15); }
+.dm-rail li.now span { color: var(--ink); font-weight: 600; }
+.dm-intro { margin-top: 26px; }
+.dm-intro .dm-rail { margin-bottom: 0; }
+.dm-head { display: flex; gap: 16px; align-items: flex-start; background: var(--wash); border-radius: 14px; padding: 16px 18px; margin: 0 0 18px; }
+.dm-big { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 14px; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1; }
+.dm-name { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.dm-head .q { margin: 2px 0 4px; }
+.dm-what { margin: 0; font-size: 14.5px; color: #3D4A5C; }
+.dm-picks { display: grid; gap: 8px; }
+.dm-pick { appearance: none; font: inherit; font-size: 15px; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 12px 42px; color: var(--ink); position: relative; line-height: 1.45; transition: border-color .2s, background .2s; }
+.dm-pick::before { content: ""; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 2px solid var(--line); }
+.dm-pick:hover { border-color: var(--accent); }
+.dm-pick[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.dm-pick[aria-pressed="true"]::before { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--accent-soft); }
+.dm-preview { margin-top: 22px; border: 1px dashed var(--line); border-radius: 14px; padding: 14px 16px; background: var(--sand); }
+.dm-preview .k, .dm-final + .k { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); }
+.dm-preview p:last-child { margin: 0; line-height: 1.9; }
+.dm-empty { color: var(--muted); font-style: italic; }
+.seg { background: var(--wash); border-radius: 6px; padding: 2px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.seg b { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 700; margin-right: 5px; vertical-align: 2px; }
+.dm-final { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; font-size: 17px; line-height: 2; }
+.dm-final p { margin: 0; }
+.dm-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 12px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.dm-key b { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 10.5px; margin-right: 5px; }
+.dm-edit { margin: 10px 0 0; }
+.dm-edit summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14.5px; }
+.dm-edit textarea { width: 100%; margin-top: 8px; min-height: 110px; }
+.dm-tip { background: var(--sand); border-radius: 10px; padding: 10px 14px; font-size: 14.5px; margin: 12px 0 0; }
+.dm-conf { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dm-conf li { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.35; }
+.dm-conf span { font-size: 22px; }
+.dm-more { font-size: 14.5px; margin: 18px 0 0; }
+.dm-more a { color: var(--accent); font-weight: 600; }
+@media (max-width: 520px) {
+  .dm-rail { gap: 3px; }
+  .dm-rail b { width: 32px; height: 32px; font-size: 16px; border-radius: 8px; }
+  .dm-rail span { font-size: 9.5px; }
+  .dm-head { padding: 14px; gap: 12px; }
+  .dm-big { width: 46px; height: 46px; font-size: 26px; }
+  .dm-conf { grid-template-columns: 1fr; }
+}
+@media print { .dm-rail { display: none; } .dm-final { border: none; padding: 0; } }
+@media (prefers-reduced-motion: reduce) { .dm-rail b, .dm-pick { transition: none; } }
 .kb-echo { font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 12px; padding-left: 14px; border-left: 3px solid var(--accent); }
 </style>
 <link rel="stylesheet" href="../assets/btr-theme.css">
@@ -270,6 +320,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <h2 id="rel-h">Related reading</h2>
       <p class="rel-sub">Not part of the steps above. Short guides that explain the ideas behind this tool. They open in a new tab, so your place here stays put.</p>
       <ul class="rel-list">
+        <li><a target="_blank" rel="noopener" href="../resources/resource.html?id=dear-man"><b>DEAR MAN: Asking for What You Need</b><span>The DBT skill behind this tool, one letter at a time.</span><em>Read the guide ↗<span class="sr-only"> (opens in a new tab)</span></em></a></li>
         <li><a target="_blank" rel="noopener" href="../resources/resource.html?id=perfectionism"><b>Perfectionism &amp; Fear of Failure</b><span>Moving from fear-driven striving toward what matters to you.</span><em>Read the guide ↗<span class="sr-only"> (opens in a new tab)</span></em></a></li>
         <li><a target="_blank" rel="noopener" href="../resources/resource.html?id=attachment-styles"><b>Attachment Styles in Relationships</b><span>How we seek closeness and handle distance, and how security grows.</span><em>Read the guide ↗<span class="sr-only"> (opens in a new tab)</span></em></a></li>
       </ul>
@@ -395,19 +446,26 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 
   /* ================== CONTENT (edit freely) ================== */
   const WHO = ["My manager or a coworker", "A parent or family member", "My partner", "A friend", "A client or customer", "Someone else"];
-  const WANTS = [
-    { id: "no", mode: "boundary", label: "Say no to a request", ph: "e.g. cover the extra shift on Saturday", with: (w) => `I'm not able to ${w}.`, without: "I'm not able to do that." },
-    { id: "notnow", mode: "boundary", label: "Say \"not now\" or \"not like this\"", ph: "e.g. talk about the wedding plans", with: (w) => `I'm not able to ${w} right now.`, without: "I'm not able to do that right now." },
-    { id: "limit", mode: "boundary", label: "Set a limit on my time, energy, or money", ph: "e.g. answer work messages until 7pm", with: (w) => `I can only ${w}.`, without: "I need to set a limit here." },
-    { id: "stop", mode: "boundary", label: "Ask someone to stop something", ph: "e.g. commenting on my weight", with: (w) => `I'd like you to stop ${w}.`, without: "I'd like you to stop." },
-    { id: "ask", mode: "ask", label: "Ask for something I need", ph: "e.g. help with the kids' bedtime twice a week", with: (w) => `Would you be willing to ${w}?`, without: "Would you be willing to help me with this?",
-      ideas: ["give me a heads-up before inviting people over", "listen for a few minutes without trying to fix it", "help with dinner on weeknights", "check in with me before making plans for both of us"] },
-    { id: "raise", mode: "raise", label: "Bring up something that hurt or bothered me", q: "What would you like to ask for?", ph: "e.g. for us to check with each other before making plans", with: (w) => `What I'd like is ${w}.`, without: "I'd like us to be able to talk about it.",
-      ideas: ["for you to tell me directly when something bothers you", "an acknowledgment of how that landed for me", "for us to check with each other before making plans", "for us to talk about it without it turning into a fight"] },
-    { id: "respond", mode: "respond", label: "Respond when someone is yelling at or criticizing me", q: "What would you like to ask for?", ph: "e.g. Please lower your voice", with: (w) => w.charAt(0).toUpperCase() + w.slice(1) + ".", without: "I want to hear you, and I can't while we're both this upset.",
-      ideas: ["please lower your voice", "please talk to me without name-calling", "let's take 20 minutes and come back to this", "tell me what you need from me, not what's wrong with me"] }
+  /* The D E A R M A N letters, each with its own color */
+  const LETTERS = [
+    { k: "D", name: "Describe", ink: "#2F5D8A", wash: "#E6EEF7", what: "State the facts, like a camera would see them. No blame, no judgment." },
+    { k: "E", name: "Express", ink: "#A24D5E", wash: "#F8E8EC", what: "Share how you feel or what you think, using \"I\" statements." },
+    { k: "A", name: "Assert", ink: "#0B6158", wash: "#E3F2F0", what: "Ask clearly for what you want, or say no clearly. Short and plain." },
+    { k: "R", name: "Reinforce", ink: "#7A5A12", wash: "#F6EEDB", what: "Say why it matters, or how it helps them or the relationship." },
+    { k: "M", name: "Mindful", ink: "#5B4A8A", wash: "#ECE8F5", what: "Stay focused on your goal. Repeat calmly if needed, and let side topics wait." },
+    { k: "A", name: "Appear confident", ink: "#3D4A5C", wash: "#ECEEF2", what: "Steady voice and posture, even if you don't feel confident inside." },
+    { k: "N", name: "Negotiate", ink: "#9A4A3C", wash: "#F7E9E5", what: "Be open to give and take. Offer or ask for another way that could work." }
   ];
-  const HARD = [
+  const WANTS = [
+    { id: "no", mode: "boundary", label: "Say no to a request", A: ["I'm not able to do that this time.", "I'm going to say no to this one.", "I can't take this on right now."] },
+    { id: "notnow", mode: "boundary", label: "Say \"not now\" or \"not like this\"", A: ["I'm not able to talk about this right now.", "Not today, but I could later this week.", "Not like this. I'd like us to try a different way."] },
+    { id: "limit", mode: "boundary", label: "Set a limit on my time, energy, or money", A: ["I can only help until a set time.", "I can do this once in a while, not every week.", "I'm not able to lend money right now."] },
+    { id: "stop", mode: "boundary", label: "Ask someone to stop something", A: ["I'd like you to stop doing that.", "Please stop bringing that up.", "I'd like that to stop."] },
+    { id: "ask", mode: "ask", label: "Ask for something I need", A: ["Would you be willing to help with this a couple of times a week?", "Could you give me a heads-up before plans change?", "Could you listen for a few minutes without trying to fix it?"] },
+    { id: "raise", mode: "raise", label: "Bring up something that hurt or bothered me", A: ["Next time, I'd like you to tell me directly.", "I'd like you to acknowledge how that felt for me.", "I'd like us to check with each other before deciding."] },
+    { id: "respond", mode: "respond", label: "Respond when a conversation gets heated", A: ["Please slow down so I can really hear you.", "I'd like us to talk about the issue, not about each other.", "Let's take a short break and come back to this.", "Tell me what you need from me."] }
+  ];
+  const HARD_BOUNDARY = [
     ["I feel guilty", "Guilt is a sign I care, not proof I'm doing something wrong."],
     ["They'll be upset or disappointed", "Their feelings are real, and they can handle them. I can be kind and still say no."],
     ["I want to be liked", "People who matter respect honest limits. Resentment hurts relationships more than a clear no."],
@@ -416,171 +474,140 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     ["Family or culture expects harmony", "A calm, respectful boundary can protect the relationship, not break it."],
     ["I don't want conflict", "A small, clear conversation now often prevents a bigger one later."]
   ];
-  /* what changes with the kind of conversation */
+  /* what changes with the kind of conversation (keep examples general, never one person's story) */
   const MODES = {
     boundary: {
-      hard: HARD,
-      hint: "Tap any that sound familiar. Most people who find boundaries hard are caring, responsible people.",
+      hard: HARD_BOUNDARY,
       callout: "<strong>A boundary is information, not rejection.</strong> It tells the other person what you can give, so the relationship can work for both of you.",
-      describe: "e.g. You've asked me to stay late three times this week",
-      feel: ["stretched thin", "overwhelmed", "uncomfortable", "hurt", "frustrated", "worried", "exhausted", "torn"],
-      reinforce: ["so I can do my best work on what I've already committed to", "so I have energy to really be present with you", "so I don't end up resentful, which I don't want between us", "so I can take care of my health", "so we can both get what we need", "so this can work long-term"],
-      negotiate: ["What I can do instead is…", "Could we find another time that works?", "Is there someone else who could help?", "I could do part of it.", "No alternative this time, and that's okay."],
-      record: "I hear you, and my answer is still no.",
-      topic: "I'm happy to talk about that later. Right now I'm asking about this.",
+      D: ["This has come up a few times lately.", "You've asked me about this again this week.", "I've been saying yes to more than I can manage."],
+      feel: ["stretched thin", "overwhelmed", "uncomfortable", "torn", "frustrated", "worried", "exhausted"],
+      R: ["so I can do my best on what I've already committed to", "so I have energy to really be present with you", "so I don't end up resentful, which I don't want between us", "so this can work long-term"],
+      N: ["What I can do instead is help with part of it.", "Could we find another time that works?", "Is there someone else who could help?", "No alternative this time, and that's okay."],
+      record: ["I hear you, and my answer is still no.", "I understand. My answer hasn't changed."],
+      topic: "I'm happy to talk about that later. Right now I'm talking about this.",
       tips: ["Pick a calm moment, not the middle of an argument.", "Say it out loud once to yourself first. It gets easier the second time.", "Afterward, notice: did anything bad actually happen? What did you learn?"],
       hardHead: "When the guilt shows up", ending: "<strong>Whatever their reaction,</strong> you were honest and kind. That's what you can control."
     },
     ask: {
       hard: [["I don't want to be a burden", "Needs aren't a burden. A clear request gives someone a real chance to show up for me."], ["They should already know", "People can't read minds. Asking clearly is kinder than hoping."], ["They might say no", "A no to a request isn't a no to me. I'll know where things stand."], ["I feel guilty asking", "I can ask for help and still be generous and capable."], ["I don't want conflict", "A calm, specific request usually prevents a bigger argument later."]],
-      hint: "Tap any that sound familiar.",
       callout: "<strong>Asking isn't demanding.</strong> A clear, specific request gives the other person a real chance to say yes.",
-      describe: "e.g. Bedtime has been on me every night this month",
-      feel: ["stretched thin", "exhausted", "lonely", "overwhelmed", "frustrated", "worried", "hopeful"],
-      reinforce: ["so we can both get what we need", "because it would mean a lot to me", "so I have energy to really be present with you", "so I don't end up resentful, which I don't want between us", "so this can work long-term"],
-      negotiate: ["Could we try it for a couple of weeks and see?", "What would make this easier for you?", "Even once a week would help.", "Can we figure out a way that works for both of us?", "No alternative needed right now."],
-      record: "I hear you. I'm still asking for this, because it matters to me.",
+      D: ["Lately, a lot of this has been on me.", "This has come up a few times recently.", "I've been finding this hard to manage on my own."],
+      feel: ["stretched thin", "exhausted", "lonely", "overwhelmed", "frustrated", "hopeful"],
+      R: ["because it would mean a lot to me", "so we can both get what we need", "so I have energy to really be present with you", "so this can work long-term"],
+      N: ["Could we try it for a couple of weeks and see?", "What would make this easier for you?", "Even once a week would help.", "Can we find a way that works for both of us?"],
+      record: ["I hear you. I'm still asking for this, because it matters to me.", "I understand. This is still important to me."],
       topic: "We can talk about that too. First, can we come back to what I asked?",
       tips: ["Ask at a calm moment, not when either of you is rushed or upset.", "Make it specific: what, when, how often.", "If they say yes, thank them. If they say no, ask what might work instead."],
       hardHead: "When it feels hard to ask", ending: "<strong>Whatever they say,</strong> you asked clearly and kindly. That's what you can control."
     },
     raise: {
-      hard: [["I don't want to start a fight", "Bringing something up calmly is how fights are prevented, not started."], ["Maybe I'm overreacting", "My feelings make sense, even if the other person meant no harm."], ["They'll say I'm too sensitive", "Caring about how I'm treated isn't too sensitive. I can stay steady if they say it."], ["I'll get emotional or flustered", "It's okay to feel while I talk. I can pause and take a breath."], ["It's in the past now", "If it still sits with me, it's worth a short, kind conversation."]],
-      hint: "Tap any that sound familiar.",
+      hard: [["I don't want to start a fight", "Bringing something up calmly is how fights are prevented, not started."], ["Maybe I'm overreacting", "My feelings make sense, even if the other person meant no harm."], ["They'll say I'm too sensitive", "Caring about how I'm treated isn't too sensitive. I can stay steady if they say it."], ["I'll get emotional", "It's okay to feel while I talk. I can pause and take a breath."], ["It's in the past now", "If it still sits with me, it's worth a short, kind conversation."]],
       callout: "<strong>Bringing something up is an act of care.</strong> It gives the relationship a chance to repair instead of quietly drifting.",
-      describe: "e.g. At dinner on Saturday, you joked about my job in front of your friends",
+      D: ["Something happened recently that has stayed with me.", "When we talked the other day, something that was said stayed with me.", "I've noticed this has happened a few times now."],
       feel: ["hurt", "embarrassed", "left out", "disappointed", "frustrated", "confused", "sad"],
-      reinforce: ["because this relationship matters to me", "so it doesn't build up between us", "so we can understand each other better", "so we can both feel respected", "so this can work long-term"],
-      negotiate: ["Can we talk about how to handle it next time?", "I'd like to hear your side, too.", "Can we find a time this week to talk more?", "No alternative needed. I just want you to know."],
-      record: "I understand you didn't mean it that way. It still hurt, and I'd like us to talk about it.",
+      R: ["because this relationship matters to me", "so it doesn't build up between us", "so we can understand each other better", "so we can both feel respected"],
+      N: ["Can we talk about how to handle it next time?", "I'd like to hear your side, too.", "Can we find a time this week to talk more?", "No alternative needed. I just want you to know."],
+      record: ["I understand you didn't mean it that way. It still mattered to me, and I'd like us to talk about it.", "I hear you. I'd still like us to talk about it."],
       topic: "That's worth talking about too. Can we finish this one first?",
       tips: ["Ask if it's a good time, and choose a private, calm moment.", "Talk about one situation, not a list from the past.", "Listen to their side too. Understanding goes both ways."],
       hardHead: "When it feels hard to bring up", ending: "<strong>Whatever their reaction,</strong> you spoke up with care. That's what you can control."
     },
     respond: {
-      hard: [["I freeze or go quiet", "Freezing is my body protecting me. I can slow my breath and use one short sentence."], ["I yell back", "I can match their importance, not their volume. A slower, lower voice helps both of us."], ["I defend every point", "I don't have to answer every criticism. I can focus on how we're talking."], ["I give in just to make it stop", "Calm limits often end yelling faster than agreeing does."], ["I start believing what they say", "Words said in anger are not the truth about me."], ["I worry it will get worse", "My safety matters most. If I'm afraid, I can leave and get support."]],
-      hint: "Tap any that sound familiar. These are common reactions when someone's anger is aimed at us.",
+      hard: [["I freeze or go quiet", "Freezing is my body protecting me. I can slow my breath and use one short sentence."], ["I get louder too", "I can match how much it matters, not the volume. A slower, lower voice helps both of us."], ["I defend every point", "I don't have to answer every criticism. I can focus on how we're talking."], ["I give in to make it stop", "A calm limit often settles things faster than agreeing does."], ["I take it all to heart", "Words said in the heat of the moment are not the whole truth about me."], ["I worry it will get worse", "My safety matters most. If I'm afraid, I can leave and get support."]],
       callout: "<strong>You can stay calm without staying quiet.</strong> Their anger is theirs to manage. Your part is to stay steady, ask for respect, and step away if you need to.",
-      describe: "e.g. You're raising your voice and calling me lazy",
-      feel: ["hurt", "shaken", "overwhelmed", "scared", "frustrated", "disrespected", "defensive"],
-      reinforce: ["because I want us to actually hear each other", "so neither of us says something we regret", "so we can solve this together", "because I want to stay in this conversation with you", "so this can work long-term"],
-      negotiate: ["Can we take 20 minutes and come back to this?", "Can we talk tonight when we're both calmer?", "Tell me the one thing you most need me to hear.", "If the yelling continues, I'll step away and we can try again later."],
-      record: "I want to hear you. I can't while I'm being yelled at.",
-      topic: "Don't defend each criticism. Come back to: \"I'm willing to talk when we can both speak calmly.\"",
+      D: ["This conversation is getting heated.", "We're both getting upset right now.", "It feels like we're talking about me, not the issue."],
+      feel: ["hurt", "overwhelmed", "shaken", "frustrated", "defensive", "on edge"],
+      R: ["because I want us to actually hear each other", "so neither of us says something we regret", "so we can work this out together", "because I want to stay in this conversation with you"],
+      N: ["Can we take 20 minutes and come back to this?", "Can we talk later today when we're both calmer?", "Tell me the one thing you most need me to hear.", "If it stays this heated, I'll step away and we can try again later."],
+      record: ["I want to hear you. I can't while it's this heated.", "I'm willing to talk when we can both speak calmly."],
+      topic: "You don't have to answer every point. Come back to: \"I'm willing to talk when we can both speak calmly.\"",
       tips: ["You can say this in the moment, or bring it up later once things are calm.", "Lower and slow your own voice. It often helps the other person do the same.", "Taking a break is a skill, not giving up. Say when you'll come back, then do.", "If anger turns into threats or you feel afraid, leave and get support. Your safety comes first."],
       hardHead: "When it gets heated", ending: "<strong>However they respond,</strong> you stayed steady and asked for respect. That's what you can control.",
-      safety: "If you're ever afraid of this person, or anger turns into threats, intimidation, or control, a script isn't enough. Your safety comes first. In the U.S., the National Domestic Violence Hotline is 1-800-799-7233 (or text START to 88788). In danger, call 911."
+      safety: "If you're ever afraid of someone, or anger turns into threats, intimidation, or control, a script isn't enough. Your safety comes first. In the U.S., the National Domestic Violence Hotline is 1-800-799-7233 (or text START to 88788). In danger, call 911."
     }
   };
-  /* reasons and alternatives that fit who the boundary is with come first */
-  const WHO_FIT = {
-    "My manager or a coworker": { r: ["so I can do my best work on what I've already committed to", "so I can take care of my health"], n: ["I could take it on next week instead.", "Could we look at what to move off my plate?"], f: ["stretched thin", "overwhelmed"] },
-    "A parent or family member": { r: ["so I have energy to really be present with you", "so I don't end up resentful, which I don't want between us"], n: ["Could we find another time that works?", "I could do part of it."], f: ["torn", "uncomfortable"] },
-    "My partner": { r: ["so I don't end up resentful, which I don't want between us", "so we can both get what we need"], n: ["Could we find another time that works?", "Can we figure out a way that works for both of us?"], f: ["hurt", "torn"] },
-    "A friend": { r: ["so I have energy to really be present with you", "so this can work long-term"], n: ["Could we find another time that works?", "What I can do instead is…"], f: ["uncomfortable", "torn"] },
-    "A client or customer": { r: ["so I can do my best work on what I've already committed to", "so this can work long-term"], n: ["What I can do instead is…", "Is there someone else who could help?"], f: ["stretched thin", "worried"] }
-  };
-  const whoFit = (k) => { const m = (want() || {}).mode || "boundary"; if (k !== "f" && m !== "boundary") return []; return (WHO_FIT[d.who] || {})[k] || []; };
-  const ordered = (list, top) => [...new Set([...top, ...list])];
-  const TONES = [["warm", "Warm"], ["direct", "Clear and direct"], ["brief", "Very brief"]];
+  const CONFIDENT = [["🧍", "Sit or stand tall, feet on the ground"], ["🗣️", "A steady, even voice, a little slower than usual"], ["👀", "Eye contact, if it feels okay"], ["✂️", "Short sentences. No over-explaining or long apologies"]];
 
   /* ================== STATE (not saved) ================== */
-  const blank = () => ({ step: 0, who: "", want: "", what: "", hard: [], feel: "", describe: "", reinforce: "", negotiate: "", nego2: "", tone: "warm", script: "", edited: false });
+  const blank = () => ({ step: 0, who: "", want: "", hard: [], D: "", E: "", A: "", R: "", N: "", rec: "", script: "", edited: false });
   let d = blank(), lastView = -1;
-  const STEPS = 5;
+  const STEPS = 9;
   $("progress").innerHTML = "<li></li>".repeat(STEPS);
   const want = () => WANTS.find((w) => w.id === d.want);
   const M = () => MODES[(want() || {}).mode || "boundary"];
-  const recipientShort = () => ({ "My manager or a coworker": "work", "A parent or family member": "family", "My partner": "partner", "A friend": "friend", "A client or customer": "client" })[d.who] || "other";
-
-  function build() {
-    const w = want(); if (!w) return "";
-    const what = d.what.trim().replace(/[.!?]+$/, "");
-    const describe = d.describe.trim();
-    const feel = d.feel ? `I'm feeling ${d.feel}` : "";
-    const assert = assertText();
-    const neg = d.negotiate === "What I can do instead is…" ? (d.nego2.trim() ? `What I can do instead is ${d.nego2.trim()}.` : "") : (d.negotiate && !d.negotiate.startsWith("No alternative") ? d.negotiate : "");
-    const rein = d.reinforce ? `I'm ${w.mode === "boundary" ? "saying" : "asking for"} this ${d.reinforce}.` : "";
-    if (d.tone === "brief") return [assert.charAt(0).toUpperCase() + assert.slice(1), neg].filter(Boolean).join(" ");
-    const close = ["partner", "family", "friend"].includes(recipientShort()), mode = w.mode;
-    const open = d.tone !== "warm" ? "" : mode === "respond" ? "I want to understand what's upsetting you." : mode === "raise" ? (close ? "There's something I'd like to talk about, because you matter to me." : "There's something I'd like to raise with you.") : mode === "ask" ? (close ? "I'd like to ask you for something." : "I have a request.") : (close ? "I care about you, and I want to be honest with you." : "I appreciate you asking, and I want to be straight with you.");
-    const parts = [open, describe ? (describe.endsWith(".") ? describe : describe + ".") : "", feel ? feel + (d.tone === "warm" ? " about it." : ".") : "", assert.charAt(0).toUpperCase() + assert.slice(1), rein, neg];
-    return parts.filter(Boolean).join(" ");
-  }
-  const assertText = () => { const w = want(); if (!w) return ""; const what = d.what.trim().replace(/[.!?]+$/, ""); return what ? w.with(what) : w.without; };
-  const brokenRecord = () => { const w = want(); if (!w) return ""; return w.id === "stop" ? "I understand. I'm still asking you to stop." : M().record; };
+  const cap = (t) => t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+  const end = (t) => { t = (t || "").trim(); return !t ? "" : /[.!?]$/.test(t) ? t : t + "."; };
+  const rein = () => { const r = d.R.trim(); if (!r) return ""; return /^(so|because)\b/i.test(r) ? `I'm asking for this ${r.replace(/[.]+$/, "")}.` : end(cap(r)); };
+  /* the message, in pieces, so each can be colored by its letter */
+  const pieces = () => [["D", end(cap(d.D))], ["E", end(d.E)], ["A", end(cap(d.A))], ["R", rein()], ["N", end(cap(d.N))]].filter((p) => p[1]);
+  const build = () => pieces().map((p) => p[1]).join(" ");
+  const L = (k, i) => LETTERS.find((x, j) => x.k === k && (i == null || j === i));
+  const colored = () => pieces().map(([k, t]) => { const l = L(k); return `<span class="seg" style="--ink:${l.ink};--wash:${l.wash}"><b aria-hidden="true">${k}</b>${esc(t)}</span>`; }).join(" ");
 
   /* ================== VIEWS ================== */
   const label = (t) => `<p class="step-label">${t}</p>`;
   const nav = (txt, ok = true, back = true) => `<div class="actions"><button type="button" class="btn btn-primary" data-act="next" ${ok ? "" : "disabled"}>${txt}</button>${back ? '<button type="button" class="btn btn-text" data-act="back">← Back</button>' : ""}</div>`;
   const chipsSingle = (key, list) => `<div class="chipset">${list.map((x) => `<button type="button" class="chip" data-one="${key}" data-val="${esc(x)}" aria-pressed="${d[key] === x}">${esc(x)}</button>`).join("")}</div>`;
+  /* the D E A R M A N rail: which letter you're on */
+  const rail = (idx) => `<ol class="dm-rail" aria-label="DEAR MAN">${LETTERS.map((l, i) => `<li class="${i === idx ? "now" : i < idx ? "done" : ""}" style="--ink:${l.ink};--wash:${l.wash}" ${i === idx ? 'aria-current="step"' : ""}><b>${l.k}</b><span>${l.name}</span></li>`).join("")}</ol>`;
+  const letterHead = (idx, q) => { const l = LETTERS[idx]; return `${rail(idx)}<div class="dm-head" style="--ink:${l.ink};--wash:${l.wash}"><span class="dm-big" aria-hidden="true">${l.k}</span><div><p class="dm-name">${l.name}</p><h2 class="q" tabindex="-1">${q}</h2><p class="dm-what">${esc(l.what)}</p></div></div>`; };
+  /* example wordings to tap, then edit or write your own */
+  const picker = (key, list, ph, lab) => `<p class="group-name">Tap an example${lab ? " " + lab : ""}</p><div class="dm-picks">${list.map((x) => `<button type="button" class="dm-pick" data-pick="${key}" data-val="${esc(x)}" aria-pressed="${d[key] === x}">${esc(x)}</button>`).join("")}</div>
+      <div class="field" style="margin-top:14px"><label for="f-${key}">Or write it your way</label><input type="text" id="f-${key}" data-field="${key}" maxlength="180" placeholder="${esc(ph)}" value="${esc(d[key])}"></div>`;
+  const preview = () => { const c = colored(); return `<div class="dm-preview" aria-live="polite"><p class="k">Your message so far</p><p>${c || '<span class="dm-empty">Your words will appear here as you go.</span>'}</p></div>`; };
+  const feelSentences = () => M().feel.map((f) => `I'm feeling ${f}`);
 
-  /* reflect the person's own words (assets/personalize.js, on this device only) */
-  const Q = (t, n) => (window.BTRP ? BTRP.quote(t, n) : String(t || "").trim()), YOU = (t) => (window.BTRP ? BTRP.you(t) : String(t || "").trim());
   const views = {
     0: () => `
-      ${label("Step 1 of 4 · The situation")}
+      ${label("The situation")}
       <h2 class="q" tabindex="-1">Who is this <em>with</em>?</h2>
       ${chipsSingle("who", WHO)}
       <p class="group-name" style="margin-top:22px">What do you want to do?</p>
       <div class="options">${WANTS.map((w) => `<button type="button" class="opt" data-want="${w.id}" aria-pressed="${d.want === w.id}"><span><b>${esc(w.label)}</b></span></button>`).join("")}</div>
-      ${d.want ? `<div class="field" style="margin-top:14px"><label for="what">${esc(want().q || "In a few words, what is it?")}</label>
-        <input type="text" id="what" data-field="what" maxlength="120" placeholder="${esc(want().ph)}" value="${esc(d.what)}"></div>
-        ${want().ideas ? `<p class="hint" style="margin:8px 0 6px">Or tap one to start from:</p><div class="chipset">${want().ideas.map((x) => `<button type="button" class="chip" data-idea="${esc(x)}" aria-pressed="${d.what === x}">${esc(x.charAt(0).toUpperCase() + x.slice(1))}</button>`).join("")}</div>` : ""}
-        ${M().safety ? `<p class="callout kb-safe">${esc(M().safety)}</p>` : ""}` : ""}
+      ${d.want && M().safety ? `<p class="callout kb-safe">${esc(M().safety)}</p>` : ""}
+      <div class="dm-intro"><p class="group-name">You'll build it with DEAR MAN, one letter at a time</p>${rail(-1)}</div>
       ${nav("Continue", d.who && d.want, false)}`,
 
     1: () => `
-      ${label("Step 2 of 4 · What makes it hard")}
+      ${label("What makes it hard")}
       <h2 class="q" tabindex="-1">What gets in the <em>way</em>?</h2>
-      ${d.what.trim() ? `<p class="kb-echo">“${esc(d.what.trim().replace(/[.!]+$/, ""))}”</p>` : ""}
-      <p class="hint">${esc(M().hint)}</p>
+      <p class="hint">Tap any that sound familiar. These are common, and they make sense.</p>
       <div class="chipset">${M().hard.map(([h]) => `<button type="button" class="chip" data-hard="${esc(h)}" aria-pressed="${d.hard.includes(h)}">${esc(h)}</button>`).join("")}</div>
       <div class="belief" id="beliefs">${beliefs()}</div>
       <p class="callout">${M().callout}</p>
-      ${nav("Build My Message")}`,
+      ${nav("Start with D")}`,
 
-    2: () => `
-      ${label("Step 3 of 4 · Build it (DEAR MAN)")}
-      <h2 class="q" tabindex="-1">Put it into <em>words</em></h2>
-      <div class="steps-legend" aria-hidden="true"><span><b>D</b>escribe</span><span><b>E</b>xpress</span><span><b>A</b>ssert</span><span><b>R</b>einforce</span><span><b>N</b>egotiate</span></div>
-      <div class="field"><label for="describe">Describe the facts, without blame <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-        <input type="text" id="describe" data-field="describe" maxlength="160" placeholder="${esc(M().describe)}" value="${esc(d.describe)}"></div>
-      <p class="group-name" style="margin-top:18px">Express: I'm feeling…</p>${chipsSingle("feel", M() === MODES.boundary ? ordered(M().feel, whoFit("f")) : M().feel)}
-      <p class="group-name" style="margin-top:14px">Reinforce: why this matters</p>${chipsSingle("reinforce", ordered(M().reinforce, whoFit("r")))}
-      <p class="group-name" style="margin-top:14px">Negotiate: an alternative, if you want one</p>${chipsSingle("negotiate", ordered(M().negotiate, whoFit("n")))}
-      ${d.negotiate === "What I can do instead is…" ? `<input type="text" data-field="nego2" maxlength="120" style="margin-top:8px" aria-label="What you can do instead" placeholder="e.g. help you find someone else on Monday" value="${esc(d.nego2)}">` : ""}
-      <p class="callout warm" style="margin-top:20px"><strong>Assert</strong> is the heart of it: <em>"${esc(assertText())}"</em> Say it plainly. No long apology needed.</p>
-      ${nav("See My Message")}`,
+    2: () => `${letterHead(0, "What's <em>happening</em>?")}${picker("D", M().D, "e.g. This has come up a few times lately")}${preview()}${nav("Next: Express")}`,
+    3: () => `${letterHead(1, "How do you <em>feel</em>?")}${picker("E", feelSentences(), "e.g. I'm feeling worn out")}${preview()}${nav("Next: Assert")}`,
+    4: () => `${letterHead(2, "What are you <em>asking</em> for?")}${picker("A", want().A, "Say it in one plain sentence")}
+      <p class="callout warm" style="margin-top:16px"><strong>This is the heart of it.</strong> Say it plainly. No long apology needed.</p>${preview()}${nav("Next: Reinforce")}`,
+    5: () => `${letterHead(3, "Why does it <em>matter</em>?")}${picker("R", M().R, "e.g. because I want this to work for both of us", "(it finishes \"I'm asking for this…\")")}${preview()}${nav("Next: Mindful & Appear confident")}`,
+    6: () => { const l1 = LETTERS[4], l2 = LETTERS[5]; return `${rail(4)}
+      <h2 class="q" tabindex="-1">Stay <em>steady</em></h2>
+      <p class="hint">These two letters are about <em>how</em> you say it.</p>
+      <div class="dm-head" style="--ink:${l1.ink};--wash:${l1.wash}"><span class="dm-big" aria-hidden="true">M</span><div><p class="dm-name">Mindful</p><p class="dm-what">${esc(l1.what)}</p></div></div>
+      <p class="group-name">If they push back, repeat calmly (pick one)</p>
+      <div class="dm-picks">${M().record.map((x) => `<button type="button" class="dm-pick" data-pick="rec" data-val="${esc(x)}" aria-pressed="${d.rec === x}">${esc(x)}</button>`).join("")}</div>
+      <p class="dm-tip"><b>If side topics come up:</b> ${esc(M().topic)}</p>
+      <div class="dm-head" style="--ink:${l2.ink};--wash:${l2.wash};margin-top:22px"><span class="dm-big" aria-hidden="true">A</span><div><p class="dm-name">Appear confident</p><p class="dm-what">${esc(l2.what)}</p></div></div>
+      <ul class="dm-conf">${CONFIDENT.map(([i, t]) => `<li><span aria-hidden="true">${i}</span>${esc(t)}</li>`).join("")}</ul>
+      ${nav("Next: Negotiate")}`; },
+    7: () => `${letterHead(6, "Is there another way that could <em>work</em>?")}${picker("N", M().N, "e.g. Could we try it a different way?", "(optional)")}${preview()}${nav("See My Message")}`,
 
-    3: () => {
-      if (!d.edited) d.script = build();
-      return `
-      ${label("Step 4 of 4 · Your words")}
-      <h2 class="q" tabindex="-1">Here's what you could <em>say</em></h2>
-      <div class="tone" role="group" aria-label="Tone">${TONES.map(([k, l]) => `<button type="button" class="chip" data-tone="${k}" aria-pressed="${d.tone === k}">${l}</button>`).join("")}</div>
-      <div class="script"><p class="k">Your message · edit it so it sounds like you</p>
-        <textarea id="script" data-field="script" aria-label="Your message">${esc(d.script)}</textarea></div>
-      <p class="group-name" style="margin-top:22px">Stay steady (the "M A" in DEAR MAN)</p>
-      <div class="explain">
-        <div><b>If they push back</b><span>Repeat calmly, like a broken record: "${esc(brokenRecord())}"</span></div>
-        <div><b>Stay on topic</b><span>${M() === MODES.respond ? esc(M().topic) : 'If they bring up something else: "' + esc(M().topic) + '"'}</span></div>
-        <div><b>Appear confident</b><span>Steady voice, eye contact if it feels okay. You don't need to over-explain.</span></div>
-      </div>
-      ${nav("See My Summary")}`;
-    },
-
-    4: () => `
+    8: () => { if (!d.edited) d.script = build(); return `
       <article class="card fade-in">
         <div class="print-head"><b>Kind Boundaries · My message</b><span id="ph-line"></span></div>
-        ${label("Your summary")}
+        ${label("Your DEAR MAN message")}
         <h2 class="q" tabindex="-1">Ready when <em>you</em> are</h2>
-        <div class="script"><p class="k">What I'll say${d.who ? " · " + esc(d.who.toLowerCase()) : ""}</p><p class="say">${esc(d.script || build())}</p></div>
-        <div class="card-sec"><h3>If they push back</h3><p>"${esc(brokenRecord())}"</p></div>
+        <div class="dm-final">${d.edited ? `<p>${esc(d.script)}</p>` : `<p>${colored()}</p><ul class="dm-key" aria-hidden="true">${["D", "E", "A", "R", "N"].map((k) => { const l = L(k); return `<li style="--ink:${l.ink};--wash:${l.wash}"><b>${k}</b>${l.name}</li>`; }).join("")}</ul>`}</div>
+        <details class="dm-edit no-print"><summary>Edit the wording so it sounds like you</summary><textarea id="script" data-field="script" aria-label="Your message">${esc(d.script)}</textarea></details>
+        <div class="card-sec"><h3>If they push back</h3><p>"${esc(d.rec || M().record[0])}"</p></div>
+        <div class="card-sec"><h3>Stay steady</h3><ul>${CONFIDENT.map(([, t]) => `<li>${esc(t)}</li>`).join("")}</ul></div>
         ${d.hard.length ? `<div class="card-sec"><h3>${esc(M().hardHead)}</h3><ul>${M().hard.filter(([h]) => d.hard.includes(h)).map(([, r]) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
         <div class="card-sec"><h3>Before you say it</h3><ul>${M().tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
         ${M().safety ? `<p class="callout kb-safe">${esc(M().safety)}</p>` : ""}
         <p class="callout" style="margin-top:20px">${M().ending}</p>
+        <p class="dm-more no-print">Want to read more about DEAR MAN? <a href="../resources/resource.html?id=dear-man" target="_blank" rel="noopener">Read the short guide ↗<span class="sr-only"> (opens in a new tab)</span></a></p>
         ${sessionNote()}
       </article>
       <div class="actions">
@@ -590,52 +617,57 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <button type="button" class="btn btn-ghost" data-act="restart">Start Again</button>
         <span class="status" id="copy-status" role="status" aria-live="polite"></span>
       </div>
-      <p class="erase-row"><button type="button" class="btn-text" data-act="back">← Back</button></p>`
+      <p class="erase-row"><button type="button" class="btn-text" data-act="back">← Back</button></p>`; }
   };
   function beliefs() { return M().hard.filter(([h]) => d.hard.includes(h)).map(([h, r]) => `<div><small>${esc(h)}</small>${esc(r)}</div>`).join(""); }
 
-  const ok = { 0: () => d.who && d.want };
+  const ok = { 0: () => d.who && d.want, 4: () => d.A.trim() };
   function render(focus = true) {
     const same = lastView === d.step; lastView = d.step;
     $("stage").innerHTML = views[d.step]();
-    grow();
     if (same) $("stage").querySelectorAll(".fade-in").forEach((el) => el.classList.remove("fade-in"));
     [...$("progress").children].forEach((li, i) => li.classList.toggle("on", i <= d.step));
+    sync();
     if (focus) { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); const h = $("stage").querySelector("[tabindex='-1']"); if (h) h.focus({ preventScroll: true }); }
   }
-  function grow() { const ta = $("stage").querySelector(".script textarea"); if (ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 4 + "px"; } }
   function sync() { const n = $("stage").querySelector('[data-act="next"]'); if (n && ok[d.step]) n.disabled = !ok[d.step](); }
+  function refreshPreview() { const p = $("stage").querySelector(".dm-preview"); if (p) p.outerHTML = preview(); }
   function summaryText() {
-    const L = ["KIND BOUNDARIES · my message", ""];
-    if (therapist) L.push(`For a session with ${therapist.name} · ${new Date().toLocaleDateString()}`, "");
-    L.push(`With: ${d.who}`, "", "What I'll say:", d.script || build(), "", "If they push back:", brokenRecord());
-    const r = M().hard.filter(([h]) => d.hard.includes(h)); if (r.length) { L.push("", M().hardHead + ":"); r.forEach(([, x]) => L.push("- " + x)); }
-    if (M().safety) L.push("", M().safety);
-    L.push("", "Kind Boundaries · beyondtheroomtherapy.com"); return L.join("\n");
+    const T = ["KIND BOUNDARIES · my DEAR MAN message", ""];
+    if (therapist) T.push(`For a session with ${therapist.name} · ${new Date().toLocaleDateString()}`, "");
+    T.push(`With: ${d.who}`, "", "What I'll say:", d.script || build(), "");
+    pieces().forEach(([k, t]) => T.push(`  ${L(k).name}: ${t}`));
+    T.push("", "If they push back:", d.rec || M().record[0]);
+    const r = M().hard.filter(([h]) => d.hard.includes(h)); if (r.length) { T.push("", M().hardHead + ":"); r.forEach(([, x]) => T.push("- " + x)); }
+    if (M().safety) T.push("", M().safety);
+    T.push("", "Kind Boundaries · beyondtheroomtherapy.com"); return T.join("\n");
   }
 
   $("stage").addEventListener("input", (e) => {
     const f = e.target.dataset.field; if (!f) return;
-    d[f] = e.target.value; if (f === "script") grow(); if (f === "script") d.edited = true;
-    if (f === "what" || f === "nego2" || f === "describe") d.edited = false;
+    d[f] = e.target.value;
+    if (f === "script") { d.edited = true; const fin = $("stage").querySelector(".dm-final"); if (fin) fin.innerHTML = `<p>${esc(d.script)}</p>`; }
+    else { d.edited = false; $("stage").querySelectorAll(`[data-pick="${f}"]`).forEach((b) => b.setAttribute("aria-pressed", b.dataset.val === d[f])); refreshPreview(); }
     sync();
   });
   $("stage").addEventListener("click", (e) => {
     const t = e.target;
-    const one = t.closest("[data-one]"); if (one) { const k = one.dataset.one, v = one.dataset.val; d[k] = d[k] === v ? "" : v; d.edited = false; $("stage").querySelectorAll(`[data-one="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", d[k] === b.dataset.val)); if (k === "negotiate") { render(false); } sync(); return; }
-    const w = t.closest("[data-want]"); if (w) { const before = M(); d.want = w.dataset.want; if (M() !== before) { d.hard = []; d.feel = ""; d.reinforce = ""; d.negotiate = ""; d.nego2 = ""; d.what = ""; } d.edited = false; render(false); const i = $("what"); if (i) i.focus(); return; }
-    const idea = t.closest("[data-idea]"); if (idea) { d.what = idea.dataset.idea; d.edited = false; render(false); sync(); return; }
+    const one = t.closest("[data-one]"); if (one) { const k = one.dataset.one, v = one.dataset.val; d[k] = d[k] === v ? "" : v; $("stage").querySelectorAll(`[data-one="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", d[k] === b.dataset.val)); sync(); return; }
+    const pk = t.closest("[data-pick]"); if (pk) { const k = pk.dataset.pick, v = pk.dataset.val; d[k] = d[k] === v ? "" : v; d.edited = false;
+      $("stage").querySelectorAll(`[data-pick="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", b.dataset.val === d[k]));
+      const inp = $("f-" + k); if (inp) inp.value = d[k]; refreshPreview(); sync(); return; }
+    const w = t.closest("[data-want]"); if (w) { const before = M(), prev = d.want; d.want = w.dataset.want; if (M() !== before) { d.hard = []; d.D = d.E = d.R = d.N = d.rec = ""; } if (prev !== d.want) d.A = ""; d.edited = false; render(false); return; }
     const h = t.closest("[data-hard]"); if (h) { const v = h.dataset.hard, i = d.hard.indexOf(v); i >= 0 ? d.hard.splice(i, 1) : d.hard.push(v); h.setAttribute("aria-pressed", i < 0); $("beliefs").innerHTML = beliefs(); return; }
-    const tn = t.closest("[data-tone]"); if (tn) { d.tone = tn.dataset.tone; d.edited = false; d.script = build(); $("script").value = d.script; grow(); $("stage").querySelectorAll("[data-tone]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tone === d.tone)); return; }
     const a = t.closest("[data-act]")?.dataset.act; if (!a) return;
     if (a === "next") { d.step = Math.min(d.step + 1, STEPS - 1); render(); }
     else if (a === "back") { d.step = Math.max(d.step - 1, 0); render(); }
     else if (a === "restart") { d = blank(); render(); }
     else if (a === "copy") copyText(summaryText());
-    else if (a === "email") emailMe("My kind boundary", summaryText());
+    else if (a === "email") emailMe("My DEAR MAN message", summaryText());
     else if (a === "print") printNow();
   });
-  shareText = summaryText; shareSubject = "My kind boundary"; sharePrint = printNow;
+  $("stage").addEventListener("toggle", (e) => { if (e.target.classList && e.target.classList.contains("dm-edit") && e.target.open) { const ta = $("script"); ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 4 + "px"; } }, true);
+  shareText = summaryText; shareSubject = "My DEAR MAN message"; sharePrint = printNow;
   render(false);
 })();
 </script>

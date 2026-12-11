@@ -40,7 +40,7 @@ window.RESOURCE_LIBRARY = {
     "untangle-the-pattern": { title: "Untangle the Pattern", href: "../tools/untangle-the-pattern.html", blurb: "See how a rigid thought drives a habit, then reframe it and test one small step." },
     "small-steps":          { title: "Small Steps", href: "../tools/small-steps.html", blurb: "Behavioral activation: pick 1 to 3 small steps for today, matched to your energy." },
     "trust-gently":         { title: "Trust, Gently", href: "../tools/trust-gently.html", blurb: "Thank the part that closed the door, know what safe looks like, and take one small step toward connection." },
-    "kind-boundaries":      { title: "Kind Boundaries", href: "../tools/kind-boundaries.html", blurb: "Build a clear, kind way to say no or ask for what you need (DEAR MAN)." },
+    "kind-boundaries":      { title: "Kind Boundaries", href: "../tools/kind-boundaries.html", blurb: "Build clear, kind words for saying no, asking, raising a hurt, or a heated moment (DEAR MAN)." },
     "life-chapters":        { title: "Life Chapters", href: "../tools/life-chapters.html", blurb: "Name your life's chapters, notice the thread, and title the next one." },
     "best-possible-self":   { title: "Best Possible Self", href: "../tools/best-possible-self.html", blurb: "Imagine your future going well, and get a letter from your future self." },
     "drop-the-rope":        { title: "Drop the Rope", href: "../tools/drop-the-rope.html", blurb: "What you resist persists: make room for discomfort and take one willing step." },
@@ -335,6 +335,46 @@ window.RESOURCE_LIBRARY = {
         "Nolen-Hoeksema, S., Wisco, B. E., & Lyubomirsky, S. (2008). Rethinking rumination. <em>Perspectives on Psychological Science, 3</em>(5), 400–424.",
         "Watkins, E. R. (2008). Constructive and unconstructive repetitive thought. <em>Psychological Bulletin, 134</em>(2), 163–206.",
         "Watkins, E. R. (2016). <em>Rumination-focused cognitive-behavioral therapy for depression</em>. Guilford Press."
+      ]
+    },
+
+    /* ---------------------------------------------------------- DEAR MAN */
+    {
+      id: "dear-man",
+      tools: ["kind-boundaries", "gentle-start-up", "self-compassion-break"],
+      category: "relationships",
+      status: "published",
+      lastReviewed: "2026-12-10",
+      title: "DEAR MAN: Asking for What You Need",
+      description: "A DBT skill for saying no, asking for what you need, and staying steady in hard conversations, one letter at a time.",
+      framework: "Draws on interpersonal effectiveness skills from Dialectical Behavior Therapy (DBT), developed by Marsha Linehan",
+      tags: ["DEAR MAN", "DBT", "dialectical behavior therapy", "interpersonal effectiveness", "assertiveness", "boundaries", "saying no", "asking for help", "communication", "conflict", "arguments", "people-pleasing", "relationships", "requests"],
+      what: "DEAR MAN is a skill from Dialectical Behavior Therapy (DBT) for asking for what you need, saying no, or working through a hard conversation while keeping your self-respect and the relationship. Each letter is one part of an effective request: four for what you say, two for how you say it, and one for finding a way forward together.",
+      diagram: "diagrams/dear-man.svg",
+      diagramAlt: "Seven letter tiles. What you say: D for Describe the facts, E for Express how you feel, A for Assert what you ask, R for Reinforce why it matters. How you say it: M for Mindful, stay on goal, and A for Appear confident. Finding a way: N for Negotiate. Underneath: clear and kind can go together.",
+      diagramCaption: "An original illustration of the DEAR MAN skill from DBT.",
+      why: [
+        "Hard conversations bring up strong feelings: fear of conflict, guilt, hurt, or anger. When emotions run high, it's easy to go quiet, give in, over-explain, or say things we don't mean. A simple structure gives you something steady to hold onto.",
+        "DBT looks at three goals in any conversation: getting what you're asking for, keeping the relationship, and keeping your self-respect. DEAR MAN focuses on the first. It works best alongside two companion skills: GIVE (be gentle, interested, validating, and easy in manner) for the relationship, and FAST (be fair, no excessive apologies, stick to your values, be truthful) for self-respect.",
+        "The skill can't guarantee the other person will agree. What it offers is the best chance of being heard, and a way to act that you can feel good about, whatever the outcome."
+      ],
+      note: { label: "When it's not the right tool", text: "DEAR MAN is for conversations where you're reasonably safe. If someone's anger feels threatening, or a relationship involves control, intimidation, or violence, your safety comes first. In the U.S., the National Domestic Violence Hotline is 1-800-799-7233 (or text START to 88788). In danger, call 911." },
+      help: [
+        { title: "D · Describe", text: "Stick to the facts, the way a camera would record them, without blame. “This has come up a few times lately.”" },
+        { title: "E · Express", text: "Share your feelings or opinion with “I” statements, so the other person isn't left guessing. “I'm feeling stretched thin.”" },
+        { title: "A · Assert", text: "Ask clearly for what you want, or say no clearly. Don't expect the other person to read your mind. “I'm not able to take this on right now.”" },
+        { title: "R · Reinforce", text: "Explain why it matters, or how it helps them or the relationship. “It would help me be more present with you.”" },
+        { title: "M · Mindful", text: "Keep your goal in mind. Repeat your request calmly, like a broken record, and let side topics wait. “I hear you. I'm still asking for this.”" },
+        { title: "A · Appear confident", text: "A steady voice, upright posture, eye contact if it feels okay, and no long apologies, even if you feel nervous inside." },
+        { title: "N · Negotiate", text: "Be willing to give to get. Offer another option, or ask what would work for them. “Could we try it for two weeks and see?”" }
+      ],
+      reflection: "Think of a conversation you've been putting off. Which DEAR MAN letter would make the biggest difference for you?",
+      takeaway: "You can be clear and kind at the same time. Asking for what you need is a skill, and it gets easier with practice.",
+      references: [
+        "Linehan, M. M. (2015). <em>DBT skills training manual</em> (2nd ed.). Guilford Press.",
+        "Linehan, M. M., Korslund, K. E., Harned, M. S., et al. (2015). Dialectical behavior therapy for high suicide risk in individuals with borderline personality disorder: A randomized clinical trial and component analysis. <em>JAMA Psychiatry, 72</em>(5), 475–482.",
+        "Neacsiu, A. D., Rizvi, S. L., & Linehan, M. M. (2010). Dialectical behavior therapy skills use as a mediator and outcome of treatment for borderline personality disorder. <em>Behaviour Research and Therapy, 48</em>(9), 832–839.",
+        "Valentine, S. E., Bankoff, S. M., Poulin, R. M., Reidler, E. B., & Pantalone, D. W. (2015). The use of dialectical behavior therapy skills training as stand-alone treatment: A systematic review of the treatment outcome literature. <em>Journal of Clinical Psychology, 71</em>(1), 1–20."
       ]
     },
 

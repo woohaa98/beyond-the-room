@@ -239,6 +239,7 @@ a { color: var(--terracotta-ink); }
 .reflect { background: var(--sage-wash); }
 .takeaway { background: var(--slate); color: #fff; }
 .reflect h2, .takeaway h2 { margin-bottom: 8px; }
+.reflect h2 { color: #3D4A5C; }
 .takeaway h2 { color: #D9DEE5; }
 .reflect p, .takeaway p { font-family: var(--serif); font-style: italic; font-size: 1.12rem; line-height: 1.5; margin: 0; }
 .takeaway p { font-style: normal; }
