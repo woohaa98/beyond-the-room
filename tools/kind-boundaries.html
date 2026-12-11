@@ -269,8 +269,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .dm-edit textarea { width: 100%; margin-top: 8px; min-height: 110px; }
 .dm-tip { background: var(--sand); border-radius: 10px; padding: 10px 14px; font-size: 14.5px; margin: 12px 0 0; }
 .dm-conf { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.dm-conf li { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.35; }
-.dm-conf span { font-size: 22px; }
+.dm-conf li { display: flex; }
+.dm-cf { appearance: none; font: inherit; width: 100%; text-align: left; cursor: pointer; display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.35; color: var(--ink); transition: border-color .2s, background .2s; }
+.dm-cf:hover { border-color: var(--accent); }
+.dm-cf[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.dm-cf span { font-size: 22px; }
 .dm-more { font-size: 14.5px; margin: 18px 0 0; }
 .dm-more a { color: var(--accent); font-weight: 600; }
 @media (max-width: 520px) {
@@ -489,7 +492,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       feel: ["stretched thin", "overwhelmed", "uncomfortable", "torn", "frustrated", "worried", "exhausted", "guilty", "pressured", "resentful"],
       R: ["so I can do my best on what I've already committed to", "so I have energy to really be present with you", "so I don't end up resentful, which I don't want between us", "so this can work long-term", "because I want to keep saying yes to the things I can do well", "so I can rest and recharge", "because being honest now is better than letting you down later", "so our relationship stays good, not strained"],
       N: ["What I can do instead is help with part of it.", "Could we find another time that works?", "Is there someone else who could help?", "No alternative this time, and that's okay.", "I could do it next week instead.", "I can help for an hour, not the whole day.", "What if we take turns?", "Can we split it so it's fair to both of us?"],
-      record: ["I hear you, and my answer is still no.", "I understand. My answer hasn't changed."],
+      record: ["I hear you, and my answer is still no.", "I understand. My answer hasn't changed.", "I've thought about it, and it's still no.", "I know this isn't what you hoped to hear. My answer stays the same.", "I understand why you're asking. I still can't.", "I'm not going to change my mind on this one."],
       topic: "I'm happy to talk about that later. Right now I'm talking about this.",
       tips: ["Pick a calm moment, not the middle of an argument.", "Say it out loud once to yourself first. It gets easier the second time.", "Afterward, notice: did anything bad actually happen? What did you learn?"],
       hardHead: "When the guilt shows up", ending: "<strong>Whatever their reaction,</strong> you were honest and kind. That's what you can control."
@@ -501,7 +504,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       feel: ["stretched thin", "exhausted", "lonely", "overwhelmed", "frustrated", "unsupported", "unseen", "anxious", "hopeful"],
       R: ["because it would mean a lot to me", "so we can both get what we need", "so I have energy to really be present with you", "so this can work long-term", "so I don't feel like I'm carrying this alone", "because I think it would help us both", "so we can spend more good time together", "because I want us to be a team on this"],
       N: ["Could we try it for a couple of weeks and see?", "What would make this easier for you?", "Even once a week would help.", "Can we find a way that works for both of us?", "What part of this would be easiest for you?", "Could we switch off, one week each?", "What would you need from me to make this work?", "Can we check in about how it's going next week?"],
-      record: ["I hear you. I'm still asking for this, because it matters to me.", "I understand. This is still important to me."],
+      record: ["I hear you. I'm still asking for this, because it matters to me.", "I understand. This is still important to me.", "I know it's a lot. This would really help me.", "I'm open to how we do it. I'm still asking for help.", "I understand it's not easy. It still matters to me.", "I'd really like us to find a way to make this work."],
       topic: "We can talk about that too. First, can we come back to what I asked?",
       tips: ["Ask at a calm moment, not when either of you is rushed or upset.", "Make it specific: what, when, how often.", "If they say yes, thank them. If they say no, ask what might work instead."],
       hardHead: "When it feels hard to ask", ending: "<strong>Whatever they say,</strong> you asked clearly and kindly. That's what you can control."
@@ -513,7 +516,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       feel: ["hurt", "embarrassed", "left out", "disappointed", "frustrated", "confused", "sad", "dismissed", "unimportant", "uneasy"],
       R: ["because this relationship matters to me", "so it doesn't build up between us", "so we can understand each other better", "so we can both feel respected", "because I'd rather talk about it than keep it inside", "so I can feel closer to you, not more distant", "because I trust you enough to say it", "so it doesn't get in the way of us"],
       N: ["Can we talk about how to handle it next time?", "I'd like to hear your side, too.", "Can we find a time this week to talk more?", "No alternative needed. I just want you to know.", "What would help you remember next time?", "Could we agree on a way to flag it if it happens again?", "I'm open to hearing what was going on for you.", "Could we try a different way next time and see how it goes?"],
-      record: ["I understand you didn't mean it that way. It still mattered to me, and I'd like us to talk about it.", "I hear you. I'd still like us to talk about it."],
+      record: ["I understand you didn't mean it that way. It still mattered to me, and I'd like us to talk about it.", "I hear you. I'd still like us to talk about it.", "I'm not trying to blame you. I just want you to know how it felt.", "Your side matters too. I'd still like us to talk about mine.", "I hear that. It still affected me.", "I'm bringing it up because I care about us."],
       topic: "That's worth talking about too. Can we finish this one first?",
       tips: ["Ask if it's a good time, and choose a private, calm moment.", "Talk about one situation, not a list from the past.", "Listen to their side too. Understanding goes both ways."],
       hardHead: "When it feels hard to bring up", ending: "<strong>Whatever their reaction,</strong> you spoke up with care. That's what you can control."
@@ -525,17 +528,20 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       feel: ["hurt", "overwhelmed", "shaken", "frustrated", "defensive", "on edge", "scared", "sad", "misunderstood", "exhausted"],
       R: ["because I want us to actually hear each other", "so neither of us says something we regret", "so we can work this out together", "because I want to stay in this conversation with you", "so we can figure out what's really going on", "because I care about what you're saying", "so we can both calm down and think clearly", "because the way we talk to each other matters to me"],
       N: ["Can we take 20 minutes and come back to this?", "Can we talk later today when we're both calmer?", "Tell me the one thing you most need me to hear.", "If it stays this heated, I'll step away and we can try again later.", "Could we each take a turn talking without interrupting?", "Would it help to write down what we each need first?", "Let's each say what we need, then decide together.", "Can we pick this up after we've both had some rest?"],
-      record: ["I want to hear you. I can't while it's this heated.", "I'm willing to talk when we can both speak calmly."],
+      record: ["I want to hear you. I can't while it's this heated.", "I'm willing to talk when we can both speak calmly.", "I'm not going anywhere. I just need us to slow down.", "I'll keep listening if we can lower our voices.", "I hear that you're upset. I'm asking for a calmer conversation.", "I'm going to take a break now, and I'll come back at ___."],
       topic: "You don't have to answer every point. Come back to: \"I'm willing to talk when we can both speak calmly.\"",
       tips: ["You can say this in the moment, or bring it up later once things are calm.", "Lower and slow your own voice. It often helps the other person do the same.", "Taking a break is a skill, not giving up. Say when you'll come back, then do.", "If anger turns into threats or you feel afraid, leave and get support. Your safety comes first."],
       hardHead: "When it gets heated", ending: "<strong>However they respond,</strong> you stayed steady and asked for respect. That's what you can control.",
       safety: "If you're ever afraid of someone, or anger turns into threats, intimidation, or control, a script isn't enough. Your safety comes first. In the U.S., the National Domestic Violence Hotline is 1-800-799-7233 (or text START to 88788). In danger, call 911."
     }
   };
-  const CONFIDENT = [["🧍", "Sit or stand tall, feet on the ground"], ["🗣️", "A steady, even voice, a little slower than usual"], ["👀", "Eye contact, if it feels okay"], ["✂️", "Short sentences. No over-explaining or long apologies"]];
+  const CONFIDENT = [["🧍", "Sit or stand tall, feet on the ground"], ["🌬️", "Take one slow breath before you start"], ["🗣️", "A steady, even voice, a little slower than usual"], ["👀", "Eye contact, if it feels okay"], ["🤲", "Relaxed hands and shoulders"], ["✂️", "Short sentences, no over-explaining"], ["⏸️", "Let pauses happen instead of filling the silence"], ["📝", "Keep your key sentence on a note or your phone"]];
+  /* ways to bring a conversation back when side topics come up */
+  const TOPIC_LINES = ["That's important too. Can we come back to it after this?", "Let's stay with one thing at a time.", "I hear you. Let's come back to what I asked.", "I'm happy to talk about that another time."];
+  const topicLines = () => [M().topic.replace(/^You don't have to answer every point\. Come back to: "|"$/g, "")].concat(TOPIC_LINES).filter((x, i, a) => a.indexOf(x) === i);
 
   /* ================== STATE (not saved) ================== */
-  const blank = () => ({ step: 0, who: "", want: "", hard: [], hardOwn: "", feels: [], Eown: "", D: "", E: "", A: "", R: "", N: "", rec: "", script: "", edited: false });
+  const blank = () => ({ step: 0, who: "", want: "", hard: [], hardOwn: "", feels: [], Eown: "", topic: "", conf: [], D: "", E: "", A: "", R: "", N: "", rec: "", script: "", edited: false });
   let d = blank(), lastView = -1;
   const STEPS = 9;
   $("progress").innerHTML = "<li></li>".repeat(STEPS);
@@ -598,11 +604,12 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
       <h2 class="q" tabindex="-1">Stay <em>steady</em></h2>
       <p class="hint">These two letters are about <em>how</em> you say it.</p>
       <div class="dm-head" style="--ink:${l1.ink};--wash:${l1.wash}"><span class="dm-big" aria-hidden="true">M</span><div><p class="dm-name">Mindful</p><p class="dm-what">${esc(l1.what)}</p></div></div>
-      <p class="group-name">If they push back, repeat calmly (pick one)</p>
-      <div class="dm-picks">${M().record.map((x) => `<button type="button" class="dm-pick" data-pick="rec" data-val="${esc(x)}" aria-pressed="${d.rec === x}">${esc(x)}</button>`).join("")}</div>
-      <p class="dm-tip"><b>If side topics come up:</b> ${esc(M().topic)}</p>
-      <div class="dm-head" style="--ink:${l2.ink};--wash:${l2.wash};margin-top:22px"><span class="dm-big" aria-hidden="true">A</span><div><p class="dm-name">Appear confident</p><p class="dm-what">${esc(l2.what)}</p></div></div>
-      <ul class="dm-conf">${CONFIDENT.map(([i, t]) => `<li><span aria-hidden="true">${i}</span>${esc(t)}</li>`).join("")}</ul>
+      ${picker("rec", M().record, "Your calm line to repeat", "to repeat if they push back")}
+      <p class="group-name" style="margin-top:20px">If side topics come up, you could say</p>
+      <div class="dm-picks">${topicLines().map((x) => `<button type="button" class="dm-pick" data-pick="topic" data-val="${esc(x)}" aria-pressed="${d.topic === x}">${esc(x)}</button>`).join("")}</div>
+      <div class="dm-head" style="--ink:${l2.ink};--wash:${l2.wash};margin-top:26px"><span class="dm-big" aria-hidden="true">A</span><div><p class="dm-name">Appear confident</p><p class="dm-what">${esc(l2.what)}</p></div></div>
+      <p class="group-name">Tap the ones you'll try</p>
+      <ul class="dm-conf">${CONFIDENT.map(([i, t]) => `<li><button type="button" class="dm-cf" data-conf="${esc(t)}" aria-pressed="${d.conf.includes(t)}"><span aria-hidden="true">${i}</span>${esc(t)}</button></li>`).join("")}</ul>
       ${nav("Next: Negotiate")}`; },
     7: () => `${letterHead(6, "Is there another way that could <em>work</em>?")}${picker("N", M().N, "e.g. Could we try it a different way?", "(optional)")}${preview()}${nav("See My Message")}`,
 
@@ -613,8 +620,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
         <h2 class="q" tabindex="-1">Ready when <em>you</em> are</h2>
         <div class="dm-final">${d.edited ? `<p>${esc(d.script)}</p>` : `<p>${colored()}</p><ul class="dm-key" aria-hidden="true">${["D", "E", "A", "R", "N"].map((k) => { const l = L(k); return `<li style="--ink:${l.ink};--wash:${l.wash}"><b>${k}</b>${l.name}</li>`; }).join("")}</ul>`}</div>
         <details class="dm-edit no-print"><summary>Edit the wording so it sounds like you</summary><textarea id="script" data-field="script" aria-label="Your message">${esc(d.script)}</textarea></details>
-        <div class="card-sec"><h3>If they push back</h3><p>"${esc(d.rec || M().record[0])}"</p></div>
-        <div class="card-sec"><h3>Stay steady</h3><ul>${CONFIDENT.map(([, t]) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <div class="card-sec"><h3>If they push back</h3><p>"${esc(d.rec || M().record[0])}"</p>${d.topic ? `<p style="margin-top:6px">If side topics come up: "${esc(d.topic)}"</p>` : ""}</div>
+        <div class="card-sec"><h3>Stay steady</h3><ul>${(d.conf.length ? d.conf : CONFIDENT.slice(0, 4).map(([, t]) => t)).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
         ${hardList().length ? `<div class="card-sec"><h3>${esc(M().hardHead)}</h3><ul>${hardList().map(([h, r]) => `<li><b>${esc(h)}:</b> ${esc(r)}</li>`).join("")}</ul></div>` : ""}
         <div class="card-sec"><h3>Before you say it</h3><ul>${M().tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
         ${M().safety ? `<p class="callout kb-safe">${esc(M().safety)}</p>` : ""}
@@ -652,6 +659,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     T.push(`With: ${d.who}`, "", "What I'll say:", d.script || build(), "");
     pieces().forEach(([k, t]) => T.push(`  ${L(k).name}: ${t}`));
     T.push("", "If they push back:", d.rec || M().record[0]);
+    if (d.topic) T.push("If side topics come up:", d.topic);
+    T.push("", "Stay steady:"); (d.conf.length ? d.conf : CONFIDENT.slice(0, 4).map(([, t]) => t)).forEach((t) => T.push("- " + t));
     const r = hardList(); if (r.length) { T.push("", M().hardHead + ":"); r.forEach(([h, x]) => T.push("- " + h + ": " + x)); }
     if (M().safety) T.push("", M().safety);
     T.push("", "Kind Boundaries · beyondtheroomtherapy.com"); return T.join("\n");
@@ -671,7 +680,8 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
     const pk = t.closest("[data-pick]"); if (pk) { const k = pk.dataset.pick, v = pk.dataset.val; d[k] = d[k] === v ? "" : v; d.edited = false;
       $("stage").querySelectorAll(`[data-pick="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", b.dataset.val === d[k]));
       const inp = $("f-" + k); if (inp) { inp.value = d[k]; const at = d[k].indexOf("___"); if (at >= 0) { inp.focus(); inp.setSelectionRange(at, at + 3); } } refreshPreview(); sync(); return; }
-    const w = t.closest("[data-want]"); if (w) { const before = M(), prev = d.want; d.want = w.dataset.want; if (M() !== before) { d.hard = []; d.hardOwn = ""; d.feels = []; d.Eown = ""; d.D = d.E = d.R = d.N = d.rec = ""; } if (prev !== d.want) d.A = ""; d.edited = false; render(false); return; }
+    const w = t.closest("[data-want]"); if (w) { const before = M(), prev = d.want; d.want = w.dataset.want; if (M() !== before) { d.hard = []; d.hardOwn = ""; d.feels = []; d.Eown = ""; d.D = d.E = d.R = d.N = d.rec = d.topic = ""; } if (prev !== d.want) d.A = ""; d.edited = false; render(false); return; }
+    const cf = t.closest("[data-conf]"); if (cf) { const v = cf.dataset.conf, i = d.conf.indexOf(v); i >= 0 ? d.conf.splice(i, 1) : d.conf.push(v); cf.setAttribute("aria-pressed", i < 0); return; }
     const fl = t.closest("[data-feel]"); if (fl) { const v = fl.dataset.feel, i = d.feels.indexOf(v); i >= 0 ? d.feels.splice(i, 1) : d.feels.push(v); fl.setAttribute("aria-pressed", i < 0); d.edited = false; refreshPreview(); return; }
     const h = t.closest("[data-hard]"); if (h) { const v = h.dataset.hard, i = d.hard.indexOf(v); i >= 0 ? d.hard.splice(i, 1) : d.hard.push(v); h.setAttribute("aria-pressed", i < 0); $("beliefs").innerHTML = beliefs(); return; }
     const a = t.closest("[data-act]")?.dataset.act; if (!a) return;
