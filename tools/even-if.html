@@ -928,7 +928,7 @@ main .rel:not([hidden]) { display: block; }
   function v4() {
     return `${label(4)}${whatIfBar(D())}${hands(D(), true)}
       <h2 class="q" tabindex="-1">Your proof file</h2>
-      <p class="hint">Self-doubt has a short memory. List times you doubted yourself and did it anyway, or got through something you weren't sure you could. Small counts. These stay saved here and grow every time you use this tool.</p>
+      <p class="hint">Self-doubt has a short memory. List times you doubted yourself and did it anyway, or got through something you weren't sure you could. Small counts. These stay saved here for your next what if, until you start over.</p>
       <div class="jar-row">${proofJar(S.proofs.length)}<div><p class="proof-n">${S.proofs.length ? `${S.proofs.length} ${S.proofs.length === 1 ? "star" : "stars"} in your jar` : "Add your first star"}</p><p class="jar-note">Every entry adds a star. Next time self-doubt says “you can't,” this jar says “you have.”</p></div></div>
       <ul class="proof-list">${S.proofs.map((p, i) => `<li><span class="star" aria-hidden="true">★</span><span>${esc(p.text)}<small>${esc(new Date(p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }))}</small></span><button type="button" data-delproof="${i}" aria-label="Remove">×</button></li>`).join("")}</ul>
       <div class="add-row"><input type="text" id="proof-in" maxlength="160" placeholder="A time I doubted myself and did it anyway…" aria-label="Add to your proof file"><button type="button" class="btn btn-ghost" data-act="add-proof">Add</button></div>
@@ -1017,7 +1017,7 @@ main .rel:not([hidden]) { display: block; }
   const REDO_LABEL = { 4: "Clear what I added this time" };
   function redoRow(step) {
     return `<div class="redo-row no-print"><button type="button" class="btn-text" data-act="clear-step">↺ ${REDO_LABEL[step] || "Clear this step"}</button><span aria-hidden="true">·</span><button type="button" class="btn-text" data-act="ask-over">Start over</button>
-      <span class="over-confirm" id="over-confirm" hidden>Start this what if over from step 1? Your proof file and saved Even Ifs stay. <button type="button" class="btn-text strong" data-act="restart">Yes, start over</button> <button type="button" class="btn-text" data-act="keep">Keep going</button></span>
+      <span class="over-confirm" id="over-confirm" hidden>Start over from step 1? This clears your answers and your proof file. Saved Even Ifs stay. <button type="button" class="btn-text strong" data-act="restart">Yes, start over</button> <button type="button" class="btn-text" data-act="keep">Keep going</button></span>
       <span class="redo-done" id="redo-done" role="status" aria-live="polite"></span></div>`;
   }
   function clearStep(step) {
@@ -1138,7 +1138,7 @@ main .rel:not([hidden]) { display: block; }
     if (t.dataset.because !== undefined) { setInput("because", t.dataset.because); return; }
     if (a === "add-proof") { addProof($("proof-in").value); return; }
     if (a === "begin") { if (!d.started) d.started = Date.now(); go(d.step || 1); return; }
-    if (a === "restart" || a === "another") { S.d = blankDraft(); S.d.started = Date.now(); doneIdx = -1; save(); go(1); return; }
+    if (a === "restart" || a === "another") { if (a === "restart") S.proofs = []; S.d = blankDraft(); S.d.started = Date.now(); doneIdx = -1; save(); go(1); return; }
     if (a === "clear-step") { clearStep(d.step); save(); render(false); const r = $("redo-done"); if (r) r.textContent = "Cleared."; return; }
     if (a === "ask-over") { const c = $("over-confirm"); if (c) { c.hidden = false; c.querySelector("[data-act=restart]").focus(); } return; }
     if (a === "keep") { const c = $("over-confirm"); if (c) c.hidden = true; return; }
