@@ -444,6 +444,10 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .tiny .chip { font-size: 13.5px; }
 .tiny input { margin-top: 8px; width: 100%; box-sizing: border-box; }
 .tiny-hint { font-size: 14px; color: #4A5568; margin: 12px 0 0; }
+.kv-what { display: flex; gap: 12px; align-items: flex-start; background: #FFF8EE; border-radius: 12px; padding: 12px 16px; margin: 0 0 16px; }
+.kv-what svg { width: 30px; height: 30px; flex: none; margin-top: 2px; }
+.kv-what p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.kv-what strong { color: #7A4F12; }
 .kv-title { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8A5A14; }
 .kv-n { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .kv-n span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #A06A1E; color: #fff; font-size: 12px; flex: none; }
@@ -525,14 +529,13 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .dialog { display: grid; gap: 12px; margin: 16px 0 14px; }
 .bub { position: relative; border-radius: 16px; padding: 14px 18px; }
 .bub .who { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
-.bub.wi { background: #EEF1F5; color: #4A5A70; margin-right: 18%; border-bottom-left-radius: 4px; }
+.bub.wi { background: #EEF1F5; color: #4A5A70; border-bottom-left-radius: 4px; }
 .bub.wi p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 17px; }
 .bub.wi .who { color: #4A5A70; }
-.bub.kv { background: linear-gradient(150deg, #FFF8EE, #F1F8F6); border: 1.5px solid #E7C89A; margin-left: 8%; border-bottom-right-radius: 4px; box-shadow: 0 10px 26px rgba(201,142,46,.12); }
+.bub.kv { background: linear-gradient(150deg, #FFF8EE, #F1F8F6); border: 1.5px solid #E7C89A; border-bottom-right-radius: 4px; box-shadow: 0 10px 26px rgba(201,142,46,.12); }
 .bub.kv .who { color: #A06A1E; }
 .kv-prompt { margin: 0 0 10px; font-size: 15px; color: var(--ink); }
 .bub.kv textarea { background: #fff; font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
-@media (max-width: 560px) { .bub.wi { margin-right: 6%; } .bub.kv { margin-left: 0; } }
 .let-land { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: #FFF8EE; }
 .let-land[hidden] { display: none; }
 .let-land p { margin: 0; flex: 1 1 260px; font-size: 15px; }
@@ -954,6 +957,8 @@ main .rel:not([hidden]) { display: block; }
     return `${label(5)}${hands(d, true)}
       <h2 class="q" tabindex="-1">Let a kinder voice answer</h2>
       <p class="hint">Your what-if voice has had its say. Now let someone kind answer it.</p>
+      <div class="kv-what"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.8 5.8 0 0116 10a5.8 5.8 0 0110 3.8C26 20.8 16 27 16 27z" fill="#FFF8EE" stroke="#A06A1E" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <p><strong>What's a kinder voice?</strong> It's the way you'd talk to someone you care about: warm, honest, and on your side. It doesn't argue with the what if or pretend everything will be fine. It reminds you that you're not alone, and that you can handle more than the worry says. Hearing it, even in your own words, helps the worry settle.</p></div>
       <div class="dialog">
         <div class="bub wi"><span class="who">Your what-if voice says</span><p>“${esc(d.whatif)}”</p></div>
         <div class="bub kv">
