@@ -444,6 +444,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .tiny .chip { font-size: 13.5px; }
 .tiny input { margin-top: 8px; width: 100%; box-sizing: border-box; }
 .tiny-hint { font-size: 14px; color: #4A5568; margin: 12px 0 0; }
+.kv-title { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8A5A14; }
+.kv-n { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.kv-n span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #A06A1E; color: #fff; font-size: 12px; flex: none; }
+.kv-n em { font-style: normal; font-weight: 400; font-size: 13.5px; color: #4A5568; }
+.bub.kv .sugg-row { margin-bottom: 12px; }
 .kv-ask { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .kv-ask span { font-weight: 400; color: #4A5568; font-size: 13.5px; margin-left: 6px; }
 .kv-chips { margin: 0 0 14px; }
@@ -531,7 +536,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .let-land { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: #FFF8EE; }
 .let-land[hidden] { display: none; }
 .let-land p { margin: 0; flex: 1 1 260px; font-size: 15px; }
-.let-land strong { color: #A06A1E; }
+.let-land strong { color: #7A4F12; }
 .kv-remind { margin: 0 0 14px; padding: 12px 16px; border-left: 3px solid #E7C89A; background: #FFF8EE; border-radius: 0 10px 10px 0; font-family: var(--font-display); font-size: 16.5px; line-height: 1.5; }
 .kv-remind span { display: block; font-family: "DM Sans", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #A06A1E; margin-bottom: 2px; }
 .evenif-card .kv-in { margin: 16px 0 0; position: relative; font-family: var(--font-display); font-size: 17px; line-height: 1.5; color: #FBE7C6; }
@@ -723,6 +728,13 @@ main .rel:not([hidden]) { display: block; }
     ["loved", "Me, to someone I love", "If someone you love said this what if to you, what would you tell them? Now say it to yourself.", "I would tell them"]
   ];
   const voiceOf = (id) => VOICES.find((x) => x[0] === id);
+  /* starters in the voice of whoever is answering */
+  const VOICE_KIND = {
+    friend: ["You're being really hard on yourself. I can see how much you're trying.", "I've watched you figure things out before. You'll find your way with this too.", "Whatever happens, I'm on your side."],
+    believer: ["I've seen what you're capable of, even when you can't see it.", "You don't have to prove anything to me. You're already enough.", "I believe in you, especially on the days you don't."],
+    wiser: ["A year from now, this will be part of your story, not the whole of it.", "You got through this. Be gentle with yourself while you do.", "You were braver than you felt."],
+    loved: ["Of course you're scared. That doesn't mean you can't do it.", "You don't have to be perfect to be loved, or to do this well.", "One step at a time. I'm proud of you for trying."]
+  };
   const KIND = ["It makes sense you're nervous. It shows you care.", "You don't have to be perfect to do this well.", "You've handled hard things before.", "One step at a time is enough.", "Being new at something isn't the same as failing at it."];
   const FEAR_SUGG = ["it doesn't go perfectly", "I feel nervous the whole time", "I make a mistake", "it takes longer than I hoped"];
   const COPE_SUGG = ["take it one step at a time", "ask for help", "learn from it and keep going", "be kind to myself while I figure it out"];
@@ -944,15 +956,17 @@ main .rel:not([hidden]) { display: block; }
       <p class="hint">Your what-if voice has had its say. Now let someone kind answer it.</p>
       <div class="dialog">
         <div class="bub wi"><span class="who">Your what-if voice says</span><p>“${esc(d.whatif)}”</p></div>
-        <div class="bub kv"><p class="kv-ask">Who's answering back? <span>Pick a kind voice</span></p>
+        <div class="bub kv">
+          <p class="kv-title">A kinder voice answers</p>
+          <p class="kv-n"><span>1</span>Who's answering?</p>
           <div class="chipset kv-chips">${VOICES.map(([id, l]) => chip("data-voice", l, d.voice === id).replace(`data-voice="${esc(l)}"`, `data-voice="${id}"`)).join("")}</div>
-          <span class="who" id="kv-who">${vo ? esc(vo[1]) : "A kinder voice"}</span>
-          <p class="kv-prompt" id="kv-prompt">${vo ? esc(vo[2]) : "Imagine someone who cares about you heard this. What would they say back?"}</p>
+          ${vo ? `<p class="kv-prompt" id="kv-prompt">${esc(vo[2])}</p>` : ""}
+          <p class="kv-n"><span>2</span>What do they say? <em>Tap one, or write your own</em></p>
+          ${sugg("data-kind", [...new Set((vo ? VOICE_KIND[vo[0]] : []).concat([`It makes sense to wonder “${BTRP ? BTRP.quote(D().whatif, 90) : D().whatif}” when something matters this much.`], T_KIND[topicKey()] ? [T_KIND[topicKey()]] : [], KIND))].slice(0, 7))}
           <label class="sr-only" for="kind" style="position:absolute;left:-9999px">What the kinder voice says</label>
-          <textarea id="kind" rows="4" maxlength="500" placeholder="${vo ? esc(vo[3]) + "…" : "They might say…"}">${esc(d.kind)}</textarea></div>
+          <textarea id="kind" rows="4" maxlength="500" placeholder="${vo ? esc(vo[3]) + "…" : "They might say…"}">${esc(d.kind)}</textarea>
+        </div>
       </div>
-      <p class="ex-k">Starters you can tap and make your own:</p>
-      ${sugg("data-kind", [`It makes sense to wonder “${BTRP ? BTRP.quote(D().whatif, 90) : D().whatif}” when something matters this much.`].concat(T_KIND[topicKey()] ? [T_KIND[topicKey()]] : [], KIND))}
       <div class="let-land" id="let-land" ${d.kind.trim() ? "" : "hidden"}>
         <p><strong>Let it land.</strong> Read it slowly, once or twice. Notice anything that softens, even a little.</p>
         <button type="button" class="btn btn-ghost" data-act="calm-open">Play calm music while I read</button>
