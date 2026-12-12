@@ -444,6 +444,12 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .tiny .chip { font-size: 13.5px; }
 .tiny input { margin-top: 8px; width: 100%; box-sizing: border-box; }
 .tiny-hint { font-size: 14px; color: #4A5568; margin: 12px 0 0; }
+.pf-what { display: flex; gap: 12px; align-items: flex-start; background: #FFF8EE; border: 1px solid #F0DDBE; border-radius: 12px; padding: 14px 16px; margin: 0 0 18px; }
+.pf-star { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #A06A1E; color: #fff; font-size: 18px; line-height: 1; }
+.pf-what p { margin: 0 0 6px; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.pf-what strong { color: #7A4F12; }
+.pf-what .pf-do { font-size: 14.5px; }
+.pf-what .pf-keep { margin: 0; font-size: 13px; color: #4A5568; }
 .kv-what { display: flex; gap: 12px; align-items: flex-start; background: #FFF8EE; border-radius: 12px; padding: 12px 16px; margin: 0 0 16px; }
 .kv-what svg { width: 30px; height: 30px; flex: none; margin-top: 2px; }
 .kv-what p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
@@ -717,6 +723,15 @@ main .rel:not([hidden]) { display: block; }
     "Write down my questions for the doctor": ["List my top three questions", "Note when it started and what helps", "Put the list where I'll take it"],
     "Drop one thing from my list": ["Choose one thing to drop or delay", "Tell anyone it affects", "Use the time to rest"],
     "Do one kind thing for my body": ["Drink a glass of water and stretch", "Take a short walk", "Eat something nourishing"],
+    "Notice what I've already done well": ["Write down three things I've done well lately", "Ask someone what they think I'm good at", "Reread a kind message I've received"],
+    "Ask someone for honest feedback": ["Choose one person whose view I trust", "Write the one question I want answered", "Send the request today"],
+    "Plan what I'd do if it goes wrong": ["Write my plan B in two sentences", "Name one person I'd call", "List the first thing I'd do to recover"],
+    "Remind myself who's on my side": ["Write down three people who are on my side", "Reread a message from someone who cares", "Text one of them"],
+    "Show up as myself anyway": ["Pick one moment to show up as I am", "Decide one thing I won't over-prepare", "Notice what happens afterward"],
+    "Take one step toward it this week": ["Name the very next step", "Put 20 minutes for it on my calendar", "Tell someone I'm doing it"],
+    "Notice how far I've already come": ["Write where I was a year ago", "List three things I've learned", "Thank myself for one of them"],
+    "Share part of the load": ["Pick one task someone else could do", "Ask for help with it", "Let it be done their way"],
+    "Drop or delay one thing": ["Choose one thing to drop or delay", "Tell anyone it affects", "Use the time to rest"],
     "Reach out to one person": ["Send one message", "Say yes to the next invitation", "Plan a short call"]
   };
   const actionsFor = (x) => ACTIONS[x] || ["Spend 10 minutes on it", "Do just the first small piece", "Put a time for it in my calendar"];
@@ -749,6 +764,29 @@ main .rel:not([hidden]) { display: block; }
   const T_PROOF = { work: ["A hard day at work I got through", "A time I was new at a job and learned it", "A deadline I met after doubting I could"], school: ["A test I was nervous about and got through", "A class I thought I'd fail and didn't"], partner: ["A hard conversation with my partner that went okay"], kids: ["A tough parenting moment I handled"], family: ["A family situation I got through"], friends: ["A time I reached out and it helped"], money: ["A tight time I made it through"], health: ["A health scare I got through"], tired: ["A busy stretch I survived"], lonely: ["A time I found my people"] };
   const T_FEAR = { work: ["it doesn't go well at work", "someone is disappointed in me", "I lose a client or an opportunity"], school: ["I don't get the grade I want", "I have to retake it"], partner: ["we have a hard conversation", "they're upset with me for a while"], kids: ["I have a hard parenting moment", "I don't get it right every time"], family: ["they don't understand me", "it gets tense for a while"], friends: ["they don't reply right away", "it feels awkward at first"], money: ["it takes longer to get on top of it", "I have to ask for help"], health: ["I get news I don't want", "recovery takes longer than I hoped"], lonely: ["I feel alone for a while", "it takes time to find my people"], tired: ["I can't get everything done", "I need more rest than I planned"], mistake: ["I made a mistake", "someone is upset with me"], body: ["I don't feel good about how I look", "it takes time to feel at home in my body"] };
   const T_KIND = { work: "Your worth isn't your performance review.", school: "One grade doesn't measure what you're capable of.", partner: "You can care about them and still be imperfect.", kids: "Good-enough parenting is real parenting.", family: "You can love them and still have your own path.", friends: "One quiet moment doesn't mean you're not wanted.", money: "Money stress isn't a measure of your worth.", health: "Your body is doing its best, and so are you.", lonely: "Wanting connection is human, not needy.", tired: "Doing less today is still enough.", mistake: "A mistake is something you did, not who you are.", body: "Your body deserves kindness, today as it is." };
+  /* what the worry is about, read from the what if and the stories underneath */
+  const THEME_WORDS = [
+    ["worth", /good enough|not enough|smart enough|fraud|imposter|cut out|worthless|capable|can'?t handle|not ready/i],
+    ["fail", /fail|mess(ed)? up|mistake|screw|wrong|let .*down|disappoint|perfect/i],
+    ["judged", /people see|judge|think of me|laugh|found out|embarrass|reject|like me|look stupid|people will/i],
+    ["future", /never|future|get where|end up|always|forever|too late|behind|someday/i],
+    ["control", /all on me|too much|overwhelm|cope|everything|alone/i]
+  ];
+  const STORY_THEME = { "I'm not enough": "worth", "I'll be found out": "judged", "I'll fall behind": "future", "I'll let people down": "fail", "I have to get it perfect": "fail", "I'll never get there": "future", "It's all on me": "control" };
+  const THEMES = {
+    worth: { stories: ["I'm not enough", "I'll be found out", "I have to get it perfect"], cant: ["Whether I'll feel ready", "How others measure me"], can: ["Notice what I've already done well", "Ask someone for honest feedback"], proof: ["A time someone trusted me with something important", "Something I'm good at that I take for granted"], kind: ["Not feeling good enough isn't proof that you aren't.", "You're allowed to still be growing."], fear: ["I'm still learning", "I don't feel ready"], because: ["I've grown before, and I'm still growing"] },
+    fail: { stories: ["I have to get it perfect", "I'll let people down"], cant: ["Whether every part goes right", "How others react to a mistake"], can: ["Aim for good enough", "Plan what I'd do if it goes wrong"], proof: ["A mistake I recovered from", "A time I failed and tried again"], kind: ["A mistake is something you did, not who you are.", "Trying and getting it wrong is how everyone learns."], fear: ["I make a mistake", "it doesn't go perfectly"], because: ["I've recovered from mistakes before"] },
+    judged: { stories: ["I'll be found out", "I'm not enough"], cant: ["What others will think", "Whether everyone likes me"], can: ["Remind myself who's on my side", "Show up as myself anyway"], proof: ["A time I was seen struggling and it was okay", "A time someone supported me when I needed it"], kind: ["The people who matter see more than one moment.", "Being seen as human isn't the same as being rejected."], fear: ["someone thinks less of me", "people see me struggle"], because: ["the people who matter know more of me than one moment"] },
+    future: { stories: ["I'll never get there", "I'll fall behind"], cant: ["The far future", "How long it will take"], can: ["Take one step toward it this week", "Notice how far I've already come"], proof: ["Something I worked toward for a long time", "A goal I reached later than I hoped"], kind: ["You don't have to see the whole path to take the next step.", "There's no deadline on becoming who you are."], fear: ["it takes longer than I hoped", "the path looks different than I planned"], because: ["I've kept going before, even when it was slow"] },
+    control: { stories: ["It's all on me", "I'll let people down"], cant: ["Every possible problem", "What other people decide"], can: ["Share part of the load", "Drop or delay one thing"], proof: ["A time I asked for help and it worked out", "A busy stretch I got through"], kind: ["You don't have to carry all of it alone.", "Doing what you can is enough."], fear: ["I can't do it all myself", "something slips through"], because: ["I don't have to do this alone"] }
+  };
+  const themes = () => { const d = D(), txt = d.whatif + " " + d.storyOwn, out = []; THEME_WORDS.forEach(([k, re]) => { if (re.test(txt)) out.push(k); }); d.stories.forEach((st) => { const k = STORY_THEME[st]; if (k && !out.includes(k)) out.push(k); }); return out; };
+  const fromThemes = (field) => [].concat(...themes().map((k) => THEMES[k][field] || []));
+  const uniq = (list) => [...new Set(list.filter(Boolean))];
+  /* a fear that matches each "can't know" item, for the even if */
+  const CANT_FEAR = { "How it will turn out": "it doesn't turn out the way I hoped", "What others will think": "someone thinks less of me", "Whether I'll feel nervous": "I feel nervous the whole time", "The far future": "the future looks different than I planned", "Every possible problem": "something goes wrong", "Whether I'll feel ready": "I don't feel ready", "How others measure me": "someone judges me", "Whether every part goes right": "not every part goes right", "How others react to a mistake": "someone is upset by a mistake I make", "Whether everyone likes me": "not everyone likes me", "How long it will take": "it takes longer than I hoped", "What other people decide": "others decide something I wouldn't" };
+  const lowFirst = (t) => t ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+  const proofLine = (p) => { const parts = p.text.split(/:\s*/).filter((x) => x.trim()); return (parts.pop() || p.text).trim().replace(/[.!:]+$/, ""); };
   const topicKey = () => BTRP && BTRP.topic(D().whatif + " " + D().stories.join(" "));
   const topicCan = (t) => { const k = BTRP && BTRP.topic(t); return (k && T_CAN[k]) || []; };
   const topicProof = (t) => { const k = BTRP && BTRP.topic(t); return (k && T_PROOF[k]) || []; };
@@ -825,7 +863,7 @@ main .rel:not([hidden]) { display: block; }
       <rect x="30" y="6" width="50" height="10" rx="3" fill="#0F1B2D"/>
       <path d="M34 16h42v6c0 4 14 9 14 22v62c0 8-6 14-14 14H34c-8 0-14-6-14-14V44c0-13 14-18 14-22z" fill="#F3F7FA" stroke="#0F1B2D" stroke-width="2.2"/>
       ${stars.join("")}
-      ${n ? "" : `<text x="55" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#657083">empty, for now</text>`}
+      ${n ? "" : `<text x="55" y="72" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#4A5568"><tspan x="55">empty,</tspan><tspan x="55" dy="13">for now</tspan></text>`}
     </svg>`;
   }
   const heroArt = `<svg class="ei-hero" viewBox="0 0 640 210" aria-hidden="true">
@@ -888,7 +926,7 @@ main .rel:not([hidden]) { display: block; }
         <p>You don't have to argue with it or obey it. Try simply noticing: <b>“There's the what-if voice again.”</b></p></div>
       </div>
       <div class="field"><label>What story might be underneath? <span style="color:var(--muted);font-weight:400">Tap any that fit.</span></label>
-        <div class="chipset">${STORIES.map((x) => chip("data-story", x, d.stories.includes(x))).join("")}</div>
+        <div class="chipset">${uniq(fromThemes("stories").concat(STORIES)).map((x) => chip("data-story", x, d.stories.includes(x))).join("")}</div>
         <input type="text" id="story-own" maxlength="120" placeholder="Or in my own words…" value="${esc(d.storyOwn)}">
       </div>
       <p class="callout" id="story-note" ${d.stories.length || d.storyOwn ? "" : "hidden"}><strong>Notice:</strong> this story is probably familiar, which is part of why it feels true. Familiar isn't the same as true.</p>
@@ -918,8 +956,8 @@ main .rel:not([hidden]) { display: block; }
       <h2 class="q" tabindex="-1">What's in your hands, and what isn't?</h2>
       <p class="hint">Worry mixes the two together. Pull them apart, then tap <b>Start here</b> on one thing you can do and pick a first tiny action.</p>
       <div class="sort">
-        ${bin("cant", "I can't know or control yet", "Only time will answer these. You can let them stay open.", d.cant, CANT_SUGG)}
-        ${bin("can", "I can do something about", "Within your reach. Small counts.", d.can, topicCan(d.whatif).concat(CAN_SUGG))}
+        ${bin("cant", "I can't know or control yet", "Only time will answer these. You can let them stay open.", d.cant, uniq(fromThemes("cant").concat(CANT_SUGG)))}
+        ${bin("can", "I can do something about", "Within your reach. Small counts.", d.can, uniq(topicCan(d.whatif).concat(fromThemes("can"), CAN_SUGG)))}
       </div>
       <div class="always"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#0E7C72" stroke-width="1.6"/><path d="M20 30V18M20 18l-7-7M20 18l7-7M13 11v5M13 11h5M27 11v5M27 11h-5" fill="none" stroke="#0E7C72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <p><strong>You always have a choice.</strong> You can't choose every outcome, but you can choose how you meet it. Waiting well, resting, asking for support, and letting a question stay open are choices too. <a href="../resources/resource.html?id=uncertainty-tolerance" target="_blank" rel="noopener">Why not knowing feels so hard ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div>
@@ -943,12 +981,15 @@ main .rel:not([hidden]) { display: block; }
   function v4() {
     return `${label(4)}${whatIfBar(D())}${hands(D(), true)}
       <h2 class="q" tabindex="-1">Your proof file</h2>
-      <p class="hint">Self-doubt has a short memory. List times you doubted yourself and did it anyway, or got through something you weren't sure you could. Small counts. These stay saved here for your next what if, until you start over.</p>
+      <div class="pf-what"><span class="pf-star" aria-hidden="true">★</span>
+        <div><p><strong>What's a proof file?</strong> Self-doubt has a short memory. A proof file is your record of times you <b>doubted yourself and did it anyway</b>, or got through something you weren't sure you could.</p>
+        <p class="pf-do"><b>Add one or more below.</b> Small counts: a phone call you dreaded, a first day, a mistake you recovered from.</p>
+        <p class="pf-keep">They stay saved here for your next what if, until you start over.</p></div></div>
       <div class="jar-row">${proofJar(S.proofs.length)}<div><p class="proof-n">${S.proofs.length ? `${S.proofs.length} ${S.proofs.length === 1 ? "star" : "stars"} in your jar` : "Add your first star"}</p><p class="jar-note">Every entry adds a star. Next time self-doubt says “you can't,” this jar says “you have.”</p></div></div>
       <ul class="proof-list">${S.proofs.map((p, i) => `<li><span class="star" aria-hidden="true">★</span><span>${esc(p.text)}<small>${esc(new Date(p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }))}</small></span><button type="button" data-delproof="${i}" aria-label="Remove">×</button></li>`).join("")}</ul>
       <div class="add-row"><input type="text" id="proof-in" maxlength="160" placeholder="A time I doubted myself and did it anyway…" aria-label="Add to your proof file"><button type="button" class="btn btn-ghost" data-act="add-proof">Add</button></div>
       <p class="ex-k">Need a nudge? Tap one to start, then make it yours:</p>
-      ${sugg("data-pp", [...new Set(topicProof(D().whatif).concat(PROOF_PROMPTS))].slice(0, 14))}
+      ${sugg("data-pp", uniq(topicProof(D().whatif).concat(fromThemes("proof"), PROOF_PROMPTS)).slice(0, 14))}
       ${nav("Continue")}`;
   }
 
@@ -967,7 +1008,11 @@ main .rel:not([hidden]) { display: block; }
           <div class="chipset kv-chips">${VOICES.map(([id, l]) => chip("data-voice", l, d.voice === id).replace(`data-voice="${esc(l)}"`, `data-voice="${id}"`)).join("")}</div>
           ${vo ? `<p class="kv-prompt" id="kv-prompt">${esc(vo[2])}</p>` : ""}
           <p class="kv-n"><span>2</span>What do they say? <em>Tap one, or write your own</em></p>
-          ${sugg("data-kind", [...new Set((vo ? VOICE_KIND[vo[0]] : []).concat([`It makes sense to wonder “${BTRP ? BTRP.quote(D().whatif, 90) : D().whatif}” when something matters this much.`], T_KIND[topicKey()] ? [T_KIND[topicKey()]] : [], KIND))].slice(0, 7))}
+          ${sugg("data-kind", uniq((vo ? VOICE_KIND[vo[0]].slice(0, 1) : []).concat(
+            S.proofs.length ? [`You've done hard things before, like “${lowFirst(proofLine(S.proofs[S.proofs.length - 1]))}.”`] : [],
+            d.next || d.focus ? [`You already have a first step: ${(d.next || d.focus).charAt(0).toLowerCase() + (d.next || d.focus).slice(1)}. That's enough for now.`] : [],
+            vo ? VOICE_KIND[vo[0]].slice(1) : [], fromThemes("kind"), T_KIND[topicKey()] ? [T_KIND[topicKey()]] : [],
+            [`It makes sense to wonder “${BTRP ? BTRP.quote(D().whatif, 90) : D().whatif}” when something matters this much.`], KIND)).slice(0, 8))}
           <label class="sr-only" for="kind" style="position:absolute;left:-9999px">What the kinder voice says</label>
           <textarea id="kind" rows="4" maxlength="500" placeholder="${vo ? esc(vo[3]) + "…" : "They might say…"}">${esc(d.kind)}</textarea>
         </div>
@@ -982,7 +1027,7 @@ main .rel:not([hidden]) { display: block; }
   function v6() {
     const d = D();
     if (!d.fear) d.fear = fearFrom(d.whatif);
-    const proofSugg = S.proofs.slice(-3).map((p) => { const t = (p.text.split(": ").pop() || p.text).replace(/[.!]+$/, ""); return "I've done hard things before, like when I " + t.replace(/^I\s+/i, ""); });
+    const proofSugg = S.proofs.slice(-3).map((p) => "I've done hard things before, like " + lowFirst(proofLine(p)).replace(/^i /, "I "));
     const low = (x) => x.charAt(0).toLowerCase() + x.slice(1);
     const copeSugg = [...new Set((d.next ? [d.next] : []).concat(d.focus ? [d.focus] : [], d.can).map(low).concat(COPE_SUGG))];
     const after = d.after == null ? d.before : d.after;
@@ -990,9 +1035,9 @@ main .rel:not([hidden]) { display: block; }
       <h2 class="q" tabindex="-1">Build your “even if”</h2>
       <p class="hint">You're not promising it'll all go well. You're reminding yourself you can cope if it doesn't.</p>
       <div class="builder">
-        <div class="part p1"><b>Even if…</b><input type="text" id="fear" maxlength="160" value="${esc(d.fear)}" aria-label="Even if">${sugg("data-fear", [...new Set([...(T_FEAR[topicKey()] || []), ...FEAR_SUGG])].slice(0, 5))}</div>
-        <div class="part p2"><b>I can…</b><input type="text" id="cope" maxlength="160" value="${esc(d.cope)}" placeholder="what I'd do" aria-label="I can">${sugg("data-cope", copeSugg.slice(0, 5))}</div>
-        <div class="part p3"><b>because…</b><input type="text" id="because" maxlength="200" value="${esc(d.because)}" placeholder="what I know about myself (optional)" aria-label="because">${sugg("data-because", proofSugg.concat(BECAUSE_SUGG).slice(0, 5))}</div>
+        <div class="part p1"><b>Even if…</b><input type="text" id="fear" maxlength="160" value="${esc(d.fear)}" aria-label="Even if">${sugg("data-fear", uniq((T_FEAR[topicKey()] || []).concat(fromThemes("fear"), d.cant.map((c) => CANT_FEAR[c]), FEAR_SUGG)).slice(0, 7))}</div>
+        <div class="part p2"><b>I can…</b><input type="text" id="cope" maxlength="160" value="${esc(d.cope)}" placeholder="what I'd do" aria-label="I can">${sugg("data-cope", copeSugg.slice(0, 7))}</div>
+        <div class="part p3"><b>because…</b><input type="text" id="because" maxlength="200" value="${esc(d.because)}" placeholder="what I know about myself (optional)" aria-label="because">${sugg("data-because", uniq(proofSugg.concat(fromThemes("because"), BECAUSE_SUGG)).slice(0, 6))}</div>
       </div>
       ${d.kind.trim() ? `<p class="kv-remind"><span>${voiceOf(d.voice) ? esc(voiceOf(d.voice)[1]) : "Your kinder voice"} said:</span> “${esc(d.kind.trim())}”</p>` : ""}
       <div class="field"><label>Your even if</label><div class="evenif-card"><p class="ei" id="preview">${evenIfHtml(d)}</p></div></div>
