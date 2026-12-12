@@ -427,12 +427,15 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .bin.can { background: var(--accent-soft); }
 .bin.cant { background: var(--warm-soft); }
 .bin h3 { margin: 0 0 2px; font-size: 15.5px; font-weight: 600; }
-.bin.can h3 { color: var(--accent); } .bin.cant h3 { color: var(--warm-ink); }
-.bin > p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.bin.can h3 { color: #0B6158; } .bin.cant h3 { color: var(--warm-ink); }
+.bin > p { margin: 0 0 10px; font-size: 13.5px; color: #4A5568; }
 .bin ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
 .bin li { display: flex; gap: 8px; align-items: flex-start; background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 14.5px; }
 .bin li span { flex: 1; }
-.bin li button, .proof-list li button { appearance: none; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; }
+.bin li .start-here { appearance: none; cursor: pointer; flex: none; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; line-height: 1.5; white-space: nowrap; background: #fff; }
+.bin li .start-here[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.bin li .start-here[aria-pressed="true"]::before { content: "✓ "; }
+.bin li button:not(.start-here), .proof-list li button { appearance: none; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; }
 .add-row { display: flex; gap: 8px; }
 .add-row input { flex: 1; min-width: 0; padding: 10px 12px !important; font-size: 15px !important; }
 .add-row .btn { padding: 10px 16px; min-height: 42px; }
@@ -835,12 +838,12 @@ main .rel:not([hidden]) { display: block; }
       ? '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 17V9.5a2 2 0 014 0V15M13 14V7.5a2 2 0 014 0V14M17 14V8.5a2 2 0 014 0V16M21 15.5V12a2 2 0 014 0v7c0 5-3.6 9-9 9-3.5 0-5.6-1.8-7.5-4.6L5.8 19.6a2 2 0 013.2-2.2z" fill="#fff" stroke="#0E7C72" stroke-width="1.8" stroke-linejoin="round"/></svg>'
       : '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 23h16a5.5 5.5 0 00.7-11A7.5 7.5 0 0011 10.5 5.5 5.5 0 008 23z" fill="#fff" stroke="#1F3A5F" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 14.5a2 2 0 113 1.7c-.8.4-1.2.9-1.2 1.6" fill="none" stroke="#1F3A5F" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.3" cy="20" r=".9" fill="#1F3A5F"/></svg>';
     return `<div class="bin ${kind}"><h3><span class="bin-ic">${icon}</span>${title}<span class="bin-n">${items.length}</span></h3><p>${sub}</p>
-      <ul>${items.map((x, i) => `<li><span>${esc(x)}</span><button type="button" data-del="${kind}" data-i="${i}" aria-label="Remove ${esc(x)}">×</button></li>`).join("")}</ul>
+      <ul>${items.map((x, i) => `<li><span>${esc(x)}</span>${kind === "can" ? `<button type="button" class="start-here" data-next="${esc(x)}" aria-pressed="${D().next === x}" aria-label="Start here: ${esc(x)}">Start here</button>` : ""}<button type="button" data-del="${kind}" data-i="${i}" aria-label="Remove ${esc(x)}">×</button></li>`).join("")}</ul>
       <div class="add-row"><input type="text" id="add-${kind}" maxlength="120" placeholder="Add your own…" aria-label="${title}: add your own"><button type="button" class="btn btn-ghost" data-add="${kind}">Add</button></div>
       ${sugg(`data-sug-${kind}`, sug.filter((x) => !items.includes(x)))}</div>`;
   }
   function v3() {
-    const d = D(), picks = d.can.concat(NEXT_SUGG.filter((x) => !d.can.includes(x))).slice(0, 9);
+    const d = D(), picks = NEXT_SUGG.filter((x) => !d.can.includes(x)).slice(0, 6);
     return `${label(3)}
       <h2 class="q" tabindex="-1">What's in your hands, and what isn't?</h2>
       <p class="hint">Worry mixes the two together. Pull them apart, then choose one thing to start with.</p>
@@ -852,10 +855,10 @@ main .rel:not([hidden]) { display: block; }
         <p><strong>You always have a choice.</strong> You can't choose every outcome, but you can choose how you meet it. Waiting well, resting, asking for support, and letting a question stay open are choices too. <a href="../resources/resource.html?id=uncertainty-tolerance" target="_blank" rel="noopener">Why not knowing feels so hard ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div>
       <div class="pick-step">
         <h3>Choose one small step to start with</h3>
-        <p>Pick one from your list, or write your own. Something you could do in the next day or two.</p>
+        <p>Tap <b>Start here</b> on something in your list above, or choose a concrete first step below. Something you could do in the next day or two.</p>
         <div class="chipset">${picks.map((x) => chip("data-next", x, d.next === x)).join("")}</div>
         <label class="sr-only" for="next" style="position:absolute;left:-9999px">My next small step</label>
-        <input type="text" id="next" maxlength="140" placeholder="Or my own small step…" value="${esc(picks.includes(d.next) ? "" : d.next)}">
+        <input type="text" id="next" maxlength="140" placeholder="Or my own small step…" value="${esc(picks.includes(d.next) || d.can.includes(d.next) ? "" : d.next)}">
         <div class="field"><label>When?</label><div class="chipset">${WHEN.map((x) => chip("data-when", x, d.when === x)).join("")}</div></div>
       </div>
       ${nav("Continue", !!d.next.trim())}`;
@@ -1060,7 +1063,7 @@ main .rel:not([hidden]) { display: block; }
     if (t.dataset.sugCan !== undefined) { addTo("can", t.dataset.sugCan); return; }
     if (t.dataset.sugCant !== undefined) { addTo("cant", t.dataset.sugCant); return; }
     if (t.dataset.add) { addTo(t.dataset.add, $("add-" + t.dataset.add).value); return; }
-    if (t.dataset.del) { d[t.dataset.del].splice(+t.dataset.i, 1); save(); render(false); return; }
+    if (t.dataset.del) { const gone = d[t.dataset.del].splice(+t.dataset.i, 1)[0]; if (t.dataset.del === "can" && gone === d.next) d.next = ""; save(); render(false); return; }
     if (t.dataset.next !== undefined) { d.next = d.next === t.dataset.next ? "" : t.dataset.next; $("next").value = ""; $("stage").querySelectorAll("[data-next]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.next === d.next))); nextBtn().disabled = !d.next.trim(); save(); return; }
     if (t.dataset.voice) { d.voice = d.voice === t.dataset.voice ? "" : t.dataset.voice; save(); render(false); return; }
     if (t.dataset.open !== undefined) { doneIdx = +t.dataset.open; view = "done"; render(); return; }
