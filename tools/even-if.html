@@ -432,6 +432,11 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .bin ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
 .bin li { display: flex; gap: 8px; align-items: flex-start; background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 14.5px; }
 .bin li span { flex: 1; }
+.wi-bar { background: #EEF2F7; border-left: 4px solid #1F3A5F; border-radius: 10px; padding: 10px 14px 12px; margin: 0 0 10px; }
+.wi-k { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #1F3A5F; }
+.wi-k svg { width: 22px; height: 22px; flex: none; }
+.wi-edit { margin-left: auto; font-size: 13px; text-transform: none; letter-spacing: 0; color: #1F3A5F; }
+.wi-t { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 16.5px; line-height: 1.45; color: var(--ink); }
 .hands { border: 1px solid #B9DCD6; border-left: 4px solid #0B6158; background: var(--accent-soft); border-radius: 10px; padding: 10px 14px 12px; margin: 0 0 18px; }
 .hands-k { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #0B6158; }
 .hands-k svg { width: 22px; height: 22px; flex: none; }
@@ -510,7 +515,7 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .bub .who { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
 .bub.wi { background: #EEF1F5; color: #4A5A70; margin-right: 18%; border-bottom-left-radius: 4px; }
 .bub.wi p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 17px; }
-.bub.wi .who { color: #6B7B91; }
+.bub.wi .who { color: #4A5A70; }
 .bub.kv { background: linear-gradient(150deg, #FFF8EE, #F1F8F6); border: 1.5px solid #E7C89A; margin-left: 8%; border-bottom-right-radius: 4px; box-shadow: 0 10px 26px rgba(201,142,46,.12); }
 .bub.kv .who { color: #A06A1E; }
 .kv-prompt { margin: 0 0 10px; font-size: 15px; color: var(--ink); }
@@ -826,9 +831,8 @@ main .rel:not([hidden]) { display: block; }
 
   function v2() {
     const d = D();
-    return `${label(2)}
+    return `${label(2)}${whatIfBar(d)}
       <h2 class="q" tabindex="-1">Meet the “what if” voice</h2>
-      <p class="echo">“${esc(d.whatif)}”</p>
       <div class="voice">
         <figure class="buddy-fig">${voiceBuddy}<figcaption>the what-if voice</figcaption></figure>
         <div><p>This voice is trying to protect you. It scans ahead for anything that could go wrong so you won't be caught off guard. But it confuses <i>possible</i> with <i>likely</i>, and it rarely mentions what you'd do if it happened.</p>
@@ -853,7 +857,7 @@ main .rel:not([hidden]) { display: block; }
   }
   function v3() {
     const d = D(), picks = NEXT_SUGG.filter((x) => !d.can.includes(x)).slice(0, 6);
-    return `${label(3)}
+    return `${label(3)}${whatIfBar(d)}
       <h2 class="q" tabindex="-1">What's in your hands, and what isn't?</h2>
       <p class="hint">Worry mixes the two together. Pull them apart, then choose one thing to start with.</p>
       <div class="sort">
@@ -873,6 +877,11 @@ main .rel:not([hidden]) { display: block; }
       ${nav("Continue", !!d.next.trim())}`;
   }
 
+  /* the what if from step 1 stays in view on every later step */
+  function whatIfBar(c) {
+    const w = (c.whatif || "").trim(); if (!w) return "";
+    return `<div class="wi-bar"><p class="wi-k"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 23h16a5.5 5.5 0 00.7-11A7.5 7.5 0 0011 10.5 5.5 5.5 0 008 23z" fill="#fff" stroke="#1F3A5F" stroke-width="1.8" stroke-linejoin="round"/></svg>Your what if<button type="button" class="btn-text wi-edit" data-act="wi-edit">Edit</button></p><p class="wi-t">“${esc(w)}”</p></div>`;
+  }
   /* what's in your hands stays in view after step 3 */
   function hands(c, editable) {
     const first = (c.next || "").trim(), rest = (c.can || []).filter((x) => x !== first);
@@ -882,7 +891,7 @@ main .rel:not([hidden]) { display: block; }
       ${rest.length ? `<ul class="hands-list">${rest.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
   }
   function v4() {
-    return `${label(4)}${hands(D(), true)}
+    return `${label(4)}${whatIfBar(D())}${hands(D(), true)}
       <h2 class="q" tabindex="-1">Your proof file</h2>
       <p class="hint">Self-doubt has a short memory. List times you doubted yourself and did it anyway, or got through something you weren't sure you could. Small counts. These stay saved here and grow every time you use this tool.</p>
       <div class="jar-row">${proofJar(S.proofs.length)}<div><p class="proof-n">${S.proofs.length ? `${S.proofs.length} ${S.proofs.length === 1 ? "star" : "stars"} in your jar` : "Add your first star"}</p><p class="jar-note">Every entry adds a star. Next time self-doubt says “you can't,” this jar says “you have.”</p></div></div>
@@ -895,7 +904,7 @@ main .rel:not([hidden]) { display: block; }
 
   function v5() {
     const d = D(), vo = voiceOf(d.voice);
-    return `${label(5)}${hands(d, true)}
+    return `${label(5)}${whatIfBar(d)}${hands(d, true)}
       <h2 class="q" tabindex="-1">Let a kinder voice answer</h2>
       <p class="hint">The what-if voice is loud, but it isn't the only voice you have. Choose who's speaking, then let them answer.</p>
       <div class="field"><label>Whose voice?</label><div class="chipset">${VOICES.map(([id, l]) => chip("data-voice", l, d.voice === id).replace(`data-voice="${esc(l)}"`, `data-voice="${id}"`)).join("")}</div></div>
@@ -922,7 +931,7 @@ main .rel:not([hidden]) { display: block; }
     const low = (x) => x.charAt(0).toLowerCase() + x.slice(1);
     const copeSugg = [...new Set((d.next ? [d.next] : []).concat(d.can).map(low).concat(COPE_SUGG))];
     const after = d.after == null ? d.before : d.after;
-    return `${label(6)}${hands(d, true)}
+    return `${label(6)}${whatIfBar(d)}${hands(d, true)}
       <h2 class="q" tabindex="-1">Build your “even if”</h2>
       <p class="hint">You're not promising it'll all go well. You're reminding yourself you can cope if it doesn't.</p>
       <div class="builder">
@@ -1098,6 +1107,7 @@ main .rel:not([hidden]) { display: block; }
     if (a === "keep") { const c = $("over-confirm"); if (c) c.hidden = true; return; }
     if (a === "calm-open") { if (window.BTRCalm) window.BTRCalm.open(); return; }
     if (a === "hands-edit") { go(3); return; }
+    if (a === "wi-edit") { go(1); return; }
     if (a === "back") { if (d.step <= 1) { view = "welcome"; render(); } else go(d.step - 1); return; }
     if (a === "next") {
       if (d.step === 4) { const p = $("proof-in"); if (p && p.value.trim()) { S.proofs.push({ text: p.value.trim(), at: Date.now() }); } }
