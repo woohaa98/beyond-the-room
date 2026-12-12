@@ -437,19 +437,30 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .wi-k svg { width: 22px; height: 22px; flex: none; }
 .wi-edit { margin-left: auto; font-size: 13px; text-transform: none; letter-spacing: 0; color: #1F3A5F; }
 .wi-t { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 16.5px; line-height: 1.45; color: var(--ink); }
+.bin li.focus { box-shadow: 0 0 0 2px #0B6158; }
+.bin li.tiny { display: block; background: #fff; border: 1px dashed #0B6158; margin: -2px 0 4px 14px; padding: 12px 14px; }
+.tiny-k { margin: 0 0 8px; font-size: 13.5px; font-weight: 600; color: #0B6158; }
+.tiny .chipset { gap: 6px; }
+.tiny .chip { font-size: 13.5px; }
+.tiny input { margin-top: 8px; width: 100%; box-sizing: border-box; }
+.tiny-hint { font-size: 14px; color: #4A5568; margin: 12px 0 0; }
+.kv-ask { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.kv-ask span { font-weight: 400; color: #4A5568; font-size: 13.5px; margin-left: 6px; }
+.kv-chips { margin: 0 0 14px; }
 .hands { border: 1px solid #B9DCD6; border-left: 4px solid #0B6158; background: var(--accent-soft); border-radius: 10px; padding: 10px 14px 12px; margin: 0 0 18px; }
 .hands-k { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #0B6158; }
 .hands-k svg { width: 22px; height: 22px; flex: none; }
 .hands-edit { margin-left: auto; font-size: 13px; text-transform: none; letter-spacing: 0; color: #0B6158; }
 .hands-first { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.45; }
 .hands-first span { display: inline-block; font-size: 11.5px; font-weight: 600; color: #fff; background: #0B6158; border-radius: 999px; padding: 1px 9px; margin-right: 8px; vertical-align: 1px; }
+.hands-for { display: block; font-size: 13px; font-weight: 400; color: #4A5568; margin-top: 2px; }
 .hands-first em { font-style: normal; font-weight: 400; color: #4A5568; }
 .hands-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .hands-list li { background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 13.5px; color: var(--ink); }
 .bin li .start-here { appearance: none; cursor: pointer; flex: none; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; line-height: 1.5; white-space: nowrap; background: #fff; }
 .bin li .start-here[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .bin li .start-here[aria-pressed="true"]::before { content: "✓ "; }
-.bin li button:not(.start-here), .proof-list li button { appearance: none; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; }
+.bin li button:not(.start-here):not(.chip), .proof-list li button { appearance: none; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; }
 .add-row { display: flex; gap: 8px; }
 .add-row input { flex: 1; min-width: 0; padding: 10px 12px !important; font-size: 15px !important; }
 .add-row .btn { padding: 10px 16px; min-height: 42px; }
@@ -506,10 +517,6 @@ textarea:focus, input[type=text]:focus { outline: none; border-color: var(--acce
 .always p { margin: 0; font-size: 15px; line-height: 1.55; }
 .always strong { color: var(--accent); }
 .always a { color: var(--accent); font-weight: 500; }
-.pick-step { margin: 22px 0 0; padding: 18px 20px; border-radius: 12px; border: 1.5px solid var(--accent); background: #fff; }
-.pick-step h3 { font-size: 16px; font-weight: 600; margin: 0 0 2px; }
-.pick-step > p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
-.pick-step .field { margin: 14px 0 0; }
 .dialog { display: grid; gap: 12px; margin: 16px 0 14px; }
 .bub { position: relative; border-radius: 16px; padding: 14px 18px; }
 .bub .who { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
@@ -663,12 +670,14 @@ main .rel:not([hidden]) { display: block; }
   })();
 
   /* ---------- saved on this device only (localStorage); the tool works without it ---------- */
-  const blankDraft = () => ({ v: 2, started: 0, step: 0, whatif: "", before: 6, stories: [], storyOwn: "", can: [], cant: [], next: "", when: "", voice: "", kind: "", fear: "", cope: "", because: "", after: null });
+  const blankDraft = () => ({ v: 2, started: 0, step: 0, whatif: "", before: 6, stories: [], storyOwn: "", can: [], cant: [], focus: "", next: "", when: "", voice: "", kind: "", fear: "", cope: "", because: "", after: null });
   const fresh = () => ({ proofs: [], cards: [], d: blankDraft() });
   let S = fresh();
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const v = JSON.parse(raw); S = Object.assign(fresh(), v); const old = v.d || {}; S.d = Object.assign(blankDraft(), old);
       /* drafts from the 7-step version: sort and small step are now one step */
-      if (!old.v) { S.d.step = ({ 4: 3, 5: 4, 6: 5, 7: 6 })[S.d.step] || Math.min(S.d.step || 0, 6); S.d.v = 2; } } } catch (_) {}
+      if (!old.v) { S.d.step = ({ 4: 3, 5: 4, 6: 5, 7: 6 })[S.d.step] || Math.min(S.d.step || 0, 6); S.d.v = 2; }
+      /* earlier drafts chose a list item as the step itself */
+      if (!S.d.focus && S.d.next && S.d.can.includes(S.d.next)) { S.d.focus = S.d.next; S.d.next = ""; } } } catch (_) {}
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (_) {} };
   const hasSaved = () => !!(S.proofs.length || S.cards.length || S.d.whatif);
   const D = () => S.d;
@@ -678,6 +687,31 @@ main .rel:not([hidden]) { display: block; }
   const STORIES = ["I'm not enough", "I'll be found out", "I'll fall behind", "I'll let people down", "I have to get it perfect", "I'll never get there", "It's all on me"];
   const CAN_SUGG = ["Prepare a little", "Ask for help or feedback", "Get the facts", "Aim for good enough", "Look after myself while I wait", "Talk it through with someone I trust", "Make room for not knowing"];
   const CANT_SUGG = ["How it will turn out", "What others will think", "Whether I'll feel nervous", "The far future", "Every possible problem"];
+  /* concrete first actions for each thing in your hands */
+  const ACTIONS = {
+    "Prepare a little": ["Spend 10 minutes preparing one thing", "Make a short list of what I need", "Practice the first part out loud once"],
+    "Ask for help or feedback": ["Write down what I want to ask", "Send one message asking for input", "Ask one person I trust for 10 minutes"],
+    "Get the facts": ["Write down the 2 questions I most need answered", "Look it up for 10 minutes, then stop", "Ask someone who would know"],
+    "Aim for good enough": ["Decide what \"done\" looks like before I start", "Set a timer and stop when it rings", "Share a draft before it feels perfect"],
+    "Look after myself while I wait": ["Take a 10-minute walk", "Go to bed 30 minutes earlier", "Plan one thing I enjoy"],
+    "Talk it through with someone I trust": ["Text someone and ask if they have time to talk", "Write down what I want to say first", "Set a time to call"],
+    "Make room for not knowing": ["When the worry comes, name it and return to what I'm doing", "Write the worry down and put it away until tomorrow", "Take three slow breaths when I notice it"],
+    "Prepare for one meeting or task": ["Write the three points I want to make", "Block 20 minutes to prepare", "Do the first small piece now"],
+    "Talk with a colleague or supervisor": ["Write down what I want to ask", "Ask for 15 minutes on their calendar", "Send a short message to start"],
+    "Study one small section": ["Study one page or section for 20 minutes", "Write three questions about it", "Teach it to myself out loud"],
+    "Ask for help in class": ["Write down my question", "Email the teacher or tutor", "Ask a classmate after class"],
+    "Have an honest talk with my partner": ["Ask when is a good time to talk", "Write down the one thing I most want them to know", "Start with how I feel, not what they did"],
+    "Plan one calm moment with my child": ["Choose 10 minutes with no phone", "Pick one thing we both enjoy", "Plan it for a calm time of day"],
+    "Reach out to someone in my family": ["Send a short message", "Plan a call this week", "Write down what I'd like to say"],
+    "Send my friend a message": ["Send a simple hello", "Suggest a time to meet or talk", "Tell them I've been thinking of them"],
+    "Look at the actual numbers": ["Open my account and write down the real number", "List what's coming in and going out this month", "Pick one cost to look at"],
+    "Book the appointment": ["Find the phone number or booking page", "Call or book online", "Pick two times that would work"],
+    "Write down my questions for the doctor": ["List my top three questions", "Note when it started and what helps", "Put the list where I'll take it"],
+    "Drop one thing from my list": ["Choose one thing to drop or delay", "Tell anyone it affects", "Use the time to rest"],
+    "Do one kind thing for my body": ["Drink a glass of water and stretch", "Take a short walk", "Eat something nourishing"],
+    "Reach out to one person": ["Send one message", "Say yes to the next invitation", "Plan a short call"]
+  };
+  const actionsFor = (x) => ACTIONS[x] || ["Spend 10 minutes on it", "Do just the first small piece", "Put a time for it in my calendar"];
   const NEXT_SUGG = ["Spend 10 minutes preparing one thing", "Write down my questions and ask someone", "Do just the first small piece", "Get a good night's sleep", "Check the facts instead of guessing"];
   const WHEN = ["Today", "Tomorrow", "This week"];
   const PROOF_PROMPTS = ["A first day somewhere new", "A hard conversation I got through", "Something I learned from scratch", "A time I was nervous and showed up anyway", "A setback I recovered from", "A time I asked for help and it worked out", "A decision I made without knowing how it would go", "A mistake I fixed or learned from", "A time I said no or spoke up for myself", "A move or big change I adjusted to", "A loss or hard season I came through", "A goal I reached one small step at a time", "A time I waited for news and coped", "Something I did even though I felt unsure"];
@@ -851,30 +885,31 @@ main .rel:not([hidden]) { display: block; }
       ? '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 17V9.5a2 2 0 014 0V15M13 14V7.5a2 2 0 014 0V14M17 14V8.5a2 2 0 014 0V16M21 15.5V12a2 2 0 014 0v7c0 5-3.6 9-9 9-3.5 0-5.6-1.8-7.5-4.6L5.8 19.6a2 2 0 013.2-2.2z" fill="#fff" stroke="#0E7C72" stroke-width="1.8" stroke-linejoin="round"/></svg>'
       : '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 23h16a5.5 5.5 0 00.7-11A7.5 7.5 0 0011 10.5 5.5 5.5 0 008 23z" fill="#fff" stroke="#1F3A5F" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 14.5a2 2 0 113 1.7c-.8.4-1.2.9-1.2 1.6" fill="none" stroke="#1F3A5F" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.3" cy="20" r=".9" fill="#1F3A5F"/></svg>';
     return `<div class="bin ${kind}"><h3><span class="bin-ic">${icon}</span>${title}<span class="bin-n">${items.length}</span></h3><p>${sub}</p>
-      <ul>${items.map((x, i) => `<li><span>${esc(x)}</span>${kind === "can" ? `<button type="button" class="start-here" data-next="${esc(x)}" aria-pressed="${D().next === x}" aria-label="Start here: ${esc(x)}">Start here</button>` : ""}<button type="button" data-del="${kind}" data-i="${i}" aria-label="Remove ${esc(x)}">×</button></li>`).join("")}</ul>
+      <ul>${items.map((x, i) => { const on = kind === "can" && D().focus === x; return `<li class="${on ? "focus" : ""}"><span>${esc(x)}</span>${kind === "can" ? `<button type="button" class="start-here" data-focus="${esc(x)}" aria-pressed="${on}" aria-label="Start here: ${esc(x)}">Start here</button>` : ""}<button type="button" data-del="${kind}" data-i="${i}" aria-label="Remove ${esc(x)}">×</button></li>${on ? tinyPanel(x) : ""}`; }).join("")}</ul>
       <div class="add-row"><input type="text" id="add-${kind}" maxlength="120" placeholder="Add your own…" aria-label="${title}: add your own"><button type="button" class="btn btn-ghost" data-add="${kind}">Add</button></div>
       ${sugg(`data-sug-${kind}`, sug.filter((x) => !items.includes(x)))}</div>`;
   }
+  function tinyPanel(x) {
+    const d = D(), acts = actionsFor(x);
+    return `<li class="tiny"><p class="tiny-k">What's the first tiny action?</p>
+      <div class="chipset">${acts.map((a) => chip("data-next", a, d.next === a)).join("")}</div>
+      <label class="sr-only" for="next" style="position:absolute;left:-9999px">My first tiny action</label>
+      <input type="text" id="next" maxlength="140" placeholder="Or my own tiny action…" value="${esc(acts.includes(d.next) ? "" : d.next)}">
+      <p class="tiny-k" style="margin-top:12px">When?</p><div class="chipset">${WHEN.map((w) => chip("data-when", w, d.when === w)).join("")}</div></li>`;
+  }
   function v3() {
-    const d = D(), picks = NEXT_SUGG.filter((x) => !d.can.includes(x)).slice(0, 6);
+    const d = D();
     return `${label(3)}${whatIfBar(d)}
       <h2 class="q" tabindex="-1">What's in your hands, and what isn't?</h2>
-      <p class="hint">Worry mixes the two together. Pull them apart, then choose one thing to start with.</p>
+      <p class="hint">Worry mixes the two together. Pull them apart, then tap <b>Start here</b> on one thing you can do and pick a first tiny action.</p>
       <div class="sort">
         ${bin("cant", "I can't know or control yet", "Only time will answer these. You can let them stay open.", d.cant, CANT_SUGG)}
         ${bin("can", "I can do something about", "Within your reach. Small counts.", d.can, topicCan(d.whatif).concat(CAN_SUGG))}
       </div>
       <div class="always"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#0E7C72" stroke-width="1.6"/><path d="M20 30V18M20 18l-7-7M20 18l7-7M13 11v5M13 11h5M27 11v5M27 11h-5" fill="none" stroke="#0E7C72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <p><strong>You always have a choice.</strong> You can't choose every outcome, but you can choose how you meet it. Waiting well, resting, asking for support, and letting a question stay open are choices too. <a href="../resources/resource.html?id=uncertainty-tolerance" target="_blank" rel="noopener">Why not knowing feels so hard ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div>
-      <div class="pick-step">
-        <h3>Choose one small step to start with</h3>
-        <p>Tap <b>Start here</b> on something in your list above, or choose a concrete first step below. Something you could do in the next day or two.</p>
-        <div class="chipset">${picks.map((x) => chip("data-next", x, d.next === x)).join("")}</div>
-        <label class="sr-only" for="next" style="position:absolute;left:-9999px">My next small step</label>
-        <input type="text" id="next" maxlength="140" placeholder="Or my own small step…" value="${esc(picks.includes(d.next) || d.can.includes(d.next) ? "" : d.next)}">
-        <div class="field"><label>When?</label><div class="chipset">${WHEN.map((x) => chip("data-when", x, d.when === x)).join("")}</div></div>
-      </div>
-      ${nav("Continue", !!d.next.trim())}`;
+      ${d.can.length ? "" : '<p class="tiny-hint">Add at least one thing you can do, then tap <b>Start here</b> on it.</p>'}
+      ${nav("Continue", !!d.focus)}`;
   }
 
   /* the what if from step 1 stays in view on every later step */
@@ -884,10 +919,10 @@ main .rel:not([hidden]) { display: block; }
   }
   /* what's in your hands stays in view after step 3 */
   function hands(c, editable) {
-    const first = (c.next || "").trim(), rest = (c.can || []).filter((x) => x !== first);
+    const first = ((c === D() ? (c.next || "").trim() || c.focus : c.next) || "").trim(), rest = (c.can || []).filter((x) => x !== first && x !== c.focus);
     if (!first && !rest.length) return "";
     return `<div class="hands"><p class="hands-k"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 17V9.5a2 2 0 014 0V15M13 14V7.5a2 2 0 014 0V14M17 14V8.5a2 2 0 014 0V16M21 15.5V12a2 2 0 014 0v7c0 5-3.6 9-9 9-3.5 0-5.6-1.8-7.5-4.6L5.8 19.6a2 2 0 013.2-2.2z" fill="#fff" stroke="#0B6158" stroke-width="1.8" stroke-linejoin="round"/></svg>In your hands${editable ? '<button type="button" class="btn-text hands-edit" data-act="hands-edit">Edit</button>' : ""}</p>
-      ${first ? `<p class="hands-first"><span>First step</span>${esc(first)}${c.when ? ` <em>· ${esc(c.when.toLowerCase())}</em>` : ""}</p>` : ""}
+      ${first ? `<p class="hands-first"><span>First step</span>${esc(first)}${c.when ? ` <em>· ${esc(c.when.toLowerCase())}</em>` : ""}${c.focus && c.focus !== first ? `<small class="hands-for">toward: ${esc(c.focus)}</small>` : ""}</p>` : ""}
       ${rest.length ? `<ul class="hands-list">${rest.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
   }
   function v4() {
@@ -904,13 +939,14 @@ main .rel:not([hidden]) { display: block; }
 
   function v5() {
     const d = D(), vo = voiceOf(d.voice);
-    return `${label(5)}${whatIfBar(d)}${hands(d, true)}
+    return `${label(5)}${hands(d, true)}
       <h2 class="q" tabindex="-1">Let a kinder voice answer</h2>
-      <p class="hint">The what-if voice is loud, but it isn't the only voice you have. Choose who's speaking, then let them answer.</p>
-      <div class="field"><label>Whose voice?</label><div class="chipset">${VOICES.map(([id, l]) => chip("data-voice", l, d.voice === id).replace(`data-voice="${esc(l)}"`, `data-voice="${id}"`)).join("")}</div></div>
+      <p class="hint">Your what-if voice has had its say. Now let someone kind answer it.</p>
       <div class="dialog">
-        <div class="bub wi"><span class="who">The what-if voice</span><p>“${esc(d.whatif)}”</p></div>
-        <div class="bub kv"><span class="who" id="kv-who">${vo ? esc(vo[1]) : "A kinder voice"}</span>
+        <div class="bub wi"><span class="who">Your what-if voice says</span><p>“${esc(d.whatif)}”</p></div>
+        <div class="bub kv"><p class="kv-ask">Who's answering back? <span>Pick a kind voice</span></p>
+          <div class="chipset kv-chips">${VOICES.map(([id, l]) => chip("data-voice", l, d.voice === id).replace(`data-voice="${esc(l)}"`, `data-voice="${id}"`)).join("")}</div>
+          <span class="who" id="kv-who">${vo ? esc(vo[1]) : "A kinder voice"}</span>
           <p class="kv-prompt" id="kv-prompt">${vo ? esc(vo[2]) : "Imagine someone who cares about you heard this. What would they say back?"}</p>
           <label class="sr-only" for="kind" style="position:absolute;left:-9999px">What the kinder voice says</label>
           <textarea id="kind" rows="4" maxlength="500" placeholder="${vo ? esc(vo[3]) + "…" : "They might say…"}">${esc(d.kind)}</textarea></div>
@@ -929,7 +965,7 @@ main .rel:not([hidden]) { display: block; }
     if (!d.fear) d.fear = fearFrom(d.whatif);
     const proofSugg = S.proofs.slice(-3).map((p) => { const t = (p.text.split(": ").pop() || p.text).replace(/[.!]+$/, ""); return "I've done hard things before, like when I " + t.replace(/^I\s+/i, ""); });
     const low = (x) => x.charAt(0).toLowerCase() + x.slice(1);
-    const copeSugg = [...new Set((d.next ? [d.next] : []).concat(d.can).map(low).concat(COPE_SUGG))];
+    const copeSugg = [...new Set((d.next ? [d.next] : []).concat(d.focus ? [d.focus] : [], d.can).map(low).concat(COPE_SUGG))];
     const after = d.after == null ? d.before : d.after;
     return `${label(6)}${whatIfBar(d)}${hands(d, true)}
       <h2 class="q" tabindex="-1">Build your “even if”</h2>
@@ -1055,7 +1091,7 @@ main .rel:not([hidden]) { display: block; }
     if (t.id === "wi-text") { d.whatif = t.value; d.fear = ""; nextBtn().disabled = !t.value.trim(); }
     else if (t.id === "before" || t.id === "after") { d[t.id] = +t.value; $(t.id + "-out").textContent = t.value; const g = $(t.id + "-cloud").querySelector("g"), v = +t.value; g.style.transform = `scale(${(0.55 + v * 0.045).toFixed(3)})`; if ((v >= 7) !== !!g.querySelector(".cl-rain") || Math.floor(v / 2) !== +($(t.id + "-cloud").dataset.b || -1)) { $(t.id + "-cloud").innerHTML = cloud(v); $(t.id + "-cloud").dataset.b = Math.floor(v / 2); } }
     else if (t.id === "story-own") { d.storyOwn = t.value; $("story-note").hidden = !(d.stories.length || d.storyOwn.trim()); }
-    else if (t.id === "next") { d.next = t.value; $("stage").querySelectorAll("[data-next]").forEach((b) => b.setAttribute("aria-pressed", "false")); nextBtn().disabled = !t.value.trim(); }
+    else if (t.id === "next") { d.next = t.value; $("stage").querySelectorAll("[data-next]").forEach((b) => b.setAttribute("aria-pressed", "false")); }
     else if (t.id === "kind") { d.kind = t.value; const l = $("let-land"); if (l) l.hidden = !t.value.trim(); }
     else if (t.id === "fear" || t.id === "cope" || t.id === "because") { d[t.id] = t.value; $("preview").innerHTML = evenIfHtml(d); nextBtn().disabled = !(d.fear.trim() && d.cope.trim()); }
     else return;
@@ -1088,8 +1124,9 @@ main .rel:not([hidden]) { display: block; }
     if (t.dataset.sugCan !== undefined) { addTo("can", t.dataset.sugCan); return; }
     if (t.dataset.sugCant !== undefined) { addTo("cant", t.dataset.sugCant); return; }
     if (t.dataset.add) { addTo(t.dataset.add, $("add-" + t.dataset.add).value); return; }
-    if (t.dataset.del) { const gone = d[t.dataset.del].splice(+t.dataset.i, 1)[0]; if (t.dataset.del === "can" && gone === d.next) d.next = ""; save(); render(false); return; }
-    if (t.dataset.next !== undefined) { d.next = d.next === t.dataset.next ? "" : t.dataset.next; $("next").value = ""; $("stage").querySelectorAll("[data-next]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.next === d.next))); nextBtn().disabled = !d.next.trim(); save(); return; }
+    if (t.dataset.del) { const gone = d[t.dataset.del].splice(+t.dataset.i, 1)[0]; if (t.dataset.del === "can" && gone === d.focus) { d.focus = ""; d.next = ""; } save(); render(false); return; }
+    if (t.dataset.focus !== undefined) { const f = t.dataset.focus; if (d.focus !== f) { d.focus = f; d.next = ""; } else { d.focus = ""; d.next = ""; } save(); render(false); const n = $("next"); if (n) n.closest(".tiny").scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); return; }
+    if (t.dataset.next !== undefined) { d.next = d.next === t.dataset.next ? "" : t.dataset.next; $("next").value = ""; $("stage").querySelectorAll("[data-next]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.next === d.next))); save(); return; }
     if (t.dataset.voice) { d.voice = d.voice === t.dataset.voice ? "" : t.dataset.voice; save(); render(false); return; }
     if (t.dataset.open !== undefined) { doneIdx = +t.dataset.open; view = "done"; render(); return; }
     if (t.dataset.when) { d.when = d.when === t.dataset.when ? "" : t.dataset.when; $("stage").querySelectorAll("[data-when]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.when === d.when))); save(); return; }
@@ -1112,7 +1149,7 @@ main .rel:not([hidden]) { display: block; }
     if (a === "next") {
       if (d.step === 4) { const p = $("proof-in"); if (p && p.value.trim()) { S.proofs.push({ text: p.value.trim(), at: Date.now() }); } }
       if (d.step < STEPS) { go(d.step + 1); return; }
-      const card = { at: Date.now(), whatif: d.whatif.trim(), before: d.before, after: d.after == null ? d.before : d.after, stories: d.stories.concat(d.storyOwn.trim() ? [d.storyOwn.trim()] : []), can: d.can.slice(), cant: d.cant.slice(), next: d.next.trim(), when: d.when, voice: d.voice, kind: d.kind.trim(), fear: d.fear.trim(), cope: d.cope.trim(), because: d.because.trim() };
+      const card = { at: Date.now(), whatif: d.whatif.trim(), before: d.before, after: d.after == null ? d.before : d.after, stories: d.stories.concat(d.storyOwn.trim() ? [d.storyOwn.trim()] : []), can: d.can.slice(), cant: d.cant.slice(), next: d.next.trim() || d.focus, focus: d.focus, when: d.when, voice: d.voice, kind: d.kind.trim(), fear: d.fear.trim(), cope: d.cope.trim(), because: d.because.trim() };
       S.cards.push(card); S.cards = S.cards.slice(-50); S.d = blankDraft(); doneIdx = -1; save(); view = "done"; render(); return;
     }
     if (a === "copy") { copyText(textSummary()); return; }
