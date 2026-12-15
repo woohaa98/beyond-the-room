@@ -47,6 +47,11 @@
   /* circle */
   .fd-map { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 0 0 40px; }
   .fd-map figure { margin: 0; background: #fff; border: 1px solid var(--divider); border-radius: var(--radius); padding: clamp(10px, 2.4vw, 22px); box-shadow: var(--shadow); }
+  .fd-peek { --ink: #0F1B2D; --wash: #F3F5F8; margin-top: 6px; background: var(--wash); border-left: 4px solid var(--ink); border-radius: 10px; padding: 12px 16px; min-height: 104px; transition: background .2s, border-color .2s; }
+  .fd-peek .k { margin: 0 0 4px; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+  .fd-peek .t { margin: 0; font-size: 1.02rem; line-height: 1.5; color: var(--text-dark); }
+  .fd-peek .t b { font-weight: 600; }
+  .fd-peek .more { display: inline-block; margin-top: 6px; font-size: .86rem; font-weight: 600; color: var(--ink); }
   .fd-map figcaption { font-size: .82rem; color: var(--text-mid); margin-top: 8px; line-height: 1.5; text-align: center; }
   .fd-circle { width: 100%; height: auto; }
   .fd-node { cursor: pointer; outline: none; }
@@ -221,7 +226,8 @@
       <div class="fd-map">
         <figure>
           <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" class="fd-circle" role="group" aria-labelledby="fd-ct" aria-describedby="fd-cd"><title id="fd-ct">The five dimensions of healing</title><desc id="fd-cd">Five connected circles arranged in a ring: Regulate (safety), Understand (awareness), Reconnect (connection), Reorient (direction) and Integrate (resilience). Every circle is linked to every other and to the center, Psychological Flexibility and Self-Trust. There is no start or end.</desc><circle cx="320" cy="320" r="214" fill="none" stroke="#C9D3DE" stroke-width="2"/><circle cx="320" cy="320" r="248" fill="none" stroke="#E4E8EE" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/><line x1="320.0" y1="106.0" x2="445.8" y2="493.1" stroke="#DCE2EA" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><line x1="320.0" y1="106.0" x2="194.2" y2="493.1" stroke="#DCE2EA" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><line x1="523.5" y1="253.9" x2="194.2" y2="493.1" stroke="#DCE2EA" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><line x1="523.5" y1="253.9" x2="116.5" y2="253.9" stroke="#DCE2EA" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><line x1="445.8" y1="493.1" x2="116.5" y2="253.9" stroke="#DCE2EA" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><line x1="320" y1="320" x2="320.0" y2="106.0" stroke="#C9D3DE" stroke-width="2"/><line x1="320" y1="320" x2="523.5" y2="253.9" stroke="#C9D3DE" stroke-width="2"/><line x1="320" y1="320" x2="445.8" y2="493.1" stroke="#C9D3DE" stroke-width="2"/><line x1="320" y1="320" x2="194.2" y2="493.1" stroke="#C9D3DE" stroke-width="2"/><line x1="320" y1="320" x2="116.5" y2="253.9" stroke="#C9D3DE" stroke-width="2"/><circle cx="320" cy="320" r="104" fill="#0F1B2D"/><circle cx="320" cy="320" r="116" fill="none" stroke="#0F1B2D" stroke-opacity=".12" stroke-width="10"/><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#fff" font-size="23" font-weight="600"><tspan x="320" y="298">Psychological</tspan><tspan x="320" y="326">Flexibility</tspan></text><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#A9D9D3" font-size="19" font-weight="500"><tspan x="320" y="360">&amp; Self-Trust</tspan></text><a href="#regulate" class="fd-node" data-d="regulate"><circle cx="320.0" cy="106.0" r="74" fill="#E3F2F0" stroke="#0B6158" stroke-width="2.5" class="fd-dot"/><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#0B6158" font-size="23" font-weight="600" x="320.0" y="108.0">Regulate</text><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3D4A5C" font-size="19" x="320.0" y="134.0">Safety</text></a><a href="#understand" class="fd-node" data-d="understand"><circle cx="523.5" cy="253.9" r="74" fill="#E6ECF4" stroke="#1F3A5F" stroke-width="2.5" class="fd-dot"/><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#1F3A5F" font-size="23" font-weight="600" x="523.5" y="255.9">Understand</text><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3D4A5C" font-size="19" x="523.5" y="281.9">Awareness</text></a><a href="#reconnect" class="fd-node" data-d="reconnect"><circle cx="445.8" cy="493.1" r="74" fill="#F7E9E5" stroke="#9A4A3C" stroke-width="2.5" class="fd-dot"/><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#9A4A3C" font-size="23" font-weight="600" x="445.8" y="495.1">Reconnect</text><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3D4A5C" font-size="19" x="445.8" y="521.1">Connection</text></a><a href="#reorient" class="fd-node" data-d="reorient"><circle cx="194.2" cy="493.1" r="74" fill="#F6EEDB" stroke="#7A5A12" stroke-width="2.5" class="fd-dot"/><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#7A5A12" font-size="23" font-weight="600" x="194.2" y="495.1">Reorient</text><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3D4A5C" font-size="19" x="194.2" y="521.1">Direction</text></a><a href="#integrate" class="fd-node" data-d="integrate"><circle cx="116.5" cy="253.9" r="74" fill="#ECE8F5" stroke="#5B4A8A" stroke-width="2.5" class="fd-dot"/><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#5B4A8A" font-size="23" font-weight="600" x="116.5" y="255.9">Integrate</text><text font-family="DM Sans, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3D4A5C" font-size="19" x="116.5" y="281.9">Resilience</text></a></svg>
-          <figcaption>An original illustration. Tap a circle to read about it.</figcaption>
+          <div class="fd-peek" id="fd-peek" aria-live="polite"></div>
+          <figcaption>An original illustration. Hover over or tap a circle to see what it means. Tap the center to return.</figcaption>
         </figure>
         <div>
           <h3 style="margin:0 0 6px;font-size:1.05rem">At the center: psychological flexibility &amp; self-trust</h3>
@@ -415,6 +421,35 @@
 
   /* Circle: highlight the node for the section in view */
   var nodes = document.querySelectorAll(".fd-node");
+  /* quick descriptions shown when hovering over or focusing a circle (handy in session) */
+  var PEEK = {
+    center: ["Psychological flexibility & self-trust", "#0F1B2D", "#F3F5F8", "<b>The heart of the work.</b> Being present with what you feel, making room for discomfort, and still choosing what matters, with growing trust that you can handle what comes."],
+    regulate: ["Regulate · Safety", "#0B6158", "#E3F2F0", "<b>Feel safe enough in your body to stay with discomfort.</b> Not staying calm all the time, but having more room for hard feelings to rise and pass."],
+    understand: ["Understand · Awareness", "#1F3A5F", "#E6ECF4", "<b>Meet your patterns with curiosity, not judgment.</b> Seeing why you react the way you do opens the door to choice."],
+    reconnect: ["Reconnect · Connection", "#9A4A3C", "#F7E9E5", "<b>Come back to your body, feelings, needs, and people.</b> We heal in relationship, including the one with ourselves."],
+    reorient: ["Reorient · Direction", "#7A5A12", "#F6EEDB", "<b>Move toward what matters without waiting to feel better.</b> Small steps toward your values, with discomfort along for the ride."],
+    integrate: ["Integrate · Resilience", "#5B4A8A", "#ECE8F5", "<b>Trust yourself, and find your way back after hard days.</b> A setback is a chance to practice, not proof that nothing changed."]
+  };
+  var peek = document.getElementById("fd-peek");
+  function showPeek(id) {
+    var p = PEEK[id] || PEEK.center;
+    peek.style.setProperty("--ink", p[1]); peek.style.setProperty("--wash", p[2]);
+    peek.innerHTML = '<p class="k">' + p[0] + '</p><p class="t">' + p[3] + "</p>" + (id && id !== "center" ? '<a class="more no-print" href="#' + id + '">Read more about ' + p[0].split(" ·")[0] + " ↓</a>" : "");
+  }
+  showPeek("center");
+  function hookPeek(el, id) {
+    el.addEventListener("mouseenter", function () { showPeek(id); });
+    el.addEventListener("focus", function () { showPeek(id); });
+  }
+  nodes.forEach(function (n) {
+    hookPeek(n, n.getAttribute("data-d"));
+    /* tap or click shows the description here; "Read more" goes to the full section */
+    n.addEventListener("click", function (e) { e.preventDefault(); showPeek(n.getAttribute("data-d")); });
+  });
+  document.querySelectorAll(".fd-jump a").forEach(function (a) { hookPeek(a, a.getAttribute("href").slice(1)); });
+  /* the last one you pointed at stays shown; the center circle brings back the overview */
+  var core = document.querySelector('.fd-circle circle[fill="#0F1B2D"]');
+  if (core) { core.style.cursor = "pointer"; core.addEventListener("mouseenter", function () { showPeek("center"); }); core.addEventListener("click", function () { showPeek("center"); }); }
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
