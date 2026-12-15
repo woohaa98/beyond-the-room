@@ -169,10 +169,10 @@ FIVE_D.domains = [
     refs: ["hayes-2012", "yalom-1980", "miller-2023", "wilson-2010"]
   },
   {
-    id: "integrate", name: "Integrate", key: "Resilience", ink: "#5B4A8A", wash: "#ECE8F5",
-    focus: "Resilience and psychological flexibility",
-    capacity: "I can trust myself to navigate life's challenges.",
-    summary: "Consolidating change into everyday life: generalizing skills, anticipating setbacks, and building self-trust so that a hard day is read as information rather than failure. Integration prepares for life after therapy.",
+    id: "integrate", name: "Integrate", key: "Lasting change", ink: "#5B4A8A", wash: "#ECE8F5",
+    focus: "Consolidation, generalization and relapse prevention",
+    capacity: "I can keep using what I've learned, and find my way back after setbacks.",
+    summary: "Weaving the work of the other four dimensions into everyday life: practicing skills in real contexts until they become embodied, consolidating gains, anticipating setbacks, and preparing for life after therapy. Integrate draws on the other dimensions and depends on them taking root, so it often becomes the main focus later in treatment. It also happens in small loops throughout, whenever a skill is used and sticks outside session. Over time it builds the self-trust and resilience that the outcome rests on.",
     states: ["Fear of relapse", "Dependence on the therapist for reassurance", "Discouragement after setbacks", "Feeling progress isn't 'real' or won't last"],
     patterns: ["All-or-nothing reading of setbacks", "Dropping helpful practices when life gets busy", "Avoiding ending or spacing sessions", "Attributing progress to the therapist or luck"],
     mechanisms: [
@@ -210,6 +210,6 @@ FIVE_D.domains = [
 ];
 FIVE_D.center = {
   name: "Psychological Flexibility & Self-Trust",
-  text: "Psychological flexibility is the capacity to be present, open to difficult experience and to act on chosen values. Self-trust is the client's growing confidence in their own capacity to navigate what comes. Every domain contributes to these outcomes, and these outcomes make each domain easier.",
+  text: "The outcome of the work, not a domain. Psychological flexibility is the capacity to be present, open to difficult experience and to act on chosen values. Self-trust is the client's confidence in their own capacity to navigate what comes. Together they put the client in the driver's seat of their life: able to author their own narrative, recognize what they need, and decide when to seek support, including whether to return to therapy.",
   refs: ["kashdan-2010", "hayes-2012", "hofmann-2019"]
 };

@@ -39,10 +39,12 @@
 .x-dfig { margin: 0; }
 .x-dfig figcaption { text-align: center; font-size: .82rem; color: var(--text-mid); }
 .x-diagram { width: 100%; height: auto; font-family: var(--sans); }
-.x-node circle { transition: stroke-width .2s; }
-.x-node:hover circle, .x-node:focus-visible circle { stroke-width: 5; }
+.x-node .fd-dot { transition: stroke-width .2s; }
+.x-node:hover .fd-dot, .x-node:focus-visible .fd-dot { stroke-width: 5; }
+.x-node[data-d="integrate"] > circle:first-child { transition: stroke .2s; }
+.x-node[data-d="integrate"]:hover > circle:first-child, .x-node[data-d="integrate"]:focus-visible > circle:first-child { stroke: #D9CFEE; }
 .x-node:focus { outline: none; }
-.x-node:focus-visible circle { stroke: var(--slate); }
+.x-node:focus-visible .fd-dot { stroke: var(--slate); }
 .x-dpanel { border-left: 4px solid var(--ink); background: var(--wash); border-radius: 10px; padding: 12px 16px; min-height: 112px; }
 .x-dpanel p { margin: 0 0 6px; }
 .x-dp-k { font-weight: 600; color: var(--ink); }
